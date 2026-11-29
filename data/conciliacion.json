@@ -1555,15 +1555,15 @@
       "valor": 375000
     },
     {
-      "nit": "1016054196",
-      "nombre": "LAURA MURILLO HERNANDEZ",
-      "unidades": 8,
-      "valor": 360000
-    },
-    {
       "nit": "75079803",
       "nombre": "NELSON ENRIQUE GONZALEZ MUÑOZ",
       "unidades": 2,
+      "valor": 360000
+    },
+    {
+      "nit": "1016054196",
+      "nombre": "LAURA MURILLO HERNANDEZ",
+      "unidades": 8,
       "valor": 360000
     },
     {
@@ -1663,20 +1663,38 @@
       "valor": 140000
     },
     {
-      "nit": "901147428",
-      "nombre": "ATRACCIONES MECANICAS S.A.S",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
       "nit": "24329657",
       "nombre": "COMIDAS RAPIDAS EL CALI",
       "unidades": 1,
       "valor": 100000
     },
     {
-      "nit": "900631190",
-      "nombre": "ALIMENTOS Y BEBIDAS ALYCA S.A.S",
+      "nit": "901147428",
+      "nombre": "ATRACCIONES MECANICAS S.A.S",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "1075316605",
+      "nombre": "JACOBO ARANGO TABARES",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "901938278",
+      "nombre": "GRUPO GASTRONOMICO DGM S.A.S",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "65795368",
+      "nombre": "DIANA RAMIREZ CASTRO",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "1053827372",
+      "nombre": "JUAN ALEJANDRO GONZALEZ CASTAÑO",
       "unidades": 1,
       "valor": 100000
     },
@@ -1693,14 +1711,26 @@
       "valor": 100000
     },
     {
-      "nit": "1053827372",
-      "nombre": "JUAN ALEJANDRO GONZALEZ CASTAÑO",
+      "nit": "900631190",
+      "nombre": "ALIMENTOS Y BEBIDAS ALYCA S.A.S",
       "unidades": 1,
       "valor": 100000
     },
     {
-      "nit": "901938278",
-      "nombre": "GRUPO GASTRONOMICO DGM S.A.S",
+      "nit": "25109229",
+      "nombre": "MARIA MELIDA TABORDA MURILLO",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "1076668475",
+      "nombre": "NICOLAS ANGULO AGUILAR",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "901849901",
+      "nombre": "HOGAR CORAZÓN CUERPO Y MENTE ACTIVA S.A.S",
       "unidades": 1,
       "valor": 100000
     },
@@ -1713,36 +1743,6 @@
     {
       "nit": "902059437",
       "nombre": "ROCKET LAB S.A.S.",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "25109229",
-      "nombre": "MARIA MELIDA TABORDA MURILLO",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "901849901",
-      "nombre": "HOGAR CORAZÓN CUERPO Y MENTE ACTIVA S.A.S",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "1076668475",
-      "nombre": "NICOLAS ANGULO AGUILAR",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "65795368",
-      "nombre": "DIANA RAMIREZ CASTRO",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "1075316605",
-      "nombre": "JACOBO ARANGO TABARES",
       "unidades": 1,
       "valor": 100000
     },
@@ -1813,8 +1813,8 @@
       "valor": 30000
     },
     {
-      "nit": "810006204",
-      "nombre": "CORPORACION CLUB SOCIAL DRIVE IN CERRITOS",
+      "nit": "901517118",
+      "nombre": "PHF SAS",
       "unidades": 1,
       "valor": 20000
     },
@@ -1825,8 +1825,8 @@
       "valor": 20000
     },
     {
-      "nit": "901517118",
-      "nombre": "PHF SAS",
+      "nit": "810006204",
+      "nombre": "CORPORACION CLUB SOCIAL DRIVE IN CERRITOS",
       "unidades": 1,
       "valor": 20000
     },
@@ -1915,7 +1915,7 @@
   "periodo_siguiente": "2026-11",
   "facturas_del_siguiente": 129,
   "periodo": "2026-10",
-  "generado_en": "2026-11-28T18:59:13.806Z",
+  "generado_en": "2026-11-29T19:18:53.342Z",
   "facturas_del_periodo": 225,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
