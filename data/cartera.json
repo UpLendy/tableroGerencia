@@ -1,13 +1,13 @@
 {
   "regla": "conciliacion-v1",
-  "corte": "2026-11-29",
-  "total": 116939755.87,
-  "terceros": 93,
+  "corte": "2026-12-01",
+  "total": 127847115.87,
+  "terceros": 112,
   "por_antiguedad": {
-    "hasta 30": 75803503.54,
-    "31 a 60": 12605572.77,
-    "61 a 90": 679760,
-    "mas de 90": 27850919.56,
+    "hasta 30": 83382363.54,
+    "31 a 60": 15001072.77,
+    "61 a 90": 1518260,
+    "mas de 90": 27945419.56,
     "sin fecha": 0
   },
   "detalle": [
@@ -16,7 +16,7 @@
       "nombre": "MALL PLAZA  SERVICIOS  S A S",
       "saldo": 58126740,
       "facturas": 33,
-      "mas_vieja_dias": 530,
+      "mas_vieja_dias": 532,
       "por_antiguedad": {
         "hasta 30": 37468340,
         "31 a 60": 0,
@@ -28,11 +28,11 @@
     {
       "nit": "900155107",
       "nombre": "CENCOSUD COLOMBIA S.A",
-      "saldo": 28546910,
-      "facturas": 18,
-      "mas_vieja_dias": 46,
+      "saldo": 32169270,
+      "facturas": 21,
+      "mas_vieja_dias": 48,
       "por_antiguedad": {
-        "hasta 30": 22163750,
+        "hasta 30": 25786110,
         "31 a 60": 6383160,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -44,7 +44,7 @@
       "nombre": "DISLICORES",
       "saldo": 5278000,
       "facturas": 2,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 3192000,
         "31 a 60": 2086000,
@@ -58,7 +58,7 @@
       "nombre": "ARCOS DORADOS COLOMBIA S.A.S",
       "saldo": 3454500,
       "facturas": 1,
-      "mas_vieja_dias": 26,
+      "mas_vieja_dias": 28,
       "por_antiguedad": {
         "hasta 30": 3454500,
         "31 a 60": 0,
@@ -72,7 +72,7 @@
       "nombre": "VICTORIA CENTRO COMERCIAL REGIONAL- PROPIEDAD HORIZONTAL",
       "saldo": 2046681,
       "facturas": 2,
-      "mas_vieja_dias": 31,
+      "mas_vieja_dias": 33,
       "por_antiguedad": {
         "hasta 30": 1754298,
         "31 a 60": 292383,
@@ -82,11 +82,25 @@
       }
     },
     {
+      "nit": "900641156",
+      "nombre": "No aplica",
+      "saldo": 1489500,
+      "facturas": 6,
+      "mas_vieja_dias": 425,
+      "por_antiguedad": {
+        "hasta 30": 330000,
+        "31 a 60": 297000,
+        "61 a 90": 577500,
+        "mas de 90": 285000,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "900533674",
       "nombre": "CARNICOS EL HATO SAS",
       "saldo": 1485000,
       "facturas": 1,
-      "mas_vieja_dias": 52,
+      "mas_vieja_dias": 54,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 1485000,
@@ -100,7 +114,7 @@
       "nombre": "TIENDAS GUAYACAN S.A.S",
       "saldo": 1418480,
       "facturas": 9,
-      "mas_vieja_dias": 558,
+      "mas_vieja_dias": 560,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -110,16 +124,44 @@
       }
     },
     {
-      "nit": "900641156",
-      "nombre": "No aplica",
-      "saldo": 1159500,
-      "facturas": 5,
-      "mas_vieja_dias": 423,
+      "nit": "900417713",
+      "nombre": "J & D DISTRIBUCIONES DE OCCIDENTE S.A.S",
+      "saldo": 1245000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
       "por_antiguedad": {
-        "hasta 30": 297000,
-        "31 a 60": 330000,
-        "61 a 90": 247500,
-        "mas de 90": 285000,
+        "hasta 30": 1245000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "901216537",
+      "nombre": "No aplica",
+      "saldo": 1161000,
+      "facturas": 9,
+      "mas_vieja_dias": 62,
+      "por_antiguedad": {
+        "hasta 30": 234000,
+        "31 a 60": 468000,
+        "61 a 90": 459000,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "902021417",
+      "nombre": "UNION TEMPORAL CALDAS FELIZ 2026",
+      "saldo": 1150000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 1150000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
         "sin fecha": 0
       }
     },
@@ -128,7 +170,7 @@
       "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
       "saldo": 1131000,
       "facturas": 2,
-      "mas_vieja_dias": 333,
+      "mas_vieja_dias": 335,
       "por_antiguedad": {
         "hasta 30": 725000,
         "31 a 60": 0,
@@ -140,28 +182,14 @@
     {
       "nit": "900073254",
       "nombre": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
-      "saldo": 957000,
-      "facturas": 2,
-      "mas_vieja_dias": 303,
+      "saldo": 973500,
+      "facturas": 3,
+      "mas_vieja_dias": 305,
       "por_antiguedad": {
-        "hasta 30": 643500,
-        "31 a 60": 0,
+        "hasta 30": 16500,
+        "31 a 60": 643500,
         "61 a 90": 0,
         "mas de 90": 313500,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "901216537",
-      "nombre": "No aplica",
-      "saldo": 927000,
-      "facturas": 6,
-      "mas_vieja_dias": 60,
-      "por_antiguedad": {
-        "hasta 30": 468000,
-        "31 a 60": 459000,
-        "61 a 90": 0,
-        "mas de 90": 0,
         "sin fecha": 0
       }
     },
@@ -170,7 +198,7 @@
       "nombre": "SUPER POLLOS DEL GALPON S.A.S",
       "saldo": 595000,
       "facturas": 3,
-      "mas_vieja_dias": 100,
+      "mas_vieja_dias": 102,
       "por_antiguedad": {
         "hasta 30": 476000,
         "31 a 60": 0,
@@ -184,7 +212,7 @@
       "nombre": "CAFE KUMANDAY S.A.S",
       "saldo": 595000,
       "facturas": 2,
-      "mas_vieja_dias": 204,
+      "mas_vieja_dias": 206,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 119000,
@@ -194,16 +222,44 @@
       }
     },
     {
+      "nit": "901902595",
+      "nombre": "U T ZZZ ZOE",
+      "saldo": 594000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 561000,
+        "31 a 60": 33000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "830131726",
       "nombre": "VIVE CAFÉ S.A. BIC",
-      "saldo": 560000,
-      "facturas": 7,
-      "mas_vieja_dias": 268,
+      "saldo": 577500,
+      "facturas": 8,
+      "mas_vieja_dias": 270,
       "por_antiguedad": {
-        "hasta 30": 315000,
+        "hasta 30": 17500,
+        "31 a 60": 315000,
+        "61 a 90": 0,
+        "mas de 90": 245000,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "900269636",
+      "nombre": "SURTIALIADOS S.A.S",
+      "saldo": 531000,
+      "facturas": 2,
+      "mas_vieja_dias": 4,
+      "por_antiguedad": {
+        "hasta 30": 531000,
         "31 a 60": 0,
-        "61 a 90": 52500,
-        "mas de 90": 192500,
+        "61 a 90": 0,
+        "mas de 90": 0,
         "sin fecha": 0
       }
     },
@@ -212,7 +268,7 @@
       "nombre": "MALTAURBANA SAS",
       "saldo": 499840,
       "facturas": 3,
-      "mas_vieja_dias": 349,
+      "mas_vieja_dias": 351,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -222,13 +278,41 @@
       }
     },
     {
-      "nit": "900269636",
-      "nombre": "SURTIALIADOS S.A.S",
-      "saldo": 450000,
-      "facturas": 1,
-      "mas_vieja_dias": 2,
+      "nit": "900509655",
+      "nombre": "No aplica",
+      "saldo": 486000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
       "por_antiguedad": {
-        "hasta 30": 450000,
+        "hasta 30": 189000,
+        "31 a 60": 297000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "900589003",
+      "nombre": "FASALACT SAS",
+      "saldo": 462000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 198000,
+        "31 a 60": 264000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "900233026",
+      "nombre": "C.I INTEGRAL DE SERVICIOS S.A.S.",
+      "saldo": 445500,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 445500,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -240,7 +324,7 @@
       "nombre": "SUZETTE SAS",
       "saldo": 435142.54,
       "facturas": 4,
-      "mas_vieja_dias": 137,
+      "mas_vieja_dias": 139,
       "por_antiguedad": {
         "hasta 30": 79332.54,
         "31 a 60": 0,
@@ -250,11 +334,53 @@
       }
     },
     {
+      "nit": "901071157",
+      "nombre": "INTEGRATIVA AGROPECUARIA S.A.S",
+      "saldo": 432000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 432000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "900008662",
+      "nombre": "EMPRESA POWER SERVICES LTDA",
+      "saldo": 402500,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 402500,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "901103672",
+      "nombre": "R & A FOOD SAS",
+      "saldo": 400000,
+      "facturas": 3,
+      "mas_vieja_dias": 337,
+      "por_antiguedad": {
+        "hasta 30": 341000,
+        "31 a 60": 31000,
+        "61 a 90": 0,
+        "mas de 90": 28000,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "891300959",
       "nombre": "SUCROAL S.A",
       "saldo": 362500,
       "facturas": 1,
-      "mas_vieja_dias": 32,
+      "mas_vieja_dias": 34,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 362500,
@@ -268,7 +394,7 @@
       "nombre": "CAMARA DE COMERCIO DE MANIZALES POR CALDAS",
       "saldo": 357000,
       "facturas": 1,
-      "mas_vieja_dias": 25,
+      "mas_vieja_dias": 27,
       "por_antiguedad": {
         "hasta 30": 357000,
         "31 a 60": 0,
@@ -282,7 +408,7 @@
       "nombre": "SOCIEDAD PORTUARIA REGIONAL DE BARRANQUILLA S.A",
       "saldo": 348000,
       "facturas": 1,
-      "mas_vieja_dias": 54,
+      "mas_vieja_dias": 56,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 348000,
@@ -296,7 +422,7 @@
       "nombre": "CORPORACION INCUBADORA Y ACELERADORA DE EMPRESAS DE BASE TECNOLOGICA DE MANIZALES",
       "saldo": 330000,
       "facturas": 1,
-      "mas_vieja_dias": 4,
+      "mas_vieja_dias": 6,
       "por_antiguedad": {
         "hasta 30": 330000,
         "31 a 60": 0,
@@ -310,7 +436,7 @@
       "nombre": "No aplica",
       "saldo": 319000,
       "facturas": 1,
-      "mas_vieja_dias": 193,
+      "mas_vieja_dias": 195,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -324,7 +450,7 @@
       "nombre": "NICO JAMONES SL",
       "saldo": 318068.31,
       "facturas": 1,
-      "mas_vieja_dias": 194,
+      "mas_vieja_dias": 196,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -334,25 +460,11 @@
       }
     },
     {
-      "nit": "900509655",
-      "nombre": "No aplica",
-      "saldo": 297000,
-      "facturas": 1,
-      "mas_vieja_dias": 30,
-      "por_antiguedad": {
-        "hasta 30": 297000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "9004581672",
       "nombre": "MAAZ ALTERNATIVAS S.A.S",
       "saldo": 285000,
       "facturas": 1,
-      "mas_vieja_dias": 303,
+      "mas_vieja_dias": 305,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -362,16 +474,16 @@
       }
     },
     {
-      "nit": "900589003",
-      "nombre": "FASALACT SAS",
-      "saldo": 264000,
-      "facturas": 1,
-      "mas_vieja_dias": 30,
+      "nit": "900659583",
+      "nombre": "INVERSIONES RCP S.A.S",
+      "saldo": 280000,
+      "facturas": 3,
+      "mas_vieja_dias": 92,
       "por_antiguedad": {
-        "hasta 30": 264000,
-        "31 a 60": 0,
+        "hasta 30": 140000,
+        "31 a 60": 98000,
         "61 a 90": 0,
-        "mas de 90": 0,
+        "mas de 90": 42000,
         "sin fecha": 0
       }
     },
@@ -380,7 +492,7 @@
       "nombre": "SOTTANO SA",
       "saldo": 254388.71,
       "facturas": 2,
-      "mas_vieja_dias": 205,
+      "mas_vieja_dias": 207,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 23249.77,
@@ -390,14 +502,14 @@
       }
     },
     {
-      "nit": "10246343",
-      "nombre": "LUIS ALCIDES SALAZAR BUENO",
-      "saldo": 238000,
-      "facturas": 1,
-      "mas_vieja_dias": 4,
+      "nit": "900407343",
+      "nombre": "E&D CAFES S.A.S.",
+      "saldo": 245000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
       "por_antiguedad": {
-        "hasta 30": 238000,
-        "31 a 60": 0,
+        "hasta 30": 70000,
+        "31 a 60": 175000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -408,7 +520,21 @@
       "nombre": "FUNDACION OBRAS SOCIALES BETANIA",
       "saldo": 238000,
       "facturas": 1,
-      "mas_vieja_dias": 10,
+      "mas_vieja_dias": 12,
+      "por_antiguedad": {
+        "hasta 30": 238000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "10246343",
+      "nombre": "LUIS ALCIDES SALAZAR BUENO",
+      "saldo": 238000,
+      "facturas": 1,
+      "mas_vieja_dias": 6,
       "por_antiguedad": {
         "hasta 30": 238000,
         "31 a 60": 0,
@@ -422,7 +548,7 @@
       "nombre": "PRODUCIMOS EMOCIONES E INDULGENCIAS SAS",
       "saldo": 238000,
       "facturas": 1,
-      "mas_vieja_dias": 23,
+      "mas_vieja_dias": 25,
       "por_antiguedad": {
         "hasta 30": 238000,
         "31 a 60": 0,
@@ -436,7 +562,7 @@
       "nombre": "VINCIATTI S.A.S",
       "saldo": 220000,
       "facturas": 2,
-      "mas_vieja_dias": 145,
+      "mas_vieja_dias": 147,
       "por_antiguedad": {
         "hasta 30": 100000,
         "31 a 60": 0,
@@ -446,11 +572,39 @@
       }
     },
     {
+      "nit": "902030972",
+      "nombre": "CARIBE THIEL S.A.S",
+      "saldo": 216000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 198000,
+        "31 a 60": 18000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "900728049",
+      "nombre": "CUSTOM MARITIME SERVICES S.A.S.",
+      "saldo": 208000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 208000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "901226431",
       "nombre": "MERCAPLAZA RAMIREZ GONZALEZ S.A.S",
       "saldo": 200000,
       "facturas": 1,
-      "mas_vieja_dias": 31,
+      "mas_vieja_dias": 33,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 200000,
@@ -464,7 +618,7 @@
       "nombre": "JORGE WILMAR PUERTA OSORIO",
       "saldo": 200000,
       "facturas": 1,
-      "mas_vieja_dias": 165,
+      "mas_vieja_dias": 167,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -478,7 +632,7 @@
       "nombre": "NOOR FOODS S.A.S.",
       "saldo": 187000,
       "facturas": 1,
-      "mas_vieja_dias": 23,
+      "mas_vieja_dias": 25,
       "por_antiguedad": {
         "hasta 30": 187000,
         "31 a 60": 0,
@@ -488,11 +642,25 @@
       }
     },
     {
+      "nit": "900529422",
+      "nombre": "COLOMBIA HELADOS S.A.S",
+      "saldo": 186000,
+      "facturas": 4,
+      "mas_vieja_dias": 185,
+      "por_antiguedad": {
+        "hasta 30": 93000,
+        "31 a 60": 31000,
+        "61 a 90": 46500,
+        "mas de 90": 15500,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "901643142",
       "nombre": "TALENTOSGROUP SAS",
       "saldo": 180000,
       "facturas": 2,
-      "mas_vieja_dias": 298,
+      "mas_vieja_dias": 300,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -502,14 +670,14 @@
       }
     },
     {
-      "nit": "900407343",
-      "nombre": "E&D CAFES S.A.S.",
-      "saldo": 175000,
-      "facturas": 1,
-      "mas_vieja_dias": 30,
+      "nit": "901935596",
+      "nombre": "AXDA COLOMBIA SAS",
+      "saldo": 176000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
       "por_antiguedad": {
-        "hasta 30": 175000,
-        "31 a 60": 0,
+        "hasta 30": 16000,
+        "31 a 60": 160000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -520,7 +688,7 @@
       "nombre": "SOCIEDAD G & GIRALDO SAS",
       "saldo": 169000,
       "facturas": 1,
-      "mas_vieja_dias": 20,
+      "mas_vieja_dias": 22,
       "por_antiguedad": {
         "hasta 30": 169000,
         "31 a 60": 0,
@@ -534,23 +702,9 @@
       "nombre": "SANGUTZ GRUPO EMPRESARIAL S.A.S",
       "saldo": 160650,
       "facturas": 1,
-      "mas_vieja_dias": 5,
+      "mas_vieja_dias": 7,
       "por_antiguedad": {
         "hasta 30": 160650,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "901935596",
-      "nombre": "AXDA COLOMBIA SAS",
-      "saldo": 160000,
-      "facturas": 1,
-      "mas_vieja_dias": 30,
-      "por_antiguedad": {
-        "hasta 30": 160000,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -562,7 +716,7 @@
       "nombre": "GASES INDUSTRIALES DE COLOMBIA S.A",
       "saldo": 150000,
       "facturas": 2,
-      "mas_vieja_dias": 179,
+      "mas_vieja_dias": 181,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -576,7 +730,7 @@
       "nombre": "MEEZA GRUPO SAS",
       "saldo": 142800,
       "facturas": 1,
-      "mas_vieja_dias": 5,
+      "mas_vieja_dias": 7,
       "por_antiguedad": {
         "hasta 30": 142800,
         "31 a 60": 0,
@@ -586,16 +740,16 @@
       }
     },
     {
-      "nit": "900659583",
-      "nombre": "INVERSIONES RCP S.A.S",
+      "nit": "901817612",
+      "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
       "saldo": 140000,
-      "facturas": 2,
-      "mas_vieja_dias": 90,
+      "facturas": 3,
+      "mas_vieja_dias": 215,
       "por_antiguedad": {
-        "hasta 30": 98000,
+        "hasta 30": 105000,
         "31 a 60": 0,
-        "61 a 90": 42000,
-        "mas de 90": 0,
+        "61 a 90": 0,
+        "mas de 90": 35000,
         "sin fecha": 0
       }
     },
@@ -604,7 +758,7 @@
       "nombre": "ANDORAL CORP S.A.S",
       "saldo": 133280,
       "facturas": 1,
-      "mas_vieja_dias": 44,
+      "mas_vieja_dias": 46,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 133280,
@@ -618,11 +772,11 @@
       "nombre": "ANDRES FELIPE LOPEZ GONZALEZ",
       "saldo": 132000,
       "facturas": 3,
-      "mas_vieja_dias": 183,
+      "mas_vieja_dias": 185,
       "por_antiguedad": {
-        "hasta 30": 33000,
-        "31 a 60": 49500,
-        "61 a 90": 0,
+        "hasta 30": 0,
+        "31 a 60": 33000,
+        "61 a 90": 49500,
         "mas de 90": 49500,
         "sin fecha": 0
       }
@@ -632,7 +786,7 @@
       "nombre": "DISTRIBUIDORA SIR POLLO SAS",
       "saldo": 126000,
       "facturas": 1,
-      "mas_vieja_dias": 325,
+      "mas_vieja_dias": 327,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -642,13 +796,13 @@
       }
     },
     {
-      "nit": "901749078",
-      "nombre": "SUPER POLLO AL CARBON MALL PLAZA S.A.S",
-      "saldo": 119000,
+      "nit": "900217784",
+      "nombre": "SERVICIOS DE DISTRIBUCION ALMACENAMIENTO Y LOGISTICA S.A.S",
+      "saldo": 120000,
       "facturas": 1,
-      "mas_vieja_dias": 16,
+      "mas_vieja_dias": 1,
       "por_antiguedad": {
-        "hasta 30": 119000,
+        "hasta 30": 120000,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -656,11 +810,11 @@
       }
     },
     {
-      "nit": "860007627",
-      "nombre": "COMPAÑIA DE JESUS",
+      "nit": "901749078",
+      "nombre": "SUPER POLLO AL CARBON MALL PLAZA S.A.S",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 25,
+      "mas_vieja_dias": 18,
       "por_antiguedad": {
         "hasta 30": 119000,
         "31 a 60": 0,
@@ -674,7 +828,21 @@
       "nombre": "FRANCY HELENA BURITICA ARIAS",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 30,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 0,
+        "31 a 60": 119000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "860007627",
+      "nombre": "COMPAÑIA DE JESUS",
+      "saldo": 119000,
+      "facturas": 1,
+      "mas_vieja_dias": 27,
       "por_antiguedad": {
         "hasta 30": 119000,
         "31 a 60": 0,
@@ -688,7 +856,7 @@
       "nombre": "PASABOCAS DORITAS S.A.S",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 121,
+      "mas_vieja_dias": 123,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -702,7 +870,7 @@
       "nombre": "PORCICOLA PRADERA S.A",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 284,
+      "mas_vieja_dias": 286,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -716,7 +884,7 @@
       "nombre": "LA FORTUNA COMERCIALIZADORA SAS",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 310,
+      "mas_vieja_dias": 312,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -726,11 +894,39 @@
       }
     },
     {
+      "nit": "900670625",
+      "nombre": "ÜMAN TEMPORAL SERVICES S.A.S",
+      "saldo": 111000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 111000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "9011789157",
+      "nombre": "FLORIUS S.A.S",
+      "saldo": 100000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 60000,
+        "31 a 60": 40000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "1075316605",
       "nombre": "JACOBO ARANGO TABARES",
       "saldo": 100000,
       "facturas": 1,
-      "mas_vieja_dias": 38,
+      "mas_vieja_dias": 40,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 100000,
@@ -744,7 +940,7 @@
       "nombre": "HOTEL CATALUÑA PEREIRA",
       "saldo": 100000,
       "facturas": 1,
-      "mas_vieja_dias": 142,
+      "mas_vieja_dias": 144,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -758,7 +954,7 @@
       "nombre": "LA CURVA SANTAGUEDA SAS",
       "saldo": 100000,
       "facturas": 1,
-      "mas_vieja_dias": 158,
+      "mas_vieja_dias": 160,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -768,16 +964,30 @@
       }
     },
     {
-      "nit": "900529422",
-      "nombre": "COLOMBIA HELADOS S.A.S",
-      "saldo": 93000,
-      "facturas": 3,
-      "mas_vieja_dias": 183,
+      "nit": "800031781",
+      "nombre": "FIRE PROTECTION DE COLOMBIA S.A.S",
+      "saldo": 96000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
       "por_antiguedad": {
-        "hasta 30": 31000,
-        "31 a 60": 46500,
+        "hasta 30": 96000,
+        "31 a 60": 0,
         "61 a 90": 0,
-        "mas de 90": 15500,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "810000870",
+      "nombre": "ALADINO SALA DE JUEGOS S.A.S",
+      "saldo": 93000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 15500,
+        "31 a 60": 77500,
+        "61 a 90": 0,
+        "mas de 90": 0,
         "sin fecha": 0
       }
     },
@@ -786,7 +996,7 @@
       "nombre": "PROTEGENTE S.A.S",
       "saldo": 90000,
       "facturas": 1,
-      "mas_vieja_dias": 214,
+      "mas_vieja_dias": 216,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -800,7 +1010,7 @@
       "nombre": "Inverpapas SAS",
       "saldo": 90000,
       "facturas": 1,
-      "mas_vieja_dias": 325,
+      "mas_vieja_dias": 327,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -810,11 +1020,25 @@
       }
     },
     {
+      "nit": "901426815",
+      "nombre": "MULTIGRASAS DE COLOMBIA SAS",
+      "saldo": 87500,
+      "facturas": 3,
+      "mas_vieja_dias": 215,
+      "por_antiguedad": {
+        "hasta 30": 35000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 52500,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "900185315",
       "nombre": "OPERADORA COLOMBIANA DE CINES SAS",
       "saldo": 80500,
       "facturas": 4,
-      "mas_vieja_dias": 23,
+      "mas_vieja_dias": 25,
       "por_antiguedad": {
         "hasta 30": 80500,
         "31 a 60": 0,
@@ -828,7 +1052,7 @@
       "nombre": "ATALAYA 1 SECURITY GROUP LTDA",
       "saldo": 80000,
       "facturas": 1,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 80000,
@@ -842,7 +1066,7 @@
       "nombre": "MONTALTO TORRES S.A.S",
       "saldo": 80000,
       "facturas": 1,
-      "mas_vieja_dias": 311,
+      "mas_vieja_dias": 313,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -856,7 +1080,7 @@
       "nombre": "INDUSTRIAS BUENA VIBRA S.A.S.",
       "saldo": 79333,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 79333,
         "31 a 60": 0,
@@ -870,7 +1094,7 @@
       "nombre": "PRICESMART COLOMBIA S.A.S.",
       "saldo": 78000,
       "facturas": 1,
-      "mas_vieja_dias": 20,
+      "mas_vieja_dias": 22,
       "por_antiguedad": {
         "hasta 30": 78000,
         "31 a 60": 0,
@@ -880,11 +1104,11 @@
       }
     },
     {
-      "nit": "810000870",
-      "nombre": "ALADINO SALA DE JUEGOS S.A.S",
+      "nit": "900420888",
+      "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
       "saldo": 77500,
       "facturas": 1,
-      "mas_vieja_dias": 30,
+      "mas_vieja_dias": 1,
       "por_antiguedad": {
         "hasta 30": 77500,
         "31 a 60": 0,
@@ -898,7 +1122,7 @@
       "nombre": "Aceitunas Cazorla SL",
       "saldo": 77046.31,
       "facturas": 1,
-      "mas_vieja_dias": 205,
+      "mas_vieja_dias": 207,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -912,10 +1136,10 @@
       "nombre": "GRUPO SLAM SAS",
       "saldo": 72500,
       "facturas": 2,
-      "mas_vieja_dias": 121,
+      "mas_vieja_dias": 123,
       "por_antiguedad": {
-        "hasta 30": 14500,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 14500,
         "61 a 90": 0,
         "mas de 90": 58000,
         "sin fecha": 0
@@ -926,10 +1150,52 @@
       "nombre": "MAESTRI ON TRACK S.A.S",
       "saldo": 70000,
       "facturas": 1,
-      "mas_vieja_dias": 30,
+      "mas_vieja_dias": 32,
       "por_antiguedad": {
-        "hasta 30": 70000,
+        "hasta 30": 0,
+        "31 a 60": 70000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "900818593",
+      "nombre": "ASTEMPRO LTDA",
+      "saldo": 66000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 66000,
         "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "901412787",
+      "nombre": "MANEL FOODS S.A.S.",
+      "saldo": 64000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 64000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "860352254",
+      "nombre": "GALAN Y CIA S EN C AMERICAN CHEESE  CAKE",
+      "saldo": 62000,
+      "facturas": 2,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 15500,
+        "31 a 60": 46500,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -940,7 +1206,7 @@
       "nombre": "C.I. INVERSIONES ELCER S.A.S.",
       "saldo": 60000,
       "facturas": 1,
-      "mas_vieja_dias": 45,
+      "mas_vieja_dias": 47,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 60000,
@@ -954,7 +1220,7 @@
       "nombre": "NELSON POSADA GARCIA",
       "saldo": 60000,
       "facturas": 1,
-      "mas_vieja_dias": 160,
+      "mas_vieja_dias": 162,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -964,25 +1230,11 @@
       }
     },
     {
-      "nit": "901103672",
-      "nombre": "R & A FOOD SAS",
-      "saldo": 59000,
-      "facturas": 2,
-      "mas_vieja_dias": 335,
-      "por_antiguedad": {
-        "hasta 30": 31000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 28000,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "800146077",
       "nombre": "ASEOS COLOMBIANOS ASEO COLBA SA",
       "saldo": 56000,
       "facturas": 3,
-      "mas_vieja_dias": 183,
+      "mas_vieja_dias": 185,
       "por_antiguedad": {
         "hasta 30": 28000,
         "31 a 60": 0,
@@ -992,28 +1244,14 @@
       }
     },
     {
-      "nit": "901426815",
-      "nombre": "MULTIGRASAS DE COLOMBIA SAS",
-      "saldo": 52500,
-      "facturas": 2,
-      "mas_vieja_dias": 213,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 52500,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "810001366",
       "nombre": "BIOSERVICIOS S.A.S",
       "saldo": 49500,
       "facturas": 1,
-      "mas_vieja_dias": 30,
+      "mas_vieja_dias": 32,
       "por_antiguedad": {
-        "hasta 30": 49500,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 49500,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -1024,10 +1262,10 @@
       "nombre": "LEONARDO PALACIOS ARRIETA",
       "saldo": 48000,
       "facturas": 1,
-      "mas_vieja_dias": 30,
+      "mas_vieja_dias": 32,
       "por_antiguedad": {
-        "hasta 30": 48000,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 48000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -1038,39 +1276,11 @@
       "nombre": "GISELA LOPEZ CANO",
       "saldo": 48000,
       "facturas": 1,
-      "mas_vieja_dias": 60,
+      "mas_vieja_dias": 62,
       "por_antiguedad": {
         "hasta 30": 0,
-        "31 a 60": 48000,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "860352254",
-      "nombre": "GALAN Y CIA S EN C AMERICAN CHEESE  CAKE",
-      "saldo": 46500,
-      "facturas": 1,
-      "mas_vieja_dias": 30,
-      "por_antiguedad": {
-        "hasta 30": 46500,
         "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "9011789157",
-      "nombre": "FLORIUS S.A.S",
-      "saldo": 40000,
-      "facturas": 1,
-      "mas_vieja_dias": 30,
-      "por_antiguedad": {
-        "hasta 30": 40000,
-        "31 a 60": 0,
-        "61 a 90": 0,
+        "61 a 90": 48000,
         "mas de 90": 0,
         "sin fecha": 0
       }
@@ -1080,7 +1290,7 @@
       "nombre": "GRUPO MLT SINCE 2004 SAS",
       "saldo": 40000,
       "facturas": 1,
-      "mas_vieja_dias": 67,
+      "mas_vieja_dias": 69,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1094,7 +1304,7 @@
       "nombre": "FRESCOS DE COLOMBIA COLFRESH COFFEE EXPORTADORES S.A.S",
       "saldo": 39666,
       "facturas": 1,
-      "mas_vieja_dias": 106,
+      "mas_vieja_dias": 108,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1108,7 +1318,7 @@
       "nombre": "ALMACENES GENERALES DE DEPOSITOS DE CAFE S A ALMACAFE",
       "saldo": 39000,
       "facturas": 2,
-      "mas_vieja_dias": 183,
+      "mas_vieja_dias": 185,
       "por_antiguedad": {
         "hasta 30": 19500,
         "31 a 60": 0,
@@ -1122,7 +1332,7 @@
       "nombre": "YENNY TATIANA RAMIREZ TABARES",
       "saldo": 39000,
       "facturas": 1,
-      "mas_vieja_dias": 222,
+      "mas_vieja_dias": 224,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1132,44 +1342,16 @@
       }
     },
     {
-      "nit": "901817612",
-      "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
-      "saldo": 35000,
-      "facturas": 2,
-      "mas_vieja_dias": 213,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 35000,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "816004998",
       "nombre": "COMERCIALIZADORA SANTANDER SAS",
       "saldo": 35000,
       "facturas": 1,
-      "mas_vieja_dias": 274,
+      "mas_vieja_dias": 276,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 35000,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "901902595",
-      "nombre": "U T ZZZ ZOE",
-      "saldo": 33000,
-      "facturas": 1,
-      "mas_vieja_dias": 30,
-      "por_antiguedad": {
-        "hasta 30": 33000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
         "sin fecha": 0
       }
     },
@@ -1178,7 +1360,7 @@
       "nombre": "ECOVIDA INTEGRAL S.A.S",
       "saldo": 30240,
       "facturas": 1,
-      "mas_vieja_dias": 165,
+      "mas_vieja_dias": 167,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1188,11 +1370,53 @@
       }
     },
     {
+      "nit": "900558491",
+      "nombre": "SERVICIOS AUXILIARES DE MANTENIMIENTO Y LIMPIEZA COLOMBIA S.A.S (SAMYL)",
+      "saldo": 30000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 30000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "900922080",
+      "nombre": "PRO-SER COLOMBIA SAS",
+      "saldo": 30000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 30000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "810004836",
+      "nombre": "INVERSIONES AVICOLA SANTAGUEDA S.A.S.",
+      "saldo": 30000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 30000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "901484485",
       "nombre": "ALIMENTOS LA PORCINERIA S.A.S",
       "saldo": 30000,
       "facturas": 1,
-      "mas_vieja_dias": 152,
+      "mas_vieja_dias": 154,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1206,7 +1430,7 @@
       "nombre": "SERVICIOS TEMPORALES DE COLOMBIA TEMPOCOLBA SOCIEDAD POR ACCIONES SIMPLIFICADA",
       "saldo": 28000,
       "facturas": 1,
-      "mas_vieja_dias": 20,
+      "mas_vieja_dias": 22,
       "por_antiguedad": {
         "hasta 30": 28000,
         "31 a 60": 0,
@@ -1220,7 +1444,7 @@
       "nombre": "FC Y FC S.A.S.",
       "saldo": 20000,
       "facturas": 1,
-      "mas_vieja_dias": 62,
+      "mas_vieja_dias": 64,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1234,7 +1458,7 @@
       "nombre": "ALÉGRATE RECREACIÓN S.A.S",
       "saldo": 20000,
       "facturas": 1,
-      "mas_vieja_dias": 145,
+      "mas_vieja_dias": 147,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1244,13 +1468,27 @@
       }
     },
     {
-      "nit": "902030972",
-      "nombre": "CARIBE THIEL S.A.S",
-      "saldo": 18000,
+      "nit": "811014733",
+      "nombre": "DOLPHINS PLUS SA",
+      "saldo": 16500,
       "facturas": 1,
-      "mas_vieja_dias": 30,
+      "mas_vieja_dias": 1,
       "por_antiguedad": {
-        "hasta 30": 18000,
+        "hasta 30": 16500,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "901437119",
+      "nombre": "HARISSA FOOD SAS",
+      "saldo": 16000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 16000,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -1262,7 +1500,7 @@
       "nombre": "APLUS COMERCIALIZADORA S.A.S",
       "saldo": 15500,
       "facturas": 1,
-      "mas_vieja_dias": 303,
+      "mas_vieja_dias": 305,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1276,7 +1514,7 @@
       "nombre": "SERVIESTIBAMOS S. A. S",
       "saldo": 15000,
       "facturas": 1,
-      "mas_vieja_dias": 303,
+      "mas_vieja_dias": 305,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1286,11 +1524,39 @@
       }
     },
     {
+      "nit": "900445797",
+      "nombre": "PRODUEMPAK S.A.S",
+      "saldo": 14500,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 14500,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "901806035",
+      "nombre": "EL GURU NUTRICIONAL S.A.S",
+      "saldo": 14500,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 14500,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "901244833",
       "nombre": "MANIMEZ S.A.S",
       "saldo": 10000,
       "facturas": 1,
-      "mas_vieja_dias": 201,
+      "mas_vieja_dias": 203,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1304,7 +1570,7 @@
       "nombre": "BARILLA G. E R. FRATELLI - SOCIETA PER AZIONI",
       "saldo": 490,
       "facturas": 1,
-      "mas_vieja_dias": 86,
+      "mas_vieja_dias": 88,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1320,147 +1586,147 @@
       "nombre": "MALL PLAZA  SERVICIOS  S A S",
       "saldo": 58126740,
       "facturas": 33,
-      "mas_vieja_dias": 530
+      "mas_vieja_dias": 532
     },
     {
       "nit": "900155107",
       "nombre": "CENCOSUD COLOMBIA S.A",
-      "saldo": 28546910,
-      "facturas": 18,
-      "mas_vieja_dias": 46
+      "saldo": 32169270,
+      "facturas": 21,
+      "mas_vieja_dias": 48
     },
     {
       "nit": "890916575",
       "nombre": "DISLICORES",
       "saldo": 5278000,
       "facturas": 2,
-      "mas_vieja_dias": 37
+      "mas_vieja_dias": 39
     },
     {
       "nit": "800244387",
       "nombre": "ARCOS DORADOS COLOMBIA S.A.S",
       "saldo": 3454500,
       "facturas": 1,
-      "mas_vieja_dias": 26
+      "mas_vieja_dias": 28
     },
     {
       "nit": "900004111",
       "nombre": "VICTORIA CENTRO COMERCIAL REGIONAL- PROPIEDAD HORIZONTAL",
       "saldo": 2046681,
       "facturas": 2,
-      "mas_vieja_dias": 31
+      "mas_vieja_dias": 33
+    },
+    {
+      "nit": "900641156",
+      "nombre": "No aplica",
+      "saldo": 1489500,
+      "facturas": 6,
+      "mas_vieja_dias": 425
     },
     {
       "nit": "900533674",
       "nombre": "CARNICOS EL HATO SAS",
       "saldo": 1485000,
       "facturas": 1,
-      "mas_vieja_dias": 52
+      "mas_vieja_dias": 54
     },
     {
       "nit": "901299445",
       "nombre": "TIENDAS GUAYACAN S.A.S",
       "saldo": 1418480,
       "facturas": 9,
-      "mas_vieja_dias": 558
+      "mas_vieja_dias": 560
     },
     {
-      "nit": "900641156",
+      "nit": "900417713",
+      "nombre": "J & D DISTRIBUCIONES DE OCCIDENTE S.A.S",
+      "saldo": 1245000,
+      "facturas": 1,
+      "mas_vieja_dias": 1
+    },
+    {
+      "nit": "901216537",
       "nombre": "No aplica",
-      "saldo": 1159500,
-      "facturas": 5,
-      "mas_vieja_dias": 423
+      "saldo": 1161000,
+      "facturas": 9,
+      "mas_vieja_dias": 62
+    },
+    {
+      "nit": "902021417",
+      "nombre": "UNION TEMPORAL CALDAS FELIZ 2026",
+      "saldo": 1150000,
+      "facturas": 1,
+      "mas_vieja_dias": 1
     },
     {
       "nit": "900149693",
       "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
       "saldo": 1131000,
       "facturas": 2,
-      "mas_vieja_dias": 333
+      "mas_vieja_dias": 335
     },
     {
       "nit": "900073254",
       "nombre": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
-      "saldo": 957000,
-      "facturas": 2,
-      "mas_vieja_dias": 303
-    },
-    {
-      "nit": "901216537",
-      "nombre": "No aplica",
-      "saldo": 927000,
-      "facturas": 6,
-      "mas_vieja_dias": 60
+      "saldo": 973500,
+      "facturas": 3,
+      "mas_vieja_dias": 305
     },
     {
       "nit": "900687096",
       "nombre": "SUPER POLLOS DEL GALPON S.A.S",
       "saldo": 595000,
       "facturas": 3,
-      "mas_vieja_dias": 100
+      "mas_vieja_dias": 102
     },
     {
       "nit": "901868260",
       "nombre": "CAFE KUMANDAY S.A.S",
       "saldo": 595000,
       "facturas": 2,
-      "mas_vieja_dias": 204
-    },
-    {
-      "nit": "830131726",
-      "nombre": "VIVE CAFÉ S.A. BIC",
-      "saldo": 560000,
-      "facturas": 7,
-      "mas_vieja_dias": 268
-    },
-    {
-      "nit": "901076335",
-      "nombre": "MALTAURBANA SAS",
-      "saldo": 499840,
-      "facturas": 3,
-      "mas_vieja_dias": 349
+      "mas_vieja_dias": 206
     }
   ],
-  "generado_en": "2026-11-29T19:18:53.317Z",
+  "generado_en": "2026-12-01T00:08:26.504Z",
   "ventana": {
-    "desde": "2024-11-01",
-    "hasta": "2026-11-29",
+    "desde": "2024-12-01",
+    "hasta": "2026-12-01",
     "meses": 24
   },
-  "facturas_revisadas": 3980,
+  "facturas_revisadas": 3903,
   "fuente": "api.siigo.com · facturas de venta",
   "facturado_por_mes": {
     "2026-11": {
-      "facturado": 101983823.54,
-      "saldo": 72475003.54,
-      "facturas": 129,
+      "facturado": 112911183.53999999,
+      "saldo": 83382363.53999999,
+      "facturas": 173,
       "por_codigo": {
         "20001": {
           "cantidad": 168,
           "valor": 69516523.53999999
         },
         "21002": {
-          "cantidad": 842,
-          "valor": 27644300
+          "cantidad": 1235,
+          "valor": 33799300
         },
         "21004": {
           "cantidad": 19,
           "valor": 586000
         },
         "21007": {
-          "cantidad": 22,
-          "valor": 850000
+          "cantidad": 45,
+          "valor": 2000000
         },
         "210101": {
-          "cantidad": 8,
-          "valor": 3287000
+          "cantidad": 11,
+          "valor": 6909360
         },
         "VIA01": {
           "cantidad": 1,
           "valor": 100000
         }
       },
-      "cobrado": 29508820
+      "cobrado": 29528820
     },
     "2026-10": {
       "facturado": 76316367.97999999,
@@ -1631,7 +1897,7 @@
       "cobrado": 80062808.5
     },
     "2026-05": {
-      "facturado": 140134614.37,
+      "facturado": 140134614.36999997,
       "saldo": 1564753.56,
       "facturas": 221,
       "por_codigo": {
@@ -1672,7 +1938,7 @@
           "valor": 3213000
         }
       },
-      "cobrado": 138569860.81
+      "cobrado": 138569860.80999997
     },
     "2026-04": {
       "facturado": 123381206,
@@ -2227,13 +2493,13 @@
       "cobrado": 39790284
     },
     "2025-01": {
-      "facturado": 58473903.199999996,
+      "facturado": 58473903.2,
       "saldo": 0,
       "facturas": 82,
       "por_codigo": {
         "20001": {
           "cantidad": 16,
-          "valor": 40754025.199999996
+          "valor": 40754025.2
         },
         "20007": {
           "cantidad": 2,
@@ -2256,7 +2522,7 @@
           "valor": 857000
         }
       },
-      "cobrado": 58473903.199999996
+      "cobrado": 58473903.2
     },
     "2024-12": {
       "facturado": 96952197.00999999,
@@ -2305,50 +2571,10 @@
         }
       },
       "cobrado": 96952197.00999999
-    },
-    "2024-11": {
-      "facturado": 55597715,
-      "saldo": 0,
-      "facturas": 121,
-      "por_codigo": {
-        "20001": {
-          "cantidad": 27,
-          "valor": 7369715
-        },
-        "20010": {
-          "cantidad": 7,
-          "valor": 590000
-        },
-        "20011": {
-          "cantidad": 1,
-          "valor": 9525000
-        },
-        "21002": {
-          "cantidad": 804,
-          "valor": 18349000
-        },
-        "21004": {
-          "cantidad": 10,
-          "valor": 190000
-        },
-        "21007": {
-          "cantidad": 84,
-          "valor": 2339000
-        },
-        "22001": {
-          "cantidad": 3,
-          "valor": 17180000
-        },
-        "VIA01": {
-          "cantidad": 4,
-          "valor": 55000
-        }
-      },
-      "cobrado": 55597715
     }
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 38261
+    "total": 37270
   }
 }
