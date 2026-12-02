@@ -358,9 +358,369 @@
       "cerrado_en": "2026-11-05",
       "regla": "virtual-metrics-v1",
       "al_cierre": true
+    },
+    "2026-11": {
+      "periodo": "2026-11",
+      "cert": 1980,
+      "personas": 1913,
+      "ingreso": 33560551.5,
+      "origen": "resumen",
+      "canal": {
+        "emp": 1283,
+        "par": 697
+      },
+      "empresas_activas": 55,
+      "por_curso": [
+        {
+          "course_id": "5e0a8954872f0000f4004647",
+          "nombre": "Manipulación de alimentos",
+          "precio": 20000,
+          "certificados": 1472
+        },
+        {
+          "course_id": "69cafe131c643a704603cec2",
+          "nombre": "Manipulación de alimentos - Arcos Dorados",
+          "precio": 10.5,
+          "certificados": 243
+        },
+        {
+          "course_id": "6aa8407f4d530241fb09ecd2",
+          "nombre": "Manipulación de alimentos - Bebidas alcohólicas (Dislicores)",
+          "precio": 14000,
+          "certificados": 197
+        },
+        {
+          "course_id": "640017b02a2ca9a7b2044c9a",
+          "nombre": "Manipulación de alimentos con enfoque en bebidas alcohólicas",
+          "precio": 20000,
+          "certificados": 23
+        },
+        {
+          "course_id": "5f639daf5ca6f4512b166e22",
+          "nombre": "Manipulación de alimentos con enfoque en lácteos",
+          "precio": 20000,
+          "certificados": 17
+        },
+        {
+          "course_id": "6a5ff9517487a19421020ca2",
+          "nombre": "Manipulación de alimentos - COMLEMO",
+          "precio": 20000,
+          "certificados": 10
+        },
+        {
+          "course_id": "5fabfbdab2b79336e906b002",
+          "nombre": "Manipulación de alimentos con enfoque en Cárnicos - Basado en el Decreto 1500",
+          "precio": 20000,
+          "certificados": 9
+        },
+        {
+          "course_id": "69c2c7a6c6b11bb8020040e2",
+          "nombre": "Manipulación de alimentos - Supermercado UNO A",
+          "precio": 20000,
+          "certificados": 4
+        },
+        {
+          "course_id": "66e310f9a50c3c7f5d0ee881",
+          "nombre": "Bioseguridad centros de estética",
+          "precio": 20000,
+          "certificados": 2
+        },
+        {
+          "course_id": "69bdb0a0101207833f0686d2",
+          "nombre": "Recolección y Manejo de Residuos Hospitalarios y Similares",
+          "precio": 20000,
+          "certificados": 2
+        },
+        {
+          "course_id": "69fe62a8f8daa4fa480f9644",
+          "nombre": "PLAN DE MANEJO INTEGRAL DE RESIDUOS",
+          "precio": 20000,
+          "certificados": 1
+        }
+      ],
+      "por_empresa": [
+        {
+          "codigo": "8ac087",
+          "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
+          "certificados": 343
+        },
+        {
+          "codigo": "dad4ef",
+          "nombre": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S.",
+          "certificados": 197
+        },
+        {
+          "codigo": "603a8e",
+          "nombre": "ROYAL FILMS S.A.S",
+          "certificados": 124
+        },
+        {
+          "codigo": "c404e8",
+          "nombre": "J&D DISTRIBUCIONES DEL OCCIDENTE",
+          "certificados": 83
+        },
+        {
+          "codigo": "d489a4",
+          "nombre": "DISPROLACTEOS .",
+          "certificados": 71
+        },
+        {
+          "codigo": "2b5b45",
+          "nombre": "Cinépolis .",
+          "certificados": 52
+        },
+        {
+          "codigo": "cc43d6",
+          "nombre": "Integrativa Agropecuaria S.A.S.",
+          "certificados": 36
+        },
+        {
+          "codigo": "721afa",
+          "nombre": "U T ZZZ ZOE",
+          "certificados": 34
+        },
+        {
+          "codigo": "4a1320",
+          "nombre": "EMPRESA POWER SERVICES LTDA",
+          "certificados": 25
+        },
+        {
+          "codigo": "1ba628",
+          "nombre": "RECISERVICIOS LA COSTA S.A.S",
+          "certificados": 22
+        },
+        {
+          "codigo": "2ca4f9",
+          "nombre": "R & A FOOD SAS BRAZZEIRO",
+          "certificados": 22
+        },
+        {
+          "codigo": "23375f",
+          "nombre": "OSYA OCUPACIONAL IPS S.A.S",
+          "certificados": 20
+        },
+        {
+          "codigo": "ea6e74",
+          "nombre": "C.I. INTEGRAL DE SERVICIOS S.A.S B.I.C.",
+          "certificados": 20
+        },
+        {
+          "codigo": "14f27a",
+          "nombre": "GESA GESTIONES ADMINISTRATIVAS & TALENTO HUMANO SAS",
+          "certificados": 16
+        },
+        {
+          "codigo": "d53a9f",
+          "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
+          "certificados": 15
+        },
+        {
+          "codigo": "d4d8c7",
+          "nombre": "OSTI EST SAS",
+          "certificados": 14
+        },
+        {
+          "codigo": "d85ce6",
+          "nombre": "FASALACT SAS",
+          "certificados": 13
+        },
+        {
+          "codigo": "705a1a",
+          "nombre": "CUSTOM MARITIME SERVICES S.A.S.",
+          "certificados": 13
+        },
+        {
+          "codigo": "1689a7",
+          "nombre": "ECO VIDA INTEGRAL",
+          "certificados": 11
+        },
+        {
+          "codigo": "c57e9b",
+          "nombre": "INVERSIONES RCP SAS",
+          "certificados": 11
+        },
+        {
+          "codigo": "e1ba56",
+          "nombre": "CARIBE THIEL S.A.S",
+          "certificados": 10
+        },
+        {
+          "codigo": "9fec23",
+          "nombre": "SECURICOL SEGURIDAD PRIVADA LIMITADA",
+          "certificados": 10
+        },
+        {
+          "codigo": "7016fa",
+          "nombre": "SUCROAL S.A",
+          "certificados": 10
+        },
+        {
+          "codigo": "a3eda9",
+          "nombre": "Sedial Group",
+          "certificados": 10
+        },
+        {
+          "codigo": "044787",
+          "nombre": "COMPAÑIA LECHERA DE EL MORTIÑO S.A.S",
+          "certificados": 8
+        },
+        {
+          "codigo": "564a3b",
+          "nombre": "PUNTO EMPLEO S.A.S.",
+          "certificados": 8
+        },
+        {
+          "codigo": "66accf",
+          "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
+          "certificados": 6
+        },
+        {
+          "codigo": "99b3d6",
+          "nombre": "SURTIALIADOS SAS",
+          "certificados": 6
+        },
+        {
+          "codigo": "c2779c",
+          "nombre": "ÜMAN TEMPORAL SERVICES SAS",
+          "certificados": 6
+        },
+        {
+          "codigo": "ba0a51",
+          "nombre": "SANILAB IPS SAS",
+          "certificados": 6
+        },
+        {
+          "codigo": "e14b95",
+          "nombre": "COLOMBIA HELADOS SAS",
+          "certificados": 6
+        },
+        {
+          "codigo": "692cd9",
+          "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
+          "certificados": 5
+        },
+        {
+          "codigo": "e76e26",
+          "nombre": "ASTEMPRO LTDA",
+          "certificados": 4
+        },
+        {
+          "codigo": "9a107d",
+          "nombre": "MANEL FOODS S.A.S.",
+          "certificados": 4
+        },
+        {
+          "codigo": "b92576",
+          "nombre": "SERVICIOS AUXILIARES DE MANTENIMIENTO Y LIMPIEZA-SAMYL COLOMBIA SAS",
+          "certificados": 4
+        },
+        {
+          "codigo": "04379a",
+          "nombre": "⁠E&D cafés S.A.S.",
+          "certificados": 4
+        },
+        {
+          "codigo": "af291e",
+          "nombre": "ASEOS COLOMBIANOS ASEOCOLBA SA",
+          "certificados": 4
+        },
+        {
+          "codigo": "eb8357",
+          "nombre": "LOGISTICA CIRCULAR S.A.S",
+          "certificados": 3
+        },
+        {
+          "codigo": "63b7c5",
+          "nombre": "FLORIUS S.A.S.",
+          "certificados": 3
+        },
+        {
+          "codigo": "21d93a",
+          "nombre": "RANCHERO RUSTICO PAISA S.A.S.",
+          "certificados": 3
+        },
+        {
+          "codigo": "5cdd15",
+          "nombre": "DOLPHINS PLUS S.A",
+          "certificados": 3
+        },
+        {
+          "codigo": "7d089c",
+          "nombre": "MERCADOS UNO A",
+          "certificados": 2
+        },
+        {
+          "codigo": "2e62ce",
+          "nombre": "PRO-SER COLOMBIA SAS",
+          "certificados": 2
+        },
+        {
+          "codigo": "15daa2",
+          "nombre": "MULTIGRASAS DE COLOMBIA SAS",
+          "certificados": 2
+        },
+        {
+          "codigo": "444ba5",
+          "nombre": "PRICESMART EL POBLADO",
+          "certificados": 2
+        },
+        {
+          "codigo": "c7d780",
+          "nombre": "HARISSA FOODS",
+          "certificados": 1
+        },
+        {
+          "codigo": "1f2ad1",
+          "nombre": "Centro Aseo",
+          "certificados": 1
+        },
+        {
+          "codigo": "c4d643",
+          "nombre": "AXDA COLOMBIA SAS",
+          "certificados": 1
+        },
+        {
+          "codigo": "3b0e79",
+          "nombre": "EL GURU NUTRICIONAL SAS",
+          "certificados": 1
+        },
+        {
+          "codigo": "e7c194",
+          "nombre": "VIVE CAFÉ S.A. BIC",
+          "certificados": 1
+        },
+        {
+          "codigo": "8340e0",
+          "nombre": "ALADINO SALAS DE JUEGOS",
+          "certificados": 1
+        },
+        {
+          "codigo": "dadd5b",
+          "nombre": "SERVICIOS TEMPORALES DE COLOMBIA - TEMPOCOLBA",
+          "certificados": 1
+        },
+        {
+          "codigo": "7f6fc3",
+          "nombre": "AMERICAN CHEESE CAKES",
+          "certificados": 1
+        },
+        {
+          "codigo": "ae06f2",
+          "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
+          "certificados": 1
+        },
+        {
+          "codigo": "9b149c",
+          "nombre": "Produempak EFC",
+          "certificados": 1
+        }
+      ],
+      "cerrado_en": "2026-12-02",
+      "regla": "virtual-metrics-v1",
+      "al_cierre": true
     }
   },
-  "actualizado_en": "2026-11-23T21:39:32.810Z",
+  "actualizado_en": "2026-12-02T07:15:21.211Z",
   "sembrado": {
     "por": "pruebas/corte-offline.mjs",
     "desde": "muestras/ · volcado del 2026-11-05",
