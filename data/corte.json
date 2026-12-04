@@ -1,6 +1,6 @@
 {
   "corte": "2026-12-04",
-  "generado_en": "2026-12-04T15:13:40.286Z",
+  "generado_en": "2026-12-04T18:20:33.597Z",
   "regla": "virtual-metrics-v1",
   "fuente": "virtual.bpmsas.co · capa de métricas",
   "meses": [
@@ -96,45 +96,45 @@
       "id": "2026-12",
       "lbl": "Diciembre 2026",
       "corto": "diciembre",
-      "cert": 182,
-      "personas": 158,
-      "ingreso": 3288178.5,
+      "cert": 191,
+      "personas": 166,
+      "ingreso": 3442189,
       "porCurso": [
         {
           "course_id": "5e0a8954872f0000f4004647",
           "nombre": "Manipulación de alimentos",
           "precio": 20000,
-          "certificados": 140
+          "certificados": 146
         },
         {
           "course_id": "640017b02a2ca9a7b2044c9a",
           "nombre": "Manipulación de alimentos con enfoque en bebidas alcohólicas",
           "precio": 20000,
-          "certificados": 20
+          "certificados": 21
         },
         {
           "course_id": "69cafe131c643a704603cec2",
           "nombre": "Manipulación de alimentos - Arcos Dorados",
           "precio": 10.5,
-          "certificados": 17
+          "certificados": 18
+        },
+        {
+          "course_id": "6aa8407f4d530241fb09ecd2",
+          "nombre": "Manipulación de alimentos - Bebidas alcohólicas (Dislicores)",
+          "precio": 14000,
+          "certificados": 3
         },
         {
           "course_id": "6a5ff9517487a19421020ca2",
           "nombre": "Manipulación de alimentos - COMLEMO",
           "precio": 20000,
           "certificados": 3
-        },
-        {
-          "course_id": "6aa8407f4d530241fb09ecd2",
-          "nombre": "Manipulación de alimentos - Bebidas alcohólicas (Dislicores)",
-          "precio": 14000,
-          "certificados": 2
         }
       ],
       "ingresoBPM": null,
       "canal": {
-        "emp": 133,
-        "par": 49
+        "emp": 140,
+        "par": 51
       },
       "activasCodigos": 24,
       "activas": 23,
@@ -148,7 +148,7 @@
       "codigo": "2b5b45",
       "nombre": "Cinépolis .",
       "meses": {
-        "2026-12": 54,
+        "2026-12": 57,
         "2026-11": 52,
         "2026-10": 9
       },
@@ -163,7 +163,7 @@
       ],
       "unificada": true,
       "meses": {
-        "2026-12": 28,
+        "2026-12": 29,
         "2026-11": 343,
         "2026-10": 352
       },
@@ -177,7 +177,7 @@
       "codigo": "603a8e",
       "nombre": "ROYAL FILMS S.A.S",
       "meses": {
-        "2026-12": 9,
+        "2026-12": 10,
         "2026-11": 124,
         "2026-10": 89
       },
@@ -194,6 +194,16 @@
       "nit": "901817612"
     },
     {
+      "codigo": "23375f",
+      "nombre": "OSYA OCUPACIONAL IPS S.A.S",
+      "meses": {
+        "2026-12": 5,
+        "2026-11": 20,
+        "2026-10": 19
+      },
+      "nit": "9006411565"
+    },
+    {
       "codigo": "0f8001",
       "nombre": "MAS SOLUCIONES INTEGRALES",
       "meses": {
@@ -204,16 +214,6 @@
       "nit": "10053421298"
     },
     {
-      "codigo": "23375f",
-      "nombre": "OSYA OCUPACIONAL IPS S.A.S",
-      "meses": {
-        "2026-12": 4,
-        "2026-11": 20,
-        "2026-10": 19
-      },
-      "nit": "9006411565"
-    },
-    {
       "codigo": "99b3d6",
       "nombre": "SURTIALIADOS SAS",
       "meses": {
@@ -222,6 +222,16 @@
         "2026-10": 12
       },
       "nit": "900269636"
+    },
+    {
+      "codigo": "dad4ef",
+      "nombre": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S.",
+      "meses": {
+        "2026-12": 3,
+        "2026-11": 197,
+        "2026-10": 162
+      },
+      "nit": "890916575"
     },
     {
       "codigo": "044787",
@@ -252,16 +262,6 @@
         "2026-10": 14
       },
       "nit": "9011641451"
-    },
-    {
-      "codigo": "dad4ef",
-      "nombre": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S.",
-      "meses": {
-        "2026-12": 2,
-        "2026-11": 197,
-        "2026-10": 162
-      },
-      "nit": "890916575"
     },
     {
       "codigo": "14f27a",
@@ -1016,20 +1016,27 @@
     },
     {
       "periodo": "2026-12",
-      "certificados": 182,
-      "personas": 158,
+      "certificados": 191,
+      "personas": 166,
       "empresas_activas": 24
+    }
+  ],
+  "serie_realineada": [
+    {
+      "periodo": "2026-12",
+      "serie": 182,
+      "resumen": 191
     }
   ],
   "yoy": {
     "acum": {
       "lbl": "Enero – diciembre",
-      "a2026": 18938,
+      "a2026": 18947,
       "a2025": 18093
     },
     "mes": {
       "lbl": "Diciembre",
-      "a2026": 182,
+      "a2026": 191,
       "a2025": 1181
     }
   },
@@ -1152,10 +1159,10 @@
   "atribucion": {
     "desde": "2026-12-01",
     "hasta": "2026-12-31",
-    "registros_periodo": 168,
+    "registros_periodo": 174,
     "con_atribucion": 2,
-    "sin_atribucion": 166,
-    "cobertura": 0.0119,
+    "sin_atribucion": 172,
+    "cobertura": 0.0115,
     "por_fuente": [
       {
         "fuente": "chatgpt.com",
@@ -1175,7 +1182,7 @@
     "desde": "2025-12-04",
     "hasta": "2026-12-04",
     "total_cursos": 23,
-    "certificados_en_la_ventana": 19984,
+    "certificados_en_la_ventana": 19993,
     "cursos_con_certificaciones_sin_precio": 1,
     "cursos": [
       {
@@ -1185,9 +1192,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 16715,
+        "certificados": 16721,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 16715
+        "certificados_ultimos_12m": 16721
       },
       {
         "course_id": "69cafe131c643a704603cec2",
@@ -1196,9 +1203,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 1755,
+        "certificados": 1756,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 1755
+        "certificados_ultimos_12m": 1756
       },
       {
         "course_id": "6aa8407f4d530241fb09ecd2",
@@ -1207,9 +1214,9 @@
         "tipo": "slideshow",
         "privado": false,
         "activo": true,
-        "certificados": 402,
+        "certificados": 403,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 402
+        "certificados_ultimos_12m": 403
       },
       {
         "course_id": "640017b02a2ca9a7b2044c9a",
@@ -1218,9 +1225,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 368,
+        "certificados": 369,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 368
+        "certificados_ultimos_12m": 369
       },
       {
         "course_id": "5f639daf5ca6f4512b166e22",
@@ -1525,7 +1532,7 @@
   },
   "tramites": {
     "regla": "tramites-metrics-v1",
-    "generado_en": "2026-12-04T15:13:40.137Z",
+    "generado_en": "2026-12-04T18:20:32.591Z",
     "periodo": "2026-12",
     "ingenieros": {
       "activos": 14,
@@ -1719,7 +1726,7 @@
   },
   "alimentia": {
     "regla": "alimentia-metrics-v2",
-    "generado_en": "2026-12-04T15:13:40.232Z",
+    "generado_en": "2026-12-04T18:20:32.703Z",
     "periodo": "2026-12",
     "dias_del_periodo": 4,
     "empresas": 2,
@@ -1781,17 +1788,17 @@
     "demo_excluidas": 3
   },
   "salud": {
-    "total": 62,
+    "total": 63,
     "comp": [
       {
         "n": "Producción",
-        "v": 99,
-        "d": "Diciembre 2026 contra el mismo mes del año anterior: 1.411 proyectadas contra 1.181, +19,5 %. Se mapea 0–20 % de crecimiento a 50–100 puntos. Diciembre 2026 lleva 4 de 31 días y va en 182 certificaciones observadas; el índice proyecta a 1.411 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
+        "v": 100,
+        "d": "Diciembre 2026 contra el mismo mes del año anterior: 1.480 proyectadas contra 1.181, +25,3 %. Se mapea 0–20 % de crecimiento a 50–100 puntos. Diciembre 2026 lleva 4 de 31 días y va en 191 certificaciones observadas; el índice proyecta a 1.480 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
       },
       {
         "n": "Reposición",
-        "v": 63,
-        "d": "Certificaciones del mes sobre vencimientos de los próximos 30 días, medidos el 2026-12-04: 1.411 proyectadas / 1.123 = 1,26. Paridad (1,00) vale 50 puntos. Diciembre 2026 lleva 4 de 31 días y va en 182 certificaciones observadas; el índice proyecta a 1.411 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
+        "v": 66,
+        "d": "Certificaciones del mes sobre vencimientos de los próximos 30 días, medidos el 2026-12-04: 1.480 proyectadas / 1.123 = 1,32. Paridad (1,00) vale 50 puntos. Diciembre 2026 lleva 4 de 31 días y va en 191 certificaciones observadas; el índice proyecta a 1.480 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
       },
       {
         "n": "Calidad del dato",
@@ -1801,11 +1808,11 @@
       {
         "n": "Diversificación",
         "v": 19,
-        "d": "Un solo cliente concentra el 40,6 % del canal empresa. Cada punto de concentración descuenta dos puntos del componente."
+        "d": "Un solo cliente concentra el 40,7 % del canal empresa. Cada punto de concentración descuenta dos puntos del componente."
       }
     ]
   },
-  "precioMedioObservado": 18067,
+  "precioMedioObservado": 18022,
   "meses_cerrados": [
     "2026-10",
     "2026-11"
@@ -1910,9 +1917,9 @@
       "para": "todos",
       "id": "ritmo-2026-12",
       "severidad": "critica",
-      "titulo": "El ritmo de diciembre va 31,1 % por debajo de noviembre",
-      "detalle": "45.5 certificaciones por día contra 66.0. Comparación por ritmo diario, no por total: diciembre lleva 4 de 31 días.",
-      "cifra": -31.1,
+      "titulo": "El ritmo de diciembre va 27,7 % por debajo de noviembre",
+      "detalle": "47.8 certificaciones por día contra 66.0. Comparación por ritmo diario, no por total: diciembre lleva 4 de 31 días.",
+      "cifra": -27.7,
       "seccion": "volumen",
       "accion": "Mirar qué empresas dejaron de certificar en la cartera."
     },
@@ -1980,9 +1987,9 @@
       "para": "todos",
       "id": "salud-2026-12",
       "severidad": "atencion",
-      "titulo": "Índice de salud en 62 de 100",
+      "titulo": "Índice de salud en 63 de 100",
       "detalle": "Lo que más pesa: Diversificación.",
-      "cifra": 62,
+      "cifra": 63,
       "seccion": "salud",
       "accion": "Revisar en la reunión qué componente se puede mover este mes."
     },
@@ -2020,9 +2027,9 @@
       "para": "todos",
       "id": "empresa-caida-2026-12-distribuidora-de-vinos-y-licores-s-a-s-",
       "severidad": "atencion",
-      "titulo": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S. cayó 92,4 %",
-      "detalle": "197 en noviembre contra 2 en diciembre, comparado por ritmo diario.",
-      "cifra": -92.4,
+      "titulo": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S. cayó 88,6 %",
+      "detalle": "197 en noviembre contra 3 en diciembre, comparado por ritmo diario.",
+      "cifra": -88.6,
       "seccion": "empresas",
       "accion": "Averiguar si es estacional o si se fueron."
     },
@@ -2040,9 +2047,9 @@
       "para": "todos",
       "id": "concentracion-2026-12",
       "severidad": "atencion",
-      "titulo": "Cinépolis . concentra el 40,6 % del canal empresa",
+      "titulo": "Cinépolis . concentra el 40,7 % del canal empresa",
       "detalle": "Perder ese cliente se siente de inmediato en el mes.",
-      "cifra": 40.6,
+      "cifra": 40.7,
       "seccion": "empresas",
       "accion": "Revisar el plan de diversificación con la Dirección."
     },
@@ -2070,9 +2077,9 @@
       "para": "gerencia",
       "id": "vencimientos-valor-2026-12",
       "severidad": "aviso",
-      "titulo": "La recompra en juego vale $20.289.241",
-      "detalle": "A precio observado de $18.067 por certificación.",
-      "cifra": 20289241,
+      "titulo": "La recompra en juego vale $20.238.706",
+      "detalle": "A precio observado de $18.022 por certificación.",
+      "cifra": 20238706,
       "seccion": "vencimientos",
       "accion": "Decidir si se prioriza el canal corporativo o el particular."
     },
@@ -2088,25 +2095,25 @@
     }
   ],
   "tiempos_ms": {
-    "certificaciones": 3805,
-    "certificaciones_prev": 7959,
-    "certificaciones_prev2": 8148,
-    "empresas": 5772,
-    "empresas_prev": 9035,
-    "recompra": 1135,
-    "recompra_cerrada": 1141,
-    "serie": 2460,
-    "vencimientos": 6259,
-    "atribucion": 932,
-    "cursos": 1549,
-    "calidad-dato": 4767,
-    "tr_carga": 203,
-    "tr_tiempos": 192,
-    "tr_retrabajo": 220,
-    "tr_duracion": 215,
-    "al_diligenciamiento": 300,
-    "al_caida": 291,
-    "total": 9370
+    "certificaciones": 4086,
+    "certificaciones_prev": 766,
+    "certificaciones_prev2": 1038,
+    "empresas": 4685,
+    "empresas_prev": 701,
+    "recompra": 883,
+    "recompra_cerrada": 710,
+    "serie": 700,
+    "vencimientos": 5390,
+    "atribucion": 708,
+    "cursos": 1081,
+    "calidad-dato": 706,
+    "tr_carga": 137,
+    "tr_tiempos": 136,
+    "tr_retrabajo": 145,
+    "tr_duracion": 115,
+    "al_diligenciamiento": 242,
+    "al_caida": 242,
+    "total": 5758
   },
   "meses_cerrados_registrados": 2
 }
