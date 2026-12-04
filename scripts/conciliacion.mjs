@@ -510,7 +510,23 @@ export function saldoAcumulado({ historia, unidades, empresas, terceros, hasta, 
       agrupadas: aparte.en_grupo.length,
       certificado: filas.reduce((a, f) => a + f.certificado, 0),
       facturado: filas.reduce((a, f) => a + f.facturado, 0),
+
+      /* TRES cifras, y no una, porque juntar las tres primeras invitaba a
+         restarlas y a concluir que el tablero se equivocaba.
+
+         `saldo` suma SOLO lo que falta por facturar, empresa por empresa. No
+         es la resta de certificado menos facturado, y no debe serlo: que a
+         una empresa se le haya facturado de mas no paga lo que no se le
+         facturo a otra. El criterio es correcto; lo que estaba mal era
+         publicar «certificado 5.125, facturado 4.661, saldo 1.081» sin decir
+         que esas tres cifras no se restan entre si.
+
+         BPM pidio el 26 de noviembre las dos columnas y el neto. Van las dos
+         columnas y el neto. */
       saldo: deben.reduce((a, f) => a + f.saldo, 0),
+      sin_facturar: deben.reduce((a, f) => a + f.saldo, 0),
+      facturado_de_mas: filas.reduce((a, f) => a + (f.saldo < 0 ? -f.saldo : 0), 0),
+      neto: filas.reduce((a, f) => a + f.saldo, 0),
     },
   };
 }

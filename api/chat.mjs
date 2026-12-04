@@ -495,8 +495,19 @@ export function fichaDelCorte(c) {
       L.push(`\n## Saldo acumulado de certificado contra facturado (${(s.meses || []).join(', ')})`);
       if (s.nota) L.push(`- ${s.nota}`);
       L.push(
-        `- ${nf(sr.empresas)} empresas comparables y ${nf(sr.con_saldo)} con saldo. Certificado ${nf(sr.certificado)}, facturado ${nf(sr.facturado)}, ` +
-          `saldo ${nf(sr.saldo)} certificaciones sin facturar en toda la ventana.`,
+        `- ${nf(sr.empresas)} empresas comparables y ${nf(sr.con_saldo)} con saldo. ` +
+          `Certificado ${nf(sr.certificado)}, facturado ${nf(sr.facturado)}.`,
+      );
+      /* Las tres cifras de arriba NO se restan entre si, y hay que decirlo:
+         quien las ve juntas resta y concluye que el tablero se equivoca. */
+      L.push(
+        `- Sin facturar ${nf(sr.sin_facturar ?? sr.saldo)} certificaciones` +
+          (sr.facturado_de_mas
+            ? `, y a otras empresas se les facturó de más ${nf(sr.facturado_de_mas)}, lo que deja un neto de ${nf(sr.neto)}.`
+            : '.') +
+          ' OJO al dar estas cifras: «sin facturar» NO es certificado menos facturado. Es la suma de lo que falta ' +
+          'empresa por empresa, sin descontar lo que a otras se les facturó de más, porque una cosa no paga la otra. ' +
+          'Si te preguntan por qué la resta no da, es por esto, y no es un error.',
       );
       L.push(
         `- Fuera: ${nf(sr.fuera_via_consumidor_final)} vía consumidor final, ${nf(sr.fuera_sin_nit)} sin NIT resoluble y ${nf(sr.agrupadas)} agrupadas bajo el NIT de otra empresa.`,

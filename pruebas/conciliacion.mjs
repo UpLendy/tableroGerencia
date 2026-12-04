@@ -677,5 +677,40 @@ console.log('\n-- las partes del cruce suman su total --');
     'comparables nunca es mayor que el total: es un subconjunto');
 }
 
+console.log('\n-- el saldo acumulado: dos columnas y el neto --');
+
+/* «Certificado 5.125, facturado 4.433, saldo 1.115» invita a restar, y la
+   resta da 692. BPM lo marco el 26 de noviembre. El saldo no es la resta:
+   suma solo lo que FALTA por facturar, empresa por empresa, sin descontar lo
+   que a otras se les facturo de mas, porque una cosa no paga la otra. El
+   criterio esta bien; lo que faltaba era publicar las dos columnas. */
+{
+  const histo = new Map([
+    ['2026-10', [{ codigo: 'A', nombre: 'Falta SAS', nit: '900000001', certificados: 100 },
+                 { codigo: 'B', nombre: 'Sobra SAS', nit: '891300959', certificados: 10 }]],
+  ]);
+  const uds = new Map([
+    ['900000001', new Map([['2026-11', { sueltas: 60, paquetes: 0 }]])],
+    ['891300959', new Map([['2026-11', { sueltas: 30, paquetes: 0 }]])],
+  ]);
+  const sa = saldoAcumulado({
+    historia: histo, unidades: uds,
+    empresas: [{ codigo: 'A', nombre: 'Falta SAS', nit: '900000001', certificados: 100 },
+               { codigo: 'B', nombre: 'Sobra SAS', nit: '891300959', certificados: 10 }],
+    terceros, hasta: '2026-10', meses: 1,
+  });
+  const r = sa.resumen;
+  cierto(typeof r.sin_facturar === 'number' && typeof r.facturado_de_mas === 'number'
+    && typeof r.neto === 'number', 'se publican las tres cifras, no solo una');
+  iguales(r.neto, r.sin_facturar - r.facturado_de_mas,
+    'el neto es exactamente sin facturar menos facturado de mas');
+  cierto(r.sin_facturar >= 0 && r.facturado_de_mas >= 0,
+    'las dos columnas son positivas: una dice lo que falta, la otra lo que sobra');
+  cierto(r.sin_facturar !== r.certificado - r.facturado || r.facturado_de_mas === 0,
+    'y «sin facturar» NO es certificado menos facturado cuando alguien tiene de mas');
+  iguales(r.saldo, r.sin_facturar,
+    'el campo viejo sigue existiendo y vale lo mismo que la columna nueva');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
