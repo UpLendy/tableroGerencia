@@ -253,6 +253,22 @@ export function fichaDelCorte(c) {
 
   if ((c.serie || []).length) {
     L.push(`\n## Serie mensual (regla histórica, sin filtro de vigencia)`);
+    /* Un mismo mes aparece con dos cifras distintas en este mismo documento, y
+       sin esta explicacion parece que el tablero se contradice. No se
+       contradice: responde a dos preguntas distintas. La de arriba cuenta lo
+       que sigue VIGENTE HOY, asi que baja sola cada dia segun van venciendo
+       certificados; esta cuenta lo que se certifico ese mes y no cambia nunca.
+       Fue justo lo que llevo a BPM a reportar que octubre pasaba de 1.848 a
+       1.847 y a 1.846: no era un recalculo, era el filtro de vigencia.
+
+       Si te preguntan «cuanto se certifico en octubre», la respuesta es la de
+       esta serie. Si te preguntan cuantos siguen vigentes, hay que decir
+       ademas A QUE FECHA, porque manana es otra. Nunca des las dos como si
+       fueran la misma cifra ni digas que una corrige a la otra.
+
+       Las empresas de esta serie cuentan CODIGOS de la plataforma; las del
+       corte de arriba cuentan empresas ya unificadas por NIT, de modo que la
+       misma empresa con dos codigos suma dos aqui y una alli. */
     L.push(
       (c.serie || [])
         .map((s) => `${s.periodo}: ${nf(s.certificados)} cert. / ${nf(s.personas)} pers. / ${nf(s.empresas_activas)} emp.`)
@@ -415,7 +431,11 @@ export function fichaDelCorte(c) {
     const a = c.alimentia;
     L.push(`\n## Alimentia (regla ${a.regla}, periodo ${a.periodo})`);
     L.push(`- ${nf(a.empresas)} empresas medidas, ${nf(a.demo_excluidas)} de demostración excluidas. Cumplimiento global ${pc((a.cumplimiento || 0) * 100)}: ${nf(a.entregados)} de ${nf(a.esperados)} registros esperados.`);
-    L.push(`- ${a.advertencia_definicion}`);
+    /* La regla de días quedó definida por la Dirección el 11 de noviembre.
+       Se dice cuál es, no que falte decidirla: el modelo tiene que poder
+       contestar «contra qué se mide» sin sugerir que hay algo pendiente. */
+    if (a.regla_dias) L.push(`- Cómo se mide: ${a.regla_dias}`);
+    else if (a.advertencia_definicion) L.push(`- ${a.advertencia_definicion}`);
     (a.detalle || []).forEach((e) =>
       L.push(`  · ${e.nombre}: ${nf(e.sedes)} sedes, ${nf(e.formatos_habilitados)} formatos, esperados ${nf(e.esperados)}, entregados ${nf(e.entregados)}, último registro ${e.ultimo_diligenciamiento || 'nunca'}`),
     );

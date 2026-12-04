@@ -354,10 +354,15 @@ export function generarAlertas(c, umbrales = {}) {
         id: `alimentia-cumplimiento-${al.periodo}`,
         severidad: 'aviso',
         titulo: `Cumplimiento de Alimentia en ${pc(Number(al.cumplimiento) * 100)}`,
-        detalle: al.advertencia_definicion || '',
+        /* Ya no se pide definir nada: la Dirección lo definió el 11 de
+           noviembre. Se dice contra qué se mide y se pasa a lo accionable,
+           que es contactar a quien dejó de diligenciar. */
+        detalle: (al.regla_dias || al.advertencia_definicion || '') +
+          ' Una empresa que no opera a diario saldrá baja contra esta regla, así que conviene '
+          + 'mirar quién dejó de diligenciar antes que el porcentaje general.',
         cifra: Number((Number(al.cumplimiento) * 100).toFixed(1)),
         seccion: 'alimentia',
-        accion: 'Definir qué días son exigibles antes de leer esta cifra como mala.',
+        accion: 'Revisar qué empresas llevan más días sin registro y contactarlas.',
       });
     }
   }

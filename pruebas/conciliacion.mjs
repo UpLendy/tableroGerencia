@@ -2,7 +2,7 @@
    forma real que devuelve Siigo. Lo que se comprueba no es que el código
    corra, sino que NO afirme cosas que no puede saber. */
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
-         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible} from '../scripts/conciliacion.mjs';
+         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL} from '../scripts/conciliacion.mjs';
 
 let fallos = 0;
 const cierto = (v, q) => { console.log((v ? '  ok   ' : '  FALLA ') + q); if (!v) fallos++; };
@@ -749,6 +749,27 @@ console.log('\n-- el NIT con y sin digito de verificacion --');
   iguales(resolverNit('900445798', m2), '900445798',
     'dos NIT parecidos siguen siendo dos empresas distintas');
 }
+
+console.log('\n-- las que facturan via consumidor final --');
+
+/* BPM dijo el 18 de noviembre que son tres: Punto Empleo, Normandy y GESA, y
+   el 26 senalo que el tablero solo mostraba dos.
+
+   Comprobado: las tres estan en la lista desde entonces. Normandy no sale en
+   pantalla porque NO CERTIFICO en el periodo, no porque falte configurarla.
+   El tablero muestra las que tienen actividad; en cuanto Normandy certifique,
+   aparece. Esta prueba lo deja fijado, que es lo que se puede ensenar. */
+for (const nombre of ['NORMANDY S.A.S', 'Normandy', 'normandy ltda',
+                      'PUNTO EMPLEO S.A.S.', 'GESA GESTIONES ADMINISTRATIVAS']) {
+  cierto(esViaConsumidorFinal({ nombre, codigo: 'xxxx' }),
+    `«${nombre}» se reconoce como vía consumidor final`);
+}
+cierto(esViaConsumidorFinal({ nombre: 'otra cosa', codigo: '14f27a' }),
+  'y GESA tambien por su codigo, no solo por el nombre');
+cierto(!esViaConsumidorFinal({ nombre: 'ARCOS DORADOS', codigo: '8ac087' }),
+  'una empresa normal no se marca por error');
+iguales(VIA_CONSUMIDOR_FINAL.nombres.length, 3,
+  'son exactamente las tres que confirmo BPM: ni una mas, ni una menos');
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);

@@ -189,14 +189,17 @@ export function armarAlimentia(m) {
     detenidas_endpoint: caida ? (caida.detenidas || []).filter(real).length : null,
     nunca_han_diligenciado: empresas.filter((e) => e.ultimo_diligenciamiento == null).length,
     comparado_contra: caida ? caida.comparado_contra : null,
-    /* Definición abierta, heredada del endpoint: lo esperado cuenta los siete
-       días de la semana, domingos y festivos incluidos. Eso hunde el
-       cumplimiento de cualquier empresa que no opere a diario. Hay que
-       decidirlo con la Dirección, no corregirlo por nuestra cuenta. */
-    advertencia_definicion:
-      'Lo esperado cuenta los siete días de la semana, incluidos domingos y festivos. ' +
-      'Una empresa que no opera a diario aparecerá con cumplimiento bajo sin estarlo. ' +
-      'Falta que la Dirección defina qué días son exigibles.',
+    /* La Dirección lo definió el 11 de noviembre de 2026: cuentan todos los
+       días, domingos y festivos incluidos. Era una definición abierta
+       heredada del endpoint y el tablero avisaba de que faltaba decidirla;
+       ya está decidida, así que la advertencia se retira. Queda dicha la
+       regla, que no es lo mismo: quien lea un cumplimiento bajo tiene que
+       saber contra qué se mide, y una empresa que no opera a diario seguirá
+       saliendo baja. Lo que cambia es que eso ya no es un dato pendiente,
+       es el criterio acordado. */
+    regla_dias: 'Cuentan todos los días, domingos y festivos incluidos. Definido por la '
+      + 'Dirección de BPM el 11 de noviembre de 2026.',
+    advertencia_definicion: null,
     demo_excluidas: EMPRESAS_DEMO_ALIMENTIA.size,
   };
 }

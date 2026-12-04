@@ -98,7 +98,7 @@ const grupoDe = (emp) => {
   return g ? g.nit : null;
 };
 
-const esViaConsumidorFinal = (emp) => {
+export const esViaConsumidorFinal = (emp) => {
   if (VIA_CONSUMIDOR_FINAL.codigos.includes(String(emp.codigo))) return true;
   const n = String(emp.nombre || '').toLowerCase();
   return VIA_CONSUMIDOR_FINAL.nombres.some((x) => n.includes(x));
