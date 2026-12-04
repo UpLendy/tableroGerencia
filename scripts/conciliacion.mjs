@@ -673,6 +673,17 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
     solo_en_siigo: soloEnSiigo.sort((a, b) => b.valor - a.valor),
     resumen: {
       total: filas.length,
+      /* COMPARABLES no es lo mismo que TOTAL, y confundirlos fue el fallo que
+         BPM vio el 26 de noviembre: las partes del cruce no sumaban su total.
+         `filas` trae tambien las empresas que quedaron FUERA de la comparacion
+         —NIT que no resuelve contra Siigo, y las que facturan via consumidor
+         final—, asi que presentar `total` como «empresas comparables» produce
+         una cuenta que no cuadra y no hay forma de que cuadre.
+
+         Con los datos del 4 de diciembre: 55 en total, de las cuales 4 por NIT
+         sin resolver y 2 via consumidor final; comparables, 49. */
+      comparables: cuenta('cuadra') + cuenta('difiere') + cuenta('no_comparable_por_paquetes')
+        + cuenta('certifica_sin_facturar') + cuenta('sin_factura_en_el_periodo'),
       cuadran: cuenta('cuadra'),
       difieren: cuenta('difiere'),
       no_comparables: cuenta('no_comparable_por_paquetes'),

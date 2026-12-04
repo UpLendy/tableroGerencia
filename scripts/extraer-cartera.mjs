@@ -252,6 +252,15 @@ try {
                r.sin_factura_en_el_periodo + r.sin_nit + r.nit_no_resuelto +
                (r.via_consumidor_final || 0);
   if (suma !== r.total) malos.push(`los estados suman ${suma} y hay ${r.total} empresas`);
+
+  /* Y la otra mitad del mismo problema: que lo que se PRESENTA como
+     comparable cuadre con lo que de verdad se comparo. El cruce podia sumar
+     bien por dentro y aun asi publicar «de 57 comparables» cuando 6 de esas
+     57 estaban fuera de la comparacion. */
+  const fuera = r.sin_nit + r.nit_no_resuelto + (r.via_consumidor_final || 0);
+  if (r.comparables + fuera !== r.total) {
+    malos.push(`${r.comparables} comparables y ${fuera} fuera no dan las ${r.total} del cruce`);
+  }
   if (conc.empresas.some((e) => e.estado === 'cuadra' && e.diferencia !== 0))
     malos.push('hay una empresa marcada como que cuadra con diferencia distinta de cero');
   if (conc.empresas.some((e) => e.estado === 'no_comparable_por_paquetes' && e.diferencia !== null))

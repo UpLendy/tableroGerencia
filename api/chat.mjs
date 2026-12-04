@@ -459,10 +459,24 @@ export function fichaDelCorte(c) {
     const r = cc.resumen || {};
     L.push(`\n## Certificado contra facturado del mes de ${cc.periodo} (regla ${cc.regla})`);
     if (cc.nota_periodo) L.push(`- ${cc.nota_periodo}`);
-    L.push(
-      `- De ${nf(r.total)} empresas comparables: ${nf(r.cuadran)} cuadran, ${nf(r.difieren)} difieren, ` +
-        `${nf(r.sin_factura_en_el_periodo)} no tienen ninguna factura en el periodo y ${nf(r.posible_desfase)} se explican porque se les factura a mes vencido.`,
-    );
+    /* Las partes tienen que sumar su total, y el mes vencido NO es una parte:
+       es un subconjunto de las que difieren. Decirlo como una categoria mas
+       era la segunda razon de que la cuenta no cuadrara. */
+    const comp = r.comparables ?? r.total;
+    const partes = [
+      `${nf(r.cuadran)} cuadran`,
+      `${nf(r.difieren)} difieren`,
+      ...(r.no_comparables ? [`${nf(r.no_comparables)} no se pueden comparar porque se les factura por paquetes`] : []),
+      ...(r.certifican_sin_facturar ? [`${nf(r.certifican_sin_facturar)} certificaron sin una sola factura`] : []),
+      `${nf(r.sin_factura_en_el_periodo)} no tienen ninguna factura en el periodo`,
+    ];
+    L.push(`- De ${nf(comp)} empresas comparables: ${partes.join(', ')}. Estas partes suman el total; si te piden la cuenta, cuadra.`);
+    if (r.posible_desfase) {
+      L.push(
+        `- De las ${nf(r.difieren)} que difieren, ${nf(r.posible_desfase)} se explican porque se les factura a mes vencido. ` +
+          'Es un subconjunto de las que difieren, NO una categoría aparte: no se suma a las anteriores.',
+      );
+    }
     L.push(
       `- Descontado lo que explica el mes vencido, quedan ${nf(r.sin_facturar)} certificaciones sin facturar por ${cop(r.valor_sin_facturar)}.`,
     );

@@ -644,5 +644,38 @@ cierto(cartera(facturasN, tercerosN, '2026-12-04').detalle.length === 3,
 cierto((cN.mayores[0].por_antiguedad || null) !== null,
   'y los mayores conservan su desglose por tramo, que la alerta de mora necesita');
 
+console.log('\n-- las partes del cruce suman su total --');
+
+/* BPM lo vio el 26 de noviembre: «27 + 20 + 2 + 5 = 54, no 57». Tenian razon,
+   y por dos motivos a la vez. El primero: `total` cuenta TODAS las filas del
+   cruce, incluidas las que quedaron fuera de la comparacion —NIT que no
+   resuelve contra Siigo y las que facturan via consumidor final—, de modo que
+   presentarlo como «empresas comparables» da una cuenta que no puede cuadrar.
+   El segundo: las que se explican por mes vencido son un subconjunto de las
+   que difieren, no una categoria mas, y sumarlas aparte cuenta doble. */
+{
+  const todas = new Map([
+    ['A', { nombre: 'Cuadra SAS', nit: '900000001', certificados: 10 }],
+    ['B', { nombre: 'Difiere SAS', nit: '891300959', certificados: 10 }],
+    ['C', { nombre: 'Punto Empleo', nit: '900000003', certificados: 5 }],
+  ]);
+  const comprasC = new Map([
+    ['900000001', { sueltas: 10, paquetes: 0, valor: 100, porCodigo: new Map() }],
+    ['891300959', { sueltas: 3, paquetes: 0, valor: 30, porCodigo: new Map() }],
+  ]);
+  const k = conciliar([...todas.values()].map((e, i) => ({ ...e, codigo: 'C' + i })),
+    comprasC, terceros, null, null);
+  const r = k.resumen;
+  const fuera = r.sin_nit + r.nit_no_resuelto + (r.via_consumidor_final || 0);
+  cierto(typeof r.comparables === 'number', 'el resumen publica cuantas son comparables');
+  iguales(r.comparables + fuera, r.total,
+    'comparables + las que quedan fuera dan el total del cruce');
+  iguales(r.cuadran + r.difieren + r.no_comparables + r.certifican_sin_facturar +
+          r.sin_factura_en_el_periodo, r.comparables,
+    'y las cinco categorias de comparacion suman exactamente las comparables');
+  cierto(r.comparables <= r.total,
+    'comparables nunca es mayor que el total: es un subconjunto');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
