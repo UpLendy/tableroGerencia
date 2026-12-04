@@ -104,7 +104,7 @@ const esViaConsumidorFinal = (emp) => {
   return VIA_CONSUMIDOR_FINAL.nombres.some((x) => n.includes(x));
 };
 
-const digitos = (s) => String(s ?? '').replace(/\D/g, '');
+export const digitos = (s) => String(s ?? '').replace(/\D/g, '');
 const num = (x) => Number(x) || 0;
 
 /**
@@ -147,12 +147,42 @@ export function comprasPorTercero(facturas) {
   return mapa;
 }
 
+/* En el maestro de Siigo hay terceros sin nombre utilizable: figuran como
+   «No aplica», o en blanco. En la lista de quien debe eso es inservible —y
+   BPM lo senalo el 26 de noviembre con cuatro NIT concretos—, pero el dato
+   SI existe: esas mismas empresas estan en la plataforma de formacion con su
+   razon social. Lo que faltaba no era el nombre, era cruzarlo.
+
+   Se corrige en el DATO y no en la pantalla. Antes se tapaba al pintar, de
+   modo que el tablero mostraba el NIT y el chat y el conector seguian
+   diciendo «No aplica»: la misma cifra con dos nombres segun por donde se
+   mirara. */
+const NOMBRES_INSERVIBLES = [/^no aplica$/i, /^n[\/.\s]*a\.?$/i, /^[-_.]+$/, /^sin nombre$/i];
+
+export function nombreInservible(n) {
+  const t = String(n || '').trim();
+  return !t || NOMBRES_INSERVIBLES.some((r) => r.test(t));
+}
+
+/**
+ * El nombre que se publica para un tercero.
+ * Primero el de Siigo, que es el del documento contable; si no sirve, el de
+ * la plataforma; y si ninguno sirve, null, para que quien pinte decida —hoy
+ * muestra el NIT, que al menos permite buscarlo en Siigo—. Nunca se inventa
+ * ni se deja «No aplica» viajando como si fuera un nombre.
+ */
+export function mejorNombre(deSiigo, dePlataforma) {
+  if (!nombreInservible(deSiigo)) return String(deSiigo).trim();
+  if (!nombreInservible(dePlataforma)) return String(dePlataforma).trim();
+  return null;
+}
+
 /**
  * Cartera por tercero. Sale solo de Siigo.
  * `hoy` entra como parámetro y no se toma del reloj: así el mismo corte
  * produce el mismo resultado si se vuelve a armar.
  */
-export function cartera(facturas, terceros, hoy) {
+export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) {
   const ref = Date.parse(hoy);
   const porNit = new Map();
 
@@ -160,7 +190,8 @@ export function cartera(facturas, terceros, hoy) {
     const saldo = num(f.balance);
     if (saldo <= 0) continue;
     const nit = digitos(f?.customer?.identification);
-    const e = porNit.get(nit) || { nit, nombre: terceros.get(nit) || null, saldo: 0, facturas: [] };
+    const e = porNit.get(nit)
+      || { nit, nombre: mejorNombre(terceros.get(nit), nombresPlataforma.get(nit)), saldo: 0, facturas: [] };
     const dias = Number.isFinite(ref) && f.date
       ? Math.round((ref - Date.parse(f.date)) / 86400000) : null;
     e.saldo += saldo;
@@ -209,7 +240,12 @@ export function cartera(facturas, terceros, hoy) {
     /* Todos, no los quince primeros. Son cien terceros: cabe de sobra y
        permite contestar preguntas que antes obligaban a volver a Siigo. */
     detalle,
-    mayores: detalle.slice(0, 15).map(({ por_antiguedad, ...r }) => r),
+    /* Los quince mayores conservan su desglose por tramo. Se quitaba para no
+       repetir lo que ya esta en `detalle`, y eso dejo a la alerta de mora de
+       mas de 90 dias sin la cifra que necesitaba: leia de aqui, no encontraba
+       el tramo y publicaba el saldo total como si fuera la mora. Ahorrar
+       quince campos salio caro. */
+    mayores: detalle.slice(0, 15),
   };
 }
 

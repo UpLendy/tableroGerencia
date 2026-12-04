@@ -2,9 +2,10 @@
    forma real que devuelve Siigo. Lo que se comprueba no es que el código
    corra, sino que NO afirme cosas que no puede saber. */
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
-         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO } from '../scripts/conciliacion.mjs';
+         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible} from '../scripts/conciliacion.mjs';
 
 let fallos = 0;
+const cierto = (v, q) => { console.log((v ? '  ok   ' : '  FALLA ') + q); if (!v) fallos++; };
 const iguales = (a, b, q) => {
   const bien = JSON.stringify(a) === JSON.stringify(b);
   console.log((bien ? '  ok   ' : '  FALLA ') + q);
@@ -593,6 +594,55 @@ console.log('\n-- la fila de un grupo se nombra por quien factura --');
   iguales((fila.agrupa || []).length >= 2, true, 'guardando de quienes se compone');
   iguales(r.empresas.filter((e) => e.nit_siigo === '901216537').length, 1, 'y es una sola fila, no tres');
 }
+
+console.log('\n-- el nombre del tercero: nunca «No aplica» --');
+
+/* Cuatro NIT concretos salian asi en la cartera, y BPM los listo el 26 de
+   noviembre. El dato no faltaba: esas empresas estan en la plataforma con su
+   razon social. Se arregla en el dato y no al pintar, porque tapandolo en
+   pantalla el chat y el conector seguian diciendo «No aplica». */
+cierto(nombreInservible('No aplica') && nombreInservible('no aplica  '),
+  '«No aplica» no es un nombre, venga como venga');
+cierto(nombreInservible('') && nombreInservible('   ') && nombreInservible(null),
+  'ni el vacio');
+cierto(nombreInservible('N/A') && nombreInservible('---'),
+  'ni los rellenos tipicos de un maestro de terceros');
+cierto(!nombreInservible('OSYA OCUPACIONAL IPS S.A.S'),
+  'un nombre de verdad si sirve');
+cierto(!nombreInservible('No Aplica Ltda'),
+  'y una empresa que de verdad se llame asi no se descarta: el patron es exacto');
+
+iguales(mejorNombre('ARCOS DORADOS', 'Arcos'), 'ARCOS DORADOS',
+  'manda el de Siigo, que es el del documento contable');
+iguales(mejorNombre('No aplica', 'OSYA OCUPACIONAL IPS S.A.S'), 'OSYA OCUPACIONAL IPS S.A.S',
+  'si el de Siigo no sirve, entra el de la plataforma');
+iguales(mejorNombre('No aplica', null), null,
+  'si ninguno sirve se devuelve null, para que quien pinte muestre el NIT');
+iguales(mejorNombre(null, 'Grupo Sanilab'), 'Grupo Sanilab',
+  'tambien cuando Siigo no trae nada');
+iguales(mejorNombre('  Royal Films  ', 'otro'), 'Royal Films',
+  'y se recorta, que los maestros vienen con espacios');
+
+/* La cartera completa, con un tercero de cada clase. */
+const facturasN = [
+  { customer: { identification: '900641156' }, balance: 100, date: '2026-11-01', number: 1 },
+  { customer: { identification: '800244387' }, balance: 200, date: '2026-11-01', number: 2 },
+  { customer: { identification: '999999999' }, balance: 300, date: '2026-11-01', number: 3 },
+];
+const tercerosN = new Map([['900641156', 'No aplica'], ['800244387', 'ARCOS DORADOS'], ['999999999', 'No aplica']]);
+const platN = new Map([['900641156', 'OSYA OCUPACIONAL IPS S.A.S']]);
+const cN = cartera(facturasN, tercerosN, '2026-12-04', platN);
+const porNitN = Object.fromEntries(cN.detalle.map((x) => [x.nit, x.nombre]));
+iguales(porNitN['900641156'], 'OSYA OCUPACIONAL IPS S.A.S', 'el que estaba en la plataforma sale con su nombre');
+iguales(porNitN['800244387'], 'ARCOS DORADOS', 'el que ya venia bien no se toca');
+iguales(porNitN['999999999'], null, 'el que no esta en ninguna parte queda en null, no en «No aplica»');
+cierto(!JSON.stringify(cN).includes('No aplica'),
+  'y en TODO el bloque de cartera no queda ni un «No aplica»');
+
+cierto(cartera(facturasN, tercerosN, '2026-12-04').detalle.length === 3,
+  'sin los nombres de la plataforma la cartera sigue saliendo igual que antes');
+cierto((cN.mayores[0].por_antiguedad || null) !== null,
+  'y los mayores conservan su desglose por tramo, que la alerta de mora necesita');
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);

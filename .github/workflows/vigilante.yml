@@ -1,0 +1,38 @@
+name: Vigilante
+
+# A las 10:30 a. m. hora de Bogotá (15:30 UTC), después de que hayan corrido
+# los cuatro procesos del día: corte (9:37), cartera (11:17), Trello (12:47)
+# y Cencosud (13:22), todos en UTC. Si a esa hora falta alguno, no es que
+# vaya tarde: es que no corrió.
+#
+# Corre APARTE y no depende de ninguno de ellos. Un vigilante que fallara
+# por la misma causa que el proceso que vigila no avisaría de nada, que es
+# precisamente lo que pasó entre el 23 y el 29 de noviembre: el corte estuvo
+# detenido seis días y nadie se enteró hasta que el cliente lo vio.
+on:
+  schedule:
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: "22"
+
+      # Sin grupo de concurrencia a propósito: este no publica nada, solo
+      # lee, y no debe esperar a que termine otro proceso para poder avisar
+      # de que ese otro proceso no corrió.
+      - name: Comprobar que los procesos corrieron
+        env:
+          TRELLO_CLAVE: ${{ secrets.TRELLO_CLAVE }}
+          TRELLO_TOKEN_ESCRITURA: ${{ secrets.TRELLO_TOKEN_ESCRITURA }}
+          TRELLO_LISTA_AVISOS: ${{ secrets.TRELLO_LISTA_AVISOS }}
+        run: node scripts/correr-vigilante.mjs

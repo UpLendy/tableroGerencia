@@ -22,7 +22,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { crearCliente, faltaConfiguracion } from './siigo.mjs';
 import { cartera, facturadoPorMes, comprasPorTercero, conciliar,
-         unidadesPorTerceroYMes, saldoAcumulado } from './conciliacion.mjs';
+         unidadesPorTerceroYMes, saldoAcumulado, digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
 
 const args = process.argv.slice(2);
@@ -56,7 +56,25 @@ console.log('  trayendo el maestro de terceros…');
 const terceros = await cli.terceros();
 console.log(`  ${terceros.size} terceros`);
 
-const c = cartera(vigentes, terceros, hasta);
+/* Los nombres que Siigo no tiene. El maestro de terceros trae algunos como
+   «No aplica», y esas mismas empresas estan en la plataforma con su razon
+   social. Se lee del corte ya publicado, de forma tolerante: si el corte no
+   esta, la cartera sale igual que siempre y esos terceros quedan con su NIT.
+   La cartera NO puede depender de que el corte exista; depender de eso fue
+   justo lo que dejo el cruce contra una lista de empresas de seis dias antes. */
+const nombresPlataforma = new Map();
+try {
+  const corteBase = JSON.parse(await readFile(new URL('../data/corte.json', import.meta.url), 'utf8'));
+  for (const e of (corteBase.empresas || [])) {
+    const nit = digitos(e.nit);
+    if (nit && e.nombre) nombresPlataforma.set(nit, e.nombre);
+  }
+  console.log(`  ${nombresPlataforma.size} nombres de la plataforma, por si Siigo no los trae`);
+} catch {
+  console.log('  (sin data/corte.json: los terceros sin nombre en Siigo saldran con su NIT)');
+}
+
+const c = cartera(vigentes, terceros, hasta, nombresPlataforma);
 c.generado_en = new Date().toISOString();
 c.ventana = { desde, hasta, meses: MESES };
 c.facturas_revisadas = vigentes.length;

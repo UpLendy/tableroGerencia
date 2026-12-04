@@ -441,12 +441,32 @@ export function alertasDeCartera(cartera, umbrales = {}) {
   const porShare = share >= U.carteraVencida;
   const porMesTipico = vsMes !== null && vsMes >= U.carteraVencidaMes;
   if (vencido > 0 && (porShare || porMesTipico)) {
-    /* Quién más debe de los vencidos, para que la alerta diga por dónde
-       empezar. El saldo es el total de ese cliente, no solo su parte
-       vencida: el desglose por tramo es de toda la cartera, no por tercero. */
-    const moroso = (cartera.mayores || [])
-      .filter((m) => Number(m.mas_vieja_dias) > 90)
-      .sort((a, b) => Number(b.saldo) - Number(a.saldo))[0];
+    /* Quien mas debe DE LO VENCIDO A MAS DE 90 DIAS, que no es lo mismo que
+       quien mas debe en total.
+
+       Esto estaba mal de dos maneras a la vez, y BPM vio una de ellas el 26
+       de noviembre. Se leia de `mayores`, que no trae el desglose por tramo,
+       asi que se ordenaba por el saldo TOTAL del cliente y se publicaba ese
+       total dentro de una alerta que habla de mora de mas de 90 dias. Con
+       los datos del 4 de diciembre eso nombraba a un cliente con $1.489.500
+       —de los cuales solo $285.000 pasaban de 90 dias— mientras el mayor
+       moroso real era otro, con $1.418.480 integros vencidos.
+
+       `detalle` si trae por_antiguedad por tercero desde que se publico la
+       lista completa; lo que quedo sin actualizar fue esta alerta. Se usa
+       `detalle` y se cae a `mayores` solo si un corte viejo no lo trae. */
+    const porTercero = (cartera.detalle && cartera.detalle.length)
+      ? cartera.detalle : (cartera.mayores || []);
+    const vencidoDe = (m) => Number((m.por_antiguedad || {})['mas de 90']) || 0;
+    const hayTramo = porTercero.some((m) => m.por_antiguedad);
+    /* Un corte anterior a este cambio no trae el tramo por tercero. En ese
+       caso se vuelve al criterio viejo —el mayor entre los que arrastran mas
+       de 90 dias— pero NO se llama mora a su saldo total: se dice que es su
+       saldo. Es la diferencia entre una cifra imprecisa y una falsa. */
+    const moroso = hayTramo
+      ? porTercero.filter((m) => vencidoDe(m) > 0).sort((a, b) => vencidoDe(b) - vencidoDe(a))[0]
+      : porTercero.filter((m) => Number(m.mas_vieja_dias) > 90)
+          .sort((a, b) => Number(b.saldo) - Number(a.saldo))[0];
     A.push({
       id: `cartera-vencida-${periodo}`,
       severidad: (share >= U.carteraVencidaGrave ||
@@ -461,8 +481,21 @@ export function alertasDeCartera(cartera, umbrales = {}) {
           ? `, y equivale al ${pc(vsMes)} de lo que BPM factura en un mes típico (${cop(mesTipico)}). ` +
             `Ese segundo dato no baja porque se facture más: solo baja si se cobra`
           : '') +
-        (moroso ? `. El mayor es ${nombreDe(moroso)}, con ${cop(moroso.saldo)} ` +
-                  `y hasta ${nf(moroso.mas_vieja_dias)} días de atraso.` : '.'),
+        /* Se dice su mora de mas de 90 dias y, aparte, su saldo total si es
+           mayor: son dos cifras distintas y juntarlas en una fue el error. */
+        (moroso
+          ? (hayTramo
+            ? `. Quien más tiene vencido a más de 90 días es ${nombreDe(moroso)}, ` +
+              `con ${cop(vencidoDe(moroso))}` +
+              (Number(moroso.saldo) > vencidoDe(moroso)
+                ? ` de un saldo total de ${cop(moroso.saldo)}`
+                : '') +
+              `, y hasta ${nf(moroso.mas_vieja_dias)} días de atraso.`
+            : `. El mayor de los que arrastran mora es ${nombreDe(moroso)}, ` +
+              `con un saldo total de ${cop(moroso.saldo)} y hasta ` +
+              `${nf(moroso.mas_vieja_dias)} días de atraso. Este corte no trae el ` +
+              `desglose por tramo de cada cliente, así que esa cifra es su saldo, no su mora.`)
+          : '.'),
       cifra: Number(share.toFixed(1)),
       seccion: 'cobrar',
       accion: 'Decidir qué se gestiona y qué se da por perdido.',

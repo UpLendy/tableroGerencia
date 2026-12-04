@@ -415,5 +415,55 @@ console.log('\n-- el dato viejo --');
   iguales(conOtras.alertas.length, 3, 'sin perder ninguna por el camino');
 }
 
+console.log('\n-- la mora de mas de 90 dias es del tramo, no del saldo total --');
+
+/* Calcado de la cartera real del 4 de diciembre, que es donde se vio. La
+   alerta leia `mayores` —que no trae el desglose por tramo—, ordenaba por
+   saldo total y publicaba ese total dentro de una frase que habla de mora de
+   mas de 90 dias. Resultado: nombraba al cliente equivocado Y con una cifra
+   cinco veces mayor que su mora real. */
+const carteraMora = {
+  corte: '2026-12-04',
+  total: 10000000,
+  por_antiguedad: { 'hasta 30': 5000000, '31 a 60': 1000000, '61 a 90': 0, 'mas de 90': 4000000 },
+  detalle: [
+    { nit: '900641156', nombre: 'No aplica', saldo: 1489500, mas_vieja_dias: 422,
+      por_antiguedad: { 'hasta 30': 1204500, 'mas de 90': 285000 } },
+    { nit: '901299445', nombre: 'TIENDAS GUAYACAN S.A.S', saldo: 1418480, mas_vieja_dias: 557,
+      por_antiguedad: { 'hasta 30': 0, 'mas de 90': 1418480 } },
+    { nit: '800244387', nombre: 'ARCOS DORADOS', saldo: 7092020, mas_vieja_dias: 25,
+      por_antiguedad: { 'hasta 30': 7092020, 'mas de 90': 0 } },
+  ],
+  mayores: [
+    { nit: '800244387', nombre: 'ARCOS DORADOS', saldo: 7092020, mas_vieja_dias: 25 },
+    { nit: '900641156', nombre: 'No aplica', saldo: 1489500, mas_vieja_dias: 422 },
+  ],
+  meses: { '2026-11': { facturado: 8000000 } },
+};
+const aMora = alertasDeCartera(carteraMora).filter((a) => /90 d[ií]as/.test(a.titulo));
+cierto(aMora.length === 1, 'se emite la alerta de mora de mas de 90 dias');
+const d = aMora[0].detalle;
+cierto(/GUAYACAN/.test(d),
+  'nombra a quien mas tiene VENCIDO, no a quien mas debe en total');
+cierto(!/ARCOS/.test(d),
+  'y no al cliente mayor, que no tiene ni un peso pasado de 90 dias');
+cierto(/1.418.480/.test(d),
+  'publica su mora de mas de 90 dias');
+cierto(!/1.489.500/.test(d),
+  'y no el saldo total de otro cliente, que era la cifra que salia antes');
+
+/* Cuando el mayor moroso ademas debe otras cosas, las dos cifras van
+   separadas: confundirlas fue el error original. */
+const conSaldoMayor = JSON.parse(JSON.stringify(carteraMora));
+conSaldoMayor.detalle[1].saldo = 2000000;
+const d2 = alertasDeCartera(conSaldoMayor).filter((a) => /90 d[ií]as/.test(a.titulo))[0].detalle;
+cierto(/1.418.480/.test(d2) && /2.000.000/.test(d2),
+  'se dicen las dos: lo vencido y el saldo total, sin mezclarlas');
+
+/* Un corte viejo sin `detalle` no debe reventar la alerta. */
+const sinDetalle = { ...carteraMora, detalle: [] };
+cierto(Array.isArray(alertasDeCartera(sinDetalle)),
+  'sin detalle por tercero la alerta sigue saliendo, cayendo a mayores');
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
