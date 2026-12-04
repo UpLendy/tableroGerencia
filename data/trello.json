@@ -1,60 +1,60 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-11-24T18:32:53.443Z",
+  "generado_en": "2026-12-04T15:47:30.211Z",
   "dias_quieta": 14,
   "tableros": [
     {
       "id": "gvFNfzLH",
       "nombre": "Tablero oficina 2",
       "url": "https://trello.com/b/gvFNfzLH/tablero-oficina-2",
-      "vivas": 153,
-      "vencidas": 53,
-      "sin_fecha": 51,
+      "vivas": 211,
+      "vencidas": 74,
+      "sin_fecha": 102,
       "columnas": [
+        {
+          "id": "6a56b478664c827ac8488359",
+          "nombre": "Ana (comercial: empresas, soporte y cotizaciones)",
+          "vivas": 85,
+          "vencidas": 0,
+          "sin_fecha": 77,
+          "quietas": 0,
+          "dias_mas_quieta": 2
+        },
         {
           "id": "6abf8803fe414e0c5165cd5f",
           "nombre": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-          "vivas": 47,
-          "vencidas": 27,
-          "sin_fecha": 4,
-          "quietas": 5,
-          "dias_mas_quieta": 14
-        },
-        {
-          "id": "6a56b478664c827ac8488359",
-          "nombre": "Ana ( empresas, soporte empresas y cotizaciones )",
-          "vivas": 45,
-          "vencidas": 0,
-          "sin_fecha": 36,
-          "quietas": 2,
-          "dias_mas_quieta": 15
+          "vivas": 52,
+          "vencidas": 32,
+          "sin_fecha": 9,
+          "quietas": 19,
+          "dias_mas_quieta": 23
         },
         {
           "id": "6782af374826adc1ed4808e9",
-          "nombre": "Jacobo Cardona",
-          "vivas": 16,
-          "vencidas": 1,
-          "sin_fecha": 2,
-          "quietas": 2,
-          "dias_mas_quieta": 21
+          "nombre": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+          "vivas": 24,
+          "vencidas": 17,
+          "sin_fecha": 4,
+          "quietas": 1,
+          "dias_mas_quieta": 17
         },
         {
           "id": "6abf8e0bd32400cc6e1efebd",
           "nombre": "Mónica",
-          "vivas": 16,
-          "vencidas": 15,
+          "vivas": 18,
+          "vencidas": 18,
           "sin_fecha": 0,
-          "quietas": 0,
-          "dias_mas_quieta": 12
+          "quietas": 11,
+          "dias_mas_quieta": 22
         },
         {
           "id": "6a5fe66f1c86b36517feea35",
           "nombre": "Tomás ( línea , seo y redes )",
-          "vivas": 15,
-          "vencidas": 4,
-          "sin_fecha": 4,
-          "quietas": 5,
-          "dias_mas_quieta": 28
+          "vivas": 17,
+          "vencidas": 0,
+          "sin_fecha": 7,
+          "quietas": 2,
+          "dias_mas_quieta": 38
         },
         {
           "id": "6abf8b8e3bb773864da9527f",
@@ -62,8 +62,8 @@
           "vivas": 6,
           "vencidas": 3,
           "sin_fecha": 1,
-          "quietas": 6,
-          "dias_mas_quieta": 28
+          "quietas": 0,
+          "dias_mas_quieta": 9
         },
         {
           "id": "64b823faf05e86384be311c6",
@@ -71,17 +71,17 @@
           "vivas": 5,
           "vencidas": 1,
           "sin_fecha": 4,
-          "quietas": 5,
-          "dias_mas_quieta": 30
+          "quietas": 0,
+          "dias_mas_quieta": 9
         },
         {
           "id": "6acc986059e4b5029b060c4a",
           "nombre": "🎯 Meta semanal (evidencia: LO QUE CONSIGO, GESTIONES o enlace de Drive)",
-          "vivas": 3,
-          "vencidas": 2,
+          "vivas": 4,
+          "vencidas": 3,
           "sin_fecha": 0,
           "quietas": 0,
-          "dias_mas_quieta": 7
+          "dias_mas_quieta": 11
         }
       ],
       "excluidas": [
@@ -100,63 +100,63 @@
       "id": "oqP8z4jK",
       "nombre": "Cencosud 2026",
       "url": "https://trello.com/b/oqP8z4jK/cencosud-2026",
-      "vivas": 59,
-      "vencidas": 7,
-      "sin_fecha": 3,
+      "vivas": 60,
+      "vencidas": 44,
+      "sin_fecha": 4,
       "columnas": [
         {
           "id": "6aeb88cdb9ff899ff9e3431b",
           "nombre": "Pendientes documentos proveedor",
-          "vivas": 17,
-          "vencidas": 1,
-          "sin_fecha": 0,
+          "vivas": 18,
+          "vencidas": 17,
+          "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 1
+          "dias_mas_quieta": 11
         },
         {
           "id": "6aeb88eb4eca122e9b85e5d3",
           "nombre": "Pendientes seguimiento invima",
           "vivas": 15,
-          "vencidas": 5,
+          "vencidas": 13,
           "sin_fecha": 0,
-          "quietas": 0,
-          "dias_mas_quieta": 4
+          "quietas": 1,
+          "dias_mas_quieta": 14
         },
         {
           "id": "6aeb83e8fa3244579b33f67a",
           "nombre": "Pagos",
           "vivas": 12,
-          "vencidas": 0,
+          "vencidas": 5,
           "sin_fecha": 1,
-          "quietas": 0,
-          "dias_mas_quieta": 6
+          "quietas": 10,
+          "dias_mas_quieta": 16
         },
         {
           "id": "6aeee4ee42d2d695db85354c",
           "nombre": "Facturación",
           "vivas": 9,
-          "vencidas": 0,
+          "vencidas": 7,
           "sin_fecha": 0,
           "quietas": 0,
-          "dias_mas_quieta": 1
+          "dias_mas_quieta": 11
         },
         {
           "id": "6accd8e4b63fb6a3db48b8c6",
           "nombre": "📌 RUTINAS – Reporte diario y acta del miércoles",
           "vivas": 3,
-          "vencidas": 0,
+          "vencidas": 1,
           "sin_fecha": 1,
-          "quietas": 0,
-          "dias_mas_quieta": 6
+          "quietas": 1,
+          "dias_mas_quieta": 16
         },
         {
           "id": "6afc84dfc2968f1ccab81046",
-          "nombre": "Alejandro García (verificación, pagos y correo)",
+          "nombre": "Jacobo Cardona (verificación, pagos y correo) – antes Alejandro García",
           "vivas": 2,
           "vencidas": 0,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 1
+          "dias_mas_quieta": 9
         },
         {
           "id": "6ab52d1e49e0f489b754fb8d",
@@ -165,7 +165,7 @@
           "vencidas": 1,
           "sin_fecha": 0,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6adf9b0f2de060d636f6f20e",
@@ -192,7 +192,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "💰 Ventas (con cotización y FV)",
       "nombre": "ANA: PLAN DE TRABAJO, DIAGNOSTICOS Y HALLAZGOS 20/10/2026 (ING - VALERIA PROGRAMADA PARA ELSABADO 24/10/2026) PENDIENTE PARA DEL PAGO.",
-      "dias": 30,
+      "dias": 40,
       "url": "https://trello.com/c/5rDxfCw7"
     },
     {
@@ -200,31 +200,55 @@
       "tablero_id": "gvFNfzLH",
       "columna": "💰 Ventas (con cotización y FV)",
       "nombre": "curso 12 personas, lunes 26 a las 3 con valeria - karen lo cerro",
-      "dias": 28,
+      "dias": 38,
       "url": "https://trello.com/c/gXqq87UA"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "📞 VENCIDOS y renovaciones – Karen (tarjeta única)",
+      "dias": 33,
+      "url": "https://trello.com/c/4ZkNQb9z"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "Solicitar AIM MallPlaza",
+      "dias": 28,
+      "url": "https://trello.com/c/Nfarx5Cf"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Mensuales todos",
       "nombre": "🚨 URGENTE: Recepción contratos firmados y documentos de oficina - Gestión Humana",
-      "dias": 17,
+      "dias": 27,
       "url": "https://trello.com/c/lYvwG8tw"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
-      "columna": "Tomás ( línea , seo y redes )",
-      "nombre": "🗓️ Tarjetas pendientes de Tomás (3–13 nov) – las HORAS están en la AGENDA ÚNICA de tu tarjeta de funciones",
-      "dias": 17,
-      "url": "https://trello.com/c/ZyPzbJlN"
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "🗓️ Tarjetas pendientes de Karen (3–13 nov) – las HORAS están en la AGENDA CORREGIDA de tu tarjeta de funciones",
+      "dias": 27,
+      "url": "https://trello.com/c/XwTMKYwM"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "Bases de datos negocios nuevos en manizales",
+      "dias": 27,
+      "url": "https://trello.com/c/wPswjaaY"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "💰 Ventas (con cotización y FV)",
       "nombre": "🎯 TOMÁS – semana 2 al 7 nov – meta 92 certificados",
-      "dias": 15,
+      "dias": 25,
       "url": "https://trello.com/c/HQFt5aLZ"
     },
     {
@@ -232,7 +256,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "Corregir cruce Cencosud/Mall Plaza en SIIGO y auditar/reclasificar Gastos No Deducibles (Sebastián)",
-      "dias": 13,
+      "dias": 23,
       "url": "https://trello.com/c/qXjEkG31"
     },
     {
@@ -240,7 +264,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "📊 Actualizar FACTURAS POR COBRAR con la cartera de Siigo – 11 nov",
-      "dias": 13,
+      "dias": 22,
       "url": "https://trello.com/c/IQJkUpI5"
     },
     {
@@ -248,7 +272,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🔁 Cruzar en Siigo saldos a favor contra facturas abiertas – 11 nov",
-      "dias": 13,
+      "dias": 22,
       "url": "https://trello.com/c/XJhDIFkT"
     },
     {
@@ -256,7 +280,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🛒 CENCOSUD – facturar cuando llegue la OC (no se cobra)",
-      "dias": 13,
+      "dias": 22,
       "url": "https://trello.com/c/pv0GJv2X"
     },
     {
@@ -264,7 +288,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "📨 Lo que necesita Ángela para cerrar octubre – fechas en cada punto",
-      "dias": 12,
+      "dias": 22,
       "url": "https://trello.com/c/owwvVcxB"
     },
     {
@@ -272,23 +296,23 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🏬 MALL PLAZA – OC/HES de marzo y julio–octubre, expediente de cartera y facturación",
-      "dias": 12,
+      "dias": 22,
       "url": "https://trello.com/c/1gHM3Ei1"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
-      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "🧾 FACTURACIÓN – falta por facturar de octubre (OC) + jul–sep sin factura ($2.459.000) – vie 13 nov",
-      "dias": 12,
-      "url": "https://trello.com/c/pYYd8vvL"
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "subir el informe de dotaciones actualizado a este año de cada empleado",
+      "dias": 22,
+      "url": "https://trello.com/c/TunGJB3s"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "📋 Lista cruzada de Consumidor Final ($3.775.248) – Forms + caja + facturación → a Sebastián y Ángela – jue 12 nov (Acta 001)",
-      "dias": 12,
+      "dias": 22,
       "url": "https://trello.com/c/YLKzN59f"
     },
     {
@@ -296,7 +320,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🧮 Relación de retenciones de octubre por cliente, factura y valor → a Ángela y Sebastián – jue 12 nov (Acta 001)",
-      "dias": 12,
+      "dias": 22,
       "url": "https://trello.com/c/mNcyMtAt"
     },
     {
@@ -304,23 +328,23 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🧾 CIERRE DE OCTUBRE 2026 – todo lo pendiente en una sola tarjeta – vie 13 nov",
-      "dias": 11,
+      "dias": 21,
       "url": "https://trello.com/c/kcgHhLAD"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "🔗 DEPURACIÓN DE CARTERA EN SIIGO ($47 M + saldos a favor y consignaciones) – vie 13 nov",
-      "dias": 11,
-      "url": "https://trello.com/c/YxxDPRhO"
+      "nombre": "🧾 FACTURACIÓN – falta por facturar de octubre (OC) + jul–sep sin factura ($2.459.000) – vie 13 nov",
+      "dias": 21,
+      "url": "https://trello.com/c/pYYd8vvL"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "⚖️ SEGURIDAD SOCIAL – EPS, ARL, Confa y cobros jurídicos – vie 13 nov",
-      "dias": 11,
+      "dias": 21,
       "url": "https://trello.com/c/3JXHyZSx"
     },
     {
@@ -328,23 +352,23 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "💸 Pagar TODO lo adeudado al Laboratorio Silvio Alfonso Marín en una sola transferencia – vie 13 nov (Acta 001)",
-      "dias": 11,
+      "dias": 21,
       "url": "https://trello.com/c/WhjCtiDE"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "🚨 URGENTE HOY – Laboratorio Silvio: buscar nota crédito de la FVE2677, revisar el RP-1-872 y soportes de 2 abonos",
-      "dias": 10,
-      "url": "https://trello.com/c/rUUMTE4S"
+      "nombre": "🔗 DEPURACIÓN DE CARTERA EN SIIGO ($47 M + saldos a favor y consignaciones) – vie 13 nov",
+      "dias": 20,
+      "url": "https://trello.com/c/YxxDPRhO"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "💵 Entrega de efectivo a Mónica TODOS LOS VIERNES",
-      "dias": 10,
+      "dias": 20,
       "url": "https://trello.com/c/eect4xRh"
     },
     {
@@ -352,39 +376,31 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "💵 Efectivo de las ingenieras sin consignar (tarjeta única) – pestaña EFECTIVO = CAJA CONTABLE",
-      "dias": 10,
+      "dias": 20,
       "url": "https://trello.com/c/vahxT7Sh"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "🚪 Cierre de la salida de Karen – viernes 13 nov",
-      "dias": 10,
-      "url": "https://trello.com/c/FRplGs3K"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Tomás ( línea , seo y redes )",
-      "nombre": "🎓 Crear un curso NUEVO en la plataforma (el de octubre quedó sin hacer)",
-      "dias": 10,
-      "url": "https://trello.com/c/Kw9mHGqj"
+      "nombre": "🔁 Programación y pago a proveedores – cada viernes",
+      "dias": 20,
+      "url": "https://trello.com/c/yMshQmru"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "📤 Reportes de Siigo enero–octubre 2026 con cruces adelantados (gastos personales, retenciones, Consumidor Final) para Ángela – mar 17 nov (Acta 001)",
-      "dias": 7,
+      "dias": 17,
       "url": "https://trello.com/c/R2nPjhTL"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
-      "nombre": "🚨 URGENTE – Afiliar a Alejandro García a la ARL antes de que empiece (mar 17 nov)",
-      "dias": 7,
+      "nombre": "🚨 Retirar a Alejandro García de la ARL (renunció 24 nov)",
+      "dias": 17,
       "url": "https://trello.com/c/5Thewn0d"
     },
     {
@@ -392,7 +408,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🚨 URGENTE – Borrar la carpeta OFICINA de la cuenta de actas y vaciar la papelera",
-      "dias": 7,
+      "dias": 17,
       "url": "https://trello.com/c/wXUvmEWH"
     },
     {
@@ -400,7 +416,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🚨 URGENTE – Borrar la carpeta vieja de Tomás en SParra914",
-      "dias": 7,
+      "dias": 17,
       "url": "https://trello.com/c/ZQMYXLYM"
     },
     {
@@ -408,7 +424,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🚨 URGENTE – Borrar los archivos de OFICINA de la cuenta comercial.bpmsas",
-      "dias": 7,
+      "dias": 17,
       "url": "https://trello.com/c/cC1sYHN6"
     },
     {
@@ -416,7 +432,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🚨 URGENTE – Borrar los archivos de OFICINA de la cuenta virtual.bpmsas",
-      "dias": 7,
+      "dias": 17,
       "url": "https://trello.com/c/0Iu22DGz"
     },
     {
@@ -424,23 +440,23 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🚨 URGENTE – Borrar los archivos de OFICINA de la cuenta facturasbpmconsulting8",
-      "dias": 7,
+      "dias": 17,
       "url": "https://trello.com/c/DvfjAAxI"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
-      "columna": "Tomás ( línea , seo y redes )",
-      "nombre": "📞 Agendar: HOTEL HILTON GARDEN INN respondió (12 nov)",
-      "dias": 6,
-      "url": "https://trello.com/c/XcKzsrsK"
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "📥 Para Alejandro García (desde mar 17 nov): funciones que se le quitaron a Ana el 13 nov",
+      "dias": 17,
+      "url": "https://trello.com/c/9phhO7UU"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "💸 Reembolsar a Mónica el pago de honorarios que le hizo a Laura Bedoya",
-      "dias": 6,
+      "dias": 16,
       "url": "https://trello.com/c/RwF7b3kV"
     },
     {
@@ -448,31 +464,31 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🧾 Retención en la fuente sept–oct: correcciones que pidió Ángela – mar 17 nov, 3:25–4:10",
-      "dias": 6,
+      "dias": 16,
       "url": "https://trello.com/c/hP5H8KHZ"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "🧾 Facturar YA el excedente/comisión de BPM en los trámites tercerizados (INVIMA / terceros) para cuadrar CC-20261 ($603.653) – mié 18 nov (Acta 001)",
-      "dias": 6,
-      "url": "https://trello.com/c/z5LL55Bt"
+      "nombre": "👤 Consumidor Final ($3.775.248): reclasificar en Siigo a cada cliente real – mar 17 nov (Acta 001: fecha movida del 13 por Mónica)",
+      "dias": 16,
+      "url": "https://trello.com/c/xXYNFC6h"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "👤 Consumidor Final ($3.775.248): reclasificar en Siigo a cada cliente real – mar 17 nov (Acta 001: fecha movida del 13 por Mónica)",
-      "dias": 6,
-      "url": "https://trello.com/c/xXYNFC6h"
+      "nombre": "🧾 Facturar YA el excedente/comisión de BPM en los trámites tercerizados (INVIMA / terceros) para cuadrar CC-20261 ($603.653) – mié 18 nov (Acta 001)",
+      "dias": 16,
+      "url": "https://trello.com/c/z5LL55Bt"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "💸 Pagar la deuda de honorarios contables a Ángela – mié 18 nov (Acta 001)",
-      "dias": 6,
+      "dias": 16,
       "url": "https://trello.com/c/dCXgfro3"
     },
     {
@@ -480,23 +496,15 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🔎 Siigo: plazo de Cencosud a 45 días + ver en Portal Pymes quién envió el giro del 24/09 (NO cambiar el tercero todavía)",
-      "dias": 5,
+      "dias": 15,
       "url": "https://trello.com/c/qsYxN7so"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "💊 Giros INVIMA: soportes de CC-20261 y CC-2710 – mié 18 nov",
-      "dias": 5,
-      "url": "https://trello.com/c/OCdn1fJm"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🧮 Retenciones de octubre: reclasificar a la cuenta 1355 con su certificado – mié 18 nov (Acta 001: fecha movida del 13 por Mónica)",
-      "dias": 5,
+      "dias": 15,
       "url": "https://trello.com/c/RionvHLr"
     },
     {
@@ -504,15 +512,23 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "📆 Revisión enero–octubre 2026: lista de errores mes por mes para Ángela – 18 nov",
-      "dias": 5,
+      "dias": 15,
       "url": "https://trello.com/c/yc6BPI11"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "📨 Correo de actas: control de firmas del Manual Unificado y Tarifario v2 (17 nov)",
+      "dias": 15,
+      "url": "https://trello.com/c/CgdneH9J"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🔁 Reunión semanal con Ángela – cada JUEVES hasta cuadrar al 100 % y cerrar el año (Acta 001)",
-      "dias": 5,
+      "dias": 15,
       "url": "https://trello.com/c/Z9ElZzTs"
     },
     {
@@ -520,15 +536,15 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🔎 Consignaciones 2026: confirmar soportes y hacer RC con detalle de las 17 con cliente probable – vie 20 nov (Acta 001)",
-      "dias": 4,
+      "dias": 14,
       "url": "https://trello.com/c/n97UDqPA"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
-      "nombre": "🏦 Separar las 11 consignaciones 2026 sin identificar ($1.559.700) y pasar la lista a Mónica para radicar al banco – vie 20 nov (Acta 001)",
-      "dias": 4,
+      "nombre": "🏦 Consignaciones 2026 sin identificar: 7 al banco ($1.125.700) + 4 a confirmar con el cliente ($434.000) – corregida 26 nov",
+      "dias": 14,
       "url": "https://trello.com/c/LlaADihr"
     },
     {
@@ -536,7 +552,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "🏦 Bancolombia 2025: identificar y cruzar 16 recibos ($7.318.938) + lista de no identificados para el banco – vie 20 nov (Acta 001)",
-      "dias": 4,
+      "dias": 14,
       "url": "https://trello.com/c/y5V7Qvby"
     },
     {
@@ -544,23 +560,15 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "🏦 Radicar cartas a los bancos por las consignaciones no identificadas 2025 y 2026 – vie 20 nov (Acta 001)",
-      "dias": 4,
+      "dias": 14,
       "url": "https://trello.com/c/MvQCfR2S"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Tomás ( línea , seo y redes )",
-      "nombre": "🖥️ Tomás: diapositivas del curso de ESPACIO PÚBLICO (semana 17–20 nov)",
-      "dias": 3,
-      "url": "https://trello.com/c/K84bIh56"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
       "nombre": "📨 Correo de actas: Capacitación en Hoyuelos (17 nov)",
-      "dias": 3,
+      "dias": 13,
       "url": "https://trello.com/c/sJeYOaw8"
     },
     {
@@ -568,7 +576,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "📨 Correo de actas: Capacitación Jumbo Santa Ana (17 nov)",
-      "dias": 3,
+      "dias": 13,
       "url": "https://trello.com/c/ly2BLgZs"
     },
     {
@@ -576,7 +584,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "📨 Correo de actas: reclamo de pago de una ingeniera (18 nov)",
-      "dias": 3,
+      "dias": 13,
       "url": "https://trello.com/c/KKxH93nZ"
     },
     {
@@ -584,15 +592,15 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Mónica",
       "nombre": "📨 Correo de actas: PDF para dividir y renombrar (18 nov)",
-      "dias": 3,
+      "dias": 13,
       "url": "https://trello.com/c/2d7DnPRK"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
-      "columna": "Jacobo Cardona",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
       "nombre": "📨 Correo de actas: Entregables curso sede 19 nov (20 nov)",
-      "dias": 2,
+      "dias": 12,
       "url": "https://trello.com/c/nLPYihKU"
     },
     {
@@ -600,7 +608,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "🎯 Meta semanal (evidencia: LO QUE CONSIGO, GESTIONES o enlace de Drive)",
       "nombre": "🎯 ANA – semana 16 al 22 nov – meta 17 independientes (festivo)",
-      "dias": 1,
+      "dias": 11,
       "url": "https://trello.com/c/UMNsbfYr"
     },
     {
@@ -608,7 +616,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "🎯 Meta semanal (evidencia: LO QUE CONSIGO, GESTIONES o enlace de Drive)",
       "nombre": "🎯 TOMÁS – semana 16 al 22 nov – meta 130 certificados (festivo)",
-      "dias": 1,
+      "dias": 11,
       "url": "https://trello.com/c/j9nXuJXm"
     },
     {
@@ -616,7 +624,7 @@
       "tablero_id": "oqP8z4jK",
       "columna": "Jannis",
       "nombre": "📋 Prioridades del día – Yanis (tarjeta ÚNICA: se actualiza aquí cada día)",
-      "dias": 1,
+      "dias": 11,
       "url": "https://trello.com/c/WGD3mdv0"
     },
     {
@@ -624,39 +632,23 @@
       "tablero_id": "oqP8z4jK",
       "columna": "Pendientes seguimiento invima",
       "nombre": "[ALIMENTOS] Registro sanitario nuevo ACEITUNAS CAZORLA (Importados) · En InvimÁgil ID 134995 – falta el pago a INVIMA, que lo hace BPM",
-      "dias": 1,
+      "dias": 11,
       "url": "https://trello.com/c/DTSYPwM5"
     },
     {
       "tablero": "Cencosud 2026",
       "tablero_id": "oqP8z4jK",
       "columna": "Pendientes seguimiento invima",
-      "nombre": "[BEBIDAS] Vino espumoso semiseco rosé J. KIEFFER · Recurso de reposición radicado 11/11 (rad. 20261359693) – en estudio INVIMA",
-      "dias": 1,
-      "url": "https://trello.com/c/Erd22pu8"
-    },
-    {
-      "tablero": "Cencosud 2026",
-      "tablero_id": "oqP8z4jK",
-      "columna": "Pendientes seguimiento invima",
       "nombre": "[ALIMENTOS] Registro sanitario Barilla F1 (Importados) · En estudio",
-      "dias": 1,
+      "dias": 11,
       "url": "https://trello.com/c/KDSahePo"
     },
     {
       "tablero": "Cencosud 2026",
       "tablero_id": "oqP8z4jK",
       "columna": "Pendientes seguimiento invima",
-      "nombre": "🚨 URGENTE – [ALIMENTOS] NICO JAMONES – registro InvimÁgil, sistematización y modificaciones · En estudio · Diferencia sistematización ID 91757 (RSA-0036303-2025): ajustar en InvimÁgil antes del 03 dic",
-      "dias": 1,
-      "url": "https://trello.com/c/vejnv8Su"
-    },
-    {
-      "tablero": "Cencosud 2026",
-      "tablero_id": "oqP8z4jK",
-      "columna": "Pendientes seguimiento invima",
       "nombre": "[ALIMENTOS] Modificación/adición CACAOLAT RSA-0009088-2019 (Importados) · En estudio",
-      "dias": 1,
+      "dias": 11,
       "url": "https://trello.com/c/FrCXtTV2"
     },
     {
@@ -664,33 +656,492 @@
       "tablero_id": "oqP8z4jK",
       "columna": "Pendientes documentos proveedor",
       "nombre": "[BEBIDAS] Registro sanitario nuevo GLASS PREMIUM WINE (Importados) · En proceso",
-      "dias": 0,
+      "dias": 10,
       "url": "https://trello.com/c/GHqNjUiK"
-    }
-  ],
-  "columnas_paradas": [
+    },
     {
-      "tablero": "Tablero oficina 2",
-      "columna": "Mensuales todos",
-      "tarjetas": 5,
-      "dias": 30
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[BEBIDAS] Vino espumoso semiseco rosé J. KIEFFER · Recurso de reposición radicado 11/11 (rad. 20261359693) – en estudio INVIMA",
+      "dias": 10,
+      "url": "https://trello.com/c/Erd22pu8"
     },
     {
       "tablero": "Tablero oficina 2",
-      "columna": "💰 Ventas (con cotización y FV)",
-      "tarjetas": 6,
-      "dias": 28
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "🌐 Lead formulario web: Ramiro Nieto González – Ransa Colombia SAS (23 nov)",
+      "dias": 9,
+      "url": "https://trello.com/c/G3NNWEHR"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "🌐 Lead formulario web: Keidy Yurley Gallo – Arcos Dorados (23 nov)",
+      "dias": 9,
+      "url": "https://trello.com/c/rip3A0mL"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pagos",
+      "nombre": "[ALIMENTOS] Adición importador ARRUABARRENA (Importados) · Finalizado (Res. 2026065512) – honorarios pagados; pago INVIMA POR CONFIRMAR",
+      "dias": 9,
+      "url": "https://trello.com/c/mCeiZ7NX"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[ALIMENTOS] Modificación-adición FARCHIONI PSA-0003958-2023 (Importados) · No listo para radicar – revisar documentación (se trata en la reunión semanal)",
+      "dias": 9,
+      "url": "https://trello.com/c/D5SOlkov"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Registro sanitario nuevo BIMMERLE – Gin & Cocktails (Importados) · En proceso – trámite único",
+      "dias": 9,
+      "url": "https://trello.com/c/DeMi7gGQ"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Registro sanitario nuevo 5,0 – Cervezas (Importados) · Pendiente proveedor – abogados en Alemania revisan cambio de fabricante",
+      "dias": 9,
+      "url": "https://trello.com/c/SETPp7jH"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[ALIMENTOS] Modificación-adición PSA-0004014-2023 La Molisana pastas (Importados) · Pagado y radicado 17/11 (rad. 20261363059) – en estudio INVIMA",
+      "dias": 9,
+      "url": "https://trello.com/c/h7TX7avC"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[ALIMENTOS] Modificación-adición NSA-005360-2018 CHOCOLATES WITTORS (Importados) · Enlace de pago venció 19/11 sin pago – volver a radicar cuando Gineth confirme",
+      "dias": 9,
+      "url": "https://trello.com/c/fmO3CIh0"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[ALIMENTOS] RSA NUEVO Sándwich coreano (Platos preparados) · InvimÁgil ID 123122 – ya gestionado desde InvimÁgil (Luisa, 18/11)",
+      "dias": 9,
+      "url": "https://trello.com/c/vpfZmENp"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[ALIMENTOS] Registro sanitario nuevo SEAFOOD (Importados) · Derecho de petición a INVIMA rad. 20261361167 (13/11) – esperando respuesta sobre el CVL",
+      "dias": 9,
+      "url": "https://trello.com/c/K9tvxg3C"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[BEBIDAS] Actualización de etiquetas MAISON JOHANES BOUBEE – Sire de Beaupré Brut y Demi Sec · Radicados 20261353284 y 20261354460 – en estudio INVIMA",
+      "dias": 9,
+      "url": "https://trello.com/c/TlNNQKpk"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "Devoluciones INVIMA – 12 pagos PSE sin uso (rad. 20261352570 y Arruabarrena 20261334416) · esperando el poder notariado de Cencosud",
+      "dias": 9,
+      "url": "https://trello.com/c/3PhVEvTh"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Adición fabricante INVIMA 2025L-0013808 – LA CAVE D'AUGUSTIN FLORENT (Importados) · En proceso",
+      "dias": 9,
+      "url": "https://trello.com/c/HX6Y0lxh"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Cesión de titularidad STELLEN VIEW WINES (Importados) · En proceso (sin radicar) – falta la carta de cesión firmada",
+      "dias": 9,
+      "url": "https://trello.com/c/soVEPLkt"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Actualización de etiquetas STELLEN VIEW WINES (Importados) · En proceso (sin radicar) – depende de la cesión de titularidad",
+      "dias": 9,
+      "url": "https://trello.com/c/c2bDhjiE"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Registro sanitario nuevo – STRONG BEER OETTINGER (Importados) · En proceso",
+      "dias": 9,
+      "url": "https://trello.com/c/LuB12IFS"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Registro sanitario nuevo portafolio vinos BARDINET (Importados) · Proveedor respondió 20/11 – preparar propuesta económica (Scarlett en un registro; BPM factura tasas INVIMA)",
+      "dias": 9,
+      "url": "https://trello.com/c/xinKA3Nl"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[ASEO] Registro sanitario nuevo AAB GROUP pañales (Marca propia – Importados) · Stand by",
+      "dias": 9,
+      "url": "https://trello.com/c/1qnttn6d"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[ALIMENTOS] RSA nuevo COSTILLAS DE CERDO BBQ (Platos preparados) · STAND BY – Cencosud busca la resolución del año pasado",
+      "dias": 9,
+      "url": "https://trello.com/c/uzOMZ76h"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Actualización etiquetas CHADWICK CALITERRA (Importados) · Documentos recibidos 05/11 – esperando ajuste del proveedor tras auditoría de 13 etiquetas",
+      "dias": 9,
+      "url": "https://trello.com/c/MSsImozq"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Adición de importador CHADWICK CALITERRA (Importados) · Documentos recibidos 05/11 – falta confirmación de pago a BPM",
+      "dias": 9,
+      "url": "https://trello.com/c/JdicBQal"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[ALIMENTOS] Registro sanitario nuevo DAESANG – 17 productos, 4 registros (Importados) · Revisar nueva ficha Seaweed Chips (alérgeno trigo), pedir cartas individuales e iniciar montaje en InvimÁgil",
+      "dias": 9,
+      "url": "https://trello.com/c/NofvG4L7"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[BEBIDAS] Registro sanitario nuevo SOTTANO Chardonnay, Rosé, Torrontés (Importados) · Sin radicar – faltan documentos del proveedor",
+      "dias": 9,
+      "url": "https://trello.com/c/zHrfxv9j"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[ALIMENTOS] Registro sanitario nuevo BIOSHOT (Importados) · En proceso – faltan CVL, laboratorio y nombre",
+      "dias": 9,
+      "url": "https://trello.com/c/10Qo0WWR"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes documentos proveedor",
+      "nombre": "[ALIMENTOS] Modificación-adición RSA-4627-2025 BIOSHOT (Importados) · En proceso – falta CVL",
+      "dias": 9,
+      "url": "https://trello.com/c/w4C5whce"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[BEBIDAS] Actualización etiquetas SOTTANO (Importados) · Radicado y pagado 12 y 13/11 – en estudio INVIMA (sin resolución)",
+      "dias": 9,
+      "url": "https://trello.com/c/IMZClxFj"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[ALIMENTOS] RSA nuevo TARTA DE QUESO (Panadería) · InvimÁgil ID 132748 – pendiente pago Cencosud (sin resolución)",
+      "dias": 9,
+      "url": "https://trello.com/c/OFC7OsiH"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pendientes seguimiento invima",
+      "nombre": "[ALIMENTOS] Modificación RSA-5835-2026 Minuto Verde – cambio de dirección de Alimentos y Frutos (Marca propia) · En InvimÁgil ID 129170 – pendiente pago Cencosud",
+      "dias": 9,
+      "url": "https://trello.com/c/4L85Dnp4"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Facturación",
+      "nombre": "[ALIMENTOS] REQUERIMIENTO – Bebida espumosa sin alcohol estilo vino (Importados) · En revisión posterior INVIMA – PF 0059 en borrador, falta la OC",
+      "dias": 9,
+      "url": "https://trello.com/c/gXii4gQS"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Facturación",
+      "nombre": "[ALIMENTOS] Producto de temporada – RSA nuevo CÁBANO (Planta ahumados) · Aprobado RSA-7273-2026 – PF 0058, falta la OC",
+      "dias": 9,
+      "url": "https://trello.com/c/Cn4cPyuW"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Facturación",
+      "nombre": "PF 0020 y PF 0026 – NO SE FACTURAN (duplicadas de PF 0011 y PF 0013) – pedir anulación de OC 3101550810 y 3101550812",
+      "dias": 9,
+      "url": "https://trello.com/c/V6Rngh8H"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Facturación",
+      "nombre": "[ALIMENTOS] AUTO Ensalada ORZO (Platos preparados) · Cerrado (Res. 2026070278) – PF 0055 emitida, falta la OC",
+      "dias": 9,
+      "url": "https://trello.com/c/bHBr5Se9"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Facturación",
+      "nombre": "[BEBIDAS] Actualización de etiqueta CERVEZA RADLER OETTINGER · Aprobado Res. 2026070313 – PF 0054 emitida, falta la OC",
+      "dias": 9,
+      "url": "https://trello.com/c/CEADQ60e"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Facturación",
+      "nombre": "[BEBIDAS] Actualización de etiqueta CERVEZA NEGRA OETTINGER · Aprobado Res. 2026067473 – PF 0053 emitida, falta la OC",
+      "dias": 9,
+      "url": "https://trello.com/c/47laEqPx"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Facturación",
+      "nombre": "[ALIMENTOS] RSA nuevo salsas LA MOLISANA (Importados) · Aprobado Res. 2026073976 (RSA-7427-2026) – PF 0064 APROBADA por Mónica (23/11) – enviar y esperar OC",
+      "dias": 9,
+      "url": "https://trello.com/c/H0k1YeXC"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Mónica",
+      "nombre": "📝 Soandes: compartir el número de Los Andes y confirmar la reunión reprogramada (23 nov)",
+      "dias": 8,
+      "url": "https://trello.com/c/QIl4Dscp"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "📄 Cencosud capacitaciones: todo lo que tiene que hacer Jacobo (PDF) – auditoría lunes 30/11",
+      "dias": 6,
+      "url": "https://trello.com/c/knkJTjUI"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
+      "nombre": "💳 Cencosud – cobro curso presencial 17 nov (Jumbo Carrera 30): 16 certificados, 13 repetidos",
+      "dias": 6,
+      "url": "https://trello.com/c/590AwN2t"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "🌐 Lead formulario web: Yeini Botello – El Olimpo (comida fusión) (25 nov)",
+      "dias": 6,
+      "url": "https://trello.com/c/nepKAtpv"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
+      "nombre": "🪪 NIT correcto en TODAS las empresas (plataforma y Siigo) – fuente: tablero gerencial",
+      "dias": 6,
+      "url": "https://trello.com/c/296dHHrf"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "🧪 Piloto: automatización de actas con Claude Code (tu propuesta) – hasta que quede perfecta",
+      "dias": 5,
+      "url": "https://trello.com/c/2gYm0SNp"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pagos",
+      "nombre": "💰 FV 6814 – Modificación/adición Bebidas a base de fruta (Fruver) – sin pago, vence 28 nov",
+      "dias": 5,
+      "url": "https://trello.com/c/Y2vW2BVB"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
+      "nombre": "🔁 MENSUALES Y REGLAS – noviembre 2026",
+      "dias": 4,
+      "url": "https://trello.com/c/jRy7MeWh"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
+      "nombre": "💰 CARTERA Y COBRO – noviembre 2026 (meta 78 facturas cobradas)",
+      "dias": 4,
+      "url": "https://trello.com/c/mJDIEnfu"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Mónica",
+      "nombre": "📄 Informes de desempeño noviembre 2026 listos (Tomás)",
+      "dias": 4,
+      "url": "https://trello.com/c/ra9SZZpD"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "🎯 Meta semanal (evidencia: LO QUE CONSIGO, GESTIONES o enlace de Drive)",
+      "nombre": "🎯 TOMÁS – semana 23 al 29 nov – meta 155 certificados",
+      "dias": 4,
+      "url": "https://trello.com/c/1SYinu23"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "🔴 Soportes que faltan en Drive – auditoría fin de año Cencosud (urgente, 1 dic)",
+      "dias": 3,
+      "url": "https://trello.com/c/ojqsprrP"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
+      "nombre": "📧 Emitir y enviar la factura del curso – Frugy SAS (25 nov)",
+      "dias": 3,
+      "url": "https://trello.com/c/AIpNioTW"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pagos",
+      "nombre": "💰 FV 6844 – Actualización y revisión de etiqueta Cerveza Original Oettinger – sin pago, vence 30 nov",
+      "dias": 3,
+      "url": "https://trello.com/c/B1Oudq4O"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pagos",
+      "nombre": "💰 FV 6845 – RS nuevo Vinícola Mioranza (Importados), traducción – sin pago, vence 30 nov",
+      "dias": 3,
+      "url": "https://trello.com/c/RuDxjRn9"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "Pagos",
+      "nombre": "💰 FV 6846 – RS nuevo Predilecta (Importados) – sin pago, vence 30 nov",
+      "dias": 3,
+      "url": "https://trello.com/c/IwIsjehq"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "📎 Enviar a Jesús (Cencosud) la hoja de asistencia firmada de la Sierra 24/11",
+      "dias": 2,
+      "url": "https://trello.com/c/fqKmmegm"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Mónica",
+      "nombre": "📧 Revisar plan de acción con pendientes asignados a BPM – Suministros y Logística de Oriente (27 nov)",
+      "dias": 1,
+      "url": "https://trello.com/c/QLyW13r7"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "Cárnicos virtual nov: certificados Harold y Aura + planilla Sierra 24/11",
+      "dias": 0,
+      "url": "https://trello.com/c/7G3Sjb0y"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Julie (operaciones: ingenieras, Cencosud, aptos y actas)",
+      "nombre": "📨 Correo de actas: Informe Mall Plaza Manizales noviembre (1 dic)",
+      "dias": 0,
+      "url": "https://trello.com/c/xuqZCUGs"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
+      "nombre": "📨 Correo de actas: Cuenta de cobro de noviembre de una ingeniera (1 dic)",
+      "dias": 0,
+      "url": "https://trello.com/c/PxRjHssZ"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Sebas (Admin metas , contabilidad , Cumpliento en general )",
+      "nombre": "📧 Verificar consignación por error de $136.130 (Nequi → Bancolombia) y gestionar devolución – Maryangel Díaz (30 nov)",
+      "dias": 0,
+      "url": "https://trello.com/c/HKQrH5ZG"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
+      "nombre": "🗓️ Reporte diario + Excel (lunes a viernes, antes de 6:00 p.m.)",
+      "dias": 0,
+      "url": "https://trello.com/c/NPnlrm1o"
     }
   ],
+  "columnas_paradas": [],
   "resumen": {
     "tableros": 2,
-    "vivas": 212,
-    "vencidas": 60,
-    "sin_fecha": 54,
-    "columnas_paradas": 2,
+    "vivas": 271,
+    "vencidas": 118,
+    "sin_fecha": 106,
+    "columnas_paradas": 0,
     "excluidas": 74
   },
   "tiempos_ms": {
-    "total": 866
+    "total": 953
   }
 }

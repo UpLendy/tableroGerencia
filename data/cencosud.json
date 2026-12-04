@@ -318,10 +318,10 @@
       ]
     },
     "2026-11": {
-      "certificaciones": 149,
-      "personas": 148,
-      "cumplen_permanencia": 130,
-      "permanencia_medida": 149,
+      "certificaciones": 197,
+      "personas": 195,
+      "cumplen_permanencia": 175,
+      "permanencia_medida": 197,
       "permanencia_sin_umbral": 0,
       "empresas": [
         "416279f7-0d75-454d-aca0-59470b7a6163"
@@ -330,17 +330,17 @@
         {
           "id": "396c29a7-0934-40ba-b883-f1b40d5f7730",
           "nombre": "MANIPULACIÓN DE ALIMENTOS CENCOSUD",
-          "certificaciones": 135,
-          "personas": 134,
-          "cumplen_permanencia": 117,
+          "certificaciones": 180,
+          "personas": 178,
+          "cumplen_permanencia": 159,
           "umbral_permanencia_seg": 21600
         },
         {
           "id": "02a000f5-a1d8-4d8a-a709-138c4bfb7c0e",
           "nombre": "MANIPULACIÓN DE ALIMENTOS CÁRNICOS CENCOSUD",
-          "certificaciones": 14,
-          "personas": 14,
-          "cumplen_permanencia": 13,
+          "certificaciones": 17,
+          "personas": 17,
+          "cumplen_permanencia": 16,
           "umbral_permanencia_seg": 21600
         }
       ]
@@ -520,11 +520,31 @@
           "umbral_permanencia_seg": 21600
         }
       ]
+    },
+    "2026-12": {
+      "certificaciones": 23,
+      "personas": 23,
+      "cumplen_permanencia": 21,
+      "permanencia_medida": 23,
+      "permanencia_sin_umbral": 0,
+      "empresas": [
+        "416279f7-0d75-454d-aca0-59470b7a6163"
+      ],
+      "por_programa": [
+        {
+          "id": "396c29a7-0934-40ba-b883-f1b40d5f7730",
+          "nombre": "MANIPULACIÓN DE ALIMENTOS CENCOSUD",
+          "certificaciones": 23,
+          "personas": 23,
+          "cumplen_permanencia": 21,
+          "umbral_permanencia_seg": 21600
+        }
+      ]
     }
   },
   "total": {
-    "certificaciones": 6716,
-    "personas": 4953,
+    "certificaciones": 6787,
+    "personas": 4996,
     "meses": [
       "2025-06",
       "2025-07",
@@ -543,16 +563,17 @@
       "2026-08",
       "2026-09",
       "2026-10",
-      "2026-11"
+      "2026-11",
+      "2026-12"
     ]
   },
   "ventana": {
-    "desde": "2024-12",
-    "hasta": "2026-11"
+    "desde": "2025-01",
+    "hasta": "2026-12"
   },
   "copias_por_documento": 2,
-  "avances_totales": 12120,
-  "avances_completados": 6716,
-  "generado_en": "2026-11-25T15:54:29.433Z",
+  "avances_totales": 12203,
+  "avances_completados": 6787,
+  "generado_en": "2026-12-04T15:48:13.576Z",
   "proyecto": "bpm-platform-cb92e"
 }
