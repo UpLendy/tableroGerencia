@@ -712,5 +712,43 @@ console.log('\n-- el saldo acumulado: dos columnas y el neto --');
     'el campo viejo sigue existiendo y vale lo mismo que la columna nueva');
 }
 
+console.log('\n-- el NIT con y sin digito de verificacion --');
+
+/* BPM pidio el 26 de noviembre «normalizar el NIT antes de cruzar con Siigo»,
+   y senalo ALMACAFE como una empresa duplicada con y sin digito.
+
+   Comprobado contra el corte publicado: ALMACAFE aparece UNA sola vez, con
+   NIT 860010973. Lo que se ve como dos empresas es la misma nombrada distinto
+   en cada sistema —«ALMACAFE ARMENIA» en la plataforma, «ALMACENES GENERALES
+   DE DEPOSITOS DE CAFE» en Siigo— y el cruce las empareja por NIT, asi que
+   cuadra. No hay nada que unificar.
+
+   Y la normalizacion ya existe: resolverNit prueba el documento tal cual y,
+   si no aparece, quitandole el digito de verificacion. Estas pruebas la fijan
+   para que no se pierda. Las empresas que hoy no resuelven no son un fallo de
+   formato: su documento no existe en Siigo, y eso se corrige en el dato. */
+{
+  const maestro = new Map([['860010973', 'ALMACENES GENERALES DE DEPOSITOS DE CAFE'],
+                           ['900082907', 'SECURICOL']]);
+  iguales(resolverNit('860010973', maestro), '860010973',
+    'un NIT que ya viene sin digito se encuentra tal cual');
+  iguales(resolverNit('8600109734', maestro), '860010973',
+    'y con el digito pegado tambien: se prueba quitandoselo');
+  iguales(resolverNit('860010973-4', maestro), '860010973',
+    'el guion no estorba: se limpia antes de buscar');
+  iguales(resolverNit('9000829070', maestro), '900082907',
+    'mismo caso con otra empresa, para que no sea una coincidencia');
+  iguales(resolverNit('8320084649', maestro), null,
+    'y lo que no esta en Siigo devuelve null en vez de inventar un emparejamiento');
+  iguales(resolverNit('', maestro), null, 'sin documento, null');
+  iguales(resolverNit(null, maestro), null, 'y sin dato tampoco revienta');
+
+  /* La prueba de que NO se unifica de mas: dos NIT distintos que comparten
+     los primeros digitos no son la misma empresa. */
+  const m2 = new Map([['900445797', 'PRODUEMPAK'], ['900445798', 'OTRA DISTINTA']]);
+  iguales(resolverNit('900445798', m2), '900445798',
+    'dos NIT parecidos siguen siendo dos empresas distintas');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
