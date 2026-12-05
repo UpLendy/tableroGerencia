@@ -1,0 +1,833 @@
+{
+  "regla": "anexos-bpm-v1",
+  "origen": "Anexos_para_Felipe_tarifas_OC_razon_social_lineas_28nov2026.xlsx",
+  "entregado_por": "BPM Consulting S.A.S. BIC",
+  "fecha_del_anexo": "2026-11-28",
+  "importado_en": "2026-12-05",
+  "nota": "Datos de negocio que solo BPM puede dar. Se versiona en el repositorio para que cada cifra del tablero que dependa de ellos sea trazable hasta su origen y su fecha. Si BPM manda una version nueva, se reimporta entera y se cambia fecha_del_anexo.",
+  "tarifas": [
+    {
+      "empresa": "AGROINDUSTRIAL SAN JOSE S.A \"AGRINSA\"",
+      "tarifa": 15500,
+      "nota": null
+    },
+    {
+      "empresa": "ALADINO SALAS DE JUEGOS",
+      "tarifa": 15500,
+      "nota": null
+    },
+    {
+      "empresa": "ALMACENES GENERALAES DE DEPOSITO DE CAFE SA ALMACAFE",
+      "tarifa": 19500,
+      "nota": null
+    },
+    {
+      "empresa": "AMERICAN CHEESE CAKES",
+      "tarifa": 15500,
+      "nota": null
+    },
+    {
+      "empresa": "ARCOS DORADOS COLOMBIA S.A.S.",
+      "tarifa": 10500,
+      "nota": "Confirmada por la Gerencia el 28 nov"
+    },
+    {
+      "empresa": "ASEOS COLOMBIANOS ASEOCOLBA SA",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "ASTEMPRO LTDA",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "BIOSERVICIOS S.A.S",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "CAMARON PAISA",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "CELEMA",
+      "tarifa": 11000,
+      "nota": null
+    },
+    {
+      "empresa": "CENTRO ASEO",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "CINÉPOLIS",
+      "tarifa": 11500,
+      "nota": null
+    },
+    {
+      "empresa": "COLOMBIA HELADOS SAS",
+      "tarifa": 15500,
+      "nota": null
+    },
+    {
+      "empresa": "CONSORCIO 1A",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "DECAMERON CINCO HERRADURAS S.A.S.",
+      "tarifa": 14500,
+      "nota": "Se factura a $14.500 (FV 5414, 5884, 6052, 7032); la hoja decía $14.000"
+    },
+    {
+      "empresa": "DISTRIMARCAS AGENTE COMERCIAL SAS",
+      "tarifa": 15500,
+      "nota": null
+    },
+    {
+      "empresa": "DR. LEONARDO PALACIOS",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "ECOVIDA INTEGRAL",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "EMBOTELLADORA CAPRI",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "EMPRESA POWER SERVICES LTDA",
+      "tarifa": 17500,
+      "nota": null
+    },
+    {
+      "empresa": "FARMACIAS DE SIMILARES COLOMBIA SAS",
+      "tarifa": 17500,
+      "nota": null
+    },
+    {
+      "empresa": "FASALACT SAS",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "GRUPO EMPRESARIAL PUERTO DE BARRANQUILLA S.A",
+      "tarifa": 14500,
+      "nota": null
+    },
+    {
+      "empresa": "HARISSA FOODS",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "HOTEL HILTON GARDEN INN",
+      "tarifa": 14500,
+      "nota": null
+    },
+    {
+      "empresa": "INTEGRATIVA AGROPECUARIA S.A.S",
+      "tarifa": 13500,
+      "nota": null
+    },
+    {
+      "empresa": "INVERSIONES RCP SAS",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "LOGISTICA CIRCULAR S.A.S",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "OSTI EST SAS",
+      "tarifa": 13500,
+      "nota": null
+    },
+    {
+      "empresa": "OSYA OCUPACIONAL IPS S.A.S",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "PAPELES Y NEGOCIOS",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "PRICESMART EL POBLADO",
+      "tarifa": 13000,
+      "nota": null
+    },
+    {
+      "empresa": "PRODUEMPACK",
+      "tarifa": 14500,
+      "nota": null
+    },
+    {
+      "empresa": "PUNTO EMPLEO S.A.S.",
+      "tarifa": 20000,
+      "nota": null
+    },
+    {
+      "empresa": "R & A FOOD SAS BRAZZEIRO",
+      "tarifa": 15500,
+      "nota": null
+    },
+    {
+      "empresa": "RECISERVICIOS LA COSTA S.A.S",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "ROYAL FILMS S.A.S",
+      "tarifa": 11000,
+      "nota": null
+    },
+    {
+      "empresa": "SANILAB IPS SAS",
+      "tarifa": 13500,
+      "nota": null
+    },
+    {
+      "empresa": "SUCROAL S.A",
+      "tarifa": 14500,
+      "nota": null
+    },
+    {
+      "empresa": "SURTIALIADOS SAS",
+      "tarifa": 13500,
+      "nota": null
+    },
+    {
+      "empresa": "U T ZZZ ZOE",
+      "tarifa": 16500,
+      "nota": null
+    },
+    {
+      "empresa": "ÜMAN TEMPORAL SERVICES SAS",
+      "tarifa": 18500,
+      "nota": null
+    },
+    {
+      "empresa": "VICTORIA C SAS",
+      "tarifa": 15500,
+      "nota": null
+    },
+    {
+      "empresa": "VIVE CAFÉ S.A. BIC",
+      "tarifa": 17500,
+      "nota": null
+    },
+    {
+      "empresa": "Industrias la Cabaña SAS",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "SUPERMERCADOS UNO A",
+      "tarifa": 18000,
+      "nota": null
+    },
+    {
+      "empresa": "PRO-SER COLOMBIA SAS",
+      "tarifa": 15000,
+      "nota": null
+    },
+    {
+      "empresa": "GESA SAS",
+      "tarifa": 17000,
+      "nota": null
+    },
+    {
+      "empresa": "COMERCIALIZADORA MALTA SAS",
+      "tarifa": 15000,
+      "nota": null
+    },
+    {
+      "empresa": "TEMPOCOLBA",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "COMPAÑIA LECHERA DE EL MORTIÑO S.A.S",
+      "tarifa": 18000,
+      "nota": null
+    },
+    {
+      "empresa": "Maestri On Track",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "CERCAFE COOPERATIVA DE PORCICULTORES DEL EJE CAFETERO",
+      "tarifa": 18000,
+      "nota": null
+    },
+    {
+      "empresa": "HELADERIA LAS MAS FRESAS",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "COMERCIALIZADORA DE FRUTAS Y VERDURAS ROMERO Y ROMERO S A S",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "Inversiones 1ya Sas",
+      "tarifa": 13500,
+      "nota": "Misma empresa que Sanilab IPS: tarifa de Sanilab"
+    },
+    {
+      "empresa": "ALMACAFÉ ARMENIA",
+      "tarifa": 19500,
+      "nota": null
+    },
+    {
+      "empresa": "INVERSIONES ELCER SAS",
+      "tarifa": 15000,
+      "nota": "Definida por la Gerencia el 28 nov"
+    },
+    {
+      "empresa": "Pul Art",
+      "tarifa": 15000,
+      "nota": "Definida por la Gerencia el 28 nov"
+    },
+    {
+      "empresa": "DISTRIBUIDORA DE VINOS Y LICORES DISLICORES",
+      "tarifa": 14000,
+      "nota": null
+    },
+    {
+      "empresa": "SECURICOL SEGURIDAD PRIVADA LIMITADA",
+      "tarifa": 20000,
+      "nota": null
+    },
+    {
+      "empresa": "MANEL FOODS",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "MALLPLAZA",
+      "tarifa": null,
+      "nota": "No toma cursos (cliente de asesoría y auditorías)"
+    },
+    {
+      "empresa": "FLORIUS SAS",
+      "tarifa": 20000,
+      "nota": null
+    },
+    {
+      "empresa": "AXDA COLOMBIA",
+      "tarifa": 16000,
+      "nota": null
+    },
+    {
+      "empresa": "E&D CAFES SAS (mismo grupo de VIVE CAFÉ)",
+      "tarifa": 17500,
+      "nota": "Se factura a $17.500; la hoja decía $16.000"
+    },
+    {
+      "empresa": "INVERSIONES PAYSANDU S.A.S",
+      "tarifa": 14500,
+      "nota": null
+    },
+    {
+      "empresa": "MANIPULACIÓN DE ALIMENTOS – COLGRANJA (curso)",
+      "tarifa": 13000,
+      "nota": "Definida por la Gerencia el 28 nov"
+    }
+  ],
+  "espera_orden_compra": [
+    {
+      "cliente": "Arcos Dorados",
+      "mes_servicio": "Octubre 2026",
+      "personas": 312,
+      "valor_sin_iva": 3276000,
+      "estado": "Espera OC. El 27 nov el cliente dijo que la emitía ese día"
+    },
+    {
+      "cliente": "Royal Films",
+      "mes_servicio": "Septiembre 2026",
+      "personas": 95,
+      "valor_sin_iva": 1045000,
+      "estado": "Espera OC (pedida el 18 nov)"
+    },
+    {
+      "cliente": "Royal Films",
+      "mes_servicio": "Octubre 2026",
+      "personas": 88,
+      "valor_sin_iva": 968000,
+      "estado": "Espera OC (pedida el 18 nov)"
+    },
+    {
+      "cliente": "Reciservicios La Costa",
+      "mes_servicio": "Julio 2026",
+      "personas": 45,
+      "valor_sin_iva": 630000,
+      "estado": "Espera OC; relación enviada el 27 nov"
+    },
+    {
+      "cliente": "Reciservicios La Costa",
+      "mes_servicio": "Octubre 2026",
+      "personas": 14,
+      "valor_sin_iva": 196000,
+      "estado": "Espera OC; relación enviada el 27 nov"
+    },
+    {
+      "cliente": "Ecovida Integral",
+      "mes_servicio": "Julio 2026",
+      "personas": 21,
+      "valor_sin_iva": 294000,
+      "estado": "El cliente dice que la OC ya se emitió; BPM pidió copia el 27 nov"
+    },
+    {
+      "cliente": "Ecovida Integral",
+      "mes_servicio": "Octubre 2026",
+      "personas": 7,
+      "valor_sin_iva": 98000,
+      "estado": "Espera OC; relación enviada el 27 nov"
+    },
+    {
+      "cliente": "Logística Circular",
+      "mes_servicio": "Julio 2026",
+      "personas": 3,
+      "valor_sin_iva": 42000,
+      "estado": "Espera OC"
+    },
+    {
+      "cliente": "Logística Circular",
+      "mes_servicio": "Octubre 2026",
+      "personas": 5,
+      "valor_sin_iva": 70000,
+      "estado": "Espera OC"
+    },
+    {
+      "cliente": "Grupo Empresarial Puerto de Barranquilla",
+      "mes_servicio": "Octubre 2026",
+      "personas": 17,
+      "valor_sin_iva": 246500,
+      "estado": "Espera OC (se pide a quien solicitó el servicio)"
+    },
+    {
+      "cliente": "Mall Plaza – áreas comunes",
+      "mes_servicio": "Dic 2025 a ago 2026",
+      "personas": null,
+      "valor_sin_iva": 7282800,
+      "estado": "Espera OC (pedida el 6 y el 17 nov)"
+    }
+  ],
+  "razon_social": [
+    {
+      "en_plataforma": "Cinépolis",
+      "en_siigo": "Operadora Colombiana de Cines S.A.S.",
+      "nota": "Mismo NIT"
+    },
+    {
+      "en_plataforma": "Grupo Empresarial Puerto de Barranquilla",
+      "en_siigo": "Sociedad Portuaria Regional de Barranquilla S.A.",
+      "nota": "Mismo NIT"
+    },
+    {
+      "en_plataforma": "Hotel Hilton Garden Inn",
+      "en_siigo": "Grupo Slam S.A.S.",
+      "nota": "Mismo NIT"
+    },
+    {
+      "en_plataforma": "American Cheese Cakes",
+      "en_siigo": "Galán y Cía S. en C. American Cheese Cake",
+      "nota": "Mismo NIT"
+    },
+    {
+      "en_plataforma": "Aladino Salas de Juegos",
+      "en_siigo": "Aladino Sala de Juegos S.A.S.",
+      "nota": "Mismo NIT"
+    },
+    {
+      "en_plataforma": "Almacafé Armenia",
+      "en_siigo": "Almacenes Generales de Depósitos de Café S.A. Almacafé",
+      "nota": "Mismo NIT; además está duplicada en la plataforma"
+    },
+    {
+      "en_plataforma": "Compañía Lechera El Mortiño",
+      "en_siigo": "Sanilab IPS S.A.S.",
+      "nota": "Sanilab paga y se le factura (ej.: FV 6924)"
+    },
+    {
+      "en_plataforma": "Mercados Uno A",
+      "en_siigo": "Sanilab IPS S.A.S.",
+      "nota": "Sanilab paga y se le factura (ej.: FV 6926)"
+    },
+    {
+      "en_plataforma": "Inversiones 1ya",
+      "en_siigo": "Sanilab IPS S.A.S.",
+      "nota": "Misma empresa"
+    },
+    {
+      "en_plataforma": "Securicol Seguridad Privada",
+      "en_siigo": "Gestión Acción Integral CSR S.A.S.",
+      "nota": "Septiembre facturado con FV 6690"
+    },
+    {
+      "en_plataforma": "Camarón Paisa · Dr. Leonardo Palacios",
+      "en_siigo": "Su propietario (persona natural)",
+      "nota": "Se factura a nombre de la persona"
+    },
+    {
+      "en_plataforma": "OSYA Ocupacional · Sanilab IPS · Royal Films · OSTI EST",
+      "en_siigo": "«No aplica» en Siigo",
+      "nota": "Resolver el nombre desde la plataforma"
+    }
+  ],
+  "linea_por_servicio": [
+    {
+      "servicio": "APP DE MANIPULACION DE ALIMENTOS VIRTUAL",
+      "linea": "Capacitación virtual"
+    },
+    {
+      "servicio": "APP PAQUETE MANIPULADOR",
+      "linea": "Capacitación virtual"
+    },
+    {
+      "servicio": "PAQUETE MANIPULACIÓN DE ALIMENTOS",
+      "linea": "Capacitación virtual"
+    },
+    {
+      "servicio": "ASESORIAS Y/O CURSOS PRESENCIALES",
+      "linea": "Capacitación presencial y servicios de ingenieros"
+    },
+    {
+      "servicio": "CAPACITACION PRESENCIAL",
+      "linea": "Capacitación presencial y servicios de ingenieros"
+    },
+    {
+      "servicio": "ASESORIAS",
+      "linea": "Capacitación presencial y servicios de ingenieros"
+    },
+    {
+      "servicio": "DIAGNOSTICO",
+      "linea": "Capacitación presencial y servicios de ingenieros"
+    },
+    {
+      "servicio": "VIATICOS",
+      "linea": "Capacitación presencial y servicios de ingenieros"
+    },
+    {
+      "servicio": "INVIMA",
+      "linea": "Trámites INVIMA"
+    },
+    {
+      "servicio": "TRAMITE INVIMA",
+      "linea": "Trámites INVIMA"
+    },
+    {
+      "servicio": "APTO MÉDICO",
+      "linea": "Aptos médicos y laboratorio"
+    },
+    {
+      "servicio": "(facturas a clientes suscritos a Alimentia)",
+      "linea": "Alimentia: hoy no tiene concepto propio en Siigo; identificar por cliente"
+    },
+    {
+      "servicio": "COMISIONES",
+      "linea": "Por definir con la Gerencia"
+    },
+    {
+      "servicio": "NC",
+      "linea": "Notas crédito: restan de la línea de la factura que anulan"
+    }
+  ],
+  "tarifas_tramites_cencosud": [
+    {
+      "categoria": "Alimentos y demás líneas",
+      "tramite": "Registro sanitario nuevo",
+      "cobro": 400000,
+      "vigente_desde": "1 dic 2025",
+      "fuente": "Contrato CW2346039"
+    },
+    {
+      "categoria": "Alimentos y demás líneas",
+      "tramite": "Renovación",
+      "cobro": 300000,
+      "vigente_desde": "1 dic 2025",
+      "fuente": "Contrato CW2346039"
+    },
+    {
+      "categoria": "Alimentos y demás líneas",
+      "tramite": "Auto",
+      "cobro": 200000,
+      "vigente_desde": "1 dic 2025",
+      "fuente": "Contrato CW2346039"
+    },
+    {
+      "categoria": "Alimentos y demás líneas",
+      "tramite": "Requerimiento",
+      "cobro": 150000,
+      "vigente_desde": "1 dic 2025",
+      "fuente": "Contrato CW2346039"
+    },
+    {
+      "categoria": "Alimentos y demás líneas",
+      "tramite": "Traducción",
+      "cobro": 150000,
+      "vigente_desde": "1 dic 2025",
+      "fuente": "Contrato CW2346039 (por hoja)"
+    },
+    {
+      "categoria": "Bebidas alcohólicas",
+      "tramite": "Registro nuevo nacional",
+      "cobro": "600.000 a 1.200.000 según producto",
+      "vigente_desde": "24 ago 2026",
+      "fuente": "Cotización complementaria aceptada por Cencosud"
+    },
+    {
+      "categoria": "Bebidas alcohólicas",
+      "tramite": "Registro nuevo importado",
+      "cobro": "700.000 a 1.300.000 según producto",
+      "vigente_desde": "24 ago 2026",
+      "fuente": "Cotización complementaria aceptada por Cencosud"
+    },
+    {
+      "categoria": "Bebidas alcohólicas",
+      "tramite": "Renovación",
+      "cobro": "400.000 a 900.000 según producto",
+      "vigente_desde": "24 ago 2026",
+      "fuente": "Cotización complementaria aceptada por Cencosud"
+    },
+    {
+      "categoria": "Bebidas alcohólicas",
+      "tramite": "Modificación",
+      "cobro": 250000,
+      "vigente_desde": "24 ago 2026",
+      "fuente": "Cotización complementaria aceptada por Cencosud"
+    },
+    {
+      "categoria": "Bebidas alcohólicas",
+      "tramite": "Adición",
+      "cobro": "250.000 a 550.000 según producto",
+      "vigente_desde": "24 ago 2026",
+      "fuente": "Cotización complementaria aceptada por Cencosud"
+    },
+    {
+      "categoria": "Nota",
+      "tramite": "Las tarifas oficiales de INVIMA y los gastos se registran aparte; no son honorarios de BPM. El valor exacto de cada trámite de bebidas es el de su prefactura.",
+      "cobro": null,
+      "vigente_desde": null,
+      "fuente": null
+    }
+  ],
+  "metas": [
+    {
+      "indicador": "Ventas del mes = facturas en Siigo",
+      "hoy": "Mes típico: $80,9 M",
+      "meta": "$75.000.000 al mes",
+      "semaforo": "≥ 100 % del ritmo esperado / 90–99 % / < 90 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Certificaciones de la plataforma de formación",
+      "hoy": "Oct 1.846 · Nov 67,8 por día (proyecta 2.034) · promedio ene–oct 1.678",
+      "meta": "1.900 al mes",
+      "semaforo": "≥ 63 por día / 55–62 / < 55",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Reposición (certificaciones del mes / vencimientos de 30 días)",
+      "hoy": "1,74",
+      "meta": "≥ 1,0",
+      "semaforo": "≥ 1,0 / 0,8–0,99 / < 0,8",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Tasa de renovación (cohorte cerrada)",
+      "hoy": "18,2 % (julio, en revisión)",
+      "meta": "25 %",
+      "semaforo": "≥ 25 % / 15–24 % / < 15 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Cartera vencida / facturación del mes",
+      "hoy": "≈ 45 % (cartera de más de 30 días, $36,7 M, sobre $80,9 M). Aproximado: el tablero da la antigüedad desde la factura, no desde el vencimiento",
+      "meta": "≤ 20 %",
+      "semaforo": "≤ 20 % / 21–30 % / > 30 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Cartera de más de 90 días / cartera total",
+      "hoy": "23,9 %",
+      "meta": "≤ 10 %",
+      "semaforo": "≤ 10 % / 11–20 % / > 20 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Mora por cliente",
+      "hoy": "Mall Plaza hasta 528 días",
+      "meta": "—",
+      "semaforo": "Alerta a 45 días · bloqueo a 60 con un clic (menos las 6 grandes)",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Concentración de la cartera en un cliente",
+      "hoy": "Mall Plaza 49,9 %",
+      "meta": "≤ 30 %",
+      "semaforo": "≤ 30 % / 31–40 % / > 40 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Concentración de ventas del canal empresa en un cliente",
+      "hoy": "26,7 %",
+      "meta": "≤ 25 %",
+      "semaforo": "≤ 25 % / 26–35 % / > 35 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Certificaciones sin facturar del mes cerrado",
+      "hoy": "45 ($553.500)",
+      "meta": "0 al día 10 del mes siguiente",
+      "semaforo": "0 / 1–20 / > 20",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Calidad del dato",
+      "hoy": "68 / 100",
+      "meta": "≥ 90",
+      "semaforo": "≥ 90 / 75–89 / < 75",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Índice de salud del tablero",
+      "hoy": "76 / 100",
+      "meta": "≥ 80",
+      "semaforo": "≥ 80 / 65–79 / < 65",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Alimentia: diligenciamiento diario (todos los días cuentan)",
+      "hoy": "2,3 %",
+      "meta": "≥ 80 %",
+      "semaforo": "≥ 80 % / 50–79 % / < 50 %; alerta si una empresa lleva 3 días sin registro",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Carga de trámites INVIMA por ingeniero",
+      "hoy": "Máximo 16 (un ingeniero)",
+      "meta": "≤ 10 abiertos",
+      "semaforo": "≤ 7 / 8–9 / ≥ 10",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Producción de ingenieros",
+      "hoy": "—",
+      "meta": "30 servicios agendados por semana y 800 personas al mes",
+      "semaforo": "≥ 100 % / 80–99 % / < 80 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Trámites INVIMA",
+      "hoy": "Mediana de 22,9 días hasta cerrar",
+      "meta": "Sin meta en días",
+      "semaforo": "Solo alerta de trámites detenidos o por vencer",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Cencosud: permanencia de 360 minutos",
+      "hoy": "Nov 130 de 149 (87 %)",
+      "meta": "100 % medidas · ≥ 95 % cumplen",
+      "semaforo": "≥ 95 % / 85–94 % / < 85 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Leads sin gestión",
+      "hoy": "Sin dato (3.3 del documento de Felipe)",
+      "meta": "0 leads con más de 48 h sin gestión",
+      "semaforo": "0 / 1–3 / > 3",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Conversión de lead a venta, por canal",
+      "hoy": "Sin dato",
+      "meta": "≥ 20 %",
+      "semaforo": "≥ 20 % / 10–19 % / < 10 %",
+      "estado": "Aprobado; se ajusta con los primeros datos reales"
+    },
+    {
+      "indicador": "Empresas inactivas",
+      "hoy": "1 dejó de certificar (Outsourcing Seasin)",
+      "meta": "—",
+      "semaforo": "30 / 60 / 90 días sin comprar",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Empresas activas con certificaciones en el mes",
+      "hoy": "Oct 55 · Nov 54 (parcial)",
+      "meta": "≥ 60",
+      "semaforo": "≥ 60 / 50–59 / < 50",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Empresas nuevas en el mes",
+      "hoy": "Sin dato fiable",
+      "meta": "≥ 4",
+      "semaforo": "≥ 4 / 2–3 / < 2",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Ventas por línea de negocio (facturas de Siigo)",
+      "hoy": "Sin dato: el tablero no separa por línea",
+      "meta": "Por definir con el primer trimestre de datos",
+      "semaforo": "Cada línea ≥ 100 % de su meta / 90–99 % / < 90 %",
+      "estado": "Aprobado; falta un dato de la Gerencia (cuánto aporta cada línea a los $75 M)"
+    },
+    {
+      "indicador": "Margen bruto por línea (ingreso menos costo directo, desde Siigo)",
+      "hoy": "Sin dato",
+      "meta": "Virtual ≥ 70 % · presencial e ingenieros ≥ 40 % · trámites ≥ 50 % · aptos ≥ 25 %",
+      "semaforo": "≥ meta / hasta 10 puntos por debajo / más de 10 puntos por debajo",
+      "estado": "Aprobado; se ajusta con los primeros datos reales"
+    },
+    {
+      "indicador": "Utilidad neta del mes / ventas del mes",
+      "hoy": "Sin dato en el tablero",
+      "meta": "≥ 10 %",
+      "semaforo": "≥ 10 % / 0–9 % / pérdida",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Rentabilidad por cliente",
+      "hoy": "Sin dato",
+      "meta": "Ningún cliente grande con margen negativo",
+      "semaforo": "Margen ≥ 30 % / 0–29 % / negativo",
+      "estado": "Aprobado; falta un dato de la Gerencia (cómo se reparte el costo indirecto)"
+    },
+    {
+      "indicador": "Recompra de empresas (compraron hace 12 meses y volvieron a comprar)",
+      "hoy": "Sin dato",
+      "meta": "≥ 70 %",
+      "semaforo": "≥ 70 % / 50–69 % / < 50 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Valor de la recompra en juego (vencimientos a 30 días × tarifa de cada empresa)",
+      "hoy": "$22,6 M a «precio observado»",
+      "meta": "Recuperar ≥ 60 % del valor",
+      "semaforo": "≥ 60 % / 40–59 % / < 40 %",
+      "estado": "Aprobado (28 nov)"
+    },
+    {
+      "indicador": "Tareas de Trello vencidas hace más de 7 días",
+      "hoy": "30 (y 54 sin fecha)",
+      "meta": "0",
+      "semaforo": "0 / 1–10 / > 10",
+      "estado": "Aprobado (28 nov)"
+    }
+  ]
+}
