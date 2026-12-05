@@ -20,6 +20,10 @@
       "saldo": 3454500,
       "estado": "difiere",
       "sin_facturar": 14,
+      "tarifa_pactada": 10500,
+      "tarifa_observada": 10500,
+      "tarifa_usada": 10500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 147000,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -49,6 +53,10 @@
       "saldo": 3192000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 14000,
+      "tarifa_observada": 14000,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -69,6 +77,10 @@
       "unidades": 0,
       "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
+      "tarifa_pactada": 11000,
+      "tarifa_observada": null,
+      "tarifa_usada": 11000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 55,
@@ -98,6 +110,10 @@
       "saldo": 1245000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 15000,
+      "tarifa_usada": 15000,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -116,6 +132,10 @@
       "dni": "901022172",
       "estado": "nit_no_resuelto",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": null,
+      "tarifa_usada": null,
+      "origen_tarifa": null,
       "valor_sin_facturar": 0
     },
     {
@@ -136,6 +156,10 @@
       "saldo": 80500,
       "estado": "difiere",
       "sin_facturar": 45,
+      "tarifa_pactada": 11500,
+      "tarifa_observada": 11500,
+      "tarifa_usada": 11500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 517500,
       "facturado_por_mes": {
         "2026-06": 28,
@@ -165,6 +189,10 @@
       "saldo": 432000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 13500,
+      "tarifa_observada": 13500,
+      "tarifa_usada": 13500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 37,
@@ -194,6 +222,10 @@
       "saldo": 561000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -223,6 +255,10 @@
       "saldo": 402500,
       "estado": "difiere",
       "sin_facturar": 2,
+      "tarifa_pactada": 17500,
+      "tarifa_observada": 17500,
+      "tarifa_usada": 17500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 35000,
       "facturado_por_mes": {
         "2026-06": 19,
@@ -243,6 +279,10 @@
       "unidades": 0,
       "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
+      "tarifa_pactada": 14000,
+      "tarifa_observada": null,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 39,
@@ -272,6 +312,10 @@
       "saldo": 341000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 15500,
+      "tarifa_observada": 15500,
+      "tarifa_usada": 15500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -302,6 +346,10 @@
       "saldo": 330000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 40,
@@ -332,6 +380,10 @@
       "saldo": 445500,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -349,6 +401,10 @@
       "certificados": 16,
       "estado": "via_consumidor_final",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": null,
+      "tarifa_usada": null,
+      "origen_tarifa": null,
       "valor_sin_facturar": 0
     },
     {
@@ -369,6 +425,10 @@
       "saldo": 725000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 14500,
+      "tarifa_observada": 14500,
+      "tarifa_usada": 14500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 43,
@@ -398,6 +458,10 @@
       "saldo": 189000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 13500,
+      "tarifa_observada": 13500,
+      "tarifa_usada": 13500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 20,
@@ -427,6 +491,10 @@
       "saldo": 198000,
       "estado": "difiere",
       "sin_facturar": 1,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 16500,
       "facturado_por_mes": {
         "2026-06": 3,
@@ -456,6 +524,10 @@
       "saldo": 208000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 16000,
+      "tarifa_usada": 16000,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -476,6 +548,10 @@
       "unidades": 0,
       "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
+      "tarifa_pactada": 14000,
+      "tarifa_observada": null,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 16,
@@ -505,6 +581,10 @@
       "saldo": 140000,
       "estado": "difiere",
       "sin_facturar": 1,
+      "tarifa_pactada": 14000,
+      "tarifa_observada": 14000,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 14000,
       "facturado_por_mes": {
         "2026-06": 2,
@@ -534,6 +614,10 @@
       "saldo": 198000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 18000,
+      "tarifa_usada": 18000,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -554,6 +638,10 @@
       "unidades": 0,
       "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
+      "tarifa_pactada": 20000,
+      "tarifa_observada": null,
+      "tarifa_usada": 20000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0
     },
     {
@@ -565,6 +653,10 @@
       "unidades": 0,
       "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
+      "tarifa_pactada": 14500,
+      "tarifa_observada": null,
+      "tarifa_usada": 14500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 31,
@@ -594,6 +686,10 @@
       "saldo": 120000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 12000,
+      "tarifa_usada": 12000,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -612,6 +708,10 @@
       "dni": "8320084649",
       "estado": "nit_no_resuelto",
       "sin_facturar": 0,
+      "tarifa_pactada": 18000,
+      "tarifa_observada": null,
+      "tarifa_usada": 18000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0
     },
     {
@@ -620,6 +720,10 @@
       "certificados": 8,
       "estado": "via_consumidor_final",
       "sin_facturar": 0,
+      "tarifa_pactada": 20000,
+      "tarifa_observada": null,
+      "tarifa_usada": 20000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0
     },
     {
@@ -641,6 +745,10 @@
       "saldo": 105000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 17500,
+      "tarifa_observada": 17500,
+      "tarifa_usada": 17500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 7,
@@ -670,6 +778,10 @@
       "saldo": 81000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 13500,
+      "tarifa_observada": 13500,
+      "tarifa_usada": 13500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -699,6 +811,10 @@
       "saldo": 111000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 18500,
+      "tarifa_observada": 18500,
+      "tarifa_usada": 18500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -729,6 +845,10 @@
       "saldo": 234000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 13500,
+      "tarifa_observada": 13500,
+      "tarifa_usada": 13500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 47,
@@ -758,6 +878,10 @@
       "saldo": 93000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 15500,
+      "tarifa_observada": 15500,
+      "tarifa_usada": 15500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -787,6 +911,10 @@
       "saldo": 77500,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 15500,
+      "tarifa_observada": 15500,
+      "tarifa_usada": 15500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 6,
@@ -816,6 +944,10 @@
       "saldo": 66000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -845,6 +977,10 @@
       "saldo": 64000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 16000,
+      "tarifa_observada": 16000,
+      "tarifa_usada": 16000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -874,6 +1010,10 @@
       "saldo": 30000,
       "estado": "difiere",
       "sin_facturar": 2,
+      "tarifa_pactada": null,
+      "tarifa_observada": 15000,
+      "tarifa_usada": 15000,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 30000,
       "facturado_por_mes": {
         "2026-06": 3,
@@ -903,6 +1043,10 @@
       "saldo": 70000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 17500,
+      "tarifa_observada": 17500,
+      "tarifa_usada": 17500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -935,6 +1079,10 @@
       "saldo": 28000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 14000,
+      "tarifa_observada": 14000,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -955,6 +1103,10 @@
       "unidades": 0,
       "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
+      "tarifa_pactada": 14000,
+      "tarifa_observada": null,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 5,
@@ -984,6 +1136,10 @@
       "saldo": 0,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 20000,
+      "tarifa_observada": 20000,
+      "tarifa_usada": 20000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -1002,6 +1158,10 @@
       "dni": "901618081",
       "estado": "nit_no_resuelto",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": null,
+      "tarifa_usada": null,
+      "origen_tarifa": null,
       "valor_sin_facturar": 0
     },
     {
@@ -1022,6 +1182,10 @@
       "saldo": 16500,
       "estado": "difiere",
       "sin_facturar": 2,
+      "tarifa_pactada": null,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 33000,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -1040,6 +1204,10 @@
       "dni": "793998765",
       "estado": "nit_no_resuelto",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": null,
+      "tarifa_usada": null,
+      "origen_tarifa": null,
       "valor_sin_facturar": 0
     },
     {
@@ -1061,6 +1229,10 @@
       "saldo": 30000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 15000,
+      "tarifa_observada": 15000,
+      "tarifa_usada": 15000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 5,
@@ -1090,6 +1262,10 @@
       "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 17500,
+      "tarifa_usada": 17500,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 1,
@@ -1119,6 +1295,10 @@
       "saldo": 78000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": 13000,
+      "tarifa_observada": 13000,
+      "tarifa_usada": 13000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 42,
@@ -1148,6 +1328,10 @@
       "saldo": 16000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 16000,
+      "tarifa_observada": 16000,
+      "tarifa_usada": 16000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -1177,6 +1361,10 @@
       "saldo": 14500,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 14500,
+      "tarifa_usada": 14500,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 14,
@@ -1206,6 +1394,10 @@
       "saldo": 15500,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 15500,
+      "tarifa_observada": 15500,
+      "tarifa_usada": 15500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 3,
@@ -1235,6 +1427,10 @@
       "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 14500,
+      "tarifa_usada": 14500,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 2,
@@ -1264,6 +1460,10 @@
       "saldo": 16500,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 5,
@@ -1293,6 +1493,10 @@
       "saldo": 16000,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 16000,
+      "tarifa_observada": 16000,
+      "tarifa_usada": 16000,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -1322,6 +1526,10 @@
       "saldo": 17500,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 17500,
+      "tarifa_observada": 17500,
+      "tarifa_usada": 17500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 2,
@@ -1351,6 +1559,10 @@
       "saldo": 15500,
       "estado": "cuadra",
       "sin_facturar": 0,
+      "tarifa_pactada": 15500,
+      "tarifa_observada": 15500,
+      "tarifa_usada": 15500,
+      "origen_tarifa": "pactada con BPM",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -1381,6 +1593,10 @@
       "saldo": 28000,
       "estado": "difiere",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 14000,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "observada en las facturas",
       "valor_sin_facturar": 0,
       "facturado_por_mes": {
         "2026-06": 0,
@@ -1401,6 +1617,10 @@
       "unidades": 0,
       "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": null,
+      "tarifa_usada": null,
+      "origen_tarifa": null,
       "valor_sin_facturar": 0
     }
   ],
@@ -1454,14 +1674,14 @@
       "valor": 234000
     },
     {
-      "nit": "28548916",
-      "nombre": "EGNA MILENA OSTOS LINARES",
+      "nit": "10246343",
+      "nombre": "LUIS ALCIDES SALAZAR BUENO",
       "unidades": 2,
       "valor": 200000
     },
     {
-      "nit": "10246343",
-      "nombre": "LUIS ALCIDES SALAZAR BUENO",
+      "nit": "28548916",
+      "nombre": "EGNA MILENA OSTOS LINARES",
       "unidades": 2,
       "valor": 200000
     },
@@ -1594,7 +1814,18 @@
     "solo_en_siigo": 28,
     "posible_desfase": 1,
     "sin_facturar": 67,
-    "valor_sin_facturar": 793000
+    "valor_sin_facturar": 793000,
+    "espera_orden_compra": {
+      "empresas": 0,
+      "personas": 0,
+      "detalle": [],
+      "nota": "Servicio prestado que NO se ha facturado porque el cliente no ha emitido su orden de compra. No cuenta como facturación pendiente de BPM. Lista entregada por BPM el 28 de noviembre de 2026."
+    },
+    "tarifa": {
+      "con_pactada": 39,
+      "sin_pactada": 16,
+      "nota": "El valor se calcula con la tarifa pactada que entregó BPM. Donde no hay tarifa pactada se usa el precio observado en las facturas y se dice cuál se usó."
+    }
   },
   "datos_por_corregir": {
     "sin_nit": [],
@@ -1636,14 +1867,14 @@
     "2026-12"
   ],
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 24,
+  "facturas_del_siguiente": 27,
   "periodo": "2026-11",
-  "generado_en": "2026-12-04T19:45:18.922Z",
+  "generado_en": "2026-12-05T19:19:01.443Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-04",
-    "generado_en": "2026-12-04T18:20:33.597Z"
+    "corte": "2026-12-05",
+    "generado_en": "2026-12-05T18:24:39.414Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
