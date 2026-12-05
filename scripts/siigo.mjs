@@ -131,8 +131,19 @@ export async function crearCliente() {
         return pedir(ruta, params, intento + 1);
       }
       if (res.status === 401) {
+        /* El cuerpo se descartaba, y es justo donde Siigo dice POR QUE. Un
+           401 tras renovar el token puede ser el usuario bloqueado, el plan
+           sin permiso sobre facturas o un Partner-Id que ya no vale, y cada
+           uno se arregla en un sitio distinto. Sin el cuerpo, el log decia
+           «puede ser» y habia que adivinar; con el, se sabe.
+
+           Se recorta a 300 caracteres y NUNCA lleva credenciales: lo que
+           devuelve Siigo aqui es un codigo y un mensaje, no lo que se envio. */
         throw new Error('Siigo ' + ruta + ': no autorizado después de renovar el token. ' +
-          'Puede ser que el usuario de API esté bloqueado del lado de Siigo.');
+          'La autenticación sí funcionó, así que el usuario y la clave valen; ' +
+          'lo que falla es el permiso sobre este recurso. ' +
+          'Puede ser el usuario bloqueado, el plan sin acceso a facturas o el Partner-Id. ' +
+          'Siigo responde: ' + (texto ? texto.slice(0, 300) : '(sin cuerpo)'));
       }
       throw new Error(`Siigo ${ruta}: HTTP ${res.status} · ${texto.slice(0, 300)}`);
     }

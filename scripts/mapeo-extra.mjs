@@ -7,6 +7,8 @@
  * ------------------------------------------------------------------------- */
 import { EMPRESAS_DEMO_ALIMENTIA } from './fuentes.mjs';
 
+import { resumir as resumirCuentas } from './cuentas-de-ingeniero.mjs';
+
 /** Trámites: lo que pide el bloque C sobre ingenieros. */
 export function armarTramites(m) {
   const carga = m.tr_carga && m.tr_carga.datos;
@@ -20,7 +22,13 @@ export function armarTramites(m) {
     generado_en: (m.tr_carga || m.tr_tiempos || m.tr_retrabajo || m.tr_duracion).generado_en || null,
     periodo: (carga || tiempos || retrabajo || duracion).periodo,
     ingenieros: carga ? {
+      /* «Activos» afirmaba algo que el dato no sostiene: la plataforma dice
+         que una cuenta EXISTE, no que esté habilitada. BPM lo marco el 26 de
+         noviembre, y tenia razon. Se conserva el campo para no romper lo que
+         ya lo lee, y al lado va «cuentas», que es lo que de verdad son, con
+         la nota que explica la diferencia. */
       activos: carga.ingenieros_activos,
+      cuentas: (carga.detalle || []).length || carga.ingenieros_activos,
       con_carga: carga.ingenieros_con_carga ?? null,
       sin_carga: carga.ingenieros_sin_carga ?? null,
       carga_mediana: carga.carga_mediana,
@@ -52,6 +60,12 @@ export function armarTramites(m) {
                        Number(f.citas_periodo || 0) > 0).length,
       citas_periodo_total: (carga.detalle || [])
         .reduce((a, f) => a + Number(f.citas_periodo || 0), 0),
+
+      /* Cuales de esas cuentas no parecen una persona. NO se excluyen: se
+         marcan para que BPM decida, que es lo que pidio. Excluir a alguien
+         del reparto de carga por su nombre seria decidir por la Direccion
+         quien trabaja y quien no. */
+      ...resumirCuentas(carga.detalle || []),
     } : null,
     etapas: tiempos ? {
       medidas: tiempos.etapas_medidas,

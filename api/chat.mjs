@@ -391,7 +391,19 @@ export function fichaDelCorte(c) {
     const t = c.tramites, i = t.ingenieros, e = t.etapas, d = t.duracion, rt = t.retrabajo;
     L.push(`\n## Plataforma de trámites (regla ${t.regla}, periodo ${t.periodo})`);
     if (i) {
-      L.push(`- ${nf(i.activos)} ingenieros activos, ${nf(i.con_carga)} con carga y ${nf(i.sin_carga)} sin ninguna.`);
+      L.push(`- ${nf(i.cuentas ?? i.activos)} cuentas de ingeniero en la plataforma, ${nf(i.con_carga)} con carga y ${nf(i.sin_carga)} sin ninguna.`);
+      /* NO decir «ingenieros activos»: la plataforma informa que una cuenta
+         existe, no que este habilitada. Darlo por activo es afirmar algo que
+         el dato no sostiene, y BPM lo marco el 26 de noviembre. */
+      if (i.nota_activos) L.push(`- ${i.nota_activos}`);
+      if (i.a_revisar) {
+        L.push(
+          `- De esas cuentas, ${nf(i.a_revisar)} no parecen una persona: ` +
+            (i.cuentas_a_revisar || []).map((c) => `${c.nombre} (${c.por_que.join('; ')})`).join(' · ') +
+            '. NO se han excluido de ninguna cifra: esperan a que BPM confirme cuáles se desactivan. ' +
+            'Si te preguntan cuántos ingenieros hay, di el número de cuentas y menciona esto.',
+        );
+      }
       L.push(`- Criterio de sobrecarga: ${i.criterio_sobrecarga}. Sobrecargados: ${(i.sobrecargados || []).map((x) => `${x.nombre} (${nf(x.solicitudes_abiertas)})`).join(', ') || 'ninguno'}.`);
       L.push(`- IMPORTANTE: la carga cuenta solo trámites INVIMA. No cuenta visitas en sitio, que la plataforma registra como citas. ${nf(i.sin_carga_con_citas)} de los que aparecen sin carga sí atendieron visitas, sobre ${nf(i.citas_periodo_total)} citas en total. Una barra en cero no significa que esa persona esté desocupada.`);
       (i.detalle || []).forEach((f) => L.push(`  · ${f.nombre}: ${nf(f.solicitudes_abiertas)} abiertas, ${nf(f.citas_periodo)} citas, avance ${nf(f.avance_promedio)}`));
