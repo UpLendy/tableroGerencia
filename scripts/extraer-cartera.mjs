@@ -205,9 +205,16 @@ try {
     if (n > 0) certAnterior.set(String(e.codigo), n);
   }
 
+  /* Los anexos que entrego BPM el 28 de noviembre: tarifas pactadas y que
+     esta esperando orden de compra. Si el archivo no esta, el cruce sale
+     como antes y lo dice; no se inventa una tarifa ni se descuenta nada. */
+  let anexos = null;
+  try { anexos = JSON.parse(await readFile(new URL('../data/anexos-bpm.json', import.meta.url), 'utf8')); }
+  catch { console.log('  (sin data/anexos-bpm.json: se usa el precio observado y no se descuentan ordenes de compra)'); }
+
   const conc = conciliar(empresas, comprasPorTercero(delMes), terceros,
                          comprasPorTercero(delSiguiente),
-                         certAnterior.size ? certAnterior : null);
+                         certAnterior.size ? certAnterior : null, anexos, periodo);
   conc.periodo_anterior = certAnterior.size ? anterior : null;
 
   /* La serie de unidades facturadas por mes, para las empresas del cruce. Es

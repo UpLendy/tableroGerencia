@@ -32,6 +32,8 @@
  *     comparable. Suponer un tamaño haría cuadrar un mes mintiendo.
  * ------------------------------------------------------------------------- */
 
+import { indexarOrdenesDeCompra, esperaOrdenDeCompra, tarifaDe as tarifaPactada } from './anexos.mjs';
+
 export const REGLA = 'conciliacion-v1';
 
 /** Códigos de producto que corresponden a certificaciones de la plataforma.
@@ -531,7 +533,15 @@ export function saldoAcumulado({ historia, unidades, empresas, terceros, hasta, 
   };
 }
 
-export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnterior) {
+export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnterior, anexos = null, periodo = null) {
+  /* Las ordenes de compra en espera, ya indexadas, y la busqueda por empresa
+     y mes. Si no hay anexos o no hay periodo, no se descuenta nada: el cruce
+     sale como salia antes, que es el comportamiento correcto cuando falta el
+     dato en vez de suponerlo. */
+  const ordenes = anexos ? indexarOrdenesDeCompra(anexos) : [];
+  const ordenesDelMes = (nombre) =>
+    (ordenes.length && periodo) ? esperaOrdenDeCompra(ordenes, nombre, periodo) : [];
+
   const filas = [];
   const sinNit = [], noResuelto = [], soloEnSiigo = [];
   const usados = new Set();
@@ -671,17 +681,54 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
        hay que comprobarlo con isFinite: `=== null` dejaba pasar undefined y
        el total salia NaN. */
     const efectiva = f.posible_desfase ? num(f.diferencia_si_mes_vencido) : num(f.diferencia);
-    const falta = Number.isFinite(efectiva) && f.diferencia != null
+    const bruto = Number.isFinite(efectiva) && f.diferencia != null
       ? Math.max(0, -efectiva) : 0;
+
+    /* Lo que espera orden de compra NO es facturación no hecha. BPM lo marcó
+       el 26 de noviembre y entregó la lista el 28: hay empresas que salían
+       como moroso del tablero cuando lo que pasa es que el cliente todavía
+       no ha emitido su OC. Son dos situaciones distintas y mezclarlas hace
+       que alguien llame a reclamar algo que no corresponde.
+
+       Se descuenta por empresa Y por mes: una OC de julio no explica lo que
+       falta en octubre. Lo descontado se publica aparte, no desaparece. */
+    const enEspera = ordenesDelMes(f.nombre);
+    const esperaPersonas = enEspera.reduce((a, o) => a + (Number(o.personas) || 0), 0);
+    const falta = Math.max(0, bruto - esperaPersonas);
+
     f.sin_facturar = falta;
-    const tarifa = (f.tarifa || [])[0];
-    f.valor_sin_facturar = falta && Number.isFinite(tarifa) ? falta * tarifa : 0;
+    if (esperaPersonas) {
+      f.espera_orden_compra = esperaPersonas;
+      f.espera_orden_compra_estado = enEspera.map((o) => o.estado).filter(Boolean).join(' · ') || null;
+      f.sin_facturar_antes_de_oc = bruto;
+    }
+
+    /* La TARIFA PACTADA manda sobre el precio observado. El precio observado
+       es el que aparece en las facturas del periodo, y varía: un paquete, un
+       descuento puntual o una nota crédito lo mueven, de modo que el mismo
+       servicio se valoraba distinto según el mes. BPM entregó las tarifas el
+       28 de noviembre y son las que valen. El observado queda publicado al
+       lado para poder comparar, pero ya no se usa para valorar. */
+    const pactada = anexos ? tarifaPactada(anexos, f.nombre) : null;
+    const observada = (f.tarifa || [])[0];
+    const usada = pactada ?? observada;
+    f.tarifa_pactada = pactada;
+    f.tarifa_observada = Number.isFinite(observada) ? observada : null;
+    f.tarifa_usada = Number.isFinite(usada) ? usada : null;
+    f.origen_tarifa = pactada != null ? 'pactada con BPM' : (Number.isFinite(observada) ? 'observada en las facturas' : null);
+    f.valor_sin_facturar = falta && Number.isFinite(usada) ? falta * usada : 0;
   }
 
   const cuenta = (e) => filas.filter((f) => f.estado === e).length;
   const conDesfase = filas.filter((f) => f.posible_desfase).length;
   const sinFacturar = filas.reduce((a, f) => a + (f.sin_facturar || 0), 0);
   const valorSinFacturar = filas.reduce((a, f) => a + (f.valor_sin_facturar || 0), 0);
+  /* Lo descontado por orden de compra se publica: no puede desaparecer de la
+     vista, porque sigue siendo servicio prestado y sin cobrar. Lo que cambia
+     es de quien es la pelota. */
+  const enEsperaOC = filas.filter((f) => f.espera_orden_compra);
+  const personasEsperaOC = enEsperaOC.reduce((a, f) => a + f.espera_orden_compra, 0);
+  const conTarifaPactada = filas.filter((f) => f.tarifa_pactada != null).length;
   return {
     regla: REGLA,
     empresas: filas.sort((a, b) => b.certificados - a.certificados),
@@ -717,6 +764,22 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
          desfase como si fuera plata perdida, ni cero, que lo perdona entero. */
       sin_facturar: sinFacturar,
       valor_sin_facturar: valorSinFacturar,
+      espera_orden_compra: {
+        empresas: enEsperaOC.length,
+        personas: personasEsperaOC,
+        detalle: enEsperaOC.map((f) => ({
+          nombre: f.nombre, personas: f.espera_orden_compra, estado: f.espera_orden_compra_estado,
+        })),
+        nota: 'Servicio prestado que NO se ha facturado porque el cliente no ha emitido '
+          + 'su orden de compra. No cuenta como facturación pendiente de BPM. '
+          + 'Lista entregada por BPM el 28 de noviembre de 2026.',
+      },
+      tarifa: {
+        con_pactada: conTarifaPactada,
+        sin_pactada: filas.length - conTarifaPactada,
+        nota: 'El valor se calcula con la tarifa pactada que entregó BPM. Donde no hay '
+          + 'tarifa pactada se usa el precio observado en las facturas y se dice cuál se usó.',
+      },
     },
     /* Lo que BPM tiene que corregir en sus sistemas, separado de lo que es
        una diferencia de negocio. Son cosas distintas y se arreglan en sitios

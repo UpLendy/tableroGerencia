@@ -512,6 +512,27 @@ export function fichaDelCorte(c) {
     L.push(
       `- Descontado lo que explica el mes vencido, quedan ${nf(r.sin_facturar)} certificaciones sin facturar por ${cop(r.valor_sin_facturar)}.`,
     );
+    /* Lo que espera orden de compra NO es facturacion pendiente de BPM. Es
+       servicio prestado y sin cobrar, pero la pelota esta en el cliente.
+       Mezclarlo hace que alguien reclame algo que no corresponde. */
+    const eoc = r.espera_orden_compra;
+    if (eoc && eoc.personas) {
+      L.push(
+        `- Además hay ${nf(eoc.personas)} certificaciones de ${nf(eoc.empresas)} empresa(s) que ` +
+          'ESPERAN ORDEN DE COMPRA del cliente. Ya están descontadas de la cifra de arriba, y a ' +
+          'propósito: es servicio prestado y sin cobrar, pero no es facturación que BPM haya dejado ' +
+          'de hacer. Si te preguntan a quién falta facturarle, no nombres a estas sin decir que ' +
+          'esperan la orden del cliente: ' +
+          eoc.detalle.map((d) => `${d.nombre} ${nf(d.personas)}`).join(' · ') + '.',
+      );
+    }
+    if (r.tarifa && r.tarifa.sin_pactada) {
+      L.push(
+        `- El valor se calcula con la tarifa pactada que entregó BPM el 28 de noviembre. ` +
+          `${nf(r.tarifa.con_pactada)} empresa(s) la tienen; ${nf(r.tarifa.sin_pactada)} no, y para esas ` +
+          'se usa el precio observado en sus facturas, que puede variar con los paquetes y los descuentos.',
+      );
+    }
     L.push(
       `- Fuera de la comparación: ${nf(r.sin_nit)} empresas sin NIT en la plataforma, ${nf(r.nit_no_resuelto)} con un NIT que no aparece en Siigo y ` +
         `${nf(r.via_consumidor_final)} que se facturan vía consumidor final. Además ${nf(r.solo_en_siigo)} terceros están en Siigo y no en la plataforma.`,

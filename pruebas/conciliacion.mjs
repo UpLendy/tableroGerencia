@@ -771,5 +771,83 @@ cierto(!esViaConsumidorFinal({ nombre: 'ARCOS DORADOS', codigo: '8ac087' }),
 iguales(VIA_CONSUMIDOR_FINAL.nombres.length, 3,
   'son exactamente las tres que confirmo BPM: ni una mas, ni una menos');
 
+console.log('\n-- lo que espera orden de compra no es facturacion no hecha --');
+
+/* BPM lo marco el 26 de noviembre y entrego la lista el 28. Hay empresas que
+   salian como atrasadas en el tablero cuando lo que pasa es que el cliente
+   todavia no ha emitido su orden de compra. Son dos cosas distintas y
+   mezclarlas hace que alguien llame a reclamar algo que no corresponde. */
+{
+  const anexos = {
+    espera_orden_compra: [
+      { cliente: 'Arcos Dorados', mes_servicio: 'Octubre 2026', personas: 100,
+        valor_sin_iva: 1000000, estado: 'Espera OC' },
+      { cliente: 'Arcos Dorados', mes_servicio: 'Julio 2026', personas: 500,
+        valor_sin_iva: 5000000, estado: 'Espera OC de julio' },
+    ],
+    tarifas: [{ empresa: 'ARCOS DORADOS COLOMBIA', tarifa: 10500 }],
+  };
+  const emp = [{ codigo: 'A1', nombre: 'ARCOS DORADOS COLOMBIA S.A.S.', nit: '800244387', certificados: 150 }];
+  /* porCodigo con un codigo de certificacion real: las sueltas se cuentan de
+     ahi, no del campo «sueltas». Un Map vacio significa cero facturado. */
+  const comprasDe = (n) => new Map([['800244387',
+    { sueltas: n, paquetes: 0, valor: n * 10500,
+      porCodigo: new Map([['21002', { cant: n, valor: n * 10500, precios: new Set([10500]) }]]) }]]);
+
+  const sinAnexo = conciliar(emp, comprasDe(30), terceros, null, null);
+  const conAnexo = conciliar(emp, comprasDe(30), terceros, null, null, anexos, '2026-10');
+
+  iguales(sinAnexo.resumen.sin_facturar, 120, 'sin el anexo faltan 120 por facturar');
+  iguales(conAnexo.resumen.sin_facturar, 20,
+    'con el anexo quedan 20: las 100 de octubre esperan orden de compra');
+  iguales(conAnexo.empresas[0].espera_orden_compra, 100, 'y se dice cuantas esperan');
+  iguales(conAnexo.empresas[0].sin_facturar_antes_de_oc, 120,
+    'conservando lo que faltaba antes de descontar, para poder auditarlo');
+  iguales(conAnexo.resumen.espera_orden_compra.personas, 100,
+    'el resumen publica el total en espera: no desaparece de la vista');
+  cierto(/NO cuenta como facturación pendiente/i.test(conAnexo.resumen.espera_orden_compra.nota),
+    'y dice expresamente que no es facturación pendiente de BPM');
+
+  /* El mes importa: una OC de julio no explica lo que falta en octubre. */
+  const julio = conciliar(emp, comprasDe(30), terceros, null, null, anexos, '2026-09');
+  iguales(julio.resumen.sin_facturar, 120,
+    'una orden de compra de otro mes NO descuenta en este');
+
+  /* Y nunca se descuenta mas de lo que falta. */
+  const mucho = conciliar(emp, comprasDe(30), terceros, null, null,
+    { espera_orden_compra: [{ cliente: 'Arcos Dorados', mes_servicio: 'Octubre 2026', personas: 9999 }] }, '2026-10');
+  iguales(mucho.resumen.sin_facturar, 0,
+    'si la orden cubre mas de lo que falta, el resultado es cero y no un negativo');
+}
+
+console.log('\n-- la tarifa pactada manda sobre el precio observado --');
+
+{
+  const emp = [{ codigo: 'A1', nombre: 'ARCOS DORADOS COLOMBIA S.A.S.', nit: '800244387', certificados: 100 }];
+  const compras = new Map([['800244387',
+    { sueltas: 10, paquetes: 0, valor: 50000, porCodigo: new Map([['21002', { cant: 10, valor: 50000, precios: new Set([5000]) }]]) }]]);
+
+  const sin = conciliar(emp, compras, terceros, null, null);
+  const con = conciliar(emp, compras, terceros, null, null,
+    { tarifas: [{ empresa: 'ARCOS DORADOS COLOMBIA', tarifa: 10500 }] }, '2026-10');
+
+  const fSin = sin.empresas[0], fCon = con.empresas[0];
+  iguales(fCon.tarifa_pactada, 10500, 'se toma la tarifa que entrego BPM');
+  iguales(fCon.origen_tarifa, 'pactada con BPM', 'y se dice de donde salio');
+  iguales(fSin.origen_tarifa, 'observada en las facturas',
+    'sin anexo se usa la observada y tambien se dice');
+  cierto(fCon.valor_sin_facturar > fSin.valor_sin_facturar,
+    'el valor cambia: con 5.000 observados y 10.500 pactados, no es lo mismo');
+  cierto(fCon.tarifa_observada === 5000,
+    'la observada se conserva publicada, para poder comparar las dos');
+
+  const nula = conciliar(emp, compras, terceros, null, null,
+    { tarifas: [{ empresa: 'ARCOS DORADOS COLOMBIA', tarifa: null }] }, '2026-10');
+  iguales(nula.empresas[0].tarifa_pactada, null,
+    'una tarifa que BPM dejo en blanco no vale cero: se cae al precio observado');
+  iguales(nula.empresas[0].origen_tarifa, 'observada en las facturas',
+    'y se dice que se uso la observada');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
