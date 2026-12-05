@@ -1,6 +1,6 @@
 {
-  "corte": "2026-12-04",
-  "generado_en": "2026-12-04T18:20:33.597Z",
+  "corte": "2026-12-05",
+  "generado_en": "2026-12-05T18:24:39.414Z",
   "regla": "virtual-metrics-v1",
   "fuente": "virtual.bpmsas.co · capa de métricas",
   "meses": [
@@ -96,48 +96,48 @@
       "id": "2026-12",
       "lbl": "Diciembre 2026",
       "corto": "diciembre",
-      "cert": 191,
-      "personas": 166,
-      "ingreso": 3442189,
+      "cert": 215,
+      "personas": 189,
+      "ingreso": 3862220.5,
       "porCurso": [
         {
           "course_id": "5e0a8954872f0000f4004647",
           "nombre": "Manipulación de alimentos",
           "precio": 20000,
-          "certificados": 146
+          "certificados": 165
         },
         {
           "course_id": "640017b02a2ca9a7b2044c9a",
           "nombre": "Manipulación de alimentos con enfoque en bebidas alcohólicas",
           "precio": 20000,
-          "certificados": 21
+          "certificados": 22
         },
         {
           "course_id": "69cafe131c643a704603cec2",
           "nombre": "Manipulación de alimentos - Arcos Dorados",
           "precio": 10.5,
-          "certificados": 18
+          "certificados": 21
+        },
+        {
+          "course_id": "6a5ff9517487a19421020ca2",
+          "nombre": "Manipulación de alimentos - COMLEMO",
+          "precio": 20000,
+          "certificados": 4
         },
         {
           "course_id": "6aa8407f4d530241fb09ecd2",
           "nombre": "Manipulación de alimentos - Bebidas alcohólicas (Dislicores)",
           "precio": 14000,
           "certificados": 3
-        },
-        {
-          "course_id": "6a5ff9517487a19421020ca2",
-          "nombre": "Manipulación de alimentos - COMLEMO",
-          "precio": 20000,
-          "certificados": 3
         }
       ],
       "ingresoBPM": null,
       "canal": {
-        "emp": 140,
-        "par": 51
+        "emp": 152,
+        "par": 63
       },
-      "activasCodigos": 24,
-      "activas": 23,
+      "activasCodigos": 26,
+      "activas": 25,
       "registradas": 207,
       "nuevas": 0,
       "retomadas": 1
@@ -148,7 +148,7 @@
       "codigo": "2b5b45",
       "nombre": "Cinépolis .",
       "meses": {
-        "2026-12": 57,
+        "2026-12": 60,
         "2026-11": 52,
         "2026-10": 9
       },
@@ -163,7 +163,7 @@
       ],
       "unificada": true,
       "meses": {
-        "2026-12": 29,
+        "2026-12": 32,
         "2026-11": 343,
         "2026-10": 352
       },
@@ -177,7 +177,7 @@
       "codigo": "603a8e",
       "nombre": "ROYAL FILMS S.A.S",
       "meses": {
-        "2026-12": 10,
+        "2026-12": 11,
         "2026-11": 124,
         "2026-10": 89
       },
@@ -214,6 +214,26 @@
       "nit": "10053421298"
     },
     {
+      "codigo": "4a1320",
+      "nombre": "EMPRESA POWER SERVICES LTDA",
+      "meses": {
+        "2026-12": 4,
+        "2026-11": 25,
+        "2026-10": 10
+      },
+      "nit": "900008662"
+    },
+    {
+      "codigo": "044787",
+      "nombre": "COMPAÑIA LECHERA DE EL MORTIÑO S.A.S",
+      "meses": {
+        "2026-12": 4,
+        "2026-11": 8,
+        "2026-10": 21
+      },
+      "nit": "8320084649"
+    },
+    {
       "codigo": "99b3d6",
       "nombre": "SURTIALIADOS SAS",
       "meses": {
@@ -232,26 +252,6 @@
         "2026-10": 162
       },
       "nit": "890916575"
-    },
-    {
-      "codigo": "044787",
-      "nombre": "COMPAÑIA LECHERA DE EL MORTIÑO S.A.S",
-      "meses": {
-        "2026-12": 3,
-        "2026-11": 8,
-        "2026-10": 21
-      },
-      "nit": "8320084649"
-    },
-    {
-      "codigo": "4a1320",
-      "nombre": "EMPRESA POWER SERVICES LTDA",
-      "meses": {
-        "2026-12": 2,
-        "2026-11": 25,
-        "2026-10": 10
-      },
-      "nit": "900008662"
     },
     {
       "codigo": "1ba628",
@@ -396,11 +396,21 @@
       "codigo": "c404e8",
       "nombre": "J&D DISTRIBUCIONES DEL OCCIDENTE",
       "meses": {
+        "2026-12": 1,
         "2026-11": 83,
-        "2026-12": 0,
         "2026-10": 0
       },
       "nit": "900417713"
+    },
+    {
+      "codigo": "d4d8c7",
+      "nombre": "OSTI EST SAS",
+      "meses": {
+        "2026-12": 1,
+        "2026-11": 14,
+        "2026-10": 23
+      },
+      "nit": "9005096555"
     },
     {
       "codigo": "d489a4",
@@ -441,16 +451,6 @@
         "2026-12": 0
       },
       "nit": "9001496931"
-    },
-    {
-      "codigo": "d4d8c7",
-      "nombre": "OSTI EST SAS",
-      "meses": {
-        "2026-11": 14,
-        "2026-10": 23,
-        "2026-12": 0
-      },
-      "nit": "9005096555"
     },
     {
       "codigo": "d85ce6",
@@ -894,26 +894,26 @@
     },
     {
       "periodo": "2025-04",
-      "certificados": 1561,
-      "personas": 1543,
+      "certificados": 1559,
+      "personas": 1541,
       "empresas_activas": 43
     },
     {
       "periodo": "2025-05",
-      "certificados": 1810,
-      "personas": 1778,
+      "certificados": 1809,
+      "personas": 1777,
       "empresas_activas": 42
     },
     {
       "periodo": "2025-06",
-      "certificados": 1378,
-      "personas": 1367,
+      "certificados": 1376,
+      "personas": 1365,
       "empresas_activas": 40
     },
     {
       "periodo": "2025-07",
-      "certificados": 1875,
-      "personas": 1867,
+      "certificados": 1874,
+      "personas": 1866,
       "empresas_activas": 47
     },
     {
@@ -924,8 +924,8 @@
     },
     {
       "periodo": "2025-09",
-      "certificados": 1530,
-      "personas": 1515,
+      "certificados": 1528,
+      "personas": 1513,
       "empresas_activas": 41
     },
     {
@@ -936,14 +936,14 @@
     },
     {
       "periodo": "2025-11",
-      "certificados": 1229,
-      "personas": 1204,
+      "certificados": 1227,
+      "personas": 1202,
       "empresas_activas": 38
     },
     {
       "periodo": "2025-12",
-      "certificados": 1181,
-      "personas": 1141,
+      "certificados": 1179,
+      "personas": 1139,
       "empresas_activas": 41
     },
     {
@@ -972,8 +972,8 @@
     },
     {
       "periodo": "2026-05",
-      "certificados": 1489,
-      "personas": 1422,
+      "certificados": 1488,
+      "personas": 1421,
       "empresas_activas": 47
     },
     {
@@ -1016,40 +1016,33 @@
     },
     {
       "periodo": "2026-12",
-      "certificados": 191,
-      "personas": 166,
-      "empresas_activas": 24
-    }
-  ],
-  "serie_realineada": [
-    {
-      "periodo": "2026-12",
-      "serie": 182,
-      "resumen": 191
+      "certificados": 215,
+      "personas": 189,
+      "empresas_activas": 26
     }
   ],
   "yoy": {
     "acum": {
       "lbl": "Enero – diciembre",
-      "a2026": 18947,
-      "a2025": 18093
+      "a2026": 18970,
+      "a2025": 18081
     },
     "mes": {
       "lbl": "Diciembre",
-      "a2026": 191,
-      "a2025": 1181
+      "a2026": 215,
+      "a2025": 1179
     }
   },
   "venc": {
-    "corte": "2026-12-04",
+    "corte": "2026-12-05",
     "ventana_dias": 30,
-    "total": 1123,
-    "emp": 699,
-    "par": 424,
+    "total": 1098,
+    "emp": 678,
+    "par": 420,
     "por_semana": [
       {
         "semana": "2026-W49",
-        "vencen": 124
+        "vencen": 80
       },
       {
         "semana": "2026-W50",
@@ -1065,24 +1058,28 @@
       },
       {
         "semana": "2026-W53",
-        "vencen": 205
+        "vencen": 203
+      },
+      {
+        "semana": "2027-W01",
+        "vencen": 21
       }
     ],
     "por_empresa": [
       {
         "codigo": "8ac087",
         "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
-        "vencen": 166
+        "vencen": 175
       },
       {
         "codigo": "2b5b45",
         "nombre": "Cinépolis .",
-        "vencen": 129
+        "vencen": 127
       },
       {
         "codigo": "603a8e",
         "nombre": "ROYAL FILMS S.A.S",
-        "vencen": 66
+        "vencen": 64
       },
       {
         "codigo": "2c6b61",
@@ -1092,22 +1089,17 @@
       {
         "codigo": "d53a9f",
         "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
-        "vencen": 34
+        "vencen": 32
       },
       {
         "codigo": "d4d8c7",
         "nombre": "OSTI EST SAS",
-        "vencen": 26
+        "vencen": 25
       },
       {
         "codigo": "6ac898",
         "nombre": "MERCADOS BM SAS",
-        "vencen": 23
-      },
-      {
-        "codigo": "721afa",
-        "nombre": "U T ZZZ ZOE",
-        "vencen": 20
+        "vencen": 22
       },
       {
         "codigo": "1ba628",
@@ -1118,22 +1110,27 @@
         "codigo": "9626c1",
         "nombre": "CELEMA CENTRAL LECHERA DE MANIZALES",
         "vencen": 17
+      },
+      {
+        "codigo": "d85ce6",
+        "nombre": "FASALACT SAS",
+        "vencen": 13
       }
     ]
   },
   "recompra": {
     "periodo": "2026-12",
     "dias_gracia_tarde": 90,
-    "elegibles": 1181,
+    "elegibles": 1179,
     "renovaron_a_tiempo": 0,
     "renovaron_tarde": 0,
-    "no_renovaron": 1181,
+    "no_renovaron": 1179,
     "tasa_recompra": 0,
     "dias_promedio_de_atraso": null,
     "ventana_abierta": true,
     "ventana_cierra": "2027-03-31",
     "ventana_dias_totales": 120,
-    "ventana_dias_corridos": 3,
+    "ventana_dias_corridos": 4,
     "en_revision": null
   },
   "recompra_cerrada": {
@@ -1159,10 +1156,10 @@
   "atribucion": {
     "desde": "2026-12-01",
     "hasta": "2026-12-31",
-    "registros_periodo": 174,
+    "registros_periodo": 212,
     "con_atribucion": 2,
-    "sin_atribucion": 172,
-    "cobertura": 0.0115,
+    "sin_atribucion": 210,
+    "cobertura": 0.0094,
     "por_fuente": [
       {
         "fuente": "chatgpt.com",
@@ -1179,10 +1176,10 @@
   "cursos": {
     "ventana": "ultimos_12m",
     "periodo": null,
-    "desde": "2025-12-04",
-    "hasta": "2026-12-04",
+    "desde": "2025-12-05",
+    "hasta": "2026-12-05",
     "total_cursos": 23,
-    "certificados_en_la_ventana": 19993,
+    "certificados_en_la_ventana": 19970,
     "cursos_con_certificaciones_sin_precio": 1,
     "cursos": [
       {
@@ -1192,9 +1189,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 16721,
+        "certificados": 16694,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 16721
+        "certificados_ultimos_12m": 16694
       },
       {
         "course_id": "69cafe131c643a704603cec2",
@@ -1203,9 +1200,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 1756,
+        "certificados": 1759,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 1756
+        "certificados_ultimos_12m": 1759
       },
       {
         "course_id": "6aa8407f4d530241fb09ecd2",
@@ -1291,9 +1288,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 74,
+        "certificados": 75,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 74
+        "certificados_ultimos_12m": 75
       },
       {
         "course_id": "66e310f9a50c3c7f5d0ee881",
@@ -1451,7 +1448,7 @@
     {
       "n": "Registros de curso cuyo course_id no existe en courses",
       "d": "No tienen precio asociado, de modo que no entran en el ingreso estimado ni en el cruce contra Siigo.",
-      "r": "4.998 de 159.726 · 3.13 %",
+      "r": "4.998 de 159.759 · 3.13 %",
       "p": 7.5,
       "peso": "alta"
     },
@@ -1479,35 +1476,35 @@
     {
       "n": "Registros de curso cuyo user_id no existe en users",
       "d": "Se cuentan en el total pero no se pueden atribuir a una empresa ni a un canal. Descuadran el total contra la suma por empresa.",
-      "r": "10 de 159.726 · 0.01 %",
+      "r": "10 de 159.759 · 0.01 %",
       "p": 0.1,
       "peso": "critica"
     },
     {
       "n": "Certificaciones completas y pagadas sin cert_date",
       "d": "No caen en ningún periodo. Desaparecen del corte mensual, de la serie histórica y del cruce contable, sin aparecer como error en ninguna parte.",
-      "r": "0 de 117.570 · 0.00 %",
+      "r": "0 de 117.589 · 0.00 %",
       "p": 0,
       "peso": "critica"
     },
     {
       "n": "cert_date que no es una fecha Y-m-d válida",
       "d": "Los rangos de MongoDB respetan el tipo: un valor que no es texto con formato Y-m-d queda fuera de todas las consultas de periodo en silencio.",
-      "r": "0 de 117.570 · 0.00 %",
+      "r": "0 de 117.589 · 0.00 %",
       "p": 0,
       "peso": "critica"
     },
     {
       "n": "Usuarios sin created_at",
       "d": "No entran en el conteo de registros del periodo, de modo que la cobertura de atribución sale inflada.",
-      "r": "0 de 157.673 · 0.00 %",
+      "r": "0 de 157.705 · 0.00 %",
       "p": 0,
       "peso": "media"
     },
     {
       "n": "Usuarios con created_at guardado como texto",
       "d": "Los rangos de fecha no los alcanzan. La atribución de origen los ignora en silencio y puede devolver cero sin fallar.",
-      "r": "0 de 157.673 · 0.00 %",
+      "r": "0 de 157.705 · 0.00 %",
       "p": 0,
       "peso": "alta"
     },
@@ -1526,16 +1523,17 @@
     "como_se_calcula": "El puntaje parte de 100 y cada verificación lo multiplica por (1 - peso/100 × min(1, tasa / umbral)). Peso y umbral van explícitos en cada verificación para que el cálculo sea auditable y reproducible."
   },
   "universo": {
-    "user_course": 159726,
-    "users": 157673,
+    "user_course": 159759,
+    "users": 157705,
     "courses": 23
   },
   "tramites": {
     "regla": "tramites-metrics-v1",
-    "generado_en": "2026-12-04T18:20:32.591Z",
+    "generado_en": "2026-12-05T18:24:38.720Z",
     "periodo": "2026-12",
     "ingenieros": {
       "activos": 14,
+      "cuentas": 14,
       "con_carga": 5,
       "sin_carga": 9,
       "carga_mediana": 3,
@@ -1695,7 +1693,28 @@
       ],
       "que_mide_la_carga": "Solicitudes INVIMA abiertas. No incluye visitas en sitio —asesorías, auditorías, seguimientos, capacitaciones—, que la plataforma registra como citas y no como carga.",
       "sin_carga_con_citas": 3,
-      "citas_periodo_total": 12
+      "citas_periodo_total": 12,
+      "regla": "cuentas-ingeniero-v1",
+      "excluidas_por_bpm": 0,
+      "a_revisar": 2,
+      "cuentas_a_revisar": [
+        {
+          "id": "cmnq46x9h004a01phsgfigkzs",
+          "nombre": "BPM BARRANQUILLA",
+          "por_que": [
+            "escrito todo en mayúsculas",
+            "contiene el nombre de la empresa o de una ciudad"
+          ]
+        },
+        {
+          "id": "cmu4he1lk00s001p6810125um",
+          "nombre": "Eva Llerena Aguilar  2026",
+          "por_que": [
+            "lleva un año en el nombre"
+          ]
+        }
+      ],
+      "nota_activos": "La plataforma de trámites no informa si un usuario está habilitado, solo que existe. Por eso aquí se cuentan CUENTAS, no ingenieros activos. Las marcadas para revisar no se excluyen de ninguna cifra: esperan a que BPM confirme cuáles se desactivan."
     },
     "etapas": {
       "medidas": 0,
@@ -1726,14 +1745,14 @@
   },
   "alimentia": {
     "regla": "alimentia-metrics-v2",
-    "generado_en": "2026-12-04T18:20:32.703Z",
+    "generado_en": "2026-12-05T18:24:38.903Z",
     "periodo": "2026-12",
-    "dias_del_periodo": 4,
+    "dias_del_periodo": 5,
     "empresas": 2,
     "con_obligacion": 2,
-    "esperados": 76,
+    "esperados": 95,
     "entregados": 9,
-    "cumplimiento": 0.1184,
+    "cumplimiento": 0.0947,
     "sin_un_solo_registro": 1,
     "detalle": [
       {
@@ -1745,8 +1764,8 @@
         "fecha_alta": "2026-11-03",
         "sedes": 1,
         "formatos_habilitados": 10,
-        "dias_contados": 4,
-        "esperados": 40,
+        "dias_contados": 5,
+        "esperados": 50,
         "entregados": 0,
         "cumplimiento": 0,
         "ultimo_diligenciamiento": null
@@ -1760,10 +1779,10 @@
         "fecha_alta": "2026-09-11",
         "sedes": 1,
         "formatos_habilitados": 9,
-        "dias_contados": 4,
-        "esperados": 36,
+        "dias_contados": 5,
+        "esperados": 45,
         "entregados": 9,
-        "cumplimiento": 0.25,
+        "cumplimiento": 0.2,
         "ultimo_diligenciamiento": "2026-12-04"
       }
     ],
@@ -1788,17 +1807,17 @@
     "demo_excluidas": 3
   },
   "salud": {
-    "total": 63,
+    "total": 58,
     "comp": [
       {
         "n": "Producción",
-        "v": 100,
-        "d": "Diciembre 2026 contra el mismo mes del año anterior: 1.480 proyectadas contra 1.181, +25,3 %. Se mapea 0–20 % de crecimiento a 50–100 puntos. Diciembre 2026 lleva 4 de 31 días y va en 191 certificaciones observadas; el índice proyecta a 1.480 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
+        "v": 83,
+        "d": "Diciembre 2026 contra el mismo mes del año anterior: 1.333 proyectadas contra 1.179, +13,1 %. Se mapea 0–20 % de crecimiento a 50–100 puntos. Diciembre 2026 lleva 5 de 31 días y va en 215 certificaciones observadas; el índice proyecta a 1.333 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
       },
       {
         "n": "Reposición",
-        "v": 66,
-        "d": "Certificaciones del mes sobre vencimientos de los próximos 30 días, medidos el 2026-12-04: 1.480 proyectadas / 1.123 = 1,32. Paridad (1,00) vale 50 puntos. Diciembre 2026 lleva 4 de 31 días y va en 191 certificaciones observadas; el índice proyecta a 1.480 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
+        "v": 61,
+        "d": "Certificaciones del mes sobre vencimientos de los próximos 30 días, medidos el 2026-12-05: 1.333 proyectadas / 1.098 = 1,21. Paridad (1,00) vale 50 puntos. Diciembre 2026 lleva 5 de 31 días y va en 215 certificaciones observadas; el índice proyecta a 1.333 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
       },
       {
         "n": "Calidad del dato",
@@ -1807,18 +1826,18 @@
       },
       {
         "n": "Diversificación",
-        "v": 19,
-        "d": "Un solo cliente concentra el 40,7 % del canal empresa. Cada punto de concentración descuenta dos puntos del componente."
+        "v": 21,
+        "d": "Un solo cliente concentra el 39,5 % del canal empresa. Cada punto de concentración descuenta dos puntos del componente."
       }
     ]
   },
-  "precioMedioObservado": 18022,
+  "precioMedioObservado": 17964,
   "meses_cerrados": [
     "2026-10",
     "2026-11"
   ],
   "deriva_meses_cerrados": {
-    "desde": "2026-12-04",
+    "desde": "2026-12-05",
     "cambios": [
       {
         "periodo": "2026-11",
@@ -1863,7 +1882,7 @@
     ]
   },
   "meses_cerrados_que_cambiaron": {
-    "desde": "2026-12-04",
+    "desde": "2026-12-05",
     "cambios": [
       {
         "periodo": "2026-11",
@@ -1917,21 +1936,11 @@
       "para": "todos",
       "id": "ritmo-2026-12",
       "severidad": "critica",
-      "titulo": "El ritmo de diciembre va 27,7 % por debajo de noviembre",
-      "detalle": "47.8 certificaciones por día contra 66.0. Comparación por ritmo diario, no por total: diciembre lleva 4 de 31 días.",
-      "cifra": -27.7,
+      "titulo": "El ritmo de diciembre va 34,8 % por debajo de noviembre",
+      "detalle": "43.0 certificaciones por día contra 66.0. Comparación por ritmo diario, no por total: diciembre lleva 5 de 31 días.",
+      "cifra": -34.8,
       "seccion": "volumen",
       "accion": "Mirar qué empresas dejaron de certificar en la cartera."
-    },
-    {
-      "para": "todos",
-      "id": "empresas-dejaron-2026-12",
-      "severidad": "critica",
-      "titulo": "4 empresas dejó de certificar",
-      "detalle": "J&D DISTRIBUCIONES DEL OCCIDENTE (tenía 83); DISPROLACTEOS . (tenía 71); U T ZZZ ZOE (tenía 34); C.I. INTEGRAL DE SERVICIOS S.A.S B.I.C. (tenía 20).",
-      "cifra": 4,
-      "seccion": "empresas",
-      "accion": "Contactar al responsable comercial de cada una."
     },
     {
       "para": "todos",
@@ -1987,9 +1996,9 @@
       "para": "todos",
       "id": "salud-2026-12",
       "severidad": "atencion",
-      "titulo": "Índice de salud en 63 de 100",
+      "titulo": "Índice de salud en 58 de 100",
       "detalle": "Lo que más pesa: Diversificación.",
-      "cifra": 63,
+      "cifra": 58,
       "seccion": "salud",
       "accion": "Revisar en la reunión qué componente se puede mover este mes."
     },
@@ -2007,9 +2016,9 @@
       "para": "todos",
       "id": "vencimientos-2026-12",
       "severidad": "atencion",
-      "titulo": "1.123 certificados vencen en los próximos 30 días",
-      "detalle": "699 vinculados a empresa, que se contactan en bloque, y 424 particulares, que son uno a uno.",
-      "cifra": 1123,
+      "titulo": "1.098 certificados vencen en los próximos 30 días",
+      "detalle": "678 vinculados a empresa, que se contactan en bloque, y 420 particulares, que son uno a uno.",
+      "cifra": 1098,
       "seccion": "vencimientos",
       "accion": "Lanzar el contacto del canal corporativo antes de que venzan."
     },
@@ -2018,18 +2027,38 @@
       "id": "vencimientos-pico-2026-12-2026-W51",
       "severidad": "atencion",
       "titulo": "323 vencimientos concentrados en la semana 2026-W51",
-      "detalle": "Es el 28,8 % de toda la cola en una sola semana.",
+      "detalle": "Es el 29,4 % de toda la cola en una sola semana.",
       "cifra": 323,
       "seccion": "vencimientos",
       "accion": "Preparar la capacidad de esa semana con anticipación."
     },
     {
       "para": "todos",
+      "id": "empresas-dejaron-2026-12",
+      "severidad": "atencion",
+      "titulo": "3 empresas dejó de certificar",
+      "detalle": "DISPROLACTEOS . (tenía 71); U T ZZZ ZOE (tenía 34); C.I. INTEGRAL DE SERVICIOS S.A.S B.I.C. (tenía 20).",
+      "cifra": 3,
+      "seccion": "empresas",
+      "accion": "Contactar al responsable comercial de cada una."
+    },
+    {
+      "para": "todos",
+      "id": "empresa-caida-2026-12-j-d-distribuciones-del-occidente",
+      "severidad": "atencion",
+      "titulo": "J&D DISTRIBUCIONES DEL OCCIDENTE cayó 92,8 %",
+      "detalle": "83 en noviembre contra 1 en diciembre, comparado por ritmo diario.",
+      "cifra": -92.8,
+      "seccion": "empresas",
+      "accion": "Averiguar si es estacional o si se fueron."
+    },
+    {
+      "para": "todos",
       "id": "empresa-caida-2026-12-distribuidora-de-vinos-y-licores-s-a-s-",
       "severidad": "atencion",
-      "titulo": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S. cayó 88,6 %",
+      "titulo": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S. cayó 90,9 %",
       "detalle": "197 en noviembre contra 3 en diciembre, comparado por ritmo diario.",
-      "cifra": -88.6,
+      "cifra": -90.9,
       "seccion": "empresas",
       "accion": "Averiguar si es estacional o si se fueron."
     },
@@ -2037,9 +2066,9 @@
       "para": "todos",
       "id": "empresa-caida-2026-12-integrativa-agropecuaria-s-a-s-",
       "severidad": "atencion",
-      "titulo": "Integrativa Agropecuaria S.A.S. cayó 79,2 %",
+      "titulo": "Integrativa Agropecuaria S.A.S. cayó 83,3 %",
       "detalle": "36 en noviembre contra 1 en diciembre, comparado por ritmo diario.",
-      "cifra": -79.2,
+      "cifra": -83.3,
       "seccion": "empresas",
       "accion": "Averiguar si es estacional o si se fueron."
     },
@@ -2047,9 +2076,9 @@
       "para": "todos",
       "id": "concentracion-2026-12",
       "severidad": "atencion",
-      "titulo": "Cinépolis . concentra el 40,7 % del canal empresa",
+      "titulo": "Cinépolis . concentra el 39,5 % del canal empresa",
       "detalle": "Perder ese cliente se siente de inmediato en el mes.",
-      "cifra": 40.7,
+      "cifra": 39.5,
       "seccion": "empresas",
       "accion": "Revisar el plan de diversificación con la Dirección."
     },
@@ -2077,9 +2106,9 @@
       "para": "gerencia",
       "id": "vencimientos-valor-2026-12",
       "severidad": "aviso",
-      "titulo": "La recompra en juego vale $20.238.706",
-      "detalle": "A precio observado de $18.022 por certificación.",
-      "cifra": 20238706,
+      "titulo": "La recompra en juego vale $19.724.472",
+      "detalle": "A precio observado de $17.964 por certificación.",
+      "cifra": 19724472,
       "seccion": "vencimientos",
       "accion": "Decidir si se prioriza el canal corporativo o el particular."
     },
@@ -2087,33 +2116,33 @@
       "para": "todos",
       "id": "alimentia-cumplimiento-2026-12",
       "severidad": "aviso",
-      "titulo": "Cumplimiento de Alimentia en 11,8 %",
+      "titulo": "Cumplimiento de Alimentia en 9,5 %",
       "detalle": "Cuentan todos los días, domingos y festivos incluidos. Definido por la Dirección de BPM el 11 de noviembre de 2026. Una empresa que no opera a diario saldrá baja contra esta regla, así que conviene mirar quién dejó de diligenciar antes que el porcentaje general.",
-      "cifra": 11.8,
+      "cifra": 9.5,
       "seccion": "alimentia",
       "accion": "Revisar qué empresas llevan más días sin registro y contactarlas."
     }
   ],
   "tiempos_ms": {
-    "certificaciones": 4086,
-    "certificaciones_prev": 766,
-    "certificaciones_prev2": 1038,
-    "empresas": 4685,
-    "empresas_prev": 701,
-    "recompra": 883,
-    "recompra_cerrada": 710,
-    "serie": 700,
-    "vencimientos": 5390,
-    "atribucion": 708,
-    "cursos": 1081,
-    "calidad-dato": 706,
-    "tr_carga": 137,
-    "tr_tiempos": 136,
-    "tr_retrabajo": 145,
-    "tr_duracion": 115,
-    "al_diligenciamiento": 242,
-    "al_caida": 242,
-    "total": 5758
+    "certificaciones": 5552,
+    "certificaciones_prev": 8374,
+    "certificaciones_prev2": 8475,
+    "empresas": 6210,
+    "empresas_prev": 9447,
+    "recompra": 1203,
+    "recompra_cerrada": 1071,
+    "serie": 2778,
+    "vencimientos": 6314,
+    "atribucion": 1022,
+    "cursos": 1554,
+    "calidad-dato": 4512,
+    "tr_carga": 290,
+    "tr_tiempos": 285,
+    "tr_retrabajo": 295,
+    "tr_duracion": 266,
+    "al_diligenciamiento": 473,
+    "al_caida": 474,
+    "total": 10038
   },
   "meses_cerrados_registrados": 2
 }
