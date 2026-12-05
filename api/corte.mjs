@@ -13,7 +13,7 @@ import { armarCorte } from '../scripts/mapeo.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
 import { leerCartera, leerConciliacion, leerTrello, leerCencosud } from '../scripts/datos.mjs';
-import { adjuntarCartera, adjuntarTrello, adjuntarCencosud } from '../scripts/alertas.mjs';
+import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 120 };
 
@@ -60,6 +60,8 @@ export default async function handler(req, res) {
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
+    /* Al final: las metas se evaluan sobre el corte ya completo. */
+    adjuntarMetas(corte);
     corte.origen = 'vivo';
     corte.tiempos_ms = { ...tiempos, total: Date.now() - t0 };
 

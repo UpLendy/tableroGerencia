@@ -51,6 +51,13 @@ const sin = (obj, claves) => {
  * Devuelve una copia del corte sin dinero ni cifras atribuibles a una persona.
  * No muta el original: el mismo proceso sirve las dos vistas.
  */
+/* Las metas que son de dinero. Van por clave y no por el nombre del indicador,
+   porque el nombre lo escribe BPM en el anexo y puede cambiar de un mes a otro;
+   la clave la fija el tablero. */
+const METAS_DE_DINERO = new Set([
+  'ventas_mes', 'cartera_vencida', 'mas_90', 'concentracion_cartera',
+]);
+
 export function despojarParaEquipo(corte) {
   if (!corte || typeof corte !== 'object') return corte;
   const c = structuredClone(corte);
@@ -173,6 +180,34 @@ export function despojarParaEquipo(corte) {
      filtran aquí y no en pantalla, por lo mismo que todo lo demás. */
   if (Array.isArray(c.alertas)) {
     c.alertas = c.alertas.filter((a) => a.para !== 'gerencia');
+  }
+
+  /* ---------------------------------------------------------------- metas
+     La tabla de semáforos se queda, porque al equipo le sirve saber qué
+     indicador va mal, pero cuatro metas son de dinero y una de ellas lleva la
+     cifra escrita en el propio texto («$75.000.000 al mes»), así que no basta
+     con quitar el valor: se quita la fila entera. El resumen se recalcula
+     después de quitarlas; si no, los colores no suman las filas y la pantalla
+     dice «de 17» cuando muestra 13. */
+  if (c.metas && Array.isArray(c.metas.filas)) {
+    c.metas.filas = c.metas.filas.filter((f) => !METAS_DE_DINERO.has(f.clave));
+    c.metas.bajo_la_meta = c.metas.filas.filter((f) => f.semaforo === 'rojo' || f.semaforo === 'amarillo');
+    const cuenta = (x) => c.metas.filas.filter((f) => f.semaforo === x).length;
+    c.metas.resumen = {
+      ...c.metas.resumen,
+      con_semaforo: c.metas.filas.length,
+      medidas: c.metas.filas.filter((f) => f.semaforo !== 'sin dato').length,
+      verde: cuenta('verde'), amarillo: cuenta('amarillo'), rojo: cuenta('rojo'),
+      sin_dato: cuenta('sin dato'),
+    };
+    /* Y de lo que no se puede medir, las razones financieras tampoco viajan:
+       explican cuánto falta por repartir de la meta de ventas. */
+    if (Array.isArray(c.metas.no_medibles)) {
+      c.metas.no_medibles = c.metas.no_medibles
+        .filter((x) => !/margen|utilidad|rentabilidad|por l[íi]nea/i.test(x.indicador || ''));
+      c.metas.resumen.no_medibles = c.metas.no_medibles.length;
+    }
+    c.metas.nota_vista = 'Faltan las metas de dinero, que son de Gerencia.';
   }
 
   /* ---------------------------------------------------------- prioridades

@@ -19,6 +19,8 @@
  * es parte del trabajo, y para eso tienen que poder leerse sin abrir el código.
  * ------------------------------------------------------------------------- */
 
+import { evaluar as evaluarMetas } from './metas.mjs';
+
 export const UMBRALES = {
   saludCritica: 50,
   saludAtencion: 70,
@@ -829,6 +831,54 @@ export function adjuntarCencosud(corte, cencosud) {
   if (!corte || !cencosud) return corte;
   corte.cencosud = cencosud;
   const nuevas = alertasDeCencosud(cencosud);
+  if (nuevas.length) {
+    const orden = { critica: 0, atencion: 1, aviso: 2 };
+    corte.alertas = [...(Array.isArray(corte.alertas) ? corte.alertas : []), ...nuevas]
+      .sort((a, b) => orden[a.severidad] - orden[b.severidad]);
+  }
+  return corte;
+}
+
+/* El punto 7.15 del pliego: una alerta cuando un indicador queda por debajo de
+   su meta. Va UNA sola alerta con la lista, no una por indicador: hoy hay siete
+   en rojo y siete avisos seguidos no se leen, se cierran. Varios de ellos ya
+   tienen además su alerta propia y más concreta —Alimentia, lo sin facturar,
+   Trello—; esta no las reemplaza, resume. */
+export function alertasDeMetas(corte) {
+  if (!corte) return [];
+  const r = evaluarMetas(corte);
+  const rojas = r.filas.filter((f) => f.semaforo === 'rojo');
+  if (!rojas.length) return [];
+
+  const linea = (f) => {
+    const v = f.valor === null ? 'sin dato' : String(f.valor).replace('.', ',');
+    return `· ${f.indicador}: ${v} ${f.unidad || ''}`.trimEnd() + ` (meta ${f.meta})`;
+  };
+
+  return [{
+    /* Crítica cuando la mitad o más de lo medido está en rojo: ahí el problema
+       ya no es un indicador, es el mes. */
+    severidad: rojas.length * 2 >= r.resumen.medidas ? 'critica' : 'atencion',
+    titulo: rojas.length === 1
+      ? 'Un indicador está por debajo de su meta'
+      : `${rojas.length} indicadores están por debajo de su meta`,
+    detalle: `De ${r.resumen.medidas} indicadores medidos, ${r.resumen.verde} cumplen la meta, `
+      + `${r.resumen.amarillo} están en amarillo y ${rojas.length} en rojo:\n`
+      + rojas.map(linea).join('\n')
+      + `\nMetas y semáforos aprobados por BPM el 28 de noviembre de 2026.`,
+    accion: 'Revisar en la reunión los que están en rojo y decidir cuáles se atacan este mes.',
+    ir: 'metas',
+    /* De Gerencia, y no por prudencia de más: el texto puede nombrar la meta de
+       ventas, que está escrita en pesos. La vista de Equipo sigue viendo su
+       tabla de semáforos, ya despojada; lo que no recibe es este resumen. */
+    para: 'gerencia',
+  }];
+}
+
+export function adjuntarMetas(corte) {
+  if (!corte) return corte;
+  corte.metas = evaluarMetas(corte);
+  const nuevas = alertasDeMetas(corte);
   if (nuevas.length) {
     const orden = { critica: 0, atencion: 1, aviso: 2 };
     corte.alertas = [...(Array.isArray(corte.alertas) ? corte.alertas : []), ...nuevas]

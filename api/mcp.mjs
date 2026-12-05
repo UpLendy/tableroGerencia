@@ -21,7 +21,7 @@
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarCorte } from '../scripts/mapeo.mjs';
 import { leerCartera, leerConciliacion, leerTrello, leerCencosud } from '../scripts/datos.mjs';
-import { adjuntarCartera, adjuntarTrello, adjuntarCencosud } from '../scripts/alertas.mjs';
+import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
 
@@ -56,11 +56,18 @@ export const HERRAMIENTAS = {
     title: 'El corte del mes',
     description:
       'Las cifras de cabecera de BPM: certificaciones y personas del mes, índice de salud, ' +
-      'comparativo contra el año pasado y la serie mensual. Incluye cómo comparar un mes en ' +
+      'comparativo contra el año pasado y la serie mensual. Trae además cada indicador contra ' +
+      'la meta que aprobó BPM el 28 de noviembre, con su semáforo, y cuáles de esas metas no ' +
+      'se pueden medir todavía y por qué. Usar para «cómo vamos», «cumplimos la meta» o ' +
+      'cualquier pregunta por un indicador y su objetivo. Incluye cómo comparar un mes en ' +
       'curso contra uno cerrado, que no se hace con los totales en bruto.',
     inputSchema: { type: 'object', additionalProperties: false },
+    /* «Metas» va aquí y no en una herramienta nueva a propósito: añadir una
+       obliga a quitar y volver a poner el conector en el Claude de Gerencia,
+       porque la lista de herramientas se queda en cache. Un semáforo no vale
+       ese trastorno. */
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)), [
-      'Meses del corte', 'CÓMO COMPARAR', 'Índice de salud', 'Comparativo', 'Serie mensual',
+      'Meses del corte', 'CÓMO COMPARAR', 'Metas', 'Índice de salud', 'Comparativo', 'Serie mensual',
     ]),
   },
   cencosud: {
@@ -260,6 +267,8 @@ export default async function handler(req, res) {
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
+    /* Al final: las metas se evaluan sobre el corte ya completo. */
+    adjuntarMetas(corte);
     const texto = HERRAMIENTAS[d.ejecutar.nombre].correr(corte, d.ejecutar.argumentos);
     return res.status(200).json(resultado(d.ejecutar.id, texto, false, d.antiguo === true));
   } catch (e) {

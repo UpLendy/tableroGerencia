@@ -50,6 +50,18 @@
 .al-t{font-size:13.5px;font-weight:700;line-height:1.35}
 .al-d{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.5}
 .al-a{font-size:11.5px;color:var(--ink3);margin-top:6px}
+/* El semaforo de las metas. El color NO es la unica senal: cada fila lleva
+   tambien la palabra y el valor junto a su meta, porque un tablero que solo
+   distingue por color no lo lee quien no distingue el rojo del verde, ni se
+   entiende impreso en blanco y negro. */
+.semf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.semp{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--card)}
+.semt{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.semf.verde .semp{background:var(--good)} .semf.verde .semt{color:var(--good)}
+.semf.amarillo .semp{background:var(--warn)} .semf.amarillo .semt{color:var(--warn)}
+.semf.rojo .semp{background:var(--bad)} .semf.rojo .semt{color:var(--bad)}
+.semf.sindato .semp{background:var(--ink3)} .semf.sindato .semt{color:var(--ink3)}
+.metaq{font-size:11.5px;color:var(--ink3);line-height:1.5;margin-top:3px}
 .al-a b{color:var(--ink2);font-weight:600}
 .al-ir{margin-top:8px}
 .al-ir button{appearance:none;border:0;background:none;font:inherit;font-size:11.5px;
@@ -718,6 +730,22 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
         <div class="tw" id="tablaCen" hidden style="margin-top:14px"></div>
       </div>
     </div>
+  </section>
+
+  <!-- ============ 6f · METAS ============ -->
+  <!-- Las metas y los semaforos los aprobo BPM el 28 de noviembre y viven en
+       data/anexos-bpm.json. Esta seccion no decide nada: lee el indicador del
+       corte y lo pone al lado de su meta. Cuatro metas son de dinero y el
+       servidor las quita de la vista de Equipo, de modo que el recuento que se
+       anuncia arriba es el de las filas que de verdad se muestran. -->
+  <section id="sec-metas" hidden>
+    <div class="shead">
+      <h2>Metas &middot; cada indicador contra lo que se aprobo</h2>
+      <span class="note" id="metNota">&mdash;</span>
+    </div>
+    <p class="sub" id="metSub"></p>
+    <div id="tablaMet"></div>
+    <p class="metaq" id="metFalta"></p>
   </section>
 
   <!-- ============ 6b · INGENIEROS ============ -->
@@ -1817,6 +1845,60 @@ function renderTrello(){
  * 3. ES UNA PLATAFORMA APARTE y lo dice en pantalla. Sumar estas
  *    certificaciones a las de formación contaría a Cencosud dos veces.
  */
+/* Las metas. Una tabla y no un grafico: son diecisiete indicadores en unidades
+   distintas —pesos, porcentajes, dias, tarjetas— y no hay nada que comparar
+   entre ellos; lo que hay que ver de un golpe es cual esta fuera de su meta.
+   Un grafico con diecisiete escalas no dice eso, una tabla ordenada por color
+   si. Las que estan mal van primero. */
+function renderMetas(){
+  const m=CORTE.metas;
+  const sec=$('sec-metas');
+  if(!m||!Array.isArray(m.filas)||!m.filas.length){ sec.hidden=true; return; }
+  sec.hidden=false;
+
+  const R=m.resumen||{};
+  $('metNota').textContent='Metas aprobadas por BPM el 28 de noviembre de 2026';
+  $('metSub').textContent=
+    'De '+R.medidas+' indicadores medidos, '+R.verde+' cumplen la meta, '+
+    R.amarillo+' estan en amarillo y '+R.rojo+' en rojo'+
+    (R.sin_dato?'. Otros '+R.sin_dato+' no se pudieron calcular hoy':'')+'.'+
+    (m.nota_vista?' '+m.nota_vista:'');
+
+  /* Primero lo que esta fuera de la meta: es para lo que se mira esta tabla. */
+  const peso={rojo:0,amarillo:1,'sin dato':2,verde:3};
+  const filas=m.filas.slice().sort((a,b)=>peso[a.semaforo]-peso[b.semaforo]);
+
+  const sem=(c)=>{
+    const clase=c==='sin dato'?'sindato':c;
+    return '<span class="semf '+clase+'"><span class="semp"></span>'+
+      '<span class="semt">'+esc(c)+'</span></span>';
+  };
+  const valor=(f)=>{
+    if(f.valor===null||f.valor===undefined) return '<span style="color:var(--ink3)">sin dato</span>';
+    return '<b>'+esc(String(f.valor).replace('.',','))+'</b>'+
+      (f.unidad?' <span style="color:var(--ink3)">'+esc(f.unidad)+'</span>':'');
+  };
+
+  $('tablaMet').innerHTML='<table><thead><tr>'+
+    '<th>Indicador</th><th>Como va</th><th>Meta</th><th>Semaforo de BPM</th><th></th>'+
+    '</tr></thead><tbody>'+
+    filas.map((f)=>'<tr><td>'+esc(f.indicador)+
+      (f.nota?'<div class="metaq">'+esc(f.nota)+'</div>':'')+'</td>'+
+      '<td>'+valor(f)+'</td><td>'+esc(f.meta||'')+'</td>'+
+      '<td style="color:var(--ink3);font-size:11.5px">'+esc(f.semaforo_bpm||'')+'</td>'+
+      '<td>'+sem(f.semaforo)+'</td></tr>').join('')+
+    '</tbody></table>';
+
+  /* Lo que no se puede medir se escribe. Una meta que desaparece de la tabla
+     se da por cumplida, y no lo esta. */
+  const partes=[];
+  for(const x of (m.solo_alerta||[])) partes.push(esc(x.indicador)+': '+esc(x.regla));
+  for(const x of (m.no_medibles||[])) partes.push(esc(x.indicador)+': '+esc(x.por_que));
+  $('metFalta').innerHTML = partes.length
+    ? '<b>Metas aprobadas que todavia no tienen semaforo</b><br>'+partes.join('<br>')
+    : '';
+}
+
 function renderCencosud(){
   const c=CORTE.cencosud;
   const sec=$('sec-cencosud');
@@ -1938,7 +2020,7 @@ const ANCLAS = {
   salud:'sec-salud', volumen:'sec-volumen', vencimientos:'sec-vencimientos',
   empresas:'sec-empresas', tramites:'sec-tramites', alimentia:'sec-alimentia',
   cursos:'sec-cursos', calidad:'sec-calidad', cobrar:'secCobrar', cruce:'secCruce',
-  trello:'sec-trello', cencosud:'sec-cencosud',
+  trello:'sec-trello', cencosud:'sec-cencosud', metas:'sec-metas',
 };
 /* El enlace dice qué va a encontrar, no «ver más»: desde una alerta de cartera
    lo que hay abajo son nombres de quien debe, y conviene anunciarlo. */
@@ -1947,7 +2029,7 @@ const QUE_HAY_ABAJO = {
   vencimientos:'Ver los vencimientos', tramites:'Ver la carga de cada uno',
   alimentia:'Ver las empresas', cursos:'Ver los cursos', calidad:'Ver el detalle',
   volumen:'Ver el volumen del mes', salud:'Ver el índice', trello:'Ver qué va tarde',
-  cencosud:'Ver los meses de Cencosud',
+  cencosud:'Ver los meses de Cencosud', metas:'Ver cada meta y como va',
 };
 
 /** La sección de una alerta, solo si está en la página y visible para el rol. */
@@ -2616,7 +2698,7 @@ function pintar(opts){
 
   renderSalud(); renderKpis(); renderPrio(); renderVenc(); renderYoy();
   renderEmp(); renderCursos(); renderCalidad(); renderSerie(); renderRecompra();
-  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud();
+  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderMetas();
   /* Al final a propósito: cada alerta enlaza a su sección y para saber si esa
      sección existe y es visible para este rol hay que haberla pintado ya. */
   renderAlertas();

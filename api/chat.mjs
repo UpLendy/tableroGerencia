@@ -19,7 +19,7 @@ import { armarCorte } from '../scripts/mapeo.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
 import { leerCartera, leerConciliacion, leerTrello, leerCencosud } from '../scripts/datos.mjs';
-import { adjuntarCartera, adjuntarTrello, adjuntarCencosud } from '../scripts/alertas.mjs';
+import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
 
@@ -602,6 +602,58 @@ export function fichaDelCorte(c) {
     }
   }
 
+  /* Las metas. Van antes que Cencosud porque «como vamos» es la primera
+     pregunta de una reunion de gerencia, y porque sin este bloque el modelo
+     contesta con la cifra suelta y sin decir si cumple o no.
+
+     Lo que mas importa de aqui son las dos ultimas instrucciones. La primera,
+     que lo no medible se nombra: si una meta desaparece de la respuesta, quien
+     escucha la da por cumplida. La segunda, que el semaforo lo fijo BPM y no
+     el tablero, de modo que si a Gerencia no le cuadra un color, lo que hay
+     que revisar es el anexo del 28 de noviembre, no este programa. */
+  if (c.metas && Array.isArray(c.metas.filas) && c.metas.filas.length) {
+    const m = c.metas, R = m.resumen || {};
+    L.push('\n## Metas · cada indicador contra lo que aprobó BPM');
+    L.push(
+      'Las metas y los tres colores de cada una los aprobó BPM el 28 de noviembre de 2026. ' +
+        'El tablero NO se las inventa ni las ajusta: lee el indicador y lo pone al lado de su meta. ' +
+        `De ${R.medidas} indicadores medidos, ${R.verde} cumplen, ${R.amarillo} están en amarillo y ` +
+        `${R.rojo} en rojo.`,
+    );
+    const linea = (f) => {
+      const v = f.valor === null ? 'sin dato' : String(f.valor).replace('.', ',');
+      return `- [${f.semaforo.toUpperCase()}] ${f.indicador}: ${v} ${f.unidad || ''}`.trimEnd() +
+        ` · meta ${f.meta} · semáforo ${f.semaforo_bpm}` + (f.nota ? ` · ${f.nota}` : '');
+    };
+    const peso = { rojo: 0, amarillo: 1, 'sin dato': 2, verde: 3 };
+    for (const f of m.filas.slice().sort((a, b) => peso[a.semaforo] - peso[b.semaforo])) {
+      L.push(linea(f));
+    }
+
+    if ((m.solo_alerta || []).length) {
+      L.push('\n### Metas aprobadas que no tienen semáforo, solo alerta');
+      for (const x of m.solo_alerta) L.push(`- ${x.indicador}: ${x.regla}`);
+    }
+    if ((m.no_medibles || []).length) {
+      L.push('\n### Metas aprobadas que hoy NO se pueden medir');
+      L.push(
+        'Esto se dice tal cual si preguntan por ellas. Una meta que no se nombra se da por cumplida, ' +
+          'y ninguna de estas lo está: lo que pasa es que falta el dato.',
+      );
+      for (const x of m.no_medibles) L.push(`- ${x.indicador}: ${x.por_que}`);
+    }
+
+    L.push(
+      '\nTres cosas que se leen mal si no se avisan. Primera: la carga de trámites por ingeniero ' +
+        'se mide por el MÁXIMO, no por la mediana, porque la meta vigila al que se queda atascado; ' +
+        'con la mediana el indicador saldría verde teniendo a alguien con dieciséis trámites abiertos. ' +
+        'Segunda: «cartera vencida» en esta meta es todo lo de más de 30 días, no solo lo de más de 90. ' +
+        'Tercera: la reposición y las certificaciones por día se miden sobre el ÚLTIMO MES CERRADO; ' +
+        'el índice de salud, en cambio, proyecta el mes en curso, y por eso las dos cifras no coinciden. ' +
+        'Si a Gerencia no le cuadra un color, lo que hay que revisar es el anexo del 28 de noviembre.',
+    );
+  }
+
   /* La plataforma de Cencosud. Es la quinta fuente y la unica que mide una
      sola empresa, asi que su cifra NO se suma a las de formacion: son
      plataformas distintas y sumarlas contaria a Cencosud dos veces o lo
@@ -818,6 +870,8 @@ export default async function handler(req, res) {
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
+      /* Al final: las metas se evaluan sobre el corte ya completo. */
+      adjuntarMetas(completo);
     } catch (e) {
       console.error('[chat] cartera/conciliacion no disponibles:', e.message);
     }
