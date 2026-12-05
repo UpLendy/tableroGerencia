@@ -573,7 +573,7 @@
         "2026-09": 19,
         "2026-10": 25,
         "2026-11": 0,
-        "2026-12": 0
+        "2026-12": 10
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "tarifa": [
         17500
       ],
-      "saldo": 35000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "valor_sin_facturar": 0,
@@ -1218,6 +1218,35 @@
       }
     },
     {
+      "codigo": "3b0e79",
+      "nombre": "EL GURU NUTRICIONAL SAS",
+      "certificados": 1,
+      "nit": "901806035",
+      "nombre_siigo": "EL GURU NUTRICIONAL S.A.S",
+      "unidades": 1,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 0,
+      "diferencia": 0,
+      "valor_facturado": 14500,
+      "tarifa": [
+        14500
+      ],
+      "saldo": 0,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 2,
+        "2026-07": 5,
+        "2026-08": 4,
+        "2026-09": 2,
+        "2026-10": 1,
+        "2026-11": 1,
+        "2026-12": 0
+      }
+    },
+    {
       "codigo": "1f2ad1",
       "nombre": "Centro Aseo",
       "certificados": 1,
@@ -1271,35 +1300,6 @@
         "2026-08": 0,
         "2026-09": 0,
         "2026-10": 10,
-        "2026-11": 1,
-        "2026-12": 0
-      }
-    },
-    {
-      "codigo": "3b0e79",
-      "nombre": "EL GURU NUTRICIONAL SAS",
-      "certificados": 1,
-      "nit": "901806035",
-      "nombre_siigo": "EL GURU NUTRICIONAL S.A.S",
-      "unidades": 1,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 0,
-      "diferencia": 0,
-      "valor_facturado": 14500,
-      "tarifa": [
-        14500
-      ],
-      "saldo": 0,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 2,
-        "2026-07": 5,
-        "2026-08": 4,
-        "2026-09": 2,
-        "2026-10": 1,
         "2026-11": 1,
         "2026-12": 0
       }
@@ -1496,26 +1496,14 @@
       "valor": 140000
     },
     {
-      "nit": "900055948",
-      "nombre": "TALLER INDUSTRIAL SERVIACERO SAS",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "1053872509",
-      "nombre": "ANDRES TORO ESTRADA",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
       "nit": "901147428",
       "nombre": "ATRACCIONES MECANICAS S.A.S",
       "unidades": 1,
       "valor": 100000
     },
     {
-      "nit": "1094932526",
-      "nombre": "JUAN RAMIREZ MARTINEZ",
+      "nit": "901326580",
+      "nombre": "VINCIATTI S.A.S",
       "unidades": 1,
       "valor": 100000
     },
@@ -1526,8 +1514,20 @@
       "valor": 100000
     },
     {
-      "nit": "901326580",
-      "nombre": "VINCIATTI S.A.S",
+      "nit": "1094932526",
+      "nombre": "JUAN RAMIREZ MARTINEZ",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "900055948",
+      "nombre": "TALLER INDUSTRIAL SERVIACERO SAS",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "1053872509",
+      "nombre": "ANDRES TORO ESTRADA",
       "unidades": 1,
       "valor": 100000
     },
@@ -1582,6 +1582,7 @@
   ],
   "resumen": {
     "total": 55,
+    "comparables": 49,
     "cuadran": 24,
     "difieren": 18,
     "no_comparables": 0,
@@ -1635,14 +1636,14 @@
     "2026-12"
   ],
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 21,
+  "facturas_del_siguiente": 24,
   "periodo": "2026-11",
-  "generado_en": "2026-12-03T13:32:44.613Z",
+  "generado_en": "2026-12-04T19:45:18.922Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-03",
-    "generado_en": "2026-12-03T12:02:27.204Z"
+    "corte": "2026-12-04",
+    "generado_en": "2026-12-04T18:20:33.597Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
@@ -3731,7 +3732,10 @@
       "agrupadas": 2,
       "certificado": 4446,
       "facturado": 4602,
-      "saldo": 654
+      "saldo": 654,
+      "sin_facturar": 654,
+      "facturado_de_mas": 810,
+      "neto": -156
     }
   }
 }
