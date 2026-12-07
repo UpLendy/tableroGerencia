@@ -21,7 +21,7 @@
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarCorte } from '../scripts/mapeo.mjs';
 import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos } from '../scripts/datos.mjs';
-import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias } from '../scripts/alertas.mjs';
+import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
 
@@ -269,6 +269,7 @@ export default async function handler(req, res) {
     adjuntarCencosud(corte, cencosud);
     /* Al final: las metas se evaluan sobre el corte ya completo. */
     adjuntarReferencias(corte, anexos);
+    adjuntarVistas(corte);
     adjuntarMetas(corte);
     const texto = HERRAMIENTAS[d.ejecutar.nombre].correr(corte, d.ejecutar.argumentos);
     return res.status(200).json(resultado(d.ejecutar.id, texto, false, d.antiguo === true));

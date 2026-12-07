@@ -20,6 +20,8 @@
  * ------------------------------------------------------------------------- */
 
 import { evaluar as evaluarMetas } from './metas.mjs';
+import { clasificar, alertasDeInactivas } from './inactivas.mjs';
+import { cabecera, listasDeCartera, flujoDeCartera } from './vistas-derivadas.mjs';
 import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
 
 export const UMBRALES = {
@@ -891,6 +893,26 @@ export function adjuntarReferencias(corte, anexos) {
         + 'complementaria de agosto de 2026. No se le aplican a los trámites de otros '
         + 'clientes: hacerlo inventaría ingreso.',
     };
+  }
+  return corte;
+}
+
+/* Las vistas derivadas y la clasificacion de empresas paradas. No calculan
+   nada nuevo: reordenan lo publicado para poder mirarlo como BPM pidio. Van
+   juntas porque las tres salen del mismo corte ya completo. */
+export function adjuntarVistas(corte, carteraAyer = null) {
+  if (!corte) return corte;
+  corte.inactivas = clasificar(corte);
+  corte.cabecera = cabecera(corte);
+  if (corte.cartera) {
+    corte.cartera_listas = listasDeCartera(corte.cartera);
+    if (carteraAyer) corte.cartera_flujo = flujoDeCartera(corte.cartera, carteraAyer);
+  }
+  const nuevas = alertasDeInactivas(corte.inactivas);
+  if (nuevas.length) {
+    const orden = { critica: 0, atencion: 1, aviso: 2 };
+    corte.alertas = [...(Array.isArray(corte.alertas) ? corte.alertas : []), ...nuevas]
+      .sort((a, b) => orden[a.severidad] - orden[b.severidad]);
   }
   return corte;
 }

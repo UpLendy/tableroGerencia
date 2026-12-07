@@ -732,6 +732,24 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
     </div>
   </section>
 
+  <!-- ============ 6e2 · CONEXIONES ============ -->
+  <!-- El punto 7.23: un semaforo por conexion. No hace falta un dato nuevo:
+       cada bloque del corte ya trae la fecha en que se calculo, y la frescura
+       es la distancia entre esa fecha y ahora. Lo que esta seccion anade no
+       es informacion, es que se vea de un golpe en vez de haber que buscarla
+       bloque por bloque. -->
+  <section id="sec-conexiones" hidden>
+    <div class="shead">
+      <h2>Conexiones &middot; de cuando es cada cifra</h2>
+      <span class="note" id="conNota">&mdash;</span>
+    </div>
+    <p class="sub">Cada bloque del tablero se calcula por su cuenta y a su hora.
+      Esto dice cuando se calculo cada uno. Una fuente en rojo no significa que el
+      tablero este roto: significa que sus cifras son de la fecha que se indica, y
+      el tablero lo dice en vez de hacerlas pasar por frescas.</p>
+    <div id="tablaCon"></div>
+  </section>
+
   <!-- ============ 6f · METAS ============ -->
   <!-- Las metas y los semaforos los aprobo BPM el 28 de noviembre y viven en
        data/anexos-bpm.json. Esta seccion no decide nada: lee el indicador del
@@ -1850,6 +1868,69 @@ function renderTrello(){
    entre ellos; lo que hay que ver de un golpe es cual esta fuera de su meta.
    Un grafico con diecisiete escalas no dice eso, una tabla ordenada por color
    si. Las que estan mal van primero. */
+/* Las conexiones. Los umbrales son los mismos del vigilante que corre en
+   GitHub, para que la pantalla y el aviso por correo no digan cosas distintas:
+   30 h de aviso y 54 h de grave para lo que corre a diario, 36 y 60 para lo
+   que puede saltarse un dia. */
+const CONEXIONES = [
+  { clave:'corte',        nombre:'Plataforma de formacion', donde:'virtual.bpmsas.co',
+    cada:'a diario, 09:37 UTC', aviso:30, grave:54, leer:()=>CORTE.generado_en },
+  { clave:'tramites',     nombre:'Tramites INVIMA',         donde:'bpm.lat',
+    cada:'con el corte',        aviso:30, grave:54, leer:()=>(CORTE.tramites||{}).generado_en },
+  { clave:'alimentia',    nombre:'Alimentia',               donde:'AWS',
+    cada:'con el corte',        aviso:30, grave:54, leer:()=>(CORTE.alimentia||{}).generado_en },
+  { clave:'cartera',      nombre:'Siigo · cartera',         donde:'api.siigo.com',
+    cada:'a diario, 11:17 UTC', aviso:30, grave:54, leer:()=>(CORTE.cartera||{}).generado_en },
+  { clave:'conciliacion', nombre:'Cruce contra lo facturado', donde:'Siigo + plataforma',
+    cada:'a diario, 11:17 UTC', aviso:30, grave:54, leer:()=>(CORTE.conciliacion||{}).generado_en },
+  { clave:'trello',       nombre:'Trello',                  donde:'api.trello.com',
+    cada:'a diario, 12:47 UTC', aviso:36, grave:60, leer:()=>(CORTE.trello||{}).generado_en },
+  { clave:'cencosud',     nombre:'Plataforma de Cencosud',  donde:'Firestore',
+    cada:'a diario, 13:22 UTC', aviso:36, grave:60, leer:()=>(CORTE.cencosud||{}).generado_en },
+];
+
+function renderConexiones(){
+  const sec=$('sec-conexiones');
+  const ahora=Date.now();
+  const filas=CONEXIONES.map(c=>{
+    let f=null; try{ f=c.leer(); }catch(e){ f=null; }
+    if(!f) return {...c, estado:'sin dato', horas:null, fecha:null};
+    const horas=(ahora-new Date(f).getTime())/36e5;
+    if(!isFinite(horas)) return {...c, estado:'sin dato', horas:null, fecha:null};
+    const estado = horas>=c.grave ? 'rojo' : horas>=c.aviso ? 'amarillo' : 'verde';
+    return {...c, estado, horas, fecha:String(f).slice(0,10)};
+  });
+  const medidas=filas.filter(f=>f.estado!=='sin dato');
+  if(!medidas.length){ sec.hidden=true; return; }
+  sec.hidden=false;
+
+  const malas=filas.filter(f=>f.estado==='rojo').length;
+  $('conNota').textContent = malas
+    ? malas+' fuente(s) llevan demasiado sin actualizarse'
+    : 'todas las fuentes al dia';
+
+  const sem=(e)=>{
+    const clase = e==='sin dato' ? 'sindato' : e;
+    const texto = e==='verde'?'al dia' : e==='amarillo'?'con retraso' : e==='rojo'?'detenida':'sin dato';
+    return '<span class="semf '+clase+'"><span class="semp"></span><span class="semt">'+texto+'</span></span>';
+  };
+  const cuando=(f)=>{
+    if(f.horas===null) return '<span style="color:var(--ink3)">sin fecha</span>';
+    const h=Math.round(f.horas);
+    return '<b>'+(h<48? h+' h' : Math.round(h/24)+' dias')+'</b>'+
+      '<div class="metaq">calculado el '+esc(f.fecha)+'</div>';
+  };
+
+  $('tablaCon').innerHTML='<table><thead><tr>'+
+    '<th>Fuente</th><th>Donde</th><th>Cada cuanto</th><th>Hace</th><th></th>'+
+    '</tr></thead><tbody>'+
+    filas.map(f=>'<tr><td>'+esc(f.nombre)+'</td>'+
+      '<td style="color:var(--ink3);font-size:11.5px">'+esc(f.donde)+'</td>'+
+      '<td style="color:var(--ink3);font-size:11.5px">'+esc(f.cada)+'</td>'+
+      '<td>'+cuando(f)+'</td><td>'+sem(f.estado)+'</td></tr>').join('')+
+    '</tbody></table>';
+}
+
 function renderMetas(){
   const m=CORTE.metas;
   const sec=$('sec-metas');
@@ -2020,7 +2101,7 @@ const ANCLAS = {
   salud:'sec-salud', volumen:'sec-volumen', vencimientos:'sec-vencimientos',
   empresas:'sec-empresas', tramites:'sec-tramites', alimentia:'sec-alimentia',
   cursos:'sec-cursos', calidad:'sec-calidad', cobrar:'secCobrar', cruce:'secCruce',
-  trello:'sec-trello', cencosud:'sec-cencosud', metas:'sec-metas',
+  trello:'sec-trello', cencosud:'sec-cencosud', metas:'sec-metas', conexiones:'sec-conexiones',
 };
 /* El enlace dice qué va a encontrar, no «ver más»: desde una alerta de cartera
    lo que hay abajo son nombres de quien debe, y conviene anunciarlo. */
@@ -2029,7 +2110,7 @@ const QUE_HAY_ABAJO = {
   vencimientos:'Ver los vencimientos', tramites:'Ver la carga de cada uno',
   alimentia:'Ver las empresas', cursos:'Ver los cursos', calidad:'Ver el detalle',
   volumen:'Ver el volumen del mes', salud:'Ver el índice', trello:'Ver qué va tarde',
-  cencosud:'Ver los meses de Cencosud', metas:'Ver cada meta y como va',
+  cencosud:'Ver los meses de Cencosud', metas:'Ver cada meta y como va', conexiones:'Ver de cuando es cada cifra',
 };
 
 /** La sección de una alerta, solo si está en la página y visible para el rol. */
@@ -2698,7 +2779,7 @@ function pintar(opts){
 
   renderSalud(); renderKpis(); renderPrio(); renderVenc(); renderYoy();
   renderEmp(); renderCursos(); renderCalidad(); renderSerie(); renderRecompra();
-  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderMetas();
+  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderConexiones(); renderMetas();
   /* Al final a propósito: cada alerta enlaza a su sección y para saber si esa
      sección existe y es visible para este rol hay que haberla pintado ya. */
   renderAlertas();

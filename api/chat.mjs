@@ -19,7 +19,7 @@ import { armarCorte } from '../scripts/mapeo.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
 import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos } from '../scripts/datos.mjs';
-import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias } from '../scripts/alertas.mjs';
+import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
 
@@ -941,6 +941,7 @@ export default async function handler(req, res) {
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
       adjuntarReferencias(completo, anexos);
+    adjuntarVistas(completo);
     adjuntarMetas(completo);
     } catch (e) {
       console.error('[chat] cartera/conciliacion no disponibles:', e.message);
