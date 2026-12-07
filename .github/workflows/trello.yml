@@ -36,11 +36,20 @@ jobs:
       - name: Probar
         run: npm run probar
 
+      # Los secretos llevan sufijo _LECTURA a proposito. Los de antes quedaron
+      # mal guardados y el proceso fallaba con «invalid key»; en vez de
+      # sobrescribirlos a ciegas se crean con nombre nuevo, se comprueba que
+      # la lectura vuelve a correr, y despues se borran los viejos. Asi, si
+      # algo sale mal, lo anterior sigue ahi.
+      #
+      # Y el sufijo dice lo que son: estas credenciales son de LECTURA. El
+      # token de escritura vive aparte (TRELLO_TOKEN_ESCRITURA, en el
+      # vigilante) y no tiene por que estar en este proceso.
       - name: Leer Trello
         env:
-          TRELLO_CLAVE: ${{ secrets.TRELLO_CLAVE }}
-          TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN }}
-          TRELLO_TABLEROS: ${{ secrets.TRELLO_TABLEROS }}
+          TRELLO_CLAVE: ${{ secrets.TRELLO_CLAVE_LECTURA }}
+          TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN_LECTURA }}
+          TRELLO_TABLEROS: ${{ secrets.TRELLO_TABLEROS_LECTURA }}
         run: node scripts/extraer-trello.mjs
 
       - name: Publicar si cambió
