@@ -644,6 +644,103 @@ export function fichaDelCorte(c) {
       + 'Si las dos cifras no coinciden es por lo que queda fuera, que está arriba.');
   }
 
+  /* Lo que se anadio entre el 5 y el 7 de diciembre. Va todo junto porque sin
+     esto el chat contesta «no tengo esa cifra» a preguntas cuyo dato esta a
+     un campo de distancia: se probo en el tablero desplegado y respondia que
+     no sabia quien debia a mas de 45 dias teniendo la lista delante. */
+
+  if (c.mora_45 && !c.mora_45.no_medible && (c.mora_45.clientes || []).length) {
+    const m = c.mora_45;
+    L.push(`\n## Mora · quien lleva mas de ${m.dias_aviso} dias`);
+    L.push(`${m.clientes.length} clientes, ${cop(m.total)} en total.`
+      + (m.responsable_del_cobro ? ` Responsable del cobro: ${m.responsable_del_cobro}.` : ''));
+    for (const x of m.clientes.slice(0, 20)) {
+      L.push(`- ${x.nombre}: ${nf(x.dias_de_mora)} días, ${cop(x.saldo)}`
+        + (x.nunca_se_bloquea ? ' · nunca se bloquea por decisión de la Gerencia' : ''));
+    }
+    if (m.clientes.length > 20) L.push(`- …y ${m.clientes.length - 20} clientes más.`);
+    L.push(m.aviso_antiguedad);
+    if (m.bloqueo) L.push(`El bloqueo a los ${m.bloqueo.dias} días: ${m.bloqueo.estado}. ${m.bloqueo.nota || ''}`);
+  }
+
+  if (c.inactivas && !c.inactivas.no_medible && c.inactivas.resumen) {
+    const i = c.inactivas, R = i.resumen;
+    L.push(`\n## Empresas que dejaron de certificar (medido contra ${i.medido_contra})`);
+    L.push(`${R.activas} activas, ${R.en_riesgo} en riesgo, ${R.inactivas} inactivas, `
+      + `${R.criticas} críticas. ${i.nota_precision}`);
+    for (const f of i.para_llamar.slice(0, 15)) {
+      L.push(`- ${f.nombre}: ${f.tramo_nombre}, última compra ${f.ultima_compra || 'sin registro en la ventana'}`);
+    }
+    if (i.falta) L.push(`Falta: ${i.falta}`);
+  }
+
+  if (c.cartera_listas && !c.cartera_listas.no_medible) {
+    const l = c.cartera_listas, a = l.mas_90_sin_el_mayor.apartado;
+    L.push('\n## Cartera · las dos listas que pidió BPM');
+    L.push(`Más de 90 días SIN el mayor: ${cop(l.mas_90_sin_el_mayor.total)} en `
+      + `${l.mas_90_sin_el_mayor.clientes.length} clientes.`
+      + (a ? ` El apartado es ${a.nombre}, con ${cop(a.mas_90)} a más de 90 y el `
+            + `${a.porcentaje_de_la_cartera} % de toda la cartera.` : ''));
+    L.push(`Más de 60 días: ${cop(l.mas_60.total)} en ${l.mas_60.clientes.length} clientes.`);
+    for (const x of l.mas_90_sin_el_mayor.clientes.slice(0, 10)) L.push(`- ${x.nombre}: ${cop(x.saldo)}`);
+  }
+
+  if (c.cartera_flujo && !c.cartera_flujo.no_medible) {
+    const f = c.cartera_flujo;
+    L.push('\n## Flujo de cartera del día');
+    L.push(`Del ${f.desde} al ${f.hasta}: entró ${cop(f.entro.valor)} de mora y se recuperaron `
+      + `${cop(f.recuperada.valor)}. ${f.nota}`);
+  }
+
+  if (c.ventas_por_canal && !c.ventas_por_canal.no_medible) {
+    const v = c.ventas_por_canal;
+    L.push(`\n## Ventas del mes por canal · ${v.periodo}`);
+    L.push(`Total ${cop(v.total)}. ` + v.canales.map((x) => `${x.canal} ${cop(x.valor)} (${x.porcentaje} %)`).join(' · ') + '.');
+    L.push(v.nota);
+    L.push('Por vendedor NO se puede: ' + v.por_vendedor.por_que_no);
+  }
+
+  if (c.recompra_en_juego && !c.recompra_en_juego.no_medible) {
+    const j = c.recompra_en_juego;
+    L.push('\n## Lo que está en juego en renovaciones');
+    L.push(`${cop(j.valor)} sobre ${nf(j.personas_valoradas)} personas, valorado con la tarifa `
+      + `pactada. ES UN PISO: ${j.por_que_es_un_piso}`);
+    for (const e of j.empresas.slice(0, 8)) L.push(`- ${e.nombre}: ${nf(e.personas)} × ${cop(e.tarifa)} = ${cop(e.valor)}`);
+  }
+
+  if (c.mes_11 && !c.mes_11.no_medible) {
+    L.push('\n## Certificados en su mes 11 de vigencia');
+    L.push(`${nf(c.mes_11.total)} vencen entre el día 31 y el 60. ${c.mes_11.que_es}`);
+  }
+
+  if (c.cabecera && !c.cabecera.no_medible) {
+    const h = c.cabecera;
+    L.push('\n## Clientes nuevos y recompra');
+    L.push(`Nuevos: ${nf(h.clientes_nuevos.cuantos)} de ${nf(h.clientes_nuevos.de_cuantas_activas)} `
+      + `activas, el ${h.clientes_nuevos.porcentaje} %.`
+      + (h.recompra ? ` Recompra de la cohorte ${h.recompra.periodo}: ${h.recompra.porcentaje} %, `
+         + `y OJO, es de ${h.recompra.es_de}.` : ''));
+    L.push('Recompra de EMPRESAS a 12 meses: no se puede. ' + h.recompra_de_empresas.por_que_no);
+  }
+
+  if (c.procedencia) {
+    const d = c.procedencia.de_donde_sale_el_dinero;
+    L.push('\n## De dónde sale cada cifra de dinero');
+    L.push('Esto se contesta tal cual cuando pregunten de dónde sale un número, '
+      + 'y sobre todo cuando pregunten por una de las que NO existen.');
+    for (const x of d.cifras) {
+      L.push(`- ${x.cifra}: ${x.donde_sale || 'NO EXISTE EN NINGUNA PLATAFORMA'}`
+        + (x.valor !== null && x.valor !== undefined ? ` · hoy ${cop(x.valor)}` : '')
+        + ` · ${x.es} · ${x.ojo}`);
+    }
+    const r = c.procedencia.reglas_de_conteo;
+    L.push('\nLas dos reglas de conteo, que dan cifras distintas a propósito:');
+    for (const x of r.reglas) L.push(`- ${x.nombre}: ${x.que_cuenta} Manda en: ${x.manda_en.join(', ')}.`);
+    if (r.ejemplo) L.push(`Ejemplo real, ${r.ejemplo.periodo}: ${nf(r.ejemplo.segun_la_plataforma)} según la `
+      + `plataforma y ${nf(r.ejemplo.devuelta_a_su_mes)} devueltas a su mes.`);
+    L.push(r.por_que_no_se_unifican);
+  }
+
   /* Las tarifas de los tramites de Cencosud. Es una tabla de consulta, no una
      medicion: esta para poder contestar «cuanto cobramos por una renovacion»
      sin abrir el contrato. Se le dice al modelo las dos cosas que la hacen
