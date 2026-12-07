@@ -368,9 +368,11 @@ export function recompraEnJuego(corte, anexos) {
       + 'sabe de qué empresa son. Esta cifra es un piso, nunca el total.',
     sin_tarifa: sinTarifa
       ? { empresas: sinTarifa, personas: personasSinTarifa,
-          nota: 'Estas empresas tienen vencimientos pero no tarifa pactada en el anexo de BPM, '
-              + 'así que no se valoran. Valorarlas con el precio observado daría una cifra '
-              + 'que se mueve cada mes.' }
+          nota: (sinTarifa === 1
+            ? `Una empresa tiene ${personasSinTarifa} vencimientos y no tiene tarifa pactada`
+            : `${sinTarifa} empresas tienen ${personasSinTarifa} vencimientos y no tienen tarifa pactada`)
+            + ' en el anexo de BPM, así que no se valoran. Valorarlas con el precio observado '
+            + 'daría una cifra que se mueve cada mes.' }
       : null,
     tarifa_usada: 'La tarifa pactada que entregó BPM el 28 de noviembre. No el precio observado.',
   };
@@ -421,6 +423,109 @@ export function ventasPorCanal(corte) {
       por_que_no: 'Siigo no entrega el vendedor en lo que el tablero lee, y la plataforma '
         + 'no lo guarda. Para separar por vendedor hay que decidir primero en qué campo y '
         + 'en qué sistema queda registrado.',
+    },
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * 7.15 · «avisar cuando pasen mas de 3 dias habiles sin facturas nuevas».
+ *
+ * Dias HABILES, no dias corridos: un viernes sin facturar seguido de un fin de
+ * semana son tres dias corridos y cero motivo de alarma. Contar corridos
+ * dispararia la alerta todos los lunes, y una alerta que suena cada lunes deja
+ * de leerse.
+ *
+ * No se tienen en cuenta los festivos de Colombia, que son muchos. La alerta
+ * puede sonar de mas despues de un puente, y se dice en el propio aviso en vez
+ * de dejar que alguien lo descubra.
+ * ------------------------------------------------------------------------- */
+
+export const DIAS_HABILES_SIN_FACTURAR = 3;
+
+/** Días hábiles entre dos fechas, sin contar el día de partida. */
+export function diasHabiles(desde, hasta) {
+  const a = new Date(desde), b = new Date(hasta);
+  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return null;
+  let d = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
+  const fin = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate());
+  let n0 = 0;
+  while (d.getTime() < fin) {
+    d = new Date(d.getTime() + 864e5);
+    const dia = d.getUTCDay();
+    if (dia !== 0 && dia !== 6) n0++;
+  }
+  return n0;
+}
+
+/**
+ * @param cartera  data/cartera.json, que publica `ultima_factura`
+ * @param ahora    para poder probarlo; por defecto, hoy
+ */
+export function sinFacturarDesdeHace(cartera, ahora = new Date()) {
+  const ultima = (cartera || {}).ultima_factura;
+  if (!ultima || !ultima.fecha) {
+    return { regla: REGLA,
+      no_medible: 'La cartera no publica todavía la fecha de la última factura. '
+        + 'Aparece a partir del primer corte que corra con el extractor nuevo.' };
+  }
+  const habiles = diasHabiles(ultima.fecha, ahora);
+  return {
+    regla: REGLA,
+    ultima_factura: ultima,
+    dias_habiles: habiles,
+    umbral: DIAS_HABILES_SIN_FACTURAR,
+    hay_que_avisar: habiles !== null && habiles > DIAS_HABILES_SIN_FACTURAR,
+    nota: 'Días hábiles, no corridos: un viernes sin facturar seguido de un fin de semana '
+      + 'no es motivo de alarma. No se descuentan los festivos de Colombia, así que después '
+      + 'de un puente la alerta puede sonar de más.',
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * 7.6 · Los certificados en su mes 11 de vigencia.
+ *
+ * Con una vigencia de doce meses, el mes 11 es lo que vence entre el dia 31 y
+ * el 60: todavia hay tiempo de llamar, que es justo el punto de la campana de
+ * renovacion. El tablero ya leia los vencimientos a 30 dias; esto resta la
+ * lectura de 60 menos la de 30 y deja el tramo del medio.
+ *
+ * Se restan los TOTALES y los recuentos por empresa, no listas de personas: la
+ * capa de metricas publica recuentos, no nombres, y asi debe seguir.
+ * ------------------------------------------------------------------------- */
+
+export function mesOnce(venc30, venc60) {
+  if (!venc30 || !venc60 || !n(venc60.total)) {
+    return { regla: REGLA,
+      no_medible: 'Hace falta la lectura de vencimientos a 60 días. Aparece a partir del '
+        + 'primer corte que corra con la llamada nueva.' };
+  }
+  const por30 = new Map((venc30.por_empresa || []).map((e) => [String(e.codigo || e.nombre), n(e.vencen) || 0]));
+  const empresas = (venc60.por_empresa || []).map((e) => {
+    const k = String(e.codigo || e.nombre);
+    const enMes11 = (n(e.vencen) || 0) - (por30.get(k) || 0);
+    return { codigo: e.codigo, nombre: e.nombre, vencen_en_el_mes_11: enMes11 };
+  }).filter((e) => e.vencen_en_el_mes_11 > 0)
+    .sort((a, b) => b.vencen_en_el_mes_11 - a.vencen_en_el_mes_11);
+
+  const total = (n(venc60.total) || 0) - (n(venc30.total) || 0);
+  return {
+    regla: REGLA,
+    corte: venc60.corte || null,
+    total,
+    empresas,
+    ventana: 'Entre el día 31 y el día 60 desde hoy',
+    que_es: 'Los certificados en su mes 11 de vigencia: los que vencen el mes que viene, '
+      + 'no este. Es la lista para la campaña de renovación, porque todavía hay tiempo.',
+    /* Si saliera negativo, la resta no es valida: querria decir que las dos
+       lecturas no son del mismo momento. Mejor decirlo que publicar un
+       numero imposible. */
+    ...(total < 0 ? { aviso: 'La resta dio negativo: las dos lecturas de vencimientos no '
+      + 'parecen del mismo momento. No se puede afirmar esta cifra.' } : {}),
+    campana: {
+      enviada: null,
+      por_que_no: 'La campaña de renovación la envía la plataforma, no el tablero. El '
+        + 'tablero produce la lista; enviarla y registrar el envío es trabajo de la '
+        + 'plataforma de formación.',
     },
   };
 }

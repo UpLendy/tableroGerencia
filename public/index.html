@@ -732,6 +732,69 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
     </div>
   </section>
 
+  <!-- ============ 6g · MORA A 45 DIAS (7.1) ============ -->
+  <section id="sec-mora" hidden>
+    <div class="shead">
+      <h2>Mora &middot; quien lleva mas de 45 dias</h2>
+      <span class="note" id="morNota">&mdash;</span>
+    </div>
+    <p class="sub" id="morSub"></p>
+    <div id="tablaMor"></div>
+    <p class="metaq" id="morPie"></p>
+  </section>
+
+  <!-- ============ 6h · EMPRESAS PARADAS (7.5) ============ -->
+  <section id="sec-inactivas" hidden>
+    <div class="shead">
+      <h2>Empresas &middot; quien dejo de certificar</h2>
+      <span class="note" id="inaNota">&mdash;</span>
+    </div>
+    <p class="sub" id="inaSub"></p>
+    <div class="grid kpis" style="margin-bottom:14px" id="inaKpis"></div>
+    <div id="tablaIna"></div>
+    <p class="metaq" id="inaPie"></p>
+  </section>
+
+  <!-- ============ 6i · CARTERA, LAS DOS LISTAS Y EL FLUJO (6.3 y 7.17) ====== -->
+  <section id="sec-cartera-vistas" hidden>
+    <div class="shead">
+      <h2>Cartera &middot; sin el mayor, y que se movio</h2>
+      <span class="note" id="cvNota">&mdash;</span>
+    </div>
+    <p class="sub" id="cvApartado"></p>
+    <div class="grid kpis" style="margin-bottom:14px" id="cvKpis"></div>
+    <h3 style="font-size:13px;margin:16px 0 8px">Mas de 90 dias, sin el mayor</h3>
+    <div id="tablaCv90"></div>
+    <h3 style="font-size:13px;margin:18px 0 8px">Mas de 60 dias</h3>
+    <div id="tablaCv60"></div>
+    <p class="metaq" id="cvPie"></p>
+  </section>
+
+  <!-- ============ 6j · INGRESO POR LINEA Y VENTAS POR CANAL (5.9) ========== -->
+  <section id="sec-lineas" hidden>
+    <div class="shead">
+      <h2>Ingreso &middot; por linea de negocio y por canal</h2>
+      <span class="note" id="linNota">&mdash;</span>
+    </div>
+    <p class="sub" id="linSub"></p>
+    <div id="tablaLin"></div>
+    <h3 style="font-size:13px;margin:18px 0 8px">Ventas por canal</h3>
+    <div id="tablaCan"></div>
+    <p class="metaq" id="linPie"></p>
+  </section>
+
+  <!-- ============ 6k · RENOVACION (5.25, 7.6, 7.19) ======================== -->
+  <section id="sec-renovacion" hidden>
+    <div class="shead">
+      <h2>Renovacion &middot; que hay en juego</h2>
+      <span class="note" id="renNota">&mdash;</span>
+    </div>
+    <p class="sub" id="renSub"></p>
+    <div class="grid kpis" style="margin-bottom:14px" id="renKpis"></div>
+    <div id="tablaRen"></div>
+    <p class="metaq" id="renPie"></p>
+  </section>
+
   <!-- ============ 6e2 · CONEXIONES ============ -->
   <!-- El punto 7.23: un semaforo por conexion. No hace falta un dato nuevo:
        cada bloque del corte ya trae la fecha en que se calculo, y la frescura
@@ -1889,6 +1952,181 @@ const CONEXIONES = [
     cada:'a diario, 13:22 UTC', aviso:36, grave:60, leer:()=>(CORTE.cencosud||{}).generado_en },
 ];
 
+/* ---- 7.1 · la mora a 45 dias ---- */
+function renderMora(){
+  const m=CORTE.mora_45, sec=$('sec-mora');
+  if(!m||m.no_medible||!m.clientes||!m.clientes.length){ sec.hidden=true; return; }
+  sec.hidden=false;
+  $('morNota').textContent='Avisa a los '+m.dias_aviso+' dias';
+  $('morSub').textContent=
+    m.clientes.length+' clientes con '+m.dias_aviso+' dias o mas desde su factura mas vieja, '+
+    cop(m.total)+' en total.'+
+    (m.responsable_del_cobro?' Responsable del cobro: '+m.responsable_del_cobro+'.':'');
+
+  $('tablaMor').innerHTML='<table><thead><tr>'+
+    '<th>Cliente</th><th>Dias</th><th>Saldo</th><th>Vencido</th><th>Facturas</th><th></th>'+
+    '</tr></thead><tbody>'+
+    m.clientes.map(c=>'<tr><td>'+esc(c.nombre)+'</td>'+
+      '<td><b>'+nf(c.dias_de_mora)+'</b></td>'+
+      '<td>'+cop(c.saldo)+'</td><td>'+cop(c.vencido)+'</td>'+
+      '<td style="color:var(--ink3)">'+nf(c.facturas)+'</td>'+
+      '<td>'+(c.nunca_se_bloquea
+        ? '<span class="semf amarillo"><span class="semp"></span><span class="semt">no se bloquea</span></span>'
+        : '')+'</td></tr>').join('')+
+    '</tbody></table>';
+
+  const avisos=[m.aviso_antiguedad, m.lista_editable];
+  if(m.bloqueo&&m.bloqueo.estado) avisos.push('El bloqueo a los '+m.bloqueo.dias+' dias: '+m.bloqueo.estado+'.');
+  if((m.exentas_sin_emparejar||[]).length)
+    avisos.push('Estas empresas estan en la lista de exentas pero no aparecen en la cartera: '+
+      m.exentas_sin_emparejar.join(', ')+'.');
+  $('morPie').innerHTML=avisos.filter(Boolean).map(t=>esc(t)).join('<br>');
+}
+
+/* ---- 7.5 · empresas paradas ---- */
+function renderInactivas(){
+  const i=CORTE.inactivas, sec=$('sec-inactivas');
+  if(!i||i.no_medible||!i.filas||!i.filas.length){ sec.hidden=true; return; }
+  sec.hidden=false;
+  const R=i.resumen;
+  $('inaNota').textContent='Medido contra '+i.medido_contra;
+  $('inaSub').textContent=i.nota_precision;
+
+  const kpi=(l,v,d)=>'<div class="kpi"><div class="kl">'+esc(l)+'</div><div class="kv">'+nf(v)+
+    '</div><div class="kd">'+esc(d)+'</div></div>';
+  $('inaKpis').innerHTML=
+    kpi('Activas',R.activas,'certificaron en el mes cerrado')+
+    kpi('En riesgo',R.en_riesgo,'un mes sin certificar')+
+    kpi('Inactivas',R.inactivas,'dos meses')+
+    kpi('Criticas',R.criticas,'tres meses o mas');
+
+  if(!i.para_llamar.length){ $('tablaIna').innerHTML='<p class="metaq">Ninguna empresa parada.</p>'; }
+  else $('tablaIna').innerHTML='<table><thead><tr>'+
+    '<th>Empresa</th><th>Ultima compra</th><th>Meses parada</th><th>Cert. del ultimo mes</th><th></th>'+
+    '</tr></thead><tbody>'+
+    i.para_llamar.map(f=>{
+      const cl=f.tramo==='critica'?'rojo':f.tramo==='inactiva'?'amarillo':'amarillo';
+      return '<tr><td>'+esc(f.nombre)+(f.nota?'<div class="metaq">'+esc(f.nota)+'</div>':'')+'</td>'+
+      '<td>'+esc(f.ultima_compra||'—')+'</td>'+
+      '<td><b>'+(f.meses_sin_comprar===null?'—':nf(f.meses_sin_comprar))+'</b></td>'+
+      '<td style="color:var(--ink3)">'+nf(f.certificaciones_ultimo_mes)+'</td>'+
+      '<td><span class="semf '+cl+'"><span class="semp"></span><span class="semt">'+
+        esc(f.tramo_nombre)+'</span></span></td></tr>';
+    }).join('')+'</tbody></table>';
+  $('inaPie').innerHTML=['Orden: primero quien lleva mas tiempo parada y, a igualdad de tiempo, '+
+    'quien mas certificaba.', i.falta?('Falta: '+i.falta):null]
+    .filter(Boolean).map(t=>esc(t)).join('<br>');
+}
+
+/* ---- 6.3 y 7.17 · las dos listas de cartera, y el flujo del dia ---- */
+function renderCarteraVistas(){
+  const l=CORTE.cartera_listas, f=CORTE.cartera_flujo, sec=$('sec-cartera-vistas');
+  if(!l||l.no_medible||!l.mas_90_sin_el_mayor){ sec.hidden=true; return; }
+  sec.hidden=false;
+  const m90=l.mas_90_sin_el_mayor, m60=l.mas_60, ap=m90.apartado;
+  $('cvNota').textContent=ap?('apartado: '+ap.nombre):'';
+  $('cvApartado').textContent=m90.nota||'';
+
+  const kpi=(lb,v,d)=>'<div class="kpi"><div class="kl">'+esc(lb)+'</div><div class="kv">'+v+
+    '</div><div class="kd">'+esc(d)+'</div></div>';
+  let k=kpi('Mas de 90, sin el mayor',cop(m90.total),m90.clientes.length+' clientes')+
+        kpi('Mas de 60',cop(m60.total),m60.clientes.length+' clientes');
+  if(ap) k+=kpi('El apartado',cop(ap.mas_90),ap.nombre+' · '+ap.porcentaje_de_la_cartera+'% de la cartera');
+  if(f&&!f.no_medible) k+=kpi('Mora que entro',cop(f.entro.valor),'recuperada: '+cop(f.recuperada.valor));
+  $('cvKpis').innerHTML=k;
+
+  const tabla=(filas)=>filas.length
+    ? '<table><thead><tr><th>Cliente</th><th>Saldo</th><th>Facturas</th></tr></thead><tbody>'+
+      filas.map(c=>'<tr><td>'+esc(c.nombre)+'</td><td>'+cop(c.saldo)+'</td>'+
+        '<td style="color:var(--ink3)">'+nf(c.facturas)+'</td></tr>').join('')+'</tbody></table>'
+    : '<p class="metaq">Ninguno.</p>';
+  $('tablaCv90').innerHTML=tabla(m90.clientes);
+  $('tablaCv60').innerHTML=tabla(m60.clientes);
+
+  const pie=[m60.nota];
+  if(m90.sin_razon_social) pie.push(m90.sin_razon_social+' cliente(s) no tienen razon social en Siigo: '+
+    'salen con su NIT para poder corregirlo alli.');
+  if(f&&!f.no_medible) pie.push('Flujo del '+f.desde+' al '+f.hasta+'. '+f.nota);
+  else if(f&&f.no_medible) pie.push('Flujo diario: '+f.no_medible);
+  $('cvPie').innerHTML=pie.filter(Boolean).map(t=>esc(t)).join('<br>');
+}
+
+/* ---- ingreso por linea y ventas por canal ---- */
+function renderLineas(){
+  const L=(CORTE.conciliacion||{}).lineas, V=CORTE.ventas_por_canal, sec=$('sec-lineas');
+  const hayL=L&&Array.isArray(L.lineas), hayV=V&&!V.no_medible;
+  if(!hayL&&!hayV){ sec.hidden=true; return; }
+  sec.hidden=false;
+  $('linNota').textContent=hayL&&L.periodo?('periodo '+L.periodo):(hayV?('periodo '+V.periodo):'');
+  $('linSub').textContent='Esto es INGRESO facturado, no margen. El margen por linea necesita el '+
+    'costo directo de cada linea, que BPM todavia no ha entregado.';
+
+  if(hayL&&L.lineas.length){
+    $('tablaLin').innerHTML='<table><thead><tr><th>Linea de negocio</th><th>Ingreso</th></tr></thead><tbody>'+
+      L.lineas.map(x=>'<tr><td>'+esc(x.linea)+'</td><td><b>'+cop(x.valor)+'</b></td></tr>').join('')+
+      '</tbody></table>';
+  } else {
+    $('tablaLin').innerHTML='<p class="metaq">El reparto por linea aparece en el primer corte que '+
+      'corra guardando el nombre del servicio de cada renglon de factura.</p>';
+  }
+
+  if(hayV){
+    $('tablaCan').innerHTML='<table><thead><tr><th>Canal</th><th>Ventas</th><th>%</th></tr></thead><tbody>'+
+      V.canales.map(x=>'<tr><td>'+esc(x.canal)+'</td><td>'+cop(x.valor)+'</td>'+
+        '<td>'+(x.porcentaje===null?emdash:x.porcentaje+' %')+'</td></tr>').join('')+
+      '<tr><td><b>Total</b></td><td><b>'+cop(V.total)+'</b></td><td></td></tr>'+
+      '</tbody></table>';
+  } else $('tablaCan').innerHTML='';
+
+  const pie=[];
+  if(hayV) pie.push(V.nota, V.por_vendedor.por_que_no);
+  if(hayL){
+    const fuera=[];
+    if(L.notas_credito&&L.notas_credito.valor) fuera.push('notas credito por '+cop(L.notas_credito.valor));
+    if(L.sin_clasificar&&L.sin_clasificar.valor) fuera.push(cop(L.sin_clasificar.valor)+' en servicios fuera del mapa de BPM');
+    if(L.sin_nombre_del_servicio&&L.sin_nombre_del_servicio.valor) fuera.push(cop(L.sin_nombre_del_servicio.valor)+' sin nombre de servicio guardado');
+    if(fuera.length) pie.push('Queda fuera del reparto: '+fuera.join(' · ')+'.');
+  }
+  $('linPie').innerHTML=pie.filter(Boolean).map(t=>esc(t)).join('<br>');
+}
+
+/* ---- 5.25, 7.6 y 7.19 · renovacion ---- */
+function renderRenovacion(){
+  const j=CORTE.recompra_en_juego, o=CORTE.mes_11, h=CORTE.cabecera, sec=$('sec-renovacion');
+  const hayJ=j&&!j.no_medible;
+  if(!hayJ&&!h){ sec.hidden=true; return; }
+  sec.hidden=false;
+  $('renNota').textContent=hayJ?('vencen en '+j.ventana_dias+' dias'):'';
+  $('renSub').textContent=hayJ?j.por_que_es_un_piso:'';
+
+  const kpi=(l,v,d)=>'<div class="kpi"><div class="kl">'+esc(l)+'</div><div class="kv">'+v+
+    '</div><div class="kd">'+esc(d)+'</div></div>';
+  let k='';
+  if(hayJ) k+=kpi('En juego (piso)',cop(j.valor),nf(j.personas_valoradas)+' personas valoradas');
+  if(o&&!o.no_medible) k+=kpi('En su mes 11',nf(o.total),'vencen entre el dia 31 y el 60');
+  if(h&&h.clientes_nuevos) k+=kpi('Clientes nuevos',
+    (h.clientes_nuevos.porcentaje===null?emdash:h.clientes_nuevos.porcentaje+' %'),
+    nf(h.clientes_nuevos.cuantos)+' de '+nf(h.clientes_nuevos.de_cuantas_activas)+' activas');
+  if(h&&h.recompra) k+=kpi('Recompra',
+    (h.recompra.porcentaje===null?emdash:h.recompra.porcentaje+' %'),
+    'cohorte '+esc(h.recompra.periodo)+' · personas, no empresas');
+  $('renKpis').innerHTML=k;
+
+  if(hayJ&&j.empresas.length){
+    $('tablaRen').innerHTML='<table><thead><tr><th>Empresa</th><th>Personas</th><th>Tarifa</th><th>En juego</th></tr></thead><tbody>'+
+      j.empresas.map(e=>'<tr><td>'+esc(e.nombre)+'</td><td>'+nf(e.personas)+'</td>'+
+        '<td style="color:var(--ink3)">'+cop(e.tarifa)+'</td><td><b>'+cop(e.valor)+'</b></td></tr>').join('')+
+      '</tbody></table>';
+  } else $('tablaRen').innerHTML='';
+
+  const pie=[];
+  if(hayJ){ pie.push(j.tarifa_usada);
+    if(j.sin_tarifa) pie.push(j.sin_tarifa.nota); }
+  if(o&&o.no_medible) pie.push('Mes 11: '+o.no_medible);
+  if(h&&h.recompra_de_empresas) pie.push('Recompra de empresas a 12 meses: '+h.recompra_de_empresas.por_que_no);
+  $('renPie').innerHTML=pie.filter(Boolean).map(t=>esc(t)).join('<br>');
+}
+
 function renderConexiones(){
   const sec=$('sec-conexiones');
   const ahora=Date.now();
@@ -2102,6 +2340,8 @@ const ANCLAS = {
   empresas:'sec-empresas', tramites:'sec-tramites', alimentia:'sec-alimentia',
   cursos:'sec-cursos', calidad:'sec-calidad', cobrar:'secCobrar', cruce:'secCruce',
   trello:'sec-trello', cencosud:'sec-cencosud', metas:'sec-metas', conexiones:'sec-conexiones',
+  mora:'sec-mora', inactivas:'sec-inactivas', cartera_vistas:'sec-cartera-vistas',
+  lineas:'sec-lineas', renovacion:'sec-renovacion',
 };
 /* El enlace dice qué va a encontrar, no «ver más»: desde una alerta de cartera
    lo que hay abajo son nombres de quien debe, y conviene anunciarlo. */
@@ -2111,6 +2351,9 @@ const QUE_HAY_ABAJO = {
   alimentia:'Ver las empresas', cursos:'Ver los cursos', calidad:'Ver el detalle',
   volumen:'Ver el volumen del mes', salud:'Ver el índice', trello:'Ver qué va tarde',
   cencosud:'Ver los meses de Cencosud', metas:'Ver cada meta y como va', conexiones:'Ver de cuando es cada cifra',
+  mora:'Ver quien lleva mas de 45 dias', inactivas:'Ver que empresas se pararon',
+  cartera_vistas:'Ver la cartera sin el mayor', lineas:'Ver el ingreso por linea',
+  renovacion:'Ver que hay en juego',
 };
 
 /** La sección de una alerta, solo si está en la página y visible para el rol. */
@@ -2779,7 +3022,8 @@ function pintar(opts){
 
   renderSalud(); renderKpis(); renderPrio(); renderVenc(); renderYoy();
   renderEmp(); renderCursos(); renderCalidad(); renderSerie(); renderRecompra();
-  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderConexiones(); renderMetas();
+  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderMora(); renderInactivas(); renderCarteraVistas();
+  renderLineas(); renderRenovacion(); renderConexiones(); renderMetas();
   /* Al final a propósito: cada alerta enlaza a su sección y para saber si esa
      sección existe y es visible para este rol hay que haberla pintado ya. */
   renderAlertas();
