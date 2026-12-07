@@ -32,7 +32,7 @@
  *     comparable. Suponer un tamaño haría cuadrar un mes mintiendo.
  * ------------------------------------------------------------------------- */
 
-import { facturadoAOtro, indexarOrdenesDeCompra, esperaOrdenDeCompra, tarifaDe as tarifaPactada } from './anexos.mjs';
+import { facturadoAOtro, mismaEmpresa, indexarOrdenesDeCompra, esperaOrdenDeCompra, tarifaDe as tarifaPactada } from './anexos.mjs';
 
 export const REGLA = 'conciliacion-v1';
 
@@ -712,6 +712,52 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
     };
   }
 
+  /* LA OTRA MITAD DE «QUIEN PAGA». Marcar a Mercados Uno A como facturada a
+     Sanilab explica por que ELLA no tiene factura. No explica por que SANILAB
+     aparece facturando de mas: su factura cubre las certificaciones de las
+     tres empresas que paga, y nadie se las estaba sumando. Por eso Sanilab
+     salia con +8 unidades facturadas de mas en noviembre.
+
+     Es justo lo que la Gerencia escribio el 28 de noviembre sobre las 169
+     certificaciones facturadas de mas: «el error es del cruce, que compara
+     por fecha de factura y no por mes del servicio ni por quien paga; por eso
+     esas mismas empresas salen a la vez con saldo SIN facturar».
+
+     Aqui se cierra el circulo: lo que una empresa certifica y otra paga se le
+     suma a lo esperado de quien paga. No se mueve ni un peso de sitio —las
+     dos filas siguen publicando lo suyo— y queda escrito de donde sale cada
+     certificacion anadida, para que BPM pueda comprobarlo una por una. */
+  const porPagador = new Map();
+  for (const f of filas) {
+    if (!f.facturado_a || !num(f.certificados)) continue;
+    const l = porPagador.get(f.facturado_a) || [];
+    l.push({ empresa: f.nombre, certificaciones: num(f.certificados) });
+    porPagador.set(f.facturado_a, l);
+  }
+  if (porPagador.size) {
+    for (const f of filas) {
+      /* Solo filas comparables: una sin factura o sin NIT resuelto no tiene
+         diferencia que corregir. */
+      if (f.diferencia == null || !Number.isFinite(num(f.diferencia))) continue;
+      let aporte = null;
+      for (const [pagador, lista] of porPagador) {
+        if (mismaEmpresa(pagador, f.nombre) || mismaEmpresa(f.nombre, pagador)) { aporte = lista; break; }
+      }
+      if (!aporte || !aporte.length) continue;
+      const extra = aporte.reduce((a, x) => a + x.certificaciones, 0);
+      f.paga_por_otras = aporte;
+      f.certificaciones_de_terceros = extra;
+      f.diferencia_antes_de_terceros = num(f.diferencia);
+      f.diferencia = num(f.unidades) - (num(f.certificados) + extra);
+      f.nota_pagador =
+        `Esta empresa paga la certificación de ${aporte.length === 1 ? 'otra empresa' : aporte.length + ' empresas'}: `
+        + aporte.map((x) => `${x.empresa} (${x.certificaciones})`).join(', ')
+        + `. Esas ${extra} certificaciones se suman a lo que se espera facturarle, porque su factura las cubre.`;
+      /* Si con el ajuste ya cuadra, se dice: era un descuadre aparente. */
+      if (f.diferencia === 0 && f.estado === 'difiere') f.estado = 'cuadra_contando_a_quien_paga';
+    }
+  }
+
   /* Lo que de verdad falta por facturar, empresa por empresa, DESPUES de
      aplicar el mes vencido. Esto estuvo mal: se excluia a la empresa entera
      cuando se marcaba como mes vencido, y asi los 24 que a Arcos Dorados le
@@ -802,13 +848,14 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
          sin resolver y 2 via consumidor final; comparables, 49. */
       comparables: cuenta('cuadra') + cuenta('difiere') + cuenta('no_comparable_por_paquetes')
         + cuenta('certifica_sin_facturar') + cuenta('sin_factura_en_el_periodo')
-        + cuenta('facturado_a_un_tercero'),
+        + cuenta('facturado_a_un_tercero') + cuenta('cuadra_contando_a_quien_paga'),
       cuadran: cuenta('cuadra'),
       difieren: cuenta('difiere'),
       no_comparables: cuenta('no_comparable_por_paquetes'),
       certifican_sin_facturar: cuenta('certifica_sin_facturar'),
       sin_factura_en_el_periodo: cuenta('sin_factura_en_el_periodo'),
       facturado_a_un_tercero: cuenta('facturado_a_un_tercero'),
+      cuadra_contando_a_quien_paga: cuenta('cuadra_contando_a_quien_paga'),
       sin_nit: sinNit.length,
       nit_no_resuelto: noResuelto.length,
       via_consumidor_final: cuenta('via_consumidor_final'),

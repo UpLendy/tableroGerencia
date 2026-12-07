@@ -153,5 +153,63 @@ iguales(sinAnexo3.empresas.find((x) => x.codigo === 'mor').estado, 'nit_no_resue
 iguales(sinAnexo3.empresas.find((x) => x.codigo === 'nin').estado, 'sin_nit',
   'también en el caso de la que no tiene NIT');
 
+console.log('\nY al que paga se le suma lo que paga: el otro lado del mismo error');
+
+/* Marcar a Mercados Uno A como facturada a Sanilab explica por qué ELLA no
+   tiene factura. No explica por qué SANILAB factura de más: su factura cubre
+   las certificaciones de las tres empresas que paga. Es literalmente lo que
+   la Gerencia escribió sobre las 169 facturadas de más. */
+const tercerosPag = new Map([['900999999', 'SANILAB IPS SAS']]);
+const conPagador = [
+  { codigo: 'san', nombre: 'Sanilab IPS', nit: '900999999', certificados: 6 },
+  { codigo: 'mor', nombre: 'Compañía Lechera El Mortiño', nit: '900222222', certificados: 8 },
+  { codigo: 'uno', nombre: 'Mercados Uno A', nit: '900111111', certificados: 2 },
+];
+const facturaDeSanilab = comprasPorTercero([{
+  name: 'FV-1-9', date: '2026-11-10', annulled: false,
+  customer: { identification: '900999999' }, total: 280000, balance: 0,
+  items: [{ code: '21002', description: 'APP DE MANIPULACION DE ALIMENTOS VIRTUAL',
+            quantity: 14, price: 20000, total: 280000 }],
+}]);
+
+const sinA = conciliar(conPagador, facturaDeSanilab, tercerosPag);
+const conA = conciliar(conPagador, facturaDeSanilab, tercerosPag, null, null, anexos, '2026-11');
+const dp = (r, c) => r.empresas.find((x) => x.codigo === c);
+
+iguales(dp(sinA, 'san').diferencia, 8,
+  'sin el anexo, Sanilab aparece facturando 8 de más');
+iguales(dp(conA, 'san').diferencia, -2,
+  'con el anexo, las 10 de las otras dos se suman a lo esperado y quedan -2 reales');
+iguales(dp(conA, 'san').diferencia_antes_de_terceros, 8,
+  'y el +8 original no se borra: queda publicado al lado');
+iguales(dp(conA, 'san').certificaciones_de_terceros, 10, 'las certificaciones añadidas');
+iguales(dp(conA, 'san').paga_por_otras.map((x) => x.empresa).sort(),
+  ['Compañía Lechera El Mortiño', 'Mercados Uno A'],
+  'con el nombre de cada empresa, para que BPM pueda comprobarlo una por una');
+cierto(/El Mortiño \(8\)/.test(dp(conA, 'san').nota_pagador),
+  'y la nota dice cuántas pone cada una');
+
+/* Y lo que NO debe pasar. */
+iguales(dp(conA, 'mor').diferencia_antes_de_terceros, undefined,
+  'a la empresa pagada no se le toca la diferencia: no tiene factura propia');
+const arcos = conciliar(
+  [...conPagador, { codigo: 'arc', nombre: 'ARCOS DORADOS COLOMBIA S.A.S.', nit: '800244387', certificados: 40 }],
+  facturaDeSanilab, new Map([...tercerosPag, ['800244387', 'ARCOS DORADOS COLOMBIA S.A.S.']]),
+  null, null, anexos, '2026-11');
+iguales(arcos.empresas.find((x) => x.codigo === 'arc').certificaciones_de_terceros, undefined,
+  'y a una empresa que no paga por nadie no se le suma nada');
+
+console.log('\nCuando el ajuste hace que cuadre, se dice que era un descuadre aparente');
+
+const justo = conciliar(conPagador, comprasPorTercero([{
+  name: 'FV-1-10', date: '2026-11-10', annulled: false,
+  customer: { identification: '900999999' }, total: 320000, balance: 0,
+  items: [{ code: '21002', description: 'APP', quantity: 16, price: 20000, total: 320000 }],
+}]), tercerosPag, null, null, anexos, '2026-11');
+iguales(dp(justo, 'san').diferencia, 0, '6 propias más 10 de terceros contra 16 facturadas: cuadra');
+iguales(dp(justo, 'san').estado, 'cuadra_contando_a_quien_paga',
+  'y el estado lo dice, en vez de hacerlo pasar por un cuadre normal');
+cierto(justo.resumen.comparables >= 3, 'y sigue contando como comparable');
+
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);
