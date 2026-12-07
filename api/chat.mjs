@@ -18,8 +18,8 @@ import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarCorte } from '../scripts/mapeo.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud } from '../scripts/datos.mjs';
-import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas } from '../scripts/alertas.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos } from '../scripts/datos.mjs';
+import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
 
@@ -602,6 +602,75 @@ export function fichaDelCorte(c) {
     }
   }
 
+  /* El reparto por linea de negocio. Sale del cruce, que es donde vive el
+     mapa de servicio a linea que entrego BPM.
+
+     Lo que mas importa decirle al modelo es que esto es INGRESO y no MARGEN.
+     «Margen por linea» esta en el pliego y es lo que la Gerencia va a
+     preguntar; contestarlo con el ingreso seria contestar otra cosa con cara
+     de ser la correcta. */
+  const lin = (c.conciliacion || {}).lineas;
+  if (lin && Array.isArray(lin.lineas)) {
+    L.push(`\n## Ingreso por línea de negocio${lin.periodo ? ' · ' + lin.periodo : ''}`);
+    L.push(
+      'Esto es INGRESO facturado, NO margen. El margen por línea necesita el costo directo '
+        + 'de cada línea y BPM no lo ha entregado; si preguntan por margen, hay que decir eso '
+        + 'y no dar el ingreso en su lugar. El reparto usa el mapa de servicio a línea que '
+        + 'entregó BPM el 28 de noviembre.',
+    );
+    if (lin.lineas.length) {
+      for (const x of lin.lineas) L.push(`- ${x.linea}: ${cop(x.valor)}`);
+    }
+    const fuera = [];
+    if (lin.notas_credito && lin.notas_credito.valor) {
+      fuera.push(`notas crédito por ${cop(lin.notas_credito.valor)}, que restan del total `
+        + 'pero no se le imputan a ninguna línea porque no se sabe qué factura anula cada una');
+    }
+    if (lin.sin_clasificar && lin.sin_clasificar.valor) {
+      fuera.push(`${cop(lin.sin_clasificar.valor)} en servicios que no están en el mapa de BPM (`
+        + lin.sin_clasificar.detalle.map((x) => x.nombre).join(', ') + ')');
+    }
+    if (lin.sin_nombre_del_servicio && lin.sin_nombre_del_servicio.valor) {
+      fuera.push(`${cop(lin.sin_nombre_del_servicio.valor)} en facturas de las que todavía no se `
+        + 'guardó el nombre del servicio, así que no se pueden repartir');
+    }
+    if (fuera.length) L.push('- QUEDA FUERA DEL REPARTO: ' + fuera.join(' · ') + '.');
+    if ((lin.codigos_ambiguos || []).length) {
+      L.push('- OJO: ' + lin.codigos_ambiguos.map((x) =>
+        `el código ${x.codigo} se usa para «${x.nombre}» y también para «${x.otros.join('», «')}»`).join(' · ')
+        + '. Se reparte por el nombre más frecuente, que es lo único defendible sin más datos.');
+    }
+    L.push(`Total facturado del mes: ${cop(lin.total)}; repartido en líneas: ${cop(lin.repartido)}. `
+      + 'Si las dos cifras no coinciden es por lo que queda fuera, que está arriba.');
+  }
+
+  /* Las tarifas de los tramites de Cencosud. Es una tabla de consulta, no una
+     medicion: esta para poder contestar «cuanto cobramos por una renovacion»
+     sin abrir el contrato. Se le dice al modelo las dos cosas que la hacen
+     facil de usar mal: que son SOLO de Cencosud y que la mitad son rangos. */
+  if (c.tarifas_tramites && (c.tarifas_tramites.filas || []).length) {
+    const t = c.tarifas_tramites;
+    L.push('\n## Tarifas de los trámites · solo Cencosud');
+    L.push(t.aviso);
+    for (const f of t.filas) {
+      const precio = f.cobro !== null && f.cobro !== undefined
+        ? cop(f.cobro)
+        : `entre ${cop(f.desde)} y ${cop(f.hasta)} según el producto`;
+      L.push(`- ${f.categoria} · ${f.tramite}: ${precio}`
+        + (f.vigente_desde ? ` (vigente desde ${f.vigente_desde}` : '')
+        + (f.fuente ? `, ${f.fuente})` : f.vigente_desde ? ')' : ''));
+    }
+    if (t.nota) L.push(`- ${t.nota}`);
+    L.push(
+      'Un rango NO se convierte en su punto medio para que una suma quede redonda: '
+        + 'si preguntan cuánto vale una renovación de bebidas, la respuesta es «entre 400.000 '
+        + 'y 900.000 según el producto», y el valor exacto está en su prefactura. '
+        + 'El tablero todavía NO puede valorar los trámites abiertos uno a uno: la plataforma '
+        + 'publica cuántos hay abiertos (y por ingeniero), pero no de qué tipo es cada uno ni '
+        + 'de qué cliente, que es lo que haría falta para multiplicar por estas tarifas.',
+    );
+  }
+
   /* Las metas. Van antes que Cencosud porque «como vamos» es la primera
      pregunta de una reunion de gerencia, y porque sin este bloque el modelo
      contesta con la cifra suelta y sin decir si cumple o no.
@@ -864,14 +933,15 @@ export default async function handler(req, res) {
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */
     try {
-      const [cartera, conciliacion, trello, cencosud] = await Promise.all([
-        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(),
+      const [cartera, conciliacion, trello, cencosud, anexos] = await Promise.all([
+        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(),
       ]);
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
-      adjuntarMetas(completo);
+      adjuntarReferencias(completo, anexos);
+    adjuntarMetas(completo);
     } catch (e) {
       console.error('[chat] cartera/conciliacion no disponibles:', e.message);
     }

@@ -58,3 +58,13 @@ export async function leerCencosud() {
   try { return await leerDato('cencosud.json'); }
   catch { return null; }
 }
+
+/**
+ * Los anexos que entregó BPM. Se lee desde la API para poder enseñar las
+ * tarifas de los trámites, que son dato de referencia y no cambian de un día
+ * para otro. Devuelve null si no está: el tablero sale igual sin ellas.
+ */
+export async function leerAnexos() {
+  try { return await leerDato('anexos-bpm.json'); }
+  catch { return null; }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "nota": "Cada cohorte, tal como se publicó la primera vez que su ventana de 120 dias aparecio cerrada. Los valores de 2026-07 y 2026-08 se recuperaron del historial de data/corte.json en el repositorio, que es donde quedo la cifra original: la plataforma ya reporta otra para julio.",
+  "cohortes": {
+    "2026-07": {
+      "periodo": "2026-07",
+      "elegibles": 1878,
+      "renovaron_a_tiempo": 107,
+      "renovaron_tarde": 235,
+      "no_renovaron": 1536,
+      "tasa_recompra": 0.1821,
+      "ventana_cierra": "2026-10-29",
+      "cerrada_en": "2026-11-11",
+      "origen": "Publicado en data/corte.json del 2026-11-11, primer corte con la ventana de julio ya cerrada."
+    },
+    "2026-08": {
+      "periodo": "2026-08",
+      "elegibles": 1146,
+      "renovaron_a_tiempo": 1,
+      "renovaron_tarde": 83,
+      "no_renovaron": 1062,
+      "tasa_recompra": 0.0733,
+      "ventana_cierra": "2026-11-29",
+      "cerrada_en": "2026-12-02",
+      "origen": "Publicado en data/corte.json del 2026-12-02, primer corte con la ventana de agosto ya cerrada."
+    }
+  }
+}

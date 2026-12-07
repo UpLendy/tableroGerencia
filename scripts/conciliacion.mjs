@@ -32,7 +32,7 @@
  *     comparable. Suponer un tamaño haría cuadrar un mes mintiendo.
  * ------------------------------------------------------------------------- */
 
-import { indexarOrdenesDeCompra, esperaOrdenDeCompra, tarifaDe as tarifaPactada } from './anexos.mjs';
+import { facturadoAOtro, indexarOrdenesDeCompra, esperaOrdenDeCompra, tarifaDe as tarifaPactada } from './anexos.mjs';
 
 export const REGLA = 'conciliacion-v1';
 
@@ -304,9 +304,17 @@ export function facturadoPorMes(facturas) {
     e.facturas++;
     for (const it of (f.items || [])) {
       const cod = String(it.code ?? '?');
-      const c = e.por_codigo[cod] || { cantidad: 0, valor: 0 };
+      const c = e.por_codigo[cod] || { cantidad: 0, valor: 0, nombres: {} };
       c.cantidad += num(it.quantity);
       c.valor += num(it.total ?? num(it.price) * num(it.quantity));
+      /* El nombre del servicio, que es lo unico que permite repartir la
+         facturacion por linea de negocio: el anexo de BPM mapea NOMBRES
+         («APTO MEDICO», «TRAMITE INVIMA»), no codigos. Se guardan todos los
+         que aparecen bajo un mismo codigo, con cuantas veces, porque un
+         codigo reutilizado para dos servicios distintos repartiria mal la
+         linea y hay que poder verlo en vez de descubrirlo en una reunion. */
+      const nom = String(it.description ?? '').trim();
+      if (nom) c.nombres[nom] = (c.nombres[nom] || 0) + 1;
       e.por_codigo[cod] = c;
     }
     meses[mes] = e;
@@ -542,6 +550,11 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
   const ordenesDelMes = (nombre) =>
     (ordenes.length && periodo) ? esperaOrdenDeCompra(ordenes, nombre, periodo) : [];
 
+  /* Las empresas a las que les factura OTRO. Sin el anexo no se marca ninguna
+     y el cruce sale como salia antes: cuando falta el dato, el comportamiento
+     correcto es el de siempre, no uno nuevo a medias. */
+  const aOtro = anexos ? (n) => facturadoAOtro(anexos, n) : () => null;
+
   const filas = [];
   const sinNit = [], noResuelto = [], soloEnSiigo = [];
   const usados = new Set();
@@ -559,10 +572,31 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
       continue;
     }
 
-    if (!digitos(emp.nit)) { sinNit.push(base); filas.push({ ...base, estado: 'sin_nit' }); continue; }
+    /* Antes de declarar un problema de datos, la pregunta es si a esta
+       empresa le factura otra. Si es asi, que su NIT no este en Siigo no es
+       un error que haya que corregir: es la consecuencia de que nunca se le
+       emite una factura a ella. Esto explico dos de los NIT que llevabamos
+       preguntandole a BPM: El Mortino y Mercados Uno A no estan en Siigo
+       porque paga Sanilab. Mandarlos a «corregir el NIT» era mandar a
+       arreglar algo que no esta roto. */
+    const otroPaga = aOtro(emp.nombre);
+
+    if (!digitos(emp.nit)) {
+      if (otroPaga) {
+        filas.push({ ...base, facturado_a: otroPaga.a, nota_facturacion: otroPaga.nota,
+                     estado: 'facturado_a_un_tercero' });
+        continue;
+      }
+      sinNit.push(base); filas.push({ ...base, estado: 'sin_nit' }); continue;
+    }
 
     const nit = resolverNit(emp.nit, terceros);
     if (!nit) {
+      if (otroPaga) {
+        filas.push({ ...base, dni: emp.nit, facturado_a: otroPaga.a,
+                     nota_facturacion: otroPaga.nota, estado: 'facturado_a_un_tercero' });
+        continue;
+      }
       noResuelto.push({ ...base, dni: emp.nit });
       filas.push({ ...base, dni: emp.nit, estado: 'nit_no_resuelto' });
       continue;
@@ -572,8 +606,13 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
     const compra = compras.get(nit);
     const nombreSiigo = terceros.get(nit) || null;
     if (!compra) {
+      /* Antes de darla por no facturada: puede que la factura exista a nombre
+         de otra empresa. Buscarla bajo el NIT de quien certifico no la iba a
+         encontrar nunca, y la fila salia como un cobro pendiente que ya esta
+         cobrado. */
       filas.push({ ...base, nit, nombre_siigo: nombreSiigo, unidades: 0,
-                   estado: 'sin_factura_en_el_periodo' });
+                   ...(otroPaga ? { facturado_a: otroPaga.a, nota_facturacion: otroPaga.nota } : {}),
+                   estado: otroPaga ? 'facturado_a_un_tercero' : 'sin_factura_en_el_periodo' });
       continue;
     }
 
@@ -587,8 +626,10 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
     /* Con paquetes de por medio no se puede afirmar que cuadre: no se sabe
        cuántas certificaciones trae uno. Se declara no comparable y se dice
        por qué, en vez de inventar un tamaño que haga cuadrar la cuenta. */
+    const facturadaAOtro = sueltas === 0 ? otroPaga : null;
     const estado = paquetes > 0 ? 'no_comparable_por_paquetes'
       : sueltas === cert ? 'cuadra'
+      : facturadaAOtro ? 'facturado_a_un_tercero'
       : sueltas === 0 ? 'certifica_sin_facturar'
       : 'difiere';
 
@@ -634,6 +675,9 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
         posible_desfase: true,
         diferencia_si_mes_vencido: sigSueltas - cert,
       } : {}),
+      ...(facturadaAOtro
+        ? { facturado_a: facturadaAOtro.a, nota_facturacion: facturadaAOtro.nota }
+        : {}),
       diferencia: paquetes > 0 ? null : sueltas - cert,
       valor_facturado: valor,
       tarifa: [...precios].sort((a, b) => a - b),
@@ -696,7 +740,18 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
     const esperaPersonas = enEspera.reduce((a, o) => a + (Number(o.personas) || 0), 0);
     const falta = Math.max(0, bruto - esperaPersonas);
 
-    f.sin_facturar = falta;
+    /* Y si a esta empresa le factura otra, lo que falta no es un cobro
+       pendiente: está dentro de la factura de la otra. No se suma a «sin
+       facturar», que es la lista con la que se sale a cobrar, pero tampoco
+       se borra: queda escrito cuánto era y a nombre de quién se factura,
+       porque BPM todavía tiene que separar qué parte de esa factura es de
+       cada empresa. */
+    if (f.facturado_a) {
+      f.sin_facturar_antes_del_tercero = falta;
+      f.sin_facturar = 0;
+    } else {
+      f.sin_facturar = falta;
+    }
     if (esperaPersonas) {
       f.espera_orden_compra = esperaPersonas;
       f.espera_orden_compra_estado = enEspera.map((o) => o.estado).filter(Boolean).join(' · ') || null;
@@ -746,12 +801,14 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
          Con los datos del 4 de diciembre: 55 en total, de las cuales 4 por NIT
          sin resolver y 2 via consumidor final; comparables, 49. */
       comparables: cuenta('cuadra') + cuenta('difiere') + cuenta('no_comparable_por_paquetes')
-        + cuenta('certifica_sin_facturar') + cuenta('sin_factura_en_el_periodo'),
+        + cuenta('certifica_sin_facturar') + cuenta('sin_factura_en_el_periodo')
+        + cuenta('facturado_a_un_tercero'),
       cuadran: cuenta('cuadra'),
       difieren: cuenta('difiere'),
       no_comparables: cuenta('no_comparable_por_paquetes'),
       certifican_sin_facturar: cuenta('certifica_sin_facturar'),
       sin_factura_en_el_periodo: cuenta('sin_factura_en_el_periodo'),
+      facturado_a_un_tercero: cuenta('facturado_a_un_tercero'),
       sin_nit: sinNit.length,
       nit_no_resuelto: noResuelto.length,
       via_consumidor_final: cuenta('via_consumidor_final'),

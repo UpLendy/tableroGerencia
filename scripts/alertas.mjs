@@ -20,6 +20,7 @@
  * ------------------------------------------------------------------------- */
 
 import { evaluar as evaluarMetas } from './metas.mjs';
+import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
 
 export const UMBRALES = {
   saludCritica: 50,
@@ -873,6 +874,25 @@ export function alertasDeMetas(corte) {
        tabla de semáforos, ya despojada; lo que no recibe es este resumen. */
     para: 'gerencia',
   }];
+}
+
+/* Datos de referencia del anexo que no son una medicion sino una tabla de
+   consulta: lo que BPM le cobra a Cencosud por cada tramite. No generan
+   alerta ni semaforo; estan para poder contestar «cuanto cobramos por una
+   renovacion» sin que nadie tenga que abrir el contrato. */
+export function adjuntarReferencias(corte, anexos) {
+  if (!corte || !anexos) return corte;
+  const tarifas = tarifasDeTramites(anexos);
+  if (tarifas.length) {
+    corte.tarifas_tramites = {
+      filas: tarifas,
+      nota: notaDeTarifasDeTramites(anexos),
+      aviso: 'Son las tarifas de CENCOSUD, del contrato CW2346039 y de la cotización '
+        + 'complementaria de agosto de 2026. No se le aplican a los trámites de otros '
+        + 'clientes: hacerlo inventaría ingreso.',
+    };
+  }
+  return corte;
 }
 
 export function adjuntarMetas(corte) {

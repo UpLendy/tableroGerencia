@@ -24,6 +24,7 @@ import { crearCliente, faltaConfiguracion } from './siigo.mjs';
 import { cartera, facturadoPorMes, comprasPorTercero, conciliar,
          unidadesPorTerceroYMes, saldoAcumulado, digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
+import { ingresoPorLinea, loQueFalta } from './lineas.mjs';
 
 const args = process.argv.slice(2);
 const valor = (f, d) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : d; };
@@ -231,6 +232,28 @@ try {
     const s = e.nit && serieUnidades.get(String(e.nit));
     if (s) e.facturado_por_mes = Object.fromEntries(meses6.map((k) => [k, s[k] || 0]));
   }
+  /* El reparto por linea de negocio del mes cruzado. Se calcula aqui porque
+     el mapa de servicio a linea vive en el anexo, y el anexo solo se lee en
+     la extraccion; la API sirve lo que haya publicado.
+
+     Si todavia no hay nombre de servicio guardado —lo que pasara con todos
+     los meses facturados antes de que el extractor empezara a guardarlo— el
+     reparto sale vacio y lo dice en «sin_nombre_del_servicio». Eso es lo
+     correcto: mejor una seccion que explica que le falta un dato que una que
+     reparte a ojo. */
+  try {
+    const mesCruzado = (c.facturado_por_mes || {})[periodo];
+    if (mesCruzado && mesCruzado.por_codigo) {
+      conc.lineas = ingresoPorLinea(mesCruzado.por_codigo, anexos);
+      conc.lineas.periodo = periodo;
+      const falta = loQueFalta(conc.lineas);
+      console.log(`  lineas de negocio: ${conc.lineas.lineas.length} con ingreso`
+        + (falta.length ? ` · pendiente: ${falta.join(' · ')}` : ''));
+    }
+  } catch (e) {
+    console.log('  (no se pudo repartir por linea de negocio: ' + e.message + ')');
+  }
+
   conc.periodo_siguiente = siguiente;
   conc.facturas_del_siguiente = delSiguiente.length;
   conc.periodo = periodo;

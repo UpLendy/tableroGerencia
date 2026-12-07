@@ -145,6 +145,134 @@ export function lineaDe(anexos, servicio) {
  * anexo que menciona una empresa que el tablero no conoce es una pregunta
  * para BPM, no algo que se pueda ignorar.
  */
+/* ------------------------------------------------- tarifas de los tramites
+   Lo que BPM le cobra a CENCOSUD por cada trámite, del contrato CW2346039 y
+   de la cotización complementaria de agosto. Tres cosas que hay que respetar
+   al usarlas, porque las tres se prestan a inflar una cifra:
+
+     · Son de Cencosud. Aplicarlas a los trámites de otros clientes inventa
+       ingreso. Por eso la función pide la categoría y no adivina ninguna.
+
+     · La mitad son rangos («600.000 a 1.200.000 según producto»), no precios.
+       Un rango no se convierte en su punto medio para que la suma quede
+       bonita: se devuelve como rango y quien lo lea decide.
+
+     · Son honorarios de BPM. Las tarifas oficiales del INVIMA y los gastos
+       van aparte y no son ingreso. Lo dice el propio anexo. */
+
+const RANGO = /^\s*([\d.,]+)\s*a\s*([\d.,]+)/i;
+const aPesos = (t) => {
+  const n = Number(String(t).replace(/[^\d]/g, ''));
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+
+/** Las tarifas de trámites, normalizadas. Las notas del anexo no son tarifas. */
+export function tarifasDeTramites(anexos) {
+  const filas = (anexos && anexos.tarifas_tramites_cencosud) || [];
+  return filas
+    .filter((f) => f.cobro !== null && f.cobro !== undefined && f.cobro !== ''
+      && !/^nota$/i.test(String(f.categoria || '')))
+    .map((f) => {
+      const base = {
+        categoria: f.categoria, tramite: f.tramite,
+        vigente_desde: f.vigente_desde || null, fuente: f.fuente || null,
+      };
+      if (typeof f.cobro === 'number') return { ...base, cobro: f.cobro, desde: null, hasta: null };
+      const m = RANGO.exec(String(f.cobro));
+      if (m) return { ...base, cobro: null, desde: aPesos(m[1]), hasta: aPesos(m[2]) };
+      const uno = aPesos(f.cobro);
+      return { ...base, cobro: uno, desde: null, hasta: null };
+    });
+}
+
+/** La advertencia que el propio anexo adjunta a estas tarifas, si la trae. */
+export function notaDeTarifasDeTramites(anexos) {
+  const n = ((anexos && anexos.tarifas_tramites_cencosud) || [])
+    .find((f) => /^nota$/i.test(String(f.categoria || '')));
+  return n ? String(n.tramite || '') : null;
+}
+
+/**
+ * Lo que BPM le cobra a Cencosud por un trámite.
+ * Devuelve { cobro } si es un precio, { desde, hasta } si es un rango, o null.
+ * Exige la categoría a propósito: «Renovación» cuesta 300.000 en alimentos y
+ * entre 400.000 y 900.000 en bebidas alcohólicas, y acertar por casualidad
+ * una de las dos no es acertar.
+ */
+export function tarifaDeTramite(anexos, categoria, tramite) {
+  const n = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+  const c = n(categoria), t = n(tramite);
+  if (!c || !t) return null;
+  return tarifasDeTramites(anexos).find((f) => n(f.categoria) === c && n(f.tramite) === t) || null;
+}
+
+/* ------------------------------------------------------------ razon social
+   BPM entregó doce empresas que en la plataforma se llaman de una manera y en
+   Siigo de otra. No todas son el mismo caso, y tratarlas igual produce dos
+   errores distintos:
+
+     · Las que son «Mismo NIT» son la misma empresa con dos nombres. Ahí solo
+       hay que enseñar el nombre bueno; el cruce ya las casa por el NIT.
+
+     · Las que NO son el mismo NIT son empresas a las que les factura OTRO.
+       Esas tres de Sanilab son el caso que importa: la gente de Mercados Uno A
+       se certifica, pero la factura va a Sanilab. El cruce, que busca facturas
+       bajo el NIT de la empresa que certificó, no encuentra ninguna y la saca
+       como «certificó y no se facturó». Es un falso positivo, y de los caros:
+       manda a cobrar algo que ya está cobrado.
+
+   Lo que el tablero NO hace es repartir la factura de Sanilab entre las tres.
+   Una sola factura cubre varias empresas y el tablero no sabe qué parte es de
+   cada una; eso tiene que separarlo BPM. Aquí se marca la fila, se dice a
+   nombre de quién se factura, y se deja de contar como pendiente de cobro. */
+
+const NO_ES_UN_NOMBRE = /no aplica|su propietario|persona natural/i;
+
+/** Las equivalencias de razón social, una por empresa de la plataforma. */
+export function indexarRazonSocial(anexos) {
+  const salida = [];
+  for (const f of ((anexos && anexos.razon_social) || [])) {
+    const nota = String(f.nota || '');
+    const enSiigo = String(f.en_siigo || '').trim();
+    /* Una fila puede listar varias empresas separadas por « · ». */
+    for (const nombre of String(f.en_plataforma || '').split('·')) {
+      const n = nombre.trim();
+      if (!n) continue;
+      salida.push({
+        en_plataforma: n,
+        en_siigo: enSiigo,
+        nota,
+        /* «Mismo NIT» o «Misma empresa» lo dice el propio anexo. Sin esa
+           frase se asume que es otra entidad, que es el lado prudente: como
+           mucho se deja de avisar de un cobro que sí había que revisar. */
+        mismo_nit: /mismo nit|misma empresa/i.test(nota),
+        /* Hay dos filas donde «en Siigo» no es un nombre sino una explicación
+           («No aplica», «Su propietario»). Enseñarlas como razón social haría
+           que el tablero diga que la empresa se llama «No aplica». */
+        es_un_nombre: !NO_ES_UN_NOMBRE.test(enSiigo),
+      });
+    }
+  }
+  return salida;
+}
+
+/** La equivalencia de una empresa, o null. Usa el mismo emparejado conservador. */
+export function razonSocialDe(anexos, nombreEmpresa) {
+  const idx = Array.isArray(anexos) ? anexos : indexarRazonSocial(anexos);
+  return idx.find((x) => mismaEmpresa(x.en_plataforma, nombreEmpresa)) || null;
+}
+
+/**
+ * A quién se le factura una empresa, cuando no es a ella misma.
+ * Devuelve null si es la misma empresa con otro nombre, o si no está.
+ */
+export function facturadoAOtro(anexos, nombreEmpresa) {
+  const f = razonSocialDe(anexos, nombreEmpresa);
+  if (!f || f.mismo_nit || !f.es_un_nombre) return null;
+  return { a: f.en_siigo, nota: f.nota };
+}
+
 export function sinEmparejar(anexos, nombresConocidos = []) {
   const falta = (nombre) => !nombresConocidos.some((n) => mismaEmpresa(nombre, n));
   return {

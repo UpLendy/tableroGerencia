@@ -22,7 +22,7 @@
  *   GITHUB_REPO     "UpLendy/tableroGerencia"  (opcional, ese es el defecto)
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
-import { construir, resumir, registroVacio } from '../scripts/construir.mjs';
+import { construir, resumir, registroVacio, registroDeCohortesVacio } from '../scripts/construir.mjs';
 import { leerDato } from '../scripts/datos.mjs';
 import { publicarArchivos } from '../scripts/github.mjs';
 
@@ -79,9 +79,14 @@ export default async function handler(req, res) {
     try { registro = (await leerDato('meses-cerrados.json')) || registro; } catch { /* la primera vez no existe */ }
     let narrativa = {};
     try { narrativa = (await leerDato('narrativa.json')) || {}; } catch { /* es opcional */ }
+    /* Lo mismo para las cohortes de renovacion cerradas: vienen del
+       despliegue actual y se vuelven a publicar con el corte. */
+    let cohortesCerradas = registroDeCohortesVacio();
+    try { cohortesCerradas = (await leerDato('cohortes-cerradas.json')) || cohortesCerradas; }
+    catch { /* la primera vez no existe */ }
 
     const r = construir({ muestras, tiempos, fallaron, narrativa, registro,
-                          msTotal: Date.now() - t0 });
+                          cohortesCerradas, msTotal: Date.now() - t0 });
 
     if (r.fugas.length) {
       return res.status(500).json({ ok: false, error: 'fuga_vista_equipo',
@@ -92,6 +97,7 @@ export default async function handler(req, res) {
     const archivos = {
       'data/corte.json': JSON.stringify(r.corte, null, 2),
       'data/meses-cerrados.json': JSON.stringify(r.registro, null, 2),
+      'data/cohortes-cerradas.json': JSON.stringify(r.cohortes, null, 2),
     };
 
     if (devolver || ensayo) {

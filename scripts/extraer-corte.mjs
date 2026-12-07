@@ -220,9 +220,11 @@ async function armarYGuardar() {
      El registro se lee ANTES de escribir el corte nuevo. La primera versión
      de esto leía data/corte.json después de sobrescribirlo y comparaba el
      corte contra sí mismo, así que no detectaba nada nunca. */
-  const { construir, resumir, registroVacio, ARCHIVO_REGISTRO } =
+  const { construir, resumir, registroVacio, ARCHIVO_REGISTRO,
+          registroDeCohortesVacio, ARCHIVO_COHORTES } =
     await import('./construir.mjs');
   const rutaRegistro = new URL(ARCHIVO_REGISTRO, import.meta.url);
+  const rutaCohortes = new URL(ARCHIVO_COHORTES, import.meta.url);
 
   let registro = registroVacio();
   try {
@@ -232,12 +234,20 @@ async function armarYGuardar() {
     console.log('  sin registro de meses cerrados · se crea en este corte');
   }
 
+  let cohortesCerradas = registroDeCohortesVacio();
+  try {
+    cohortesCerradas = JSON.parse(await readFile(rutaCohortes, 'utf8'));
+    console.log(`  cohortes cerradas en el registro: ${Object.keys(cohortesCerradas.cohortes || {}).length}`);
+  } catch {
+    console.log('  sin registro de cohortes cerradas · se crea en este corte');
+  }
+
   console.log('  armando el corte…');
   /* Los pasos de aquí viven en construir.mjs porque la función de Vercel que
      publica el corte diario tiene que dar exactamente los mismos. Dos copias
      del congelado era pedir que se desincronizaran. */
   const r = construir({ muestras, tiempos, fallaron, narrativa, registro,
-                        msTotal: Date.now() - t0 });
+                        cohortesCerradas, msTotal: Date.now() - t0 });
   const { corte } = r;
 
   if (r.deriva.length) {
@@ -253,6 +263,18 @@ async function armarYGuardar() {
     console.log('  se cierran ' + r.nuevos.length + ' mes(es): ' +
       r.nuevos.map((x) => `${x.periodo}=${x.cert}`).join(', '));
   }
+  if (r.derivaCohorte.length) {
+    console.log('\n⚠ La cohorte de renovacion ya cerrada cambio en la plataforma:\n');
+    for (const x of r.derivaCohorte) {
+      console.log(`   ${x.periodo} · ${x.campo}: cerrada en ${x.cerrado} → hoy ${x.ahora} ` +
+                  `(${x.diferencia > 0 ? '+' : ''}${x.diferencia})`);
+    }
+    console.log('\n  El tablero muestra la cifra cerrada.\n');
+  }
+  if (r.cohorteNueva) {
+    console.log(`  se cierra la cohorte ${r.cohorteNueva.periodo} con ` +
+      `${r.cohorteNueva.elegibles} elegibles y tasa ${r.cohorteNueva.tasa_recompra}`);
+  }
 
   /* La vista de Equipo se comprueba antes de escribir, no después. */
   if (r.fugas.length) {
@@ -266,6 +288,7 @@ async function armarYGuardar() {
   await writeFile(new URL('../data/corte.json', import.meta.url),
                   JSON.stringify(corte, null, 2));
   await writeFile(rutaRegistro, JSON.stringify(r.registro, null, 2));
+  await writeFile(rutaCohortes, JSON.stringify(r.cohortes, null, 2));
 
   const kb = (JSON.stringify(corte).length / 1024).toFixed(1);
   console.log(`\n✓ data/corte.json actualizado · corte ${corte.corte} · ${kb} KB`);
