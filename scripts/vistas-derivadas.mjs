@@ -14,6 +14,7 @@
  * ------------------------------------------------------------------------- */
 
 import { razonSocialDe, mismaEmpresa, tarifaDe } from './anexos.mjs';
+import { mesCerrado } from './mes-cerrado.mjs';
 
 export const REGLA = 'vistas-derivadas-v1';
 
@@ -103,7 +104,7 @@ export function listasDeCartera(cartera, excluir = null) {
  */
 export function cabecera(corte) {
   const c = corte || {};
-  const cerrado = (c.meses || []).find((m) => m && m.cerrado);
+  const cerrado = mesCerrado(c);
   if (!cerrado) {
     return { regla: REGLA, no_medible: 'Hace falta un mes cerrado.' };
   }
@@ -391,7 +392,7 @@ export function recompraEnJuego(corte, anexos) {
 
 export function ventasPorCanal(corte) {
   const c = corte || {};
-  const cerrado = (c.meses || []).find((m) => m && m.cerrado);
+  const cerrado = mesCerrado(c);
   const porMes = ((c.cartera || {}).facturado_por_mes) || {};
   const mes = cerrado ? porMes[cerrado.id] : null;
   if (!cerrado || !mes) {

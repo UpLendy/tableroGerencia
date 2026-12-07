@@ -16,6 +16,8 @@
  * declarado en vez de una columna vacía que parezca un olvido.
  * ------------------------------------------------------------------------- */
 
+import { mesCerrado } from './mes-cerrado.mjs';
+
 export const REGLA = 'inactivas-v1';
 
 /* Los cortes, en meses completos sin certificar. Con la equivalencia que pide
@@ -57,7 +59,7 @@ export function clasificar(corte) {
   /* Se mide contra el último mes CERRADO, no contra el mes en curso: una
      empresa que no ha certificado en los cuatro primeros días de diciembre no
      está en riesgo, está en diciembre. */
-  const cerrado = (c.meses || []).find((m) => m && m.cerrado);
+  const cerrado = mesCerrado(c);
   if (!cerrado || !Array.isArray(c.empresas)) {
     return {
       regla: REGLA, medido_contra: null, filas: [], resumen: null,

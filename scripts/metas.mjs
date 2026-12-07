@@ -27,6 +27,8 @@
  * aparece se da por cumplida, y no lo está.
  * ------------------------------------------------------------------------- */
 
+import { mesCerrado } from './mes-cerrado.mjs';
+
 export const REGLA = 'metas-v1';
 
 const n = (x) => (Number.isFinite(Number(x)) ? Number(x) : null);
@@ -47,7 +49,7 @@ export function diasDelMes(id) {
 }
 
 /** El último mes cerrado del corte, que es el que miden casi todas las metas. */
-const cerrado = (c) => (c.meses || []).find((m) => m && m.cerrado) || null;
+const cerrado = (c) => mesCerrado(c);
 
 /** Un componente del índice de salud, por nombre. Las claves son n/v/d. */
 const comp = (c, re) => {
