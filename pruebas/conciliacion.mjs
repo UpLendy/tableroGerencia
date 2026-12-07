@@ -2,7 +2,7 @@
    forma real que devuelve Siigo. Lo que se comprueba no es que el código
    corra, sino que NO afirme cosas que no puede saber. */
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
-         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL} from '../scripts/conciliacion.mjs';
+         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, saldosAFavor, carteraNeta } from '../scripts/conciliacion.mjs';
 
 let fallos = 0;
 const cierto = (v, q) => { console.log((v ? '  ok   ' : '  FALLA ') + q); if (!v) fallos++; };
@@ -847,6 +847,38 @@ console.log('\n-- la tarifa pactada manda sobre el precio observado --');
     'una tarifa que BPM dejo en blanco no vale cero: se cae al precio observado');
   iguales(nula.empresas[0].origen_tarifa, 'observada en las facturas',
     'y se dice que se uso la observada');
+}
+
+console.log('\n-- 6.16 · saldos a favor y cartera neta --');
+{
+  const recibo = (nit, items) => ({ customer: { identification: nit }, items });
+  const r = saldosAFavor([
+    recibo('800244387', [{ account: { code: '130505' }, value: 500000 }]),
+    recibo('800244387', [{ account: { code: '130505' }, value: 200000 }]),
+    recibo('891300959', [{ account: { code: '280505' }, value: 999999 }]),  // otra cuenta
+    recibo('900445797', [{ account: { code: '130505' }, value: 0 }]),       // recibo en cero
+  ], { desde: '2026-11-01', hasta: '2026-11-30' });
+
+  iguales(r.cuenta, '1305', 'se lee la cuenta de clientes, la 1305');
+  iguales(r.total, 700000, 'se suman los dos recibos del mismo tercero');
+  iguales(r.terceros.length, 1, 'y solo hay un tercero con saldo a favor');
+  iguales(r.renglones_de_otras_cuentas, 1, 'el renglón de la 2805 se cuenta aparte, no se suma');
+  iguales(r.renglones_en_cero, 1, 'y el recibo en cero también: no es un pago');
+  cierto(!!r.ventana, 'la ventana consultada viaja con el dato');
+  cierto(!!saldosAFavor({ error: 'no se pudo' }).no_medible, 'si Siigo falla se declara');
+
+  const cartera = { detalle: [
+    { nit: '800244387', nombre: 'ARCOS', saldo: 2000000 },
+    { nit: '891300959', nombre: 'SUCROAL', saldo: 500000 },
+  ] };
+  const neta = carteraNeta(cartera, r);
+  iguales(neta.bruta, 2500000, 'la bruta es la suma de lo que deben');
+  iguales(neta.a_favor, 700000, 'el saldo a favor que cruzó');
+  iguales(neta.neta, 1800000, 'y la neta es la resta');
+  iguales(neta.terceros.length, 1, 'solo sale el que tiene saldo a favor');
+  cierto(/BRUTA/.test(neta.nota), 'y se recuerda que el resto del tablero publica la bruta');
+  cierto(!!carteraNeta(cartera, null).no_medible, 'sin saldos a favor no se inventa una neta');
+  cierto(!!carteraNeta(null, r).no_medible, 'ni sin cartera');
 }
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');

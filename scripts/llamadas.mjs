@@ -62,6 +62,12 @@ export function llamadasDe(periodo) {
     { nombre: 'recompra_cerrada',     ruta: 'recompra',        params: cerrada },
     { nombre: 'serie',                ruta: 'serie',           params: { desde: desdeSerie, hasta: periodo } },
     { nombre: 'vencimientos',         ruta: 'vencimientos',    params: { dias: 30 } },
+    /* Una SEGUNDA lectura a 60 dias, que no reemplaza a la de 30. El mes 11 de
+       vigencia es lo que vence entre el dia 31 y el 60, asi que se obtiene
+       restando una de otra. Se anade en vez de ampliar la de 30 porque
+       `venc.total` gobierna la meta de reposicion: cambiarlo de sitio habria
+       movido ese indicador sin que nadie lo pidiera. */
+    { nombre: 'vencimientos_60',      ruta: 'vencimientos',    params: { dias: 60 } },
     { nombre: 'atribucion',           ruta: 'atribucion',      params: { desde: fDesde, hasta: fHasta } },
     { nombre: 'cursos',               ruta: 'cursos',          params: {} },
     { nombre: 'calidad-dato',         ruta: 'calidad-dato',    params: {} },

@@ -7,7 +7,7 @@
    que se pierde dinero de vista, así que se comprueba que lo apartado siga
    saliendo, con su cifra, y no simplemente borrado. */
 import { REGLA, listasDeCartera, cabecera, flujoDeCartera, moraA45, nuncaSeBloquea,
-  recompraEnJuego, ventasPorCanal }
+  recompraEnJuego, ventasPorCanal, mesOnce, diasHabiles, sinFacturarDesdeHace }
   from '../scripts/vistas-derivadas.mjs';
 
 let fallos = 0;
@@ -302,6 +302,49 @@ cierto(/no entrega el vendedor/.test(vc.por_vendedor.por_que_no), 'y se dice por
 cierto(!!ventasPorCanal({ meses: [{ id: '2026-11', cerrado: true }] }).no_medible,
   'sin la facturación de Siigo del mes no se calcula');
 cierto(!!ventasPorCanal({}).no_medible, 'ni sin mes cerrado');
+
+console.log('\n7.6 · el mes 11 de vigencia');
+
+const v30 = { total: 100, corte: '2026-12-07', por_empresa: [
+  { codigo: 'a', nombre: 'A', vencen: 60 }, { codigo: 'b', nombre: 'B', vencen: 40 }] };
+const v60 = { total: 170, corte: '2026-12-07', por_empresa: [
+  { codigo: 'a', nombre: 'A', vencen: 95 }, { codigo: 'b', nombre: 'B', vencen: 40 },
+  { codigo: 'c', nombre: 'C', vencen: 35 }] };
+const m11 = mesOnce(v30, v60);
+
+iguales(m11.total, 70, 'el mes 11 es lo de 60 menos lo de 30');
+iguales(m11.empresas.map((e) => [e.codigo, e.vencen_en_el_mes_11]), [['a', 35], ['c', 35]],
+  'por empresa, también restando');
+cierto(!m11.empresas.some((e) => e.codigo === 'b'),
+  'la empresa cuyos vencimientos caen todos en los 30 días no entra');
+cierto(/campaña de renovación/.test(m11.que_es), 'se dice para qué sirve la lista');
+iguales(m11.campana.enviada, null, 'y que la campaña no la envía el tablero');
+
+console.log('\nSi la resta sale negativa, no se publica el número a secas');
+
+const raro = mesOnce({ total: 200, por_empresa: [] }, { total: 100, por_empresa: [] });
+cierto(!!raro.aviso, 'se avisa de que las dos lecturas no parecen del mismo momento');
+cierto(!!mesOnce(v30, null).no_medible, 'y sin la lectura de 60 días se declara');
+cierto(!!mesOnce(null, null).no_medible, 'igual que sin ninguna de las dos');
+
+console.log('\n7.15 · días hábiles, no corridos');
+
+iguales(diasHabiles('2026-12-04', '2026-12-07'), 1,
+  'de viernes a lunes es UN día hábil, aunque sean tres corridos');
+iguales(diasHabiles('2026-12-07', '2026-12-10'), 3, 'de lunes a jueves, tres');
+iguales(diasHabiles('2026-12-07', '2026-12-07'), 0, 'el mismo día, cero');
+iguales(diasHabiles('2026-12-04', '2026-12-14'), 6, 'cruzando dos fines de semana');
+iguales(diasHabiles('nada', '2026-12-07'), null, 'una fecha ilegible no da un número');
+
+const sf = sinFacturarDesdeHace(
+  { ultima_factura: { fecha: '2026-12-01', facturas_ese_dia: 3 } }, new Date('2026-12-08'));
+iguales(sf.dias_habiles, 5, 'del 1 al 8 de diciembre son cinco hábiles');
+iguales(sf.hay_que_avisar, true, 'y cinco pasa del umbral de tres');
+iguales(sinFacturarDesdeHace(
+  { ultima_factura: { fecha: '2026-12-04' } }, new Date('2026-12-07')).hay_que_avisar, false,
+  'pero un viernes seguido de fin de semana no dispara nada');
+cierto(!!sinFacturarDesdeHace({}).no_medible,
+  'y mientras el extractor no publique la fecha, se declara en vez de callar');
 
 cierto(REGLA === 'vistas-derivadas-v1', 'el módulo declara su regla');
 

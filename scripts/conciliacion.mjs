@@ -891,3 +891,87 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
     datos_por_corregir: { sin_nit: sinNit, nit_no_resuelto: noResuelto },
   };
 }
+
+/* ---------------------------------------------------------------------------
+ * 6.16 · Saldos a favor y cartera neta.
+ *
+ * La cartera que publica el tablero es BRUTA: lo que los terceros deben. Un
+ * cliente que pagó de más tiene un saldo a favor que resta de eso, y la
+ * Gerencia pidió la cifra neta.
+ *
+ * Tres instrucciones de la Gerencia del 18 de noviembre, respetadas:
+ *   · Se lee la cuenta 1305 (clientes), no la 2805.
+ *   · Se filtra por fecha del documento, y no se publica un total sin acotar
+ *     el periodo. La lectura ni siquiera corre sin periodo.
+ *   · Los renglones de recibos en cero se cuentan aparte: un recibo de cero
+ *     pesos no es un pago, y mezclarlos inflaría el número de movimientos.
+ * ------------------------------------------------------------------------- */
+
+export const CUENTA_CLIENTES = '1305';
+
+export function saldosAFavor(recibos, ventana = null) {
+  if (!Array.isArray(recibos)) {
+    return { no_medible: (recibos && recibos.error) || 'No se pudieron leer los recibos de caja.' };
+  }
+  const porTercero = new Map();
+  let enCero = 0, sinCuenta = 0, renglones = 0;
+
+  for (const r of recibos) {
+    const nit = digitos((r.customer && r.customer.identification) || '');
+    for (const it of (r.items || [])) {
+      renglones++;
+      const valor = num(it.value ?? it.amount ?? 0);
+      if (valor === 0) { enCero++; continue; }
+      /* Solo la cuenta de clientes. Un recibo puede traer renglones de otras
+         cuentas y sumarlos daría un saldo a favor que no existe. */
+      const cuenta = String((it.account && (it.account.code ?? it.account)) ?? '');
+      if (!cuenta.startsWith(CUENTA_CLIENTES)) { sinCuenta++; continue; }
+      if (!nit) continue;
+      porTercero.set(nit, (porTercero.get(nit) || 0) + valor);
+    }
+  }
+
+  const filas = [...porTercero.entries()]
+    .map(([nit, valor]) => ({ nit, a_favor: Number(valor.toFixed(2)) }))
+    .filter((f) => f.a_favor > 0)
+    .sort((a, b) => b.a_favor - a.a_favor);
+
+  return {
+    cuenta: CUENTA_CLIENTES,
+    ventana,
+    terceros: filas,
+    total: Number(filas.reduce((a, f) => a + f.a_favor, 0).toFixed(2)),
+    recibos: recibos.length,
+    renglones,
+    renglones_en_cero: enCero,
+    renglones_de_otras_cuentas: sinCuenta,
+    nota: `Leído de los recibos de caja de Siigo, solo los renglones de la cuenta `
+      + `${CUENTA_CLIENTES} (clientes), acotado al periodo. Los renglones en cero se `
+      + 'cuentan aparte porque un recibo de cero pesos no es un pago.',
+  };
+}
+
+/** La cartera neta: lo que debe cada tercero menos su saldo a favor. */
+export function carteraNeta(cartera, aFavor) {
+  const detalle = (cartera && Array.isArray(cartera.detalle)) ? cartera.detalle : null;
+  if (!detalle) return { no_medible: 'La cartera no trae el detalle por cliente.' };
+  if (!aFavor || aFavor.no_medible) {
+    return { no_medible: 'Sin los saldos a favor no se puede calcular la neta. '
+      + ((aFavor && aFavor.no_medible) || '') };
+  }
+  const mapa = new Map((aFavor.terceros || []).map((f) => [String(f.nit), f.a_favor]));
+  const filas = detalle.map((f) => {
+    const favor = mapa.get(String(f.nit)) || 0;
+    return { nit: f.nit, nombre: f.nombre, bruta: num(f.saldo), a_favor: favor,
+             neta: Number((num(f.saldo) - favor).toFixed(2)) };
+  });
+  const bruta = Number(filas.reduce((a, f) => a + f.bruta, 0).toFixed(2));
+  const favor = Number(filas.reduce((a, f) => a + f.a_favor, 0).toFixed(2));
+  return {
+    bruta, a_favor: favor, neta: Number((bruta - favor).toFixed(2)),
+    terceros: filas.filter((f) => f.a_favor > 0).sort((a, b) => b.a_favor - a.a_favor),
+    sin_cruzar: (aFavor.terceros || []).filter((f) => !detalle.some((d) => String(d.nit) === String(f.nit))),
+    nota: 'Cartera neta = lo que debe el tercero menos su saldo a favor. La cartera que '
+      + 'se publica en el resto del tablero es la BRUTA, y va rotulada como tal.',
+  };
+}

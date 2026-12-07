@@ -44,6 +44,22 @@ export const esHistorial = (nombre) =>
 /** Días sin moverse a partir de los cuales una columna entera preocupa. */
 export const DIAS_QUIETA = 14;
 
+/* Avisar ANTES, no después.
+   Hasta ahora este módulo solo sabía decir lo que YA estaba vencido, y una
+   alerta que llega el día después del plazo no sirve para cumplirlo: sirve
+   para explicar por qué no se cumplió. Al 4 de diciembre había 118 tarjetas
+   vencidas en los dos tableros, y de ninguna de ellas avisó nadie el día
+   antes. Así que la lectura mira también hacia adelante: las tarjetas con
+   fecha dentro de la ventana, ordenadas por lo que falta. */
+export const VENTANA_AVISO = 7;
+
+/** Los tramos con los que se habla de lo que falta. El día del plazo es «hoy». */
+export function tramoPorVencer(faltan) {
+  if (faltan <= 0) return 'hoy';
+  if (faltan <= 2) return '1 a 2 días';
+  return '3 a 7 días';
+}
+
 const dias = (iso) => (iso ? Math.floor((Date.now() - Date.parse(iso)) / 864e5) : null);
 
 /* El método es GET y no hay forma de pedir otra cosa. */
@@ -84,16 +100,34 @@ export async function traerTablero(id, credenciales) {
 export function resumirTablero({ id, nombre, url, listas, tarjetas }, { ahora = Date.now() } = {}) {
   const diasDe = (iso) => (iso ? Math.floor((ahora - Date.parse(iso)) / 864e5) : null);
   const vencida = (c) => !!c.due && c.dueComplete !== true && Date.parse(c.due) < ahora;
+  /* Por vencer: tiene fecha, no está marcada como hecha, y la fecha no ha
+     pasado todavía pero cae dentro de la ventana. Una tarjeta ya vencida no
+     entra aquí: eso es lo otro, y mezclarlas haría que la cifra de «por
+     vencer» creciera cada día que nadie hace nada, que es justo al revés. */
+  /* Los días que faltan se cuentan por FECHA y no por horas. La pantalla
+     muestra la fecha del plazo al lado, y con el conteo por horas una tarjeta
+     del 11 aparecía como «en 3 días» un día 7: cierto en horas y confuso al
+     leerlo. Por fecha, del 7 al 11 son cuatro días, que es lo que cuenta
+     cualquiera que mire el calendario. */
+  const diaDe = (t) => Math.floor(t / 864e5);
+  const faltanDias = (c) => diaDe(Date.parse(c.due)) - diaDe(ahora);
+  const porVencerAun = (c) => {
+    if (!c.due || c.dueComplete === true) return false;
+    const t = Date.parse(c.due);
+    if (!Number.isFinite(t) || t < ahora) return false;
+    return faltanDias(c) <= VENTANA_AVISO;
+  };
 
   const porLista = new Map();
   for (const l of listas) {
     porLista.set(l.id, {
       id: l.id, nombre: l.name, historial: esHistorial(l.name),
-      vivas: 0, vencidas: 0, sin_fecha: 0, quietas: 0, dias_mas_quieta: 0,
+      vivas: 0, vencidas: 0, por_vencer: 0, sin_fecha: 0, quietas: 0, dias_mas_quieta: 0,
     });
   }
 
   const vencidas = [];
+  const porVencer = [];
   let sueltas = 0;
   for (const c of tarjetas) {
     const l = porLista.get(c.idList);
@@ -112,6 +146,15 @@ export function resumirTablero({ id, nombre, url, listas, tarjetas }, { ahora = 
         tablero: nombre, tablero_id: id, columna: l.nombre,
         nombre: c.name, dias: Math.max(0, Math.floor((ahora - Date.parse(c.due)) / 864e5)),
         url: c.shortUrl || null,
+      });
+    } else if (porVencerAun(c)) {
+      l.por_vencer++;
+      /* Una tarjeta que vence hoy más tarde falta 0 días y se dice «hoy». */
+      const faltan = faltanDias(c);
+      porVencer.push({
+        tablero: nombre, tablero_id: id, columna: l.nombre,
+        nombre: c.name, faltan, tramo: tramoPorVencer(faltan),
+        vence: String(c.due).slice(0, 10), url: c.shortUrl || null,
       });
     }
   }
@@ -132,12 +175,14 @@ export function resumirTablero({ id, nombre, url, listas, tarjetas }, { ahora = 
     id, nombre, url,
     vivas: vivas.reduce((a, l) => a + l.vivas, 0),
     vencidas: vivas.reduce((a, l) => a + l.vencidas, 0),
+    por_vencer: vivas.reduce((a, l) => a + l.por_vencer, 0),
     sin_fecha: vivas.reduce((a, l) => a + l.sin_fecha, 0),
     columnas: vivas.map(({ historial, ...l }) => l)
       .sort((a, b) => b.vivas - a.vivas),
     excluidas,
     tarjetas_sin_columna: sueltas,
     lista_vencidas: vencidas.sort((a, b) => b.dias - a.dias),
+    lista_por_vencer: porVencer.sort((a, b) => a.faltan - b.faltan),
     columnas_paradas: paradas,
   };
 }
@@ -145,15 +190,28 @@ export function resumirTablero({ id, nombre, url, listas, tarjetas }, { ahora = 
 /** El bloque entero, de varios tableros. */
 export function armarTrello(resumenes, { generado_en = new Date().toISOString() } = {}) {
   const vencidas = resumenes.flatMap((t) => t.lista_vencidas).sort((a, b) => b.dias - a.dias);
+  const porVencer = resumenes.flatMap((t) => t.lista_por_vencer || [])
+    .sort((a, b) => a.faltan - b.faltan);
   const paradas = resumenes.flatMap((t) => t.columnas_paradas).sort((a, b) => b.dias - a.dias);
+
+  /* Los tramos se publican aunque estén en cero. Un tramo que desaparece
+     cuando no tiene nada se lee como que no se midió, y entonces alguien lo
+     rellena a ojo. */
+  const tramos = ['hoy', '1 a 2 días', '3 a 7 días']
+    .map((tramo) => ({ tramo, tarjetas: porVencer.filter((v) => v.tramo === tramo).length }));
+
   return {
-    regla: REGLA, generado_en, dias_quieta: DIAS_QUIETA,
-    tableros: resumenes.map(({ lista_vencidas, columnas_paradas, ...t }) => t),
-    vencidas, columnas_paradas: paradas,
+    regla: REGLA, generado_en, dias_quieta: DIAS_QUIETA, ventana_aviso: VENTANA_AVISO,
+    tableros: resumenes.map(({ lista_vencidas, lista_por_vencer, columnas_paradas, ...t }) => t),
+    vencidas, por_vencer: porVencer, tramos_por_vencer: tramos, columnas_paradas: paradas,
     resumen: {
       tableros: resumenes.length,
       vivas: resumenes.reduce((a, t) => a + t.vivas, 0),
       vencidas: vencidas.length,
+      por_vencer: porVencer.length,
+      /* Lo que vence HOY o mañana, que es lo único sobre lo que todavía se
+         puede hacer algo hoy mismo. */
+      por_vencer_pronto: porVencer.filter((v) => v.faltan <= 1).length,
       sin_fecha: resumenes.reduce((a, t) => a + t.sin_fecha, 0),
       columnas_paradas: paradas.length,
       excluidas: resumenes.reduce((a, t) => a + t.excluidas.reduce((b, e) => b + e.tarjetas, 0), 0),

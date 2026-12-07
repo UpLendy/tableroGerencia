@@ -185,6 +185,26 @@ export async function crearCliente() {
       catch (e) { return { error: e.message }; }
     },
 
+    /**
+     * Recibos de caja del periodo. Hacen falta para los saldos a favor: un
+     * cliente que pagó de más tiene un saldo que resta de lo que debe, y sin
+     * eso la cartera que se publica es bruta y no neta.
+     *
+     * La Gerencia dio tres instrucciones sobre esta lectura el 18 de noviembre
+     * y las tres se respetan aquí: se filtra por FECHA DEL DOCUMENTO —por eso
+     * se exige el periodo y la función no corre sin él—, no se devuelve nada
+     * sin acotar, y los renglones en cero se cuentan aparte en vez de
+     * mezclarse, porque un recibo de cero pesos no es un pago.
+     */
+    async recibos(desde, hasta) {
+      if (!desde || !hasta) {
+        return { error: 'Los recibos se piden siempre acotados por fecha del documento. ' +
+                        'Sin periodo no se consulta, para no publicar un total sin acotar.' };
+      }
+      try { return await paginar('/v1/vouchers', { date_start: desde, date_end: hasta }); }
+      catch (e) { return { error: e.message }; }
+    },
+
     /** El maestro de terceros: NIT → nombre. */
     async terceros() {
       const lista = await paginar('/v1/customers', {});

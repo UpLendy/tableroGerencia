@@ -372,9 +372,9 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
      Se agrupa ANTES de recortar a diez. Al revés, una empresa cuyos dos
      trozos quedaran fuera del top por separado seguiría fuera después de
      sumarlos, que es justo el caso que esto viene a arreglar. */
-  const vencPorEmpresa = (() => {
+  const agruparVenc = (lista) => {
     const acc = new Map();
-    for (const x of v.por_empresa || []) {
+    for (const x of lista || []) {
       const cod = String(x.codigo ?? '');
       if (NO_SON_EMPRESA.has(cod)) continue;
       const jefe = DUENO[cod] || cod;
@@ -387,7 +387,8 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
       acc.set(jefe, y);
     }
     return [...acc.values()].sort((a, b) => b.vencen - a.vencen).slice(0, 10);
-  })();
+  };
+  const vencPorEmpresa = agruparVenc(v.por_empresa);
 
   const venc = {
     corte: v.corte, ventana_dias: v.ventana_dias,
@@ -395,6 +396,17 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
     por_semana: v.por_semana,
     por_empresa: vencPorEmpresa,
   };
+
+  /* La segunda lectura, a 60 dias. No reemplaza a la de 30: sirve para sacar
+     el mes 11 de vigencia restando una de otra. Si la fuente no respondio, no
+     se inventa nada y quien la use lo declara. */
+  const v60 = m.vencimientos_60 && m.vencimientos_60.datos;
+  const venc60 = v60 ? {
+    corte: v60.corte, ventana_dias: v60.ventana_dias,
+    total: v60.total, emp: v60.con_empresa, par: v60.particulares,
+    por_semana: v60.por_semana,
+    por_empresa: agruparVenc(v60.por_empresa),
+  } : null;
 
   const calidad = armarCalidad(m['calidad-dato']);
   const serie = (m.serie.datos.meses || []).map((x) => ({ ...x }));
@@ -453,6 +465,7 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
     serie_realineada: desalineados.length ? desalineados : undefined,
     yoy: armarYoy(serie, ult),
     venc,
+    ...(venc60 ? { venc60 } : {}),
     recompra: armarRecompra(m.recompra && m.recompra.datos, fechaCorte),
     recompra_cerrada: armarRecompra(m.recompra_cerrada && m.recompra_cerrada.datos, fechaCorte),
     atribucion: m.atribucion ? m.atribucion.datos : null,

@@ -908,6 +908,38 @@ export function fichaDelCorte(c) {
     if (r.excluidas)
       L.push(`- No se cuentan ${nf(r.excluidas)} tarjetas que están en columnas de historial o de trabajo ya hecho.`);
 
+    /* Lo que esta POR vencer, y se escribe SIEMPRE, tambien cuando es cero.
+       Callar un cero invita a rellenarlo, y aqui el cero es una respuesta
+       util: no hay nada a punto de incumplirse. Preguntado por «que vence
+       esta semana», el chat tiene que poder contestar con la lista y no con
+       las 118 que ya se vencieron, que es otra cosa. */
+    if ((t.por_vencer || []).length) {
+      L.push(
+        `- ${nf(r.por_vencer)} tarjetas están POR vencer dentro de los próximos ${nf(t.ventana_aviso || 7)} días. ` +
+          `NINGUNA de estas está vencida: son plazos que todavía se pueden cumplir. ` +
+          `De ellas, ${nf(r.por_vencer_pronto || 0)} vencen hoy o mañana. ` +
+          `Reparto: ` + (t.tramos_por_vencer || []).map((x) => `${x.tramo}: ${nf(x.tarjetas)}`).join(' · ') + '.',
+      );
+      L.push(
+        `- NO CONFUNDIR dos cosas que se parecen: «vencidas» son las ${nf(r.vencidas)} que ya pasaron su fecha ` +
+          `(incumplimiento consumado), y «por vencer» son las ${nf(r.por_vencer)} que todavía no. ` +
+          `Si te preguntan qué vence esta semana, contesta con las por vencer, no con las vencidas.`,
+      );
+      L.push(`\n### Lo que vence primero`);
+      for (const v of (t.por_vencer || []).slice(0, 12)) {
+        L.push(
+          `- ${v.vence} (${v.faltan === 0 ? 'hoy' : v.faltan === 1 ? 'mañana' : 'en ' + nf(v.faltan) + ' días'})` +
+            ` · ${v.columna} · ${String(v.nombre).slice(0, 80)}`,
+        );
+      }
+    } else {
+      L.push(
+        `- Tarjetas POR vencer en los próximos ${nf(t.ventana_aviso || 7)} días: 0. ` +
+          `No hay ningún plazo a punto de cumplirse. Esto no dice nada de las ${nf(r.vencidas)} ya vencidas, ` +
+          `que son otra cosa.`,
+      );
+    }
+
     /* El reparto por columna ES la carga por persona en el tablero donde las
        columnas son gente. No se clasifica: se nombra la columna tal cual. */
     for (const x of t.tableros) {

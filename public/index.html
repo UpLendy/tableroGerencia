@@ -670,6 +670,14 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
         <div class="kv" id="trVencidas">—</div>
         <div class="kd"><span id="trVencidasSub"></span></div>
       </div>
+      <!-- Va INMEDIATAMENTE despues de «Vencidas» y antes de las columnas
+           paradas, porque es la cifra sobre la que todavia se puede hacer
+           algo. Las vencidas ya se incumplieron. -->
+      <div class="kpi">
+        <div class="kl">Por vencer</div>
+        <div class="kv" id="trPorVencer">—</div>
+        <div class="kd"><span id="trPorVencerSub"></span></div>
+      </div>
       <div class="kpi">
         <div class="kl">Columnas que nadie toca</div>
         <div class="kv" id="trParadas">—</div>
@@ -678,6 +686,14 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
     </div>
     <div class="grid" id="trTableros"></div>
     <div class="grid">
+      <!-- Lo que esta por vencer va ANTES de lo que ya se vencio. El orden de
+           la pantalla es el orden en que sirve: primero lo que se puede
+           evitar. -->
+      <div class="chartcard">
+        <div class="ct">Lo que vence primero</div>
+        <div class="cs" id="trPvCs"></div>
+        <div id="trPvLista"></div>
+      </div>
       <div class="chartcard">
         <div class="ct">Lo que va tarde</div>
         <div class="cs" id="trVenCs"></div>
@@ -1854,6 +1870,45 @@ function renderTrello(){
     ? 'la más atrasada, ' + nf(peor.dias) + ' días'
     : 'ninguna va tarde';
 
+  /* Por vencer. El numero se colorea solo si hay algo para hoy o manana: un
+     plazo de la semana que viene no es una urgencia, y pintarlo como si lo
+     fuera gasta el color que hace falta cuando si lo es.
+     Y se colorea en AMBAR, no en el rojo de las vencidas: el rojo es para lo
+     que ya se incumplio. Si las dos cifras salieran del mismo color, la
+     separacion que se insiste en el texto se perderia en la pantalla. */
+  const pv = t.por_vencer || [];
+  const pronto = r.por_vencer_pronto || 0;
+  $('trPorVencer').textContent = nf(r.por_vencer || 0);
+  $('trPorVencer').style.color = pronto > 0 ? 'var(--warn)' : '';
+  $('trPorVencerSub').textContent = !pv.length
+    ? 'nada en los próximos ' + nf(t.ventana_aviso || 7) + ' días'
+    : (pronto ? nf(pronto) + (pronto === 1 ? ' vence' : ' vencen') + ' hoy o mañana'
+              : 'la más próxima, en ' + nf(pv[0].faltan) + ' días');
+
+  $('trPvCs').textContent = !pv.length
+    ? 'Ninguna tarjeta vence en los próximos ' + nf(t.ventana_aviso || 7) + ' días. ' +
+      'Esto no dice nada de las que ya están vencidas, que son la tarjeta de al lado.'
+    : 'Tarjetas con fecha dentro de los próximos ' + nf(t.ventana_aviso || 7) + ' días. ' +
+      'Ninguna está vencida todavía: se listan para que no lo estén. ' +
+      /* El tramo primero y la cifra después: «1 1 a 2 días» era ilegible. */
+      (t.tramos_por_vencer || []).map(x => x.tramo + ': ' + nf(x.tarjetas)).join(' · ') + '.';
+
+  /* Sin barras y sin color como unica marca: el plazo va escrito. Las diez
+     primeras, que es lo que cabe mirar de una sentada; el resto esta en el
+     chat y en la alerta. */
+  $('trPvLista').innerHTML = !pv.length ? '' :
+    '<div class="bars">' + pv.slice(0, 10).map(v => {
+      const cuando = v.faltan === 0 ? 'hoy' : v.faltan === 1 ? 'mañana' : 'en ' + nf(v.faltan) + ' días';
+      const urge = v.faltan <= 1;
+      return `<div class="bar">
+        <div class="bt"><span>${esc(cortar(v.nombre, 44))}</span><b${
+          urge ? ' style="color:var(--warn)"' : ''}>${esc(cuando)}</b></div>
+        <div class="bd">${esc(v.vence)} · ${esc(cortar(v.columna, 30))} · ${esc(cortar(v.tablero, 20))}</div>
+      </div>`;
+    }).join('') + '</div>' +
+    (pv.length > 10 ? '<div class="cs" style="margin-top:8px">Y ' + nf(pv.length - 10) +
+      ' más dentro de la ventana.</div>' : '');
+
   $('trParadas').textContent = nf(r.columnas_paradas);
   $('trParadasSub').textContent = (t.columnas_paradas||[]).length
     ? (t.columnas_paradas||[]).map(x => cortar(x.columna,24) + ' (' + nf(x.dias) + 'd)').join(' · ')
@@ -1874,6 +1929,7 @@ function renderTrello(){
         <div class="track"><div class="fill" style="width:${(c.vivas/tope*100).toFixed(1)}%;background:var(--s1)"></div></div>
         <div class="bd">${[
           c.vencidas ? `<span style="color:var(--bad);font-weight:600">${nf(c.vencidas)} vencidas</span>` : '',
+          c.por_vencer ? `${nf(c.por_vencer)} por vencer` : '',
           /* Si la mayoría de la columna no lleva fecha, su «0 vencidas» no
              significa que vaya al día: significa que no se puede saber. Ana
              tiene 44 tarjetas, 35 sin fecha y ninguna vencida, y pintarlo

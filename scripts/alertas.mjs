@@ -22,7 +22,8 @@
 import { evaluar as evaluarMetas, cobertura39 } from './metas.mjs';
 import { clasificar, alertasDeInactivas } from './inactivas.mjs';
 import { cabecera, listasDeCartera, flujoDeCartera, moraA45, recompraEnJuego,
-         ventasPorCanal } from './vistas-derivadas.mjs';
+         ventasPorCanal, mesOnce, sinFacturarDesdeHace } from './vistas-derivadas.mjs';
+import { procedencia } from './procedencia.mjs';
 import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
 
 export const UMBRALES = {
@@ -61,6 +62,13 @@ export const UMBRALES = {
   trelloVencidaDias: 7,
   trelloVencidaDiasGrave: 21,
   trelloColumnaParadaDias: 14,
+  /* Avisar ANTES. El compromiso del 5.44 no es informar del incumplimiento
+     sino evitarlo, y para eso la alerta tiene que salir mientras todavía
+     queda margen. Tres días es el margen con el que BPM pidió que se avise;
+     lo que vence hoy o mañana sube de severidad porque ya no hay semana
+     para reorganizar nada. */
+  trelloPorVencerDias: 3,
+  trelloPorVencerYaDias: 1,
 };
 
 const nf = (n) => Number(n).toLocaleString('es-CO');
@@ -737,6 +745,51 @@ export function alertasDeTrello(trello, umbrales = {}) {
     });
   }
 
+  /* Lo que está POR vencer. Esta alerta existe para que la de arriba deje de
+     tener trabajo: la de arriba cuenta incumplimientos, esta cuenta plazos
+     que todavía se pueden cumplir. Si algún día hay que elegir cuál quitar,
+     se quita la de arriba. */
+  const pronto = (trello.por_vencer || [])
+    .filter((v) => Number(v.faltan) <= U.trelloPorVencerDias);
+  if (pronto.length) {
+    const ya = pronto.filter((v) => Number(v.faltan) <= U.trelloPorVencerYaDias);
+    const primera = pronto[0];
+    const cuando = (v) => (Number(v.faltan) <= 0 ? 'hoy'
+      : Number(v.faltan) === 1 ? 'mañana'
+      : `en ${nf(v.faltan)} días`);
+    /* El reparto por columna se dice entero y no solo la mayor: aquí el
+       destinatario tiene que saber a quién avisar, y son pocas. */
+    const porColumna = new Map();
+    for (const v of pronto) porColumna.set(v.columna, (porColumna.get(v.columna) || 0) + 1);
+    const reparto = [...porColumna.entries()].sort((x, y) => y[1] - x[1])
+      .map(([c, n]) => `«${c}» ${nf(n)}`).join(', ');
+
+    a.push({
+      /* El id lleva el día, no el mes: esta alerta habla de un plazo concreto
+         y la de mañana no es la misma. Con el id mensual, el aviso del lunes
+         habría impedido el del martes, que es el que llega a tiempo. */
+      id: `trello-por-vencer-${String(trello.generado_en || '').slice(0, 10)}`,
+      severidad: ya.length ? 'critica' : 'atencion',
+      para: 'gerencia',
+      titulo: ya.length
+        ? `${nf(ya.length)} tarjeta${ya.length === 1 ? '' : 's'} de Trello vence${ya.length === 1 ? '' : 'n'} hoy o mañana`
+        : `${nf(pronto.length)} tarjeta${pronto.length === 1 ? '' : 's'} de Trello vence${pronto.length === 1 ? '' : 'n'} dentro de ${nf(U.trelloPorVencerDias)} días`,
+      detalle:
+        `La más próxima vence ${cuando(primera)} (${primera.vence}), en «${primera.columna}»: ` +
+        `${String(primera.nombre).slice(0, 70)}. ` +
+        `Reparto por columna: ${reparto}. ` +
+        'Ninguna de estas está vencida todavía: se avisa para que no lo esté. ' +
+        (trello.resumen.sin_fecha
+          ? `Es un piso y no un total: ${nf(trello.resumen.sin_fecha)} tarjetas no llevan fecha, y de esas no se puede avisar.`
+          : ''),
+      cifra: pronto.length,
+      seccion: 'trello',
+      accion: ya.length
+        ? 'Confirmar hoy con cada responsable si llega a tiempo; si no llega, avisar al cliente ANTES del plazo.'
+        : 'Repasar con cada responsable que el plazo se cumple, mientras todavía hay margen para moverlo.',
+    });
+  }
+
   /* Una columna entera sin tocarse. Una tarjeta quieta no dice nada; que
      NINGUNA de las seis se haya movido en un mes, sí. */
   for (const p of trello.columnas_paradas || []) {
@@ -901,18 +954,42 @@ export function adjuntarReferencias(corte, anexos) {
 /* Las vistas derivadas y la clasificacion de empresas paradas. No calculan
    nada nuevo: reordenan lo publicado para poder mirarlo como BPM pidio. Van
    juntas porque las tres salen del mismo corte ya completo. */
+/* 7.15 · El aviso de que llevamos dias habiles sin emitir una factura. Va
+   aqui y no dentro del modulo que lo calcula porque es una alerta, y todas las
+   alertas se arman en este archivo. */
+export function alertasDeFacturacion(corte) {
+  const s = (corte || {}).sin_facturar_desde;
+  if (!s || s.no_medible || !s.hay_que_avisar) return [];
+  const d = s.dias_habiles;
+  return [{
+    severidad: d >= 6 ? 'atencion' : 'aviso',
+    titulo: `${d} días hábiles sin emitir una factura`,
+    detalle: `La última factura en Siigo es del ${s.ultima_factura.fecha}`
+      + (s.ultima_factura.facturas_ese_dia
+        ? ` (${s.ultima_factura.facturas_ese_dia} ese día).` : '.')
+      + ' Se cuentan días hábiles, no corridos; no se descuentan los festivos, '
+      + 'así que después de un puente este aviso puede sonar de más.',
+    accion: 'Comprobar si hay facturación pendiente de emitir o si el proceso de Siigo falló.',
+    ir: 'cobrar',
+    para: 'gerencia',
+  }];
+}
+
 export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBloquean = null) {
   if (!corte) return corte;
   corte.inactivas = clasificar(corte);
   corte.cabecera = cabecera(corte);
   corte.recompra_en_juego = recompraEnJuego(corte, anexos);
   corte.ventas_por_canal = ventasPorCanal(corte);
+  corte.procedencia = procedencia(corte);
+  corte.mes_11 = mesOnce(corte.venc, corte.venc60);
   if (corte.cartera) {
     corte.cartera_listas = listasDeCartera(corte.cartera);
     corte.mora_45 = moraA45(corte.cartera, noSeBloquean, anexos);
+    corte.sin_facturar_desde = sinFacturarDesdeHace(corte.cartera);
     if (carteraAyer) corte.cartera_flujo = flujoDeCartera(corte.cartera, carteraAyer);
   }
-  const nuevas = alertasDeInactivas(corte.inactivas);
+  const nuevas = [...alertasDeInactivas(corte.inactivas), ...alertasDeFacturacion(corte)];
   if (nuevas.length) {
     const orden = { critica: 0, atencion: 1, aviso: 2 };
     corte.alertas = [...(Array.isArray(corte.alertas) ? corte.alertas : []), ...nuevas]

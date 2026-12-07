@@ -22,7 +22,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { crearCliente, faltaConfiguracion } from './siigo.mjs';
 import { cartera, facturadoPorMes, comprasPorTercero, conciliar,
-         unidadesPorTerceroYMes, saldoAcumulado, digitos } from './conciliacion.mjs';
+         saldosAFavor, carteraNeta, unidadesPorTerceroYMes, saldoAcumulado, digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
 import { ingresoPorLinea, loQueFalta } from './lineas.mjs';
 
@@ -133,6 +133,39 @@ if (fallos.length) {
 }
 
 await mkdir(new URL('../data', import.meta.url), { recursive: true });
+/* La fecha de la ultima factura emitida, para el aviso de dias habiles sin
+   facturar (punto 7.15). Se saca de las facturas ya leidas: no cuesta una
+   consulta mas. */
+{
+  const fechas = vigentes.map((f) => String(f.date || '')).filter((x) => /^\d{4}-\d{2}-\d{2}/.test(x)).sort();
+  if (fechas.length) {
+    const ultima = fechas[fechas.length - 1];
+    const deEseDia = vigentes.filter((f) => String(f.date || '').startsWith(ultima));
+    c.ultima_factura = {
+      fecha: ultima.slice(0, 10),
+      facturas_ese_dia: deEseDia.length,
+      valor_ese_dia: deEseDia.reduce((a, f) => a + (Number(f.total) || 0), 0),
+    };
+  }
+}
+
+/* 6.16 · Los saldos a favor, leidos de los recibos de caja de la cuenta 1305.
+   Acotados al mismo periodo que las facturas, como pidio la Gerencia. Si Siigo
+   no responde, la cartera sale igual y la neta se declara no medible: nunca se
+   publica una neta a medias, que seria peor que publicar solo la bruta. */
+try {
+  const recibos = await cli.recibos(desde, hasta);
+  const aFavor = saldosAFavor(recibos, { desde, hasta });
+  c.saldos_a_favor = aFavor;
+  c.cartera_neta = carteraNeta(c, aFavor);
+  if (aFavor.no_medible) console.log('  (sin saldos a favor: ' + aFavor.no_medible + ')');
+  else console.log(`  saldos a favor: ${aFavor.terceros.length} tercero(s) · ` +
+    `$${Math.round(aFavor.total).toLocaleString('es-CO')} · cartera neta ` +
+    `$${Math.round((c.cartera_neta || {}).neta || 0).toLocaleString('es-CO')}`);
+} catch (e) {
+  console.log('  (no se pudieron leer los recibos de caja: ' + e.message + ')');
+}
+
 await writeFile(new URL('../data/cartera.json', import.meta.url), JSON.stringify(c, null, 2));
 
 /* ------------------------------------------------------- la conciliación
