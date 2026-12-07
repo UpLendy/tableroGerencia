@@ -434,8 +434,20 @@ export function fichaDelCorte(c) {
       (e.detalle || []).forEach((x) =>
         L.push(`  · ${x.nombre}: mediana ${nf(x.dias_mediana)} d, máximo ${nf(x.dias_max)} d, ${nf(x.completadas)} completadas${x.no_registra ? ' [no registra duración]' : x.registro_mixto ? ' [registro mixto]' : ''}`),
       );
-      if (e.sin_asignar_total)
+      /* Esta linea se escribe SIEMPRE, tambien cuando es cero. Callar un cero
+         invita a rellenarlo: preguntado por los tramites sin asignar, el chat
+         contesto «9» sumando las cuentas de ingeniero sin carga, que es otra
+         cosa. Un numero que no esta en la ficha se acaba deduciendo mal. */
+      if (e.sin_asignar_total) {
         L.push(`- ${nf(e.sin_asignar_total)} trámites abiertos sin ingeniero asignado; el más viejo lleva ${nf(e.dias_del_mas_viejo_sin_asignar)} días. Es reparto, no ejecución.`);
+      } else {
+        L.push('- Trámites abiertos SIN ingeniero asignado: 0. No hay ninguno esperando reparto.');
+      }
+      L.push('- NO CONFUNDIR dos cosas que se parecen: «cuentas de ingeniero sin carga» '
+        + 'son personas sin trámites asignados; «trámites sin asignar» son expedientes sin '
+        + 'responsable. Son cifras distintas y pueden no coincidir. Si preguntan por '
+        + 'trámites sin asignar, la respuesta es la línea de arriba, nunca el número de '
+        + 'cuentas sin carga.');
     }
   }
 
