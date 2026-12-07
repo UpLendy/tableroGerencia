@@ -68,3 +68,15 @@ export async function leerAnexos() {
   try { return await leerDato('anexos-bpm.json'); }
   catch { return null; }
 }
+
+/** La lista de empresas que nunca se bloquean por mora. La edita la Gerencia. */
+export async function leerNoSeBloquean() {
+  try { return await leerDato('no-se-bloquean.json'); }
+  catch { return null; }
+}
+
+/** La lista de los 39 indicadores de la revisión del 25 de octubre. */
+export async function leerIndicadores39() {
+  try { return await leerDato('indicadores-39.json'); }
+  catch { return null; }
+}

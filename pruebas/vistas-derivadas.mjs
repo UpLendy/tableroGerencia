@@ -6,7 +6,9 @@
    Apartar a Mall Plaza de una lista es exactamente el tipo de operación en la
    que se pierde dinero de vista, así que se comprueba que lo apartado siga
    saliendo, con su cifra, y no simplemente borrado. */
-import { REGLA, listasDeCartera, cabecera, flujoDeCartera } from '../scripts/vistas-derivadas.mjs';
+import { REGLA, listasDeCartera, cabecera, flujoDeCartera, moraA45, nuncaSeBloquea,
+  recompraEnJuego, ventasPorCanal }
+  from '../scripts/vistas-derivadas.mjs';
 
 let fallos = 0;
 const cierto = (v, q) => { console.log((v ? '  ok   ' : '  FALLA ') + q); if (!v) fallos++; };
@@ -170,6 +172,136 @@ cierto(!!sinAyer.no_medible, 'sin cartera anterior no hay flujo');
 iguales(sinAyer.entro, undefined, 'y no se publica un cero que parezca un resultado');
 cierto(/segundo corte/.test(sinAyer.no_medible), 'se dice cuándo aparecerá');
 cierto(!!flujoDeCartera(null, ayer).no_medible, 'y sin cartera de hoy, tampoco revienta');
+
+console.log('\n7.1 · la mora a 45 días');
+
+const lista = {
+  nunca_se_bloquean: [
+    { nombre: 'Arcos Dorados', motivo: 'Cliente grande · solo alerta' },
+    { nombre: 'Cinépolis',     motivo: 'Cliente grande · solo alerta' },
+    { nombre: 'Mall Plaza',    motivo: 'No se bloquea, pero sí entra en la alerta' },
+  ],
+  responsable_del_cobro: 'Sebastián',
+  bloqueo: { dias: 60, estado: 'no cotizado' },
+};
+const anexos45 = { razon_social: [
+  { en_plataforma: 'Cinépolis', en_siigo: 'Operadora Colombiana de Cines S.A.S.', nota: 'Mismo NIT' },
+] };
+
+const conDias = (nombre, nit, dias, saldo) => ({
+  nit, nombre, facturas: 2, saldo, mas_vieja_dias: dias,
+  por_antiguedad: { 'hasta 30': 0, '31 a 60': 0, '61 a 90': 0, 'mas de 90': saldo },
+});
+const cart = { corte: '2026-12-07', detalle: [
+  conDias('TIENDAS GUAYACAN S.A.S', '1', 565, 1418480),
+  conDias('MALL PLAZA  SERVICIOS  S A S', '2', 90, 500000),
+  conDias('SUPER POLLO AL CARBON MALL PLAZA S.A', '3', 120, 300000),
+  conDias('OPERADORA COLOMBIANA DE CINES SAS', '4', 70, 200000),
+  conDias('AL DIA S.A.S', '5', 10, 900000),
+  conDias('SIN SALDO', '6', 300, 0),
+] };
+
+const m = moraA45(cart, lista, anexos45);
+
+iguales(m.dias_aviso, 45, 'el aviso es a los 45 días, como pidió BPM');
+iguales(m.clientes.map((c) => c.nit), ['1', '3', '2', '4'],
+  'salen los de 45 días o más, de más antiguo a menos');
+cierto(!m.clientes.some((c) => c.nit === '5'), 'el de 10 días no entra');
+cierto(!m.clientes.some((c) => c.nit === '6'), 'y el que no debe nada tampoco, aunque sea viejo');
+iguales(m.total, 1418480 + 300000 + 500000 + 200000, 'el total es la suma de los que salen');
+iguales(m.responsable_del_cobro, 'Sebastián', 'y se dice quién cobra');
+
+console.log('\nLa lista de exentas: estrecha a propósito');
+
+const porNit = (nit) => m.clientes.find((c) => c.nit === nit);
+iguales(porNit('2').nunca_se_bloquea, true, 'Mall Plaza no se bloquea…');
+cierto(/sí entra en la alerta/.test(porNit('2').motivo_exencion),
+  '…pero sí sale en la lista, que es lo que pidió la Gerencia');
+iguales(porNit('3').nunca_se_bloquea, false,
+  '«Super Pollo al Carbón Mall Plaza» NO queda exenta: es otra empresa');
+iguales(porNit('1').nunca_se_bloquea, false, 'y una cualquiera, tampoco');
+
+console.log('\nY se empareja también por la razón social de Siigo');
+
+iguales(porNit('4').nunca_se_bloquea, true,
+  'Cinépolis en Siigo es «Operadora Colombiana de Cines» y aun así casa');
+iguales(nuncaSeBloquea(lista, 'OPERADORA COLOMBIANA DE CINES SAS'), null,
+  'sin el anexo no casaría: el puente es la equivalencia de razón social');
+
+console.log('\nLo que no casa con nadie se reporta');
+
+/* En este fixture no hay ningún cliente de Arcos Dorados, así que debe salir
+   como no emparejada. Es el comportamiento correcto: callarlo haría creer que
+   la exención está activa cuando no se aplicó a nadie. */
+iguales(m.exentas_sin_emparejar, ['Arcos Dorados'],
+  'la exenta que no aparece en la cartera se nombra, no se da por emparejada');
+const faltante = moraA45(cart, { nunca_se_bloquean: [
+  ...lista.nunca_se_bloquean, { nombre: 'Alkosto', motivo: 'Cliente grande' },
+] }, anexos45);
+iguales(faltante.exentas_sin_emparejar, ['Arcos Dorados', 'Alkosto'],
+  'y si se añade otra que tampoco está, salen las dos');
+
+console.log('\nLo que no se puede afirmar, se avisa');
+
+cierto(/FECHA DE LA FACTURA/.test(m.aviso_antiguedad),
+  'se avisa de que los días son desde la factura y no desde el vencimiento');
+cierto(/sin tocar código/.test(m.lista_editable),
+  'y de que la lista la edita la Gerencia');
+iguales(m.bloqueo.estado, 'no cotizado', 'el bloqueo a 60 días va marcado como no cotizado');
+
+console.log('\nSin cartera no se inventa una lista de cobro');
+
+cierto(!!moraA45(null, lista).no_medible, 'sin cartera se dice');
+cierto(!!moraA45({ corte: 'x' }, lista).no_medible, 'y sin detalle por cliente, también');
+iguales(moraA45(cart, null).clientes.length, 4,
+  'sin la lista de exentas la mora igual se calcula: nadie queda exento, que es lo prudente');
+
+console.log('\n5.25 · el valor de la recompra en juego');
+
+const anexosTar = { tarifas: [
+  { empresa: 'Arcos Dorados', tarifa: 10500 },
+  { empresa: 'Cinépolis',     tarifa: 11500 },
+  { empresa: 'Sin Tarifa',    tarifa: null },
+] };
+const corteVenc = { venc: { corte: '2026-12-07', ventana_dias: 30, total: 1085, por_empresa: [
+  { codigo: 'a', nombre: 'ARCOS DORADOS COLOMBIA S.A.S.', vencen: 100 },
+  { codigo: 'c', nombre: 'Cinépolis .',                   vencen: 50 },
+  { codigo: 's', nombre: 'Sin Tarifa S.A.S',              vencen: 20 },
+] } };
+const rj = recompraEnJuego(corteVenc, anexosTar);
+
+iguales(rj.valor, 100 * 10500 + 50 * 11500, 'personas por su tarifa pactada');
+iguales(rj.personas_valoradas, 150, 'y solo las que se pudieron valorar');
+iguales(rj.es_un_piso, true, 'se declara piso, no total');
+cierto(/nunca el total/.test(rj.por_que_es_un_piso), 'y se dice por qué');
+cierto(/1085/.test(rj.por_que_es_un_piso), 'nombrando cuántos vencimientos quedan fuera');
+iguales(rj.sin_tarifa.empresas, 1, 'la empresa con la tarifa en blanco no se valora');
+iguales(rj.sin_tarifa.personas, 20, 'y sus personas se cuentan aparte, no se pierden');
+cierto(!rj.empresas.some((e) => e.nombre === 'Sin Tarifa S.A.S'), 'no entra en la lista valorada');
+cierto(/pactada/.test(rj.tarifa_usada), 'y se dice qué tarifa se usó');
+cierto(!!recompraEnJuego({}, anexosTar).no_medible, 'sin vencimientos por empresa se dice');
+iguales(recompraEnJuego(corteVenc, null).valor, 0, 'y sin anexo no se valora nada, en vez de inventar');
+
+console.log('\n5.9 · las ventas por canal');
+
+const corteVentas = {
+  meses: [{ id: '2026-11', cerrado: true, canal: { emp: 1283, par: 697 } }],
+  cartera: { facturado_por_mes: { '2026-11': { facturado: 1000 } } },
+  conciliacion: { particular: { valor_total: 200 } },
+};
+const vc = ventasPorCanal(corteVentas);
+
+iguales(vc.total, 1000, 'el total son las facturas de Siigo del mes');
+iguales(vc.canales.map((x) => [x.canal, x.valor]), [['Empresa', 800], ['Particular', 200]],
+  'el particular es lo de consumidor final, y el resto es empresa');
+iguales(vc.canales.reduce((a, x) => a + x.valor, 0), vc.total, 'los dos canales suman el total');
+iguales(vc.certificaciones, { empresa: 1283, particular: 697 },
+  'y las certificaciones por canal van al lado, que son otra cosa');
+iguales(vc.por_vendedor.valor, null, 'por vendedor no se da un número');
+cierto(/no entrega el vendedor/.test(vc.por_vendedor.por_que_no), 'y se dice por qué no');
+cierto(!!ventasPorCanal({ meses: [{ id: '2026-11', cerrado: true }] }).no_medible,
+  'sin la facturación de Siigo del mes no se calcula');
+cierto(!!ventasPorCanal({}).no_medible, 'ni sin mes cerrado');
 
 cierto(REGLA === 'vistas-derivadas-v1', 'el módulo declara su regla');
 

@@ -12,7 +12,7 @@ import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarCorte } from '../scripts/mapeo.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerIndicadores39 } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 120 };
@@ -54,16 +54,16 @@ export default async function handler(req, res) {
     /* La cartera no se recalcula en vivo: la deja su propio proceso y aquí
        se adjunta tal cual, para que el corte en vivo y el publicado tengan
        la misma forma y el tablero no tenga que distinguirlos. */
-    const [cartera, conciliacion, trello, cencosud, anexos] = await Promise.all([
-      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(),
+    const [cartera, conciliacion, trello, cencosud, anexos, noSeBloquean, lista39] = await Promise.all([
+      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerNoSeBloquean(), leerIndicadores39(),
     ]);
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
     /* Al final: las metas se evaluan sobre el corte ya completo. */
     adjuntarReferencias(corte, anexos);
-    adjuntarVistas(corte);
-    adjuntarMetas(corte);
+    adjuntarVistas(corte, null, anexos, noSeBloquean);
+    adjuntarMetas(corte, lista39);
     corte.origen = 'vivo';
     corte.tiempos_ms = { ...tiempos, total: Date.now() - t0 };
 

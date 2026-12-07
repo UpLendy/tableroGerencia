@@ -17,7 +17,7 @@
    vencida es todo lo de más de 30 días y no solo lo de más de 90, y la
    reposición usa el mes cerrado y no el mes en curso. */
 import {
-  METAS, NO_MEDIBLES, SOLO_ALERTA, evaluar, semaforo, diasDelMes, mesTipico, mediana,
+  METAS, NO_MEDIBLES, SOLO_ALERTA, evaluar, semaforo, diasDelMes, mesTipico, mediana, cobertura39,
 } from '../scripts/metas.mjs';
 import { adjuntarMetas } from '../scripts/alertas.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
@@ -248,6 +248,39 @@ cierto(/M[ÁA]XIMO, no por la mediana/.test(ficha),
 const mcpCorte = String(HERRAMIENTAS.corte_del_mes.correr(conTodo));
 cierto(/## Metas/.test(mcpCorte),
   'y la herramienta corte_del_mes del MCP las entrega, sin herramienta nueva');
+
+console.log('\n7.22 · los 39 indicadores: se copian de la cotización, no se reinterpretan');
+
+const lista39 = JSON.parse(readFileSync(new URL('../data/indicadores-39.json', import.meta.url)));
+const cob = cobertura39(lista39, evaluar(conTodo));
+
+iguales(cob.segun_la_cotizacion,
+  { indicadores: 39, cubierto: 19, ya_existe_en_bpm: 6, depende_de_bpm: 8, sin_fuente_hoy: 6 },
+  'los recuentos suman exactamente los de la cotización: 39 · 19 · 6 · 8 · 6');
+iguales(cob.grupos.length, 7, 'los siete grupos');
+iguales(cob.grupos.reduce((a, g) => a + g.total, 0), 39, 'y sus totales suman 39');
+for (const g of cob.grupos) {
+  iguales(g.cubierto + g.ya_existe_en_bpm + g.depende_de_bpm + g.sin_fuente, g.total,
+    `«${g.grupo}»: sus cuatro estados suman su total`);
+}
+
+console.log('\nLo que el tablero publica se cuenta aparte de lo que dice la cotización');
+
+cierto(cob.el_tablero_publica_hoy.con_numero_y_semaforo > 0,
+  'se dice cuántos indicadores publica el tablero con número y semáforo');
+cierto(cob.el_tablero_publica_hoy.declarados_no_medibles > 0,
+  'y cuántos salen declarados como no medibles');
+
+console.log('\nY NO se inventa la correspondencia uno a uno');
+
+iguales(cob.correspondencia_uno_a_uno.disponible, false,
+  'no se afirma cuál de los 39 es cada indicador del tablero');
+cierto(/no los enumera/.test(cob.correspondencia_uno_a_uno.por_que_no),
+  'y se dice por qué: la cotización los resume por grupo pero no los nombra');
+cierto(!cob.grupos.some((g) => 'el_tablero_mide_hoy' in g),
+  'ningún grupo trae un recuento propio del tablero: repartirlos a ojo daba siete medidos en un grupo de cinco');
+
+cierto(!!cobertura39(null, null).no_medible, 'sin el archivo de los 39 se dice, no se inventa');
 
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

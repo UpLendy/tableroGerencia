@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "nota": "Las empresas que NUNCA se bloquean por mora. Las nombró la Gerencia de BPM el 26 de noviembre de 2026. Esta lista la edita la Gerencia: se cambia aquí, no en el código. Entrar en esta lista no quita la alerta: solo impide el bloqueo.",
+  "fuente": "Documento «Tablero 360° y plataformas», punto 7.1, 26 nov 2026",
+  "nunca_se_bloquean": [
+    { "nombre": "Arcos Dorados",  "motivo": "Cliente grande · solo alerta" },
+    { "nombre": "Cinépolis",      "motivo": "Cliente grande · solo alerta" },
+    { "nombre": "Cencosud",       "motivo": "Cliente grande · solo alerta" },
+    { "nombre": "Royal Films",    "motivo": "Cliente grande · solo alerta" },
+    { "nombre": "Dislicores",     "motivo": "Cliente grande · solo alerta" },
+    { "nombre": "Alkosto",        "motivo": "Cliente grande · solo alerta" },
+    { "nombre": "Mall Plaza",     "motivo": "No se bloquea, pero SÍ entra en la alerta de mora (lo pidió así la Gerencia)" }
+  ],
+  "responsable_del_cobro": "Sebastián",
+  "bloqueo": {
+    "dias": 60,
+    "estado": "no cotizado",
+    "nota": "El bloqueo de certificados y visitas a los 60 días con confirmación de un clic no está en la COT y no se ha cotizado. Esta lista queda preparada para cuando se cotice; hoy solo gobierna a quién nombra la alerta."
+  }
+}

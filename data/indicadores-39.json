@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "origen": "Revisión interna de BPM del 25 de octubre de 2026, tal como la recoge la COT-2026-TABLERO-01, sección 03",
+  "nota": "Los siete grupos y sus recuentos son los de la cotización, copiados sin cambiarlos. La cotización los resume por grupo pero NO los enumera uno por uno, de modo que el tablero no puede decir cuál de los 39 es cada uno de los suyos. Lo que sí puede decir, y dice, es cuántos indicadores publica hoy con número y semáforo. Para la correspondencia uno a uno hace falta que BPM comparta la lista nombrada de los 39 de la revisión del 25 de octubre.",
+  "estados": {
+    "cubierto": "Dentro del alcance de la propuesta, en las fases de la sección 09",
+    "ya_existe": "Se produce hoy dentro de BPM; el tablero solo lo muestra, no lo recalcula",
+    "depende_de_bpm": "Vive en hojas que hoy no se llenan a tiempo, o requiere un acceso que todavía no se ha dado",
+    "sin_fuente": "No existe el dato en ninguna parte"
+  },
+  "grupos": [
+    {
+      "grupo": "Ventas y meta",
+      "total": 6,
+      "cubierto": 2,
+      "ya_existe": 1,
+      "depende_de_bpm": 3,
+      "sin_fuente": 0
+    },
+    {
+      "grupo": "Cartera y caja",
+      "total": 7,
+      "cubierto": 4,
+      "ya_existe": 1,
+      "depende_de_bpm": 1,
+      "sin_fuente": 1
+    },
+    {
+      "grupo": "Operación de ingenieros",
+      "total": 6,
+      "cubierto": 4,
+      "ya_existe": 1,
+      "depende_de_bpm": 1,
+      "sin_fuente": 0
+    },
+    {
+      "grupo": "Plataforma y empresas",
+      "total": 5,
+      "cubierto": 3,
+      "ya_existe": 1,
+      "depende_de_bpm": 1,
+      "sin_fuente": 0
+    },
+    {
+      "grupo": "Equipo",
+      "total": 5,
+      "cubierto": 2,
+      "ya_existe": 2,
+      "depende_de_bpm": 1,
+      "sin_fuente": 0
+    },
+    {
+      "grupo": "Marketing, SEO y pauta",
+      "total": 5,
+      "cubierto": 3,
+      "ya_existe": 0,
+      "depende_de_bpm": 1,
+      "sin_fuente": 1
+    },
+    {
+      "grupo": "Calidad y riesgo",
+      "total": 5,
+      "cubierto": 1,
+      "ya_existe": 0,
+      "depende_de_bpm": 0,
+      "sin_fuente": 4
+    }
+  ],
+  "sin_fuente_nombrados": [
+    "NPS",
+    "quejas",
+    "riesgos legales",
+    "calendario tributario",
+    "posicionamiento",
+    "reseñas"
+  ],
+  "el_39": {
+    "nombre": "Calidad del dato",
+    "nota": "La propia cotización lo llama «el indicador que protege a todos los demás». Está construido y entró sin costo. Evalúa once condiciones sobre la fuente y cada una declara qué cifra rompe cuando falla. Hoy marca 68 de 100, en rojo contra la meta de 90."
+  }
+}

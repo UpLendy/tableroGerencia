@@ -19,9 +19,10 @@
  * es parte del trabajo, y para eso tienen que poder leerse sin abrir el código.
  * ------------------------------------------------------------------------- */
 
-import { evaluar as evaluarMetas } from './metas.mjs';
+import { evaluar as evaluarMetas, cobertura39 } from './metas.mjs';
 import { clasificar, alertasDeInactivas } from './inactivas.mjs';
-import { cabecera, listasDeCartera, flujoDeCartera } from './vistas-derivadas.mjs';
+import { cabecera, listasDeCartera, flujoDeCartera, moraA45, recompraEnJuego,
+         ventasPorCanal } from './vistas-derivadas.mjs';
 import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
 
 export const UMBRALES = {
@@ -900,12 +901,15 @@ export function adjuntarReferencias(corte, anexos) {
 /* Las vistas derivadas y la clasificacion de empresas paradas. No calculan
    nada nuevo: reordenan lo publicado para poder mirarlo como BPM pidio. Van
    juntas porque las tres salen del mismo corte ya completo. */
-export function adjuntarVistas(corte, carteraAyer = null) {
+export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBloquean = null) {
   if (!corte) return corte;
   corte.inactivas = clasificar(corte);
   corte.cabecera = cabecera(corte);
+  corte.recompra_en_juego = recompraEnJuego(corte, anexos);
+  corte.ventas_por_canal = ventasPorCanal(corte);
   if (corte.cartera) {
     corte.cartera_listas = listasDeCartera(corte.cartera);
+    corte.mora_45 = moraA45(corte.cartera, noSeBloquean, anexos);
     if (carteraAyer) corte.cartera_flujo = flujoDeCartera(corte.cartera, carteraAyer);
   }
   const nuevas = alertasDeInactivas(corte.inactivas);
@@ -917,9 +921,10 @@ export function adjuntarVistas(corte, carteraAyer = null) {
   return corte;
 }
 
-export function adjuntarMetas(corte) {
+export function adjuntarMetas(corte, lista39 = null) {
   if (!corte) return corte;
   corte.metas = evaluarMetas(corte);
+  if (lista39) corte.indicadores_39 = cobertura39(lista39, corte.metas);
   const nuevas = alertasDeMetas(corte);
   if (nuevas.length) {
     const orden = { critica: 0, atencion: 1, aviso: 2 };

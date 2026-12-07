@@ -18,7 +18,7 @@ import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarCorte } from '../scripts/mapeo.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerIndicadores39 } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
@@ -933,16 +933,16 @@ export default async function handler(req, res) {
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */
     try {
-      const [cartera, conciliacion, trello, cencosud, anexos] = await Promise.all([
-        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(),
+      const [cartera, conciliacion, trello, cencosud, anexos, noSeBloquean, lista39] = await Promise.all([
+        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerNoSeBloquean(), leerIndicadores39(),
       ]);
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
       adjuntarReferencias(completo, anexos);
-    adjuntarVistas(completo);
-    adjuntarMetas(completo);
+    adjuntarVistas(completo, null, anexos, noSeBloquean);
+    adjuntarMetas(completo, lista39);
     } catch (e) {
       console.error('[chat] cartera/conciliacion no disponibles:', e.message);
     }

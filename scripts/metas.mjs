@@ -357,3 +357,63 @@ export function evaluar(corte) {
     no_medibles: NO_MEDIBLES,
   };
 }
+
+/* ---------------------------------------------------------------------------
+ * 7.22 · Los 39 indicadores, cada uno con su estado.
+ *
+ * Los siete grupos y sus recuentos son los de la revision interna de BPM del
+ * 25 de octubre, tal como los recoge la cotizacion. No se recalculan ni se
+ * reinterpretan: se copian. Lo unico que anade el tablero es cuantos de cada
+ * grupo esta midiendo hoy de verdad, cruzando contra la seccion de metas.
+ *
+ * Por que importa que los recuentos vengan de la cotizacion y no de aqui: si
+ * el tablero se inventara su propia clasificacion, cualquier conversacion
+ * sobre cobertura acabaria discutiendo la clasificacion en vez del avance.
+ * ------------------------------------------------------------------------- */
+
+export function cobertura39(lista39, evaluacion) {
+  const d = lista39;
+  if (!d || !Array.isArray(d.grupos)) {
+    return { no_medible: 'Falta data/indicadores-39.json.' };
+  }
+
+  const filas = (evaluacion && evaluacion.filas) || [];
+  const conColor = filas.filter((f) => f.semaforo !== 'sin dato');
+  const sumar = (c) => d.grupos.reduce((a, g) => a + (Number(g[c]) || 0), 0);
+
+  return {
+    origen: d.origen,
+    grupos: d.grupos.map((g) => ({
+      grupo: g.grupo, total: g.total,
+      cubierto: g.cubierto, ya_existe_en_bpm: g.ya_existe,
+      depende_de_bpm: g.depende_de_bpm, sin_fuente: g.sin_fuente,
+    })),
+    segun_la_cotizacion: {
+      indicadores: sumar('total'),
+      cubierto: sumar('cubierto'),
+      ya_existe_en_bpm: sumar('ya_existe'),
+      depende_de_bpm: sumar('depende_de_bpm'),
+      sin_fuente_hoy: sumar('sin_fuente'),
+    },
+    el_tablero_publica_hoy: {
+      con_numero_y_semaforo: conColor.length,
+      solo_alerta: ((evaluacion || {}).solo_alerta || []).length,
+      declarados_no_medibles: ((evaluacion || {}).no_medibles || []).length,
+    },
+    /* Lo que NO se puede afirmar, y conviene que esté escrito donde se lee la
+       cifra: la cotización resume los 39 por grupo pero no los nombra uno por
+       uno, de modo que no se puede decir cuál de los 39 es cada indicador del
+       tablero. Repartirlos a ojo producía recuentos imposibles —siete
+       indicadores medidos en un grupo de cinco— y eso es señal de que la
+       correspondencia era inventada, no de que faltara afinarla. */
+    correspondencia_uno_a_uno: {
+      disponible: false,
+      por_que_no: 'La cotización resume los 39 indicadores por grupo pero no los enumera. '
+        + 'Para decir cuál de los 39 es cada indicador del tablero hace falta la lista '
+        + 'nombrada de la revisión interna del 25 de octubre, que BPM no ha compartido.',
+    },
+    sin_fuente_nombrados: d.sin_fuente_nombrados || [],
+    el_39: d.el_39 || null,
+    nota: d.nota || null,
+  };
+}

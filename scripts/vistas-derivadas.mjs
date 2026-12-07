@@ -13,6 +13,8 @@
  * el error está en la sección, no aquí.
  * ------------------------------------------------------------------------- */
 
+import { razonSocialDe, mismaEmpresa, tarifaDe } from './anexos.mjs';
+
 export const REGLA = 'vistas-derivadas-v1';
 
 const n = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
@@ -206,5 +208,219 @@ export function flujoDeCartera(hoy, ayer) {
       + 'contra la cartera publicada anteriormente. Una factura nueva no cuenta como '
       + 'mora que entró. La entrada y la recuperación van separadas a propósito: '
       + 'netearlas haría parecer tranquilo un día en que un cliente empeoró y otro mejoró.',
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * 7.1 · La mora a 45 dias, por empresa.
+ *
+ * BPM pidio tres cosas y aqui van las tres que se pueden hacer: avisar a los
+ * 45 dias, la lista de vencidas por empresa con sus dias de mora, y el
+ * responsable del cobro. La cuarta —bloquear a los 60 con un clic— no esta
+ * cotizada y no se hace; lo que si queda es la lista de quien nunca se
+ * bloquea, preparada y editable por la Gerencia sin tocar codigo, que es como
+ * BPM lo pidio.
+ *
+ * Los dias salen de `mas_vieja_dias`, la antiguedad de la factura mas vieja de
+ * cada cliente. OJO: es desde la FECHA DE LA FACTURA, no desde su vencimiento,
+ * porque Siigo no entrega la fecha de vencimiento en lo que el tablero lee. Un
+ * cliente a 30 dias de plazo aparece aqui 30 dias antes de estar realmente en
+ * mora. Se dice en el propio dato en vez de dejar que alguien llame a cobrar
+ * algo que todavia no vence.
+ * ------------------------------------------------------------------------- */
+
+export const DIAS_AVISO = 45;
+
+const norm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/**
+ * ¿Esta empresa está en la lista de las que nunca se bloquean?
+ *
+ * El emparejado exige que el nombre EMPIECE por la clave, no que la contenga.
+ * Con «contiene», «SUPER POLLO AL CARBÓN MALL PLAZA S.A» —un restaurante del
+ * centro comercial— quedaba exenta por llevar «Mall Plaza» dentro del nombre.
+ * Exentar de bloqueo a quien no toca es el error caro de esta función, así que
+ * se empareja por el lado estrecho y lo que no case se reporta en vez de
+ * adivinarse.
+ */
+export function nuncaSeBloquea(lista, nombre, anexos = null) {
+  const filas = (lista && lista.nunca_se_bloquean) || [];
+  const n0 = norm(nombre);
+  if (!n0) return null;
+  /* Se usa el comparador de anexos.mjs, que ya quita los sufijos de sociedad:
+     la cartera dice «OPERADORA COLOMBIANA DE CINES SAS» y el anexo
+     «Operadora Colombiana de Cines S.A.S.», y sin quitarlos no casan. Es
+     conservador —exige que el nombre empiece por la clave—, de modo que
+     «Super Pollo al Carbón Mall Plaza» sigue sin salir exenta. */
+  const casa = (clave) => !!clave && mismaEmpresa(clave, nombre);
+  return filas.find((f) => {
+    if (casa(f.nombre)) return true;
+    /* Y por su razón social en Siigo, si BPM la entregó. La cartera trae los
+       nombres como están en Siigo, y la lista de exentas los trae como los
+       llama la gente: Cinépolis en Siigo es «Operadora Colombiana de Cines».
+       Sin este puente, Cinépolis no se emparejaba con nada. */
+    if (!anexos) return false;
+    const eq = razonSocialDe(anexos, f.nombre);
+    return !!(eq && eq.es_un_nombre && casa(eq.en_siigo));
+  }) || null;
+}
+
+/** Las de la lista que no casaron con ninguna empresa de la cartera. */
+export function exentasSinEmparejar(lista, cartera, anexos = null) {
+  const filas = (lista && lista.nunca_se_bloquean) || [];
+  const detalle = (cartera && cartera.detalle) || [];
+  return filas
+    .filter((f) => !detalle.some((d) => nuncaSeBloquea({ nunca_se_bloquean: [f] }, d.nombre, anexos)))
+    .map((f) => f.nombre);
+}
+
+/**
+ * La lista de mora a 45 días.
+ * @param cartera  data/cartera.json
+ * @param lista    data/no-se-bloquean.json, o null
+ */
+export function moraA45(cartera, lista = null, anexos = null) {
+  const detalle = (cartera && Array.isArray(cartera.detalle)) ? cartera.detalle : null;
+  if (!detalle) return { regla: REGLA, no_medible: 'La cartera no trae el detalle por cliente.' };
+
+  const filas = detalle
+    .filter((f) => n(f.mas_vieja_dias) >= DIAS_AVISO && n(f.saldo) > 0)
+    .map((f) => {
+      const exenta = nuncaSeBloquea(lista, f.nombre, anexos);
+      return {
+        nit: f.nit,
+        nombre: String(f.nombre || '').trim() || (f.nit ? `Sin razón social en Siigo · NIT ${f.nit}` : 'Sin razón social ni NIT'),
+        dias_de_mora: n(f.mas_vieja_dias),
+        saldo: n(f.saldo),
+        vencido: ['31 a 60', '61 a 90', 'mas de 90'].reduce((a, t) => a + n((f.por_antiguedad || {})[t]), 0),
+        facturas: n(f.facturas),
+        nunca_se_bloquea: !!exenta,
+        ...(exenta ? { motivo_exencion: exenta.motivo } : {}),
+      };
+    })
+    .sort((a, b) => b.dias_de_mora - a.dias_de_mora);
+
+  return {
+    regla: REGLA,
+    dias_aviso: DIAS_AVISO,
+    corte: (cartera || {}).corte || null,
+    clientes: filas,
+    total: filas.reduce((a, f) => a + f.saldo, 0),
+    exentas: filas.filter((f) => f.nunca_se_bloquea).length,
+    responsable_del_cobro: (lista && lista.responsable_del_cobro) || null,
+    bloqueo: (lista && lista.bloqueo) || null,
+    aviso_antiguedad: 'Los días se cuentan desde la FECHA DE LA FACTURA, no desde su '
+      + 'vencimiento: Siigo no entrega la fecha de vencimiento en lo que el tablero lee. '
+      + 'Un cliente con 30 días de plazo aparece aquí 30 días antes de estar en mora de verdad.',
+    lista_editable: 'La lista de empresas que nunca se bloquean está en '
+      + 'data/no-se-bloquean.json y la edita la Gerencia, sin tocar código.',
+    /* Si una de la lista no aparece en la cartera, puede que el nombre esté
+       escrito distinto. Se reporta en vez de darlo por emparejado. */
+    exentas_sin_emparejar: exentasSinEmparejar(lista, cartera, anexos),
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * 5.25 · El valor de la recompra en juego.
+ *
+ * Lo que vence en los proximos 30 dias, valorado con la tarifa pactada de cada
+ * empresa. Es la cifra que dice cuanto dinero hay en riesgo si nadie llama.
+ *
+ * ES UN PISO, Y SE DECLARA COMO TAL. El corte publica las diez empresas con
+ * mas vencimientos, no las 71, asi que esto vale lo de esas diez y nada mas.
+ * Presentarlo como el total seria dar por perdido —o por ganado— un dinero que
+ * no se ha contado. El resto de los vencimientos sale aparte, sin valorar.
+ * ------------------------------------------------------------------------- */
+
+export function recompraEnJuego(corte, anexos) {
+  const venc = (corte || {}).venc;
+  if (!venc || !Array.isArray(venc.por_empresa) || !venc.por_empresa.length) {
+    return { regla: REGLA, no_medible: 'El corte no trae los vencimientos por empresa.' };
+  }
+
+  const filas = [];
+  let sinTarifa = 0, personasSinTarifa = 0;
+  for (const e of venc.por_empresa) {
+    const personas = n(e.vencen);
+    const tarifa = anexos ? tarifaDe(anexos, e.nombre) : null;
+    if (tarifa === null) { sinTarifa++; personasSinTarifa += personas; continue; }
+    filas.push({ codigo: e.codigo, nombre: e.nombre, personas, tarifa, valor: personas * tarifa });
+  }
+  filas.sort((a, b) => b.valor - a.valor);
+
+  const valorado = filas.reduce((a, f) => a + f.valor, 0);
+  const personasValoradas = filas.reduce((a, f) => a + f.personas, 0);
+  const publicadas = venc.por_empresa.reduce((a, e) => a + n(e.vencen), 0);
+
+  return {
+    regla: REGLA,
+    ventana_dias: n(venc.ventana_dias) || 30,
+    corte: venc.corte || null,
+    empresas: filas,
+    valor: valorado,
+    personas_valoradas: personasValoradas,
+    es_un_piso: true,
+    por_que_es_un_piso:
+      `El corte publica las ${venc.por_empresa.length} empresas con más vencimientos, `
+      + `que suman ${publicadas} de las ${n(venc.total)} certificaciones que vencen en los `
+      + `próximos ${n(venc.ventana_dias) || 30} días. Las demás no se valoran porque no se `
+      + 'sabe de qué empresa son. Esta cifra es un piso, nunca el total.',
+    sin_tarifa: sinTarifa
+      ? { empresas: sinTarifa, personas: personasSinTarifa,
+          nota: 'Estas empresas tienen vencimientos pero no tarifa pactada en el anexo de BPM, '
+              + 'así que no se valoran. Valorarlas con el precio observado daría una cifra '
+              + 'que se mueve cada mes.' }
+      : null,
+    tarifa_usada: 'La tarifa pactada que entregó BPM el 28 de noviembre. No el precio observado.',
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * 5.9 · Las ventas del mes, separadas por canal.
+ *
+ * BPM definio el 28 de noviembre que las ventas son las facturas de Siigo. El
+ * canal particular se puede separar porque se factura a consumidor final, que
+ * es un tercero propio; lo que queda es el canal empresa.
+ *
+ * LO QUE NO SE PUEDE: separar por vendedor. Siigo no entrega el vendedor en lo
+ * que el tablero lee, y la plataforma no lo guarda. Sale declarado.
+ * ------------------------------------------------------------------------- */
+
+export function ventasPorCanal(corte) {
+  const c = corte || {};
+  const cerrado = (c.meses || []).find((m) => m && m.cerrado);
+  const porMes = ((c.cartera || {}).facturado_por_mes) || {};
+  const mes = cerrado ? porMes[cerrado.id] : null;
+  if (!cerrado || !mes) {
+    return { regla: REGLA, no_medible: 'Hacen falta un mes cerrado y la facturación de Siigo de ese mes.' };
+  }
+
+  const total = n(mes.facturado);
+  /* El canal particular es lo facturado a consumidor final, que la conciliación
+     ya separa por valor porque esa factura trae una línea por venta. */
+  const particular = n((((c.conciliacion || {}).particular) || {}).valor_total);
+  const empresa = total - particular;
+
+  return {
+    regla: REGLA,
+    periodo: cerrado.id,
+    total,
+    canales: [
+      { canal: 'Empresa',    valor: empresa,    porcentaje: pct(empresa, total) },
+      { canal: 'Particular', valor: particular, porcentaje: pct(particular, total) },
+    ],
+    certificaciones: cerrado.canal
+      ? { empresa: n(cerrado.canal.emp), particular: n(cerrado.canal.par) }
+      : null,
+    nota: 'Las ventas son las facturas de Siigo del mes, como definió la Gerencia el 28 de '
+      + 'noviembre. Incluyen todo lo que BPM factura, no solo certificaciones. El canal '
+      + 'particular es lo facturado a consumidor final.',
+    por_vendedor: {
+      valor: null,
+      por_que_no: 'Siigo no entrega el vendedor en lo que el tablero lee, y la plataforma '
+        + 'no lo guarda. Para separar por vendedor hay que decidir primero en qué campo y '
+        + 'en qué sistema queda registrado.',
+    },
   };
 }
