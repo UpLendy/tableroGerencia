@@ -54,5 +54,28 @@ for (const m of guion.matchAll(/onclick=\\?["']?\$?\{?\s*([A-Za-z0-9_$]+)\s*\(/g
   cierto(funciones.has(n), `onclick="${n}(…)" existe como función global`),
 );
 
+console.log('\n-- 5.33 · cada pantalla dice qué regla la gobierna --');
+{
+  /* Lo que se amarra aquí no es el texto, que vive en el corte, sino que las
+     pantallas lo pidan y que NINGUNA escriba su propia versión de la regla.
+     Dos frases distintas para la misma regla es exactamente el problema que
+     el punto 5.33 venía a cerrar. */
+  cierto(/function pintarReglaDe\(/.test(guion),
+    'hay una sola función que pinta la regla que manda');
+  cierto(/reglas_de_conteo/.test(guion),
+    'y la saca del corte, de procedencia.reglas_de_conteo');
+  cierto(/pintarReglaDe\('serieRegla','serie'\)/.test(guion),
+    'la serie declara que la gobierna la regla «tal como está hoy»');
+  cierto(/pintarReglaDe\('cruceRegla','resumen'\)/.test(guion),
+    'y el cruce, la que devuelve cada certificado a su mes');
+  cierto(html.includes('id="serieRegla"') && html.includes('id="cruceRegla"'),
+    'las dos pantallas tienen dónde escribirlo');
+  cierto(html.includes('id="defReglas"'),
+    'y las dos reglas enteras van en las definiciones del pie');
+  /* Si alguien copia la frase a mano en el HTML, esta prueba lo ve. */
+  cierto(!/Devuelta a su mes original/.test(html.replace(guion, '')),
+    'ninguna regla está escrita a mano en el HTML');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

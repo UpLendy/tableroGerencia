@@ -371,7 +371,21 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
 
      Se agrupa ANTES de recortar a diez. Al revés, una empresa cuyos dos
      trozos quedaran fuera del top por separado seguiría fuera después de
-     sumarlos, que es justo el caso que esto viene a arreglar. */
+     sumarlos, que es justo el caso que esto viene a arreglar.
+
+     Y desde el 7 de diciembre se publican LAS DOS listas: el top de diez,
+     que es lo que cabe en pantalla, y la lista completa. El recorte a diez
+     no era inocente y rompía dos cosas:
+
+       · la recompra en juego (5.25) solo podía valorar esas diez, y por eso
+         se publicaba como un piso en vez de como el total;
+       · el mes 11 (7.6) resta la lista de 30 dias de la de 60, y al recortar
+         las DOS por separado una empresa que estaba en el top a 60 dias y no
+         a 30 contaba sus vencimientos de este mes como si fueran del mes que
+         viene. La resta de los totales siempre estuvo bien; la de por empresa
+         no.
+
+     La pantalla sigue pintando diez. */
   const agruparVenc = (lista) => {
     const acc = new Map();
     for (const x of lista || []) {
@@ -386,15 +400,17 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
       y.vencen += Number(x.vencen) || 0;
       acc.set(jefe, y);
     }
-    return [...acc.values()].sort((a, b) => b.vencen - a.vencen).slice(0, 10);
+    return [...acc.values()].sort((a, b) => b.vencen - a.vencen);
   };
-  const vencPorEmpresa = agruparVenc(v.por_empresa);
+  const TOPE_EN_PANTALLA = 10;
+  const vencTodas = agruparVenc(v.por_empresa);
 
   const venc = {
     corte: v.corte, ventana_dias: v.ventana_dias,
     total: v.total, emp: v.con_empresa, par: v.particulares,
     por_semana: v.por_semana,
-    por_empresa: vencPorEmpresa,
+    por_empresa: vencTodas.slice(0, TOPE_EN_PANTALLA),
+    por_empresa_todas: vencTodas,
   };
 
   /* La segunda lectura, a 60 dias. No reemplaza a la de 30: sirve para sacar
@@ -405,7 +421,8 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
     corte: v60.corte, ventana_dias: v60.ventana_dias,
     total: v60.total, emp: v60.con_empresa, par: v60.particulares,
     por_semana: v60.por_semana,
-    por_empresa: agruparVenc(v60.por_empresa),
+    por_empresa: agruparVenc(v60.por_empresa).slice(0, TOPE_EN_PANTALLA),
+    por_empresa_todas: agruparVenc(v60.por_empresa),
   } : null;
 
   const calidad = armarCalidad(m['calidad-dato']);

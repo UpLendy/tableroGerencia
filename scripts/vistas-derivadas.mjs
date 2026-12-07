@@ -341,9 +341,18 @@ export function recompraEnJuego(corte, anexos) {
     return { regla: REGLA, no_medible: 'El corte no trae los vencimientos por empresa.' };
   }
 
+  /* La lista COMPLETA cuando el corte la trae. Hasta el 7 de diciembre el
+     corte solo publicaba las diez empresas con más vencimientos y por eso
+     esta cifra se declaraba como un piso: lo que quedaba fuera no se podía
+     valorar. Los cortes anteriores siguen leyéndose, con su lista de diez y
+     su advertencia de piso. */
+  const lista = Array.isArray(venc.por_empresa_todas) && venc.por_empresa_todas.length
+    ? venc.por_empresa_todas : venc.por_empresa;
+  const completa = lista === venc.por_empresa_todas;
+
   const filas = [];
   let sinTarifa = 0, personasSinTarifa = 0;
-  for (const e of venc.por_empresa) {
+  for (const e of lista) {
     const personas = n(e.vencen);
     const tarifa = anexos ? tarifaDe(anexos, e.nombre) : null;
     if (tarifa === null) { sinTarifa++; personasSinTarifa += personas; continue; }
@@ -353,7 +362,11 @@ export function recompraEnJuego(corte, anexos) {
 
   const valorado = filas.reduce((a, f) => a + f.valor, 0);
   const personasValoradas = filas.reduce((a, f) => a + f.personas, 0);
-  const publicadas = venc.por_empresa.reduce((a, e) => a + n(e.vencen), 0);
+  const publicadas = lista.reduce((a, e) => a + n(e.vencen), 0);
+  /* Lo que vence sin empresa detrás: particulares. Nunca se va a poder
+     valorar con una tarifa pactada, y por eso la cifra sigue sin ser el
+     total aunque la lista de empresas ya esté completa. */
+  const sinEmpresa = Math.max(0, n(venc.total) - publicadas);
 
   return {
     regla: REGLA,
@@ -362,12 +375,20 @@ export function recompraEnJuego(corte, anexos) {
     empresas: filas,
     valor: valorado,
     personas_valoradas: personasValoradas,
+    empresas_valoradas: filas.length,
+    empresas_en_la_lista: lista.length,
+    lista_completa: completa,
     es_un_piso: true,
-    por_que_es_un_piso:
-      `El corte publica las ${venc.por_empresa.length} empresas con más vencimientos, `
-      + `que suman ${publicadas} de las ${n(venc.total)} certificaciones que vencen en los `
-      + `próximos ${n(venc.ventana_dias) || 30} días. Las demás no se valoran porque no se `
-      + 'sabe de qué empresa son. Esta cifra es un piso, nunca el total.',
+    por_que_es_un_piso: completa
+      ? `El corte publica las ${lista.length} empresas con vencimientos, que suman `
+        + `${publicadas} de las ${n(venc.total)} certificaciones que vencen en los próximos `
+        + `${n(venc.ventana_dias) || 30} días. Las otras ${sinEmpresa} son de particulares: `
+        + 'no tienen empresa detrás y por eso no tienen tarifa pactada con la que valorarlas. '
+        + 'Sigue siendo un piso por eso, y no porque falten empresas.'
+      : `Este corte es anterior al 7 de diciembre y solo publica las ${venc.por_empresa.length} `
+        + `empresas con más vencimientos, que suman ${publicadas} de las ${n(venc.total)} `
+        + `certificaciones que vencen en los próximos ${n(venc.ventana_dias) || 30} días. `
+        + 'Las demás no se valoran. Esta cifra es un piso, nunca el total.',
     sin_tarifa: sinTarifa
       ? { empresas: sinTarifa, personas: personasSinTarifa,
           nota: (sinTarifa === 1
@@ -555,8 +576,19 @@ export function mesOnce(venc30, venc60) {
       no_medible: 'Hace falta la lectura de vencimientos a 60 días. Aparece a partir del '
         + 'primer corte que corra con la llamada nueva.' };
   }
-  const por30 = new Map((venc30.por_empresa || []).map((e) => [String(e.codigo || e.nombre), n(e.vencen) || 0]));
-  const empresas = (venc60.por_empresa || []).map((e) => {
+  /* Las listas COMPLETAS. Con las recortadas a diez, una empresa que estaba
+     en el top a 60 días y no a 30 se restaba contra cero y sus vencimientos
+     de ESTE mes aparecían como si fueran del mes 11. El total nunca estuvo
+     mal —sale de los totales, no de la lista—, pero la lista para llamar sí.
+     Un corte anterior al 7 de diciembre no trae la lista completa, y
+     entonces se dice. */
+  const l30 = (venc30.por_empresa_todas && venc30.por_empresa_todas.length)
+    ? venc30.por_empresa_todas : (venc30.por_empresa || []);
+  const l60 = (venc60.por_empresa_todas && venc60.por_empresa_todas.length)
+    ? venc60.por_empresa_todas : (venc60.por_empresa || []);
+  const completas = !!(venc30.por_empresa_todas && venc60.por_empresa_todas);
+  const por30 = new Map(l30.map((e) => [String(e.codigo || e.nombre), n(e.vencen) || 0]));
+  const empresas = l60.map((e) => {
     const k = String(e.codigo || e.nombre);
     const enMes11 = (n(e.vencen) || 0) - (por30.get(k) || 0);
     return { codigo: e.codigo, nombre: e.nombre, vencen_en_el_mes_11: enMes11 };
@@ -569,6 +601,11 @@ export function mesOnce(venc30, venc60) {
     corte: venc60.corte || null,
     total,
     empresas,
+    lista_completa: completas,
+    ...(completas ? {} : { aviso_lista: 'Este corte solo publica las diez empresas con más '
+      + 'vencimientos de cada lectura, no todas, así que la lista por empresa puede atribuir '
+      + 'al mes 11 vencimientos que son de este mes. El total no: ese sale de los totales. '
+      + 'Se arregla solo en el primer corte posterior al 7 de diciembre de 2026.' }),
     ventana: 'Entre el día 31 y el día 60 desde hoy',
     que_es: 'Los certificados en su mes 11 de vigencia: los que vencen el mes que viene, '
       + 'no este. Es la lista para la campaña de renovación, porque todavía hay tiempo.',

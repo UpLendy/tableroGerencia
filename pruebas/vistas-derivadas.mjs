@@ -329,6 +329,64 @@ cierto(!!raro.aviso, 'se avisa de que las dos lecturas no parecen del mismo mome
 cierto(!!mesOnce(v30, null).no_medible, 'y sin la lectura de 60 días se declara');
 cierto(!!mesOnce(null, null).no_medible, 'igual que sin ninguna de las dos');
 
+console.log('\n5.25 / 7.6 · la lista de vencimientos completa, no el top diez');
+{
+  /* El recorte a diez empresas no era inocente. Rompía dos cosas distintas y
+     las dos se prueban aquí, porque las dos volverían solas si alguien
+     reintrodujera el slice(0, 10) «para que la pantalla cargue más rápido». */
+
+  const anexos = { tarifas: [
+    { empresa: 'ALFA S.A.S', tarifa: 10000 },
+    { empresa: 'BETA S.A.S', tarifa: 20000 },
+    { empresa: 'GAMMA S.A.S', tarifa: 5000 },
+  ] };
+  const emp = (nombre, vencen, codigo) => ({ codigo: codigo || nombre, nombre, vencen });
+
+  // ---- 5.25: valorar todas, no solo las que caben en pantalla
+  const corteNuevo = { venc: { corte: '2026-12-07', ventana_dias: 30, total: 100,
+    por_empresa: [emp('ALFA S.A.S', 50)],
+    por_empresa_todas: [emp('ALFA S.A.S', 50), emp('BETA S.A.S', 30)] } };
+  const r = recompraEnJuego(corteNuevo, anexos);
+  iguales(r.valor, 50 * 10000 + 30 * 20000, 'valora las dos empresas, no solo la del top');
+  iguales(r.empresas_en_la_lista, 2, 'y dice sobre cuántas empresas trabajó');
+  iguales(r.lista_completa, true, 'declarando que la lista venía completa');
+  cierto(/Las otras 20 son de particulares/.test(r.por_que_es_un_piso),
+    'sigue siendo un piso, pero ahora por los particulares y no por las empresas que faltan');
+
+  const corteViejo = { venc: { corte: '2026-12-01', ventana_dias: 30, total: 100,
+    por_empresa: [emp('ALFA S.A.S', 50)] } };
+  const v = recompraEnJuego(corteViejo, anexos);
+  iguales(v.valor, 500000, 'un corte anterior se sigue leyendo, con su lista de diez');
+  iguales(v.lista_completa, false, 'y se marca que la lista no estaba completa');
+  cierto(/anterior al 7 de diciembre/.test(v.por_que_es_un_piso),
+    'diciendo por qué, en vez de dar la cifra como si fuera comparable');
+
+  // ---- 7.6: el bug de la resta entre dos listas recortadas por separado
+  const v30 = { corte: '2026-12-07', total: 100,
+    por_empresa: [emp('ALFA S.A.S', 60)],
+    por_empresa_todas: [emp('ALFA S.A.S', 60), emp('BETA S.A.S', 40)] };
+  const v60 = { corte: '2026-12-07', total: 180,
+    por_empresa: [emp('BETA S.A.S', 70)],
+    por_empresa_todas: [emp('BETA S.A.S', 70), emp('ALFA S.A.S', 65)] };
+  const once = mesOnce(v30, v60);
+  iguales(once.total, 80, 'el total es la resta de los totales, como siempre');
+  iguales(once.lista_completa, true, 'con las dos listas completas');
+  const beta = once.empresas.find((e) => e.nombre === 'BETA S.A.S');
+  const alfa = once.empresas.find((e) => e.nombre === 'ALFA S.A.S');
+  iguales(beta.vencen_en_el_mes_11, 30, 'BETA: 70 a 60 días menos 40 a 30 días son 30');
+  iguales(alfa.vencen_en_el_mes_11, 5, 'ALFA: 65 menos 60 son 5');
+
+  /* El mismo caso con las listas recortadas: BETA no aparece en el top de 30
+     y sus 40 vencimientos de ESTE mes se cuentan como del mes que viene. */
+  const roto = mesOnce({ corte: '2026-12-07', total: 100, por_empresa: v30.por_empresa },
+                       { corte: '2026-12-07', total: 180, por_empresa: v60.por_empresa });
+  iguales(roto.empresas.find((e) => e.nombre === 'BETA S.A.S').vencen_en_el_mes_11, 70,
+    'con las listas recortadas BETA decía 70: 40 de ellos eran de este mes');
+  iguales(roto.lista_completa, false, 'por eso un corte así se marca como incompleto');
+  cierto(/puede atribuir/.test(roto.aviso_lista),
+    'y lleva escrito el aviso, en vez de dar la lista como buena');
+}
+
 console.log('\n5.9 / 7.15 · el reparto por vendedor se MIDE, no se supone');
 {
   /* El tablero venía afirmando que «Siigo no entrega el vendedor». Nadie lo

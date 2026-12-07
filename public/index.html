@@ -498,6 +498,11 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
       <div class="ct" id="serieT"></div>
       <div class="cs" id="serieS"></div>
       <svg id="svgSerie" viewBox="0 0 900 260" aria-label="Certificaciones por mes"></svg>
+      <!-- 5.33 · Que regla gobierna ESTA pantalla, escrito donde se lee la
+           cifra. El texto no esta aqui: sale de procedencia.reglas_de_conteo,
+           que es el unico sitio donde las dos reglas estan declaradas. Si
+           alguien cambia cual manda, cambia aqui tambien. -->
+      <div class="cs" id="serieRegla" style="margin-top:10px"></div>
     </div>
   </section>
 
@@ -620,6 +625,9 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
       <h2>Certificado contra facturado</h2>
       <span class="note" id="cruNote">—</span>
     </div>
+    <!-- 5.33 · La otra regla. Esta pantalla cuenta con la que devuelve cada
+         certificado a su mes, porque es la que sirve para cobrar. -->
+    <p class="sub" id="cruceRegla"></p>
     <div class="grid kpis" style="margin-bottom:14px">
       <div class="kpi">
         <div class="kl">Sin facturar, acumulado</div>
@@ -959,6 +967,7 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
       <div><b>No recalcula lo que BPM ya calcula.</b> Cada cifra se obtiene con la regla de la fuente que la produce. El tablero consolida y presenta; no reinterpreta.</div>
       <div><b>Un dato ausente no se muestra como cero.</b> Se muestra como ausente, diciendo qué endpoint lo trae y en qué entrega.</div>
       <div><b>Las cifras de este corte se extrajeron por consulta directa de solo lectura</b> <span id="procedencia">—</span></div>
+      <div id="defReglas"></div>
     </div>
     <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;
                 justify-content:space-between;gap:16px;flex-wrap:wrap">
@@ -1207,6 +1216,7 @@ function verTablaMes(b){
 
 /* ------------------------------------------------ cruce con Siigo */
 function renderCruce(){
+  pintarReglaDe('cruceRegla','resumen');
   const k = CORTE.conciliacion;
   const sec = $('secCruce');
   if(!k || !k.resumen || !Array.isArray(k.empresas)){ sec.hidden = true; return; }
@@ -1807,9 +1817,26 @@ function renderVencSemanas(){
 }
 
 /* ------------------------------------------------------ serie */
+/* 5.33 · Cuál de las dos reglas de conteo gobierna una pantalla. El texto sale
+   del corte, de procedencia.reglas_de_conteo, que es donde las dos reglas
+   están declaradas con su «manda_en». Aquí no se escribe ninguna regla: si se
+   escribieran, en un mes habría dos versiones distintas de la misma frase. */
+function reglaQueManda(clave){
+  const r=((CORTE.procedencia||{}).reglas_de_conteo||{}).reglas||[];
+  return r.find(x=>x.clave===clave)||null;
+}
+function pintarReglaDe(id, clave){
+  const el=$(id); if(!el) return;
+  const r=reglaQueManda(clave);
+  if(!r){ el.textContent=''; return; }
+  el.innerHTML='<b>Regla que manda aquí: '+esc(r.nombre)+'.</b> '+esc(r.que_cuenta)+
+    (r.ojo?' <span style="color:var(--ink3)">'+esc(r.ojo)+'</span>':'');
+}
+
 function renderSerie(){
   const sv=$('svgSerie'); sv.innerHTML='';
   const serie=(CORTE.serie||[]);
+  pintarReglaDe('serieRegla','serie');
   if(!serie.length){ $('serieT').textContent='Sin serie en este corte.'; return; }
 
   const W=900, H=260, pad={l:46,r:16,t:22,b:46};
@@ -3153,6 +3180,17 @@ function pintarTextosDelCorte(){
     ? `lectura en vivo de ${tres.length===1?'la plataforma de '+tres[0]
         :'las plataformas de '+tres.slice(0,-1).join(', ')+' y '+tres.slice(-1)}`
     : `corte publicado · ${tres.join(', ')}`;
+
+  /* Las dos reglas, enteras, en las definiciones del pie: quien quiera saber
+     por qué dos pantallas dan cifras distintas lo encuentra sin preguntar. */
+  {
+    const rc=(CORTE.procedencia||{}).reglas_de_conteo;
+    $('defReglas').innerHTML = !rc ? '' :
+      (rc.reglas||[]).map(r=>'<div><b>'+esc(r.nombre)+'.</b> '+esc(r.que_cuenta)+
+        ' Manda en: '+esc((r.manda_en||[]).join(', '))+'.</div>').join('') +
+      (rc.por_que_no_se_unifican?'<div><b>Por qué son dos y no una.</b> '+
+        esc(rc.por_que_no_se_unifican)+'</div>':'');
+  }
 
   $('procedencia').textContent = CORTE.generado_en
     ? `el ${fechaLarga(CORTE.generado_en.slice(0,10))}, de forma automática, sin intervención manual.`
