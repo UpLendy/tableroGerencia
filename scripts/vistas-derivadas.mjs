@@ -15,6 +15,7 @@
 
 import { razonSocialDe, mismaEmpresa, tarifaDe } from './anexos.mjs';
 import { mesCerrado } from './mes-cerrado.mjs';
+import { esFestivo, nombreDelFestivo } from './festivos.mjs';
 
 export const REGLA = 'vistas-derivadas-v1';
 
@@ -419,12 +420,36 @@ export function ventasPorCanal(corte) {
     nota: 'Las ventas son las facturas de Siigo del mes, como definió la Gerencia el 28 de '
       + 'noviembre. Incluyen todo lo que BPM factura, no solo certificaciones. El canal '
       + 'particular es lo facturado a consumidor final.',
-    por_vendedor: {
-      valor: null,
-      por_que_no: 'Siigo no entrega el vendedor en lo que el tablero lee, y la plataforma '
-        + 'no lo guarda. Para separar por vendedor hay que decidir primero en qué campo y '
-        + 'en qué sistema queda registrado.',
-    },
+    /* El reparto por vendedor sale de lo que el extractor MIDE en las facturas,
+       no de lo que creíamos. Mientras no haya corrido una lectura con la
+       medición, se dice eso y no se afirma que el campo no exista. */
+    por_vendedor: porVendedor((c.cartera || {}).vendedor_en_la_factura),
+  };
+}
+
+/** El reparto por vendedor, o el motivo exacto por el que todavía no lo hay. */
+export function porVendedor(medicion) {
+  if (!medicion) {
+    return { valor: null,
+      por_que_no: 'Todavía no se ha mirado si la factura de Siigo trae el vendedor. '
+        + 'La lectura de cartera lo comprueba y lo publica desde el 7 de diciembre de 2026; '
+        + 'aparece a partir de la primera corrida con esa versión.' };
+  }
+  if (!medicion.hay) {
+    return { valor: null,
+      por_que_no: `Se miraron ${n(medicion.facturas_miradas)} facturas de Siigo y ninguna trae `
+        + 'el campo del vendedor, así que no hay por dónde repartir. Para separar por vendedor '
+        + 'hay que decidir primero en qué campo y en qué sistema queda registrado.',
+      campos_que_si_trae: medicion.campos_vistos || [] };
+  }
+  return {
+    valor: medicion.vendedores || [],
+    de_cuantas_facturas: medicion.facturas_con_vendedor,
+    de_un_total_de: medicion.facturas_miradas,
+    /* El identificador no es un nombre, y presentarlo como si lo fuera haría
+       que alguien leyera «el vendedor 312» como si fuera una persona. */
+    advertencia: 'Siigo entrega un identificador de usuario, no un nombre. Hasta que BPM '
+      + 'diga qué persona es cada identificador, el reparto se publica por identificador.',
   };
 }
 
@@ -436,15 +461,23 @@ export function ventasPorCanal(corte) {
  * dispararia la alerta todos los lunes, y una alerta que suena cada lunes deja
  * de leerse.
  *
- * No se tienen en cuenta los festivos de Colombia, que son muchos. La alerta
- * puede sonar de mas despues de un puente, y se dice en el propio aviso en vez
- * de dejar que alguien lo descubra.
+ * Los festivos de Colombia SI se descuentan, desde el 7 de diciembre. Antes no,
+ * y el aviso llevaba escrito de si mismo que «despues de un puente puede sonar
+ * de mas»: con dieciocho festivos al ano eso es una alerta que se equivoca
+ * dieciocho veces, y una alerta que se equivoca se deja de mirar. Se calculan
+ * con las reglas en festivos.mjs, no con una lista escrita a mano que caduca.
  * ------------------------------------------------------------------------- */
 
 export const DIAS_HABILES_SIN_FACTURAR = 3;
 
-/** Días hábiles entre dos fechas, sin contar el día de partida. */
-export function diasHabiles(desde, hasta) {
+/**
+ * Días hábiles entre dos fechas, sin contar el día de partida. Se saltan los
+ * fines de semana y los festivos de Colombia.
+ *
+ * @param contarFestivos  false vuelve al conteo viejo. Está para poder
+ *                        comparar los dos en una prueba, no para usarlo.
+ */
+export function diasHabiles(desde, hasta, contarFestivos = true) {
   const a = new Date(desde), b = new Date(hasta);
   if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return null;
   let d = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
@@ -453,9 +486,28 @@ export function diasHabiles(desde, hasta) {
   while (d.getTime() < fin) {
     d = new Date(d.getTime() + 864e5);
     const dia = d.getUTCDay();
-    if (dia !== 0 && dia !== 6) n0++;
+    if (dia === 0 || dia === 6) continue;
+    if (contarFestivos && esFestivo(d)) continue;
+    n0++;
   }
   return n0;
+}
+
+/** Los festivos que cayeron en medio, para poder decir por qué no se contaron. */
+export function festivosEnMedio(desde, hasta) {
+  const a = new Date(desde), b = new Date(hasta);
+  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return [];
+  let d = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
+  const fin = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate());
+  const out = [];
+  while (d.getTime() < fin) {
+    d = new Date(d.getTime() + 864e5);
+    const dia = d.getUTCDay();
+    if (dia === 0 || dia === 6) continue;
+    const n = nombreDelFestivo(d);
+    if (n) out.push({ fecha: d.toISOString().slice(0, 10), nombre: n });
+  }
+  return out;
 }
 
 /**
@@ -470,15 +522,18 @@ export function sinFacturarDesdeHace(cartera, ahora = new Date()) {
         + 'Aparece a partir del primer corte que corra con el extractor nuevo.' };
   }
   const habiles = diasHabiles(ultima.fecha, ahora);
+  const festivos = festivosEnMedio(ultima.fecha, ahora);
   return {
     regla: REGLA,
     ultima_factura: ultima,
     dias_habiles: habiles,
+    dias_corridos: Math.max(0, Math.floor((new Date(ahora).getTime() - Date.parse(ultima.fecha)) / 864e5)),
+    festivos_en_medio: festivos,
     umbral: DIAS_HABILES_SIN_FACTURAR,
     hay_que_avisar: habiles !== null && habiles > DIAS_HABILES_SIN_FACTURAR,
     nota: 'Días hábiles, no corridos: un viernes sin facturar seguido de un fin de semana '
-      + 'no es motivo de alarma. No se descuentan los festivos de Colombia, así que después '
-      + 'de un puente la alerta puede sonar de más.',
+      + 'no es motivo de alarma. Se descuentan los fines de semana y los festivos de '
+      + 'Colombia, que se calculan con las reglas de la Ley 51 de 1983 y de la Pascua.',
   };
 }
 

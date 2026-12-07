@@ -47,6 +47,10 @@ export const UMBRALES = {
      vencido medido contra lo que BPM factura en un mes tipico. */
   carteraVencidaMes: 25,          // % de la facturación de un mes típico
   carteraVencidaMesGrave: 50,
+  /* Un pago de alguien que ya iba tarde cambia a quien hay que llamar hoy;
+     uno de un cliente al dia solo es caja. El corte esta en el primer tramo
+     de antiguedad de la cartera, para no inventar una vara nueva. */
+  pagoVeniaEnMoraDias: 31,
   carteraConcentracion: 30,       // % de lo que se debe, en un solo cliente
   carteraConcentracionGrave: 45,
   certSinFacturar: 30,            // certificaciones del mes cerrado sin factura
@@ -431,6 +435,33 @@ export function alertasDeCartera(cartera, umbrales = {}) {
   const periodo = String(cartera.corte || '').slice(0, 7) || 'sin-fecha';
   const nombreDe = (m) => (!m || !m.nombre || /^no aplica$/i.test(String(m.nombre).trim()))
     ? 'NIT ' + (m && m.nit) : m.nombre;
+
+  /* ----------------------------------------------- 7.1 · pago entrante
+     La unica alerta del tablero que da una buena noticia, y existe por una
+     razon operativa: quien acaba de pagar deja de ser alguien a quien
+     perseguir, y la lista de cobro de hoy cambia por eso. Va como aviso y
+     no como atencion: no hay que hacer nada, hay que saberlo. */
+  const pagos = cartera.pagos_recibidos;
+  if (pagos && !pagos.no_medible && (pagos.terceros || []).length) {
+    const conMora = pagos.terceros.filter((t) => Number(t.debia_dias) >= U.pagoVeniaEnMoraDias);
+    const mayor = pagos.terceros[0];
+    A.push({
+      /* Lleva el dia: un pago de ayer y uno de hoy no son el mismo aviso. */
+      id: `cartera-pago-entrante-${String(cartera.corte || '').slice(0, 10)}`,
+      severidad: 'aviso',
+      para: 'gerencia',
+      titulo: `Entraron ${cop(pagos.total)} de ${nf(pagos.terceros.length)} cliente${pagos.terceros.length === 1 ? '' : 's'} en ${nf(pagos.ventana.dias)} días`,
+      detalle:
+        `El mayor, ${nombreDe(mayor)}: ${cop(mayor.valor)} el ${mayor.ultimo}. ` +
+        (conMora.length
+          ? `${nf(conMora.length)} de los que pagaron venían con más de 30 días de mora: ${conMora.slice(0, 4).map((t) => nombreDe(t)).join(', ')}. `
+          : 'Ninguno venía con más de 30 días de mora. ') +
+        `El saldo que el tablero muestra para cada uno es el del corte del ${cartera.corte} y puede ser anterior al pago.`,
+      cifra: Number(pagos.total),
+      seccion: 'cobrar',
+      accion: 'Sacarlos de la lista de cobro de hoy antes de llamar.',
+    });
+  }
 
   /* ------------------------------------------------- lo que lleva vencido */
   const vencido = Number((cartera.por_antiguedad || {})['mas de 90']) || 0;
@@ -961,14 +992,26 @@ export function alertasDeFacturacion(corte) {
   const s = (corte || {}).sin_facturar_desde;
   if (!s || s.no_medible || !s.hay_que_avisar) return [];
   const d = s.dias_habiles;
+  const fest = s.festivos_en_medio || [];
   return [{
+    /* Sin id esta alerta se escapaba del unico mecanismo que impide que el
+       aviso a Trello cree una tarjeta nueva cada noche por lo mismo. Lleva el
+       dia de la ultima factura, que es de lo que habla: mientras no se
+       facture es la misma alerta, y en cuanto se facture ya no existe. */
+    id: `facturacion-sin-emitir-${s.ultima_factura.fecha}`,
     severidad: d >= 6 ? 'atencion' : 'aviso',
     titulo: `${d} días hábiles sin emitir una factura`,
     detalle: `La última factura en Siigo es del ${s.ultima_factura.fecha}`
       + (s.ultima_factura.facturas_ese_dia
         ? ` (${s.ultima_factura.facturas_ese_dia} ese día).` : '.')
-      + ' Se cuentan días hábiles, no corridos; no se descuentan los festivos, '
-      + 'así que después de un puente este aviso puede sonar de más.',
+      + ` Son ${s.dias_corridos} días corridos y ${d} hábiles: no se cuentan los fines de `
+      + 'semana ni los festivos de Colombia.'
+      + (fest.length
+        ? ` Hubo ${fest.length === 1 ? 'un festivo' : fest.length + ' festivos'} en medio: `
+          + fest.map((f) => `${f.nombre} (${f.fecha})`).join(', ') + '.'
+        : ''),
+    cifra: d,
+    seccion: 'cobrar',
     accion: 'Comprobar si hay facturación pendiente de emitir o si el proceso de Siigo falló.',
     ir: 'cobrar',
     para: 'gerencia',

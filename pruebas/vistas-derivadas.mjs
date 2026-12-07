@@ -7,7 +7,8 @@
    que se pierde dinero de vista, así que se comprueba que lo apartado siga
    saliendo, con su cifra, y no simplemente borrado. */
 import { REGLA, listasDeCartera, cabecera, flujoDeCartera, moraA45, nuncaSeBloquea,
-  recompraEnJuego, ventasPorCanal, mesOnce, diasHabiles, sinFacturarDesdeHace }
+  recompraEnJuego, ventasPorCanal, mesOnce, diasHabiles, sinFacturarDesdeHace,
+  festivosEnMedio, porVendedor }
   from '../scripts/vistas-derivadas.mjs';
 
 let fallos = 0;
@@ -298,7 +299,8 @@ iguales(vc.canales.reduce((a, x) => a + x.valor, 0), vc.total, 'los dos canales 
 iguales(vc.certificaciones, { empresa: 1283, particular: 697 },
   'y las certificaciones por canal van al lado, que son otra cosa');
 iguales(vc.por_vendedor.valor, null, 'por vendedor no se da un número');
-cierto(/no entrega el vendedor/.test(vc.por_vendedor.por_que_no), 'y se dice por qué no');
+cierto(/Todavía no se ha mirado/.test(vc.por_vendedor.por_que_no),
+  'y se dice por qué no: todavía no se ha mirado, que no es lo mismo que no existir');
 cierto(!!ventasPorCanal({ meses: [{ id: '2026-11', cerrado: true }] }).no_medible,
   'sin la facturación de Siigo del mes no se calcula');
 cierto(!!ventasPorCanal({}).no_medible, 'ni sin mes cerrado');
@@ -327,19 +329,62 @@ cierto(!!raro.aviso, 'se avisa de que las dos lecturas no parecen del mismo mome
 cierto(!!mesOnce(v30, null).no_medible, 'y sin la lectura de 60 días se declara');
 cierto(!!mesOnce(null, null).no_medible, 'igual que sin ninguna de las dos');
 
+console.log('\n5.9 / 7.15 · el reparto por vendedor se MIDE, no se supone');
+{
+  /* El tablero venía afirmando que «Siigo no entrega el vendedor». Nadie lo
+     había comprobado contra una factura. Ahora la lectura lo mide y estas
+     pruebas amarran las tres respuestas posibles, para que ninguna de ellas
+     vuelva a ser una afirmación sin dato detrás. */
+  const sinMirar = porVendedor(null);
+  iguales(sinMirar.valor, null, 'si nadie lo ha mirado, no hay reparto');
+  cierto(/Todavía no se ha mirado/.test(sinMirar.por_que_no),
+    'y se dice eso, no que el campo no exista');
+
+  const noHay = porVendedor({ hay: false, facturas_miradas: 173, campos_vistos: ['date', 'total'] });
+  iguales(noHay.valor, null, 'si se miró y no está, tampoco hay reparto');
+  cierto(/Se miraron 173 facturas/.test(noHay.por_que_no), 'pero ahora se dice cuántas se miraron');
+  iguales(noHay.campos_que_si_trae, ['date', 'total'],
+    'y qué campos SÍ trae, que es lo que permite decidir dónde registrarlo');
+
+  const hay = porVendedor({ hay: true, campo: 'seller', facturas_miradas: 173,
+    facturas_con_vendedor: 170,
+    vendedores: [{ vendedor: '312', facturas: 100, valor: 5000000 },
+                 { vendedor: '87', facturas: 70, valor: 2000000 }] });
+  iguales(hay.valor.length, 2, 'si está, se reparte');
+  iguales(hay.de_cuantas_facturas, 170, 'diciendo sobre cuántas facturas');
+  iguales(hay.de_un_total_de, 173, 'y de cuántas en total: 3 no lo traen');
+  cierto(/identificador de usuario, no un nombre/.test(hay.advertencia),
+    'con la advertencia de que es un identificador y no una persona');
+}
+
 console.log('\n7.15 · días hábiles, no corridos');
 
 iguales(diasHabiles('2026-12-04', '2026-12-07'), 1,
   'de viernes a lunes es UN día hábil, aunque sean tres corridos');
-iguales(diasHabiles('2026-12-07', '2026-12-10'), 3, 'de lunes a jueves, tres');
+/* Ojo con estas tres: el 8 de diciembre de 2026 es la Inmaculada Concepción y
+   cae en martes. Desde el 7 de diciembre los festivos se descuentan, así que
+   estas cuentas bajaron en uno respecto de lo que decían antes. Esa es
+   exactamente la corrección: el aviso ya no suena después de un puente. */
+iguales(diasHabiles('2026-12-07', '2026-12-10'), 2,
+  'de lunes a jueves son DOS, porque el martes 8 es festivo');
+iguales(diasHabiles('2026-12-07', '2026-12-10', false), 3,
+  'con el conteo viejo eran tres: la diferencia es el festivo');
 iguales(diasHabiles('2026-12-07', '2026-12-07'), 0, 'el mismo día, cero');
-iguales(diasHabiles('2026-12-04', '2026-12-14'), 6, 'cruzando dos fines de semana');
+iguales(diasHabiles('2026-12-04', '2026-12-14'), 5,
+  'cruzando dos fines de semana y un festivo');
 iguales(diasHabiles('nada', '2026-12-07'), null, 'una fecha ilegible no da un número');
+iguales(festivosEnMedio('2026-12-04', '2026-12-14').map((f) => f.nombre),
+  ['Inmaculada Concepción'], 'y se puede decir QUÉ festivo se descontó');
+iguales(festivosEnMedio('2026-11-02', '2026-11-06').length, 0,
+  'un festivo que cae el día de partida no cuenta: ese día no se cuenta nunca');
 
 const sf = sinFacturarDesdeHace(
   { ultima_factura: { fecha: '2026-12-01', facturas_ese_dia: 3 } }, new Date('2026-12-08'));
-iguales(sf.dias_habiles, 5, 'del 1 al 8 de diciembre son cinco hábiles');
-iguales(sf.hay_que_avisar, true, 'y cinco pasa del umbral de tres');
+iguales(sf.dias_habiles, 4, 'del 1 al 8 de diciembre son cuatro hábiles, no cinco');
+iguales(sf.dias_corridos, 7, 'y siete corridos: las dos cifras se publican juntas');
+iguales(sf.festivos_en_medio.map((f) => f.fecha), ['2026-12-08'],
+  'con el festivo que explica la diferencia');
+iguales(sf.hay_que_avisar, true, 'y cuatro pasa del umbral de tres');
 iguales(sinFacturarDesdeHace(
   { ultima_factura: { fecha: '2026-12-04' } }, new Date('2026-12-07')).hay_que_avisar, false,
   'pero un viernes seguido de fin de semana no dispara nada');

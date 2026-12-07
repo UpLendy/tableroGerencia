@@ -2,7 +2,9 @@
    forma real que devuelve Siigo. Lo que se comprueba no es que el código
    corra, sino que NO afirme cosas que no puede saber. */
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
-         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, saldosAFavor, carteraNeta } from '../scripts/conciliacion.mjs';
+         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, saldosAFavor, carteraNeta, pagosRecibidos } from '../scripts/conciliacion.mjs';
+
+import { alertasDeCartera } from '../scripts/alertas.mjs';
 
 let fallos = 0;
 const cierto = (v, q) => { console.log((v ? '  ok   ' : '  FALLA ') + q); if (!v) fallos++; };
@@ -879,6 +881,59 @@ console.log('\n-- 6.16 · saldos a favor y cartera neta --');
   cierto(/BRUTA/.test(neta.nota), 'y se recuerda que el resto del tablero publica la bruta');
   cierto(!!carteraNeta(cartera, null).no_medible, 'sin saldos a favor no se inventa una neta');
   cierto(!!carteraNeta(null, r).no_medible, 'ni sin cartera');
+}
+
+console.log('\n-- 7.1 · el aviso de pago entrante --');
+{
+  const pago = (nit, fecha, valor, nombre, cuenta = '130505') => ({
+    customer: { identification: nit, name: nombre }, date: fecha,
+    items: [{ account: { code: cuenta }, value: valor }],
+  });
+  const cartera = { corte: '2026-12-06', detalle: [
+    { nit: '900155107', nombre: 'CENCOSUD', saldo: 17000000, mas_vieja_dias: 95 },
+    { nit: '800244387', nombre: 'ARCOS', saldo: 3000000, mas_vieja_dias: 12 },
+  ] };
+  const r = pagosRecibidos([
+    pago('900155107', '2026-12-05', 5000000, 'CENCOSUD COLOMBIA'),
+    pago('900155107', '2026-12-02', 1000000, 'CENCOSUD COLOMBIA'),
+    pago('800244387', '2026-12-04', 800000, 'ARCOS DORADOS'),
+    pago('891300959', '2026-10-01', 9000000, 'VIEJO'),            // fuera de la ventana
+    pago('891300959', '2026-12-04', 400000, 'OTRA CUENTA', '280505'),
+    pago('900445797', '2026-12-03', 0, 'EN CERO'),
+    { customer: { identification: '900999999' }, items: [{ account: { code: '130505' }, value: 1 }] }, // sin fecha
+  ], { hasta: '2026-12-06', cartera });
+
+  iguales(r.total, 6800000, 'suma solo los pagos de la ventana y de la cuenta 1305');
+  iguales(r.terceros.length, 2, 'dos clientes pagaron');
+  iguales(r.terceros[0].nit, '900155107', 'el mayor va primero');
+  iguales(r.terceros[0].recibos, 2, 'con sus dos recibos juntos');
+  iguales(r.terceros[0].ultimo, '2026-12-05', 'y la fecha del último');
+  iguales(r.terceros[0].debia_dias, 95, 'dice que venía con 95 días de mora');
+  iguales(r.terceros[0].saldo_en_el_corte, 17000000, 'y el saldo que tenía en el corte');
+  iguales(r.fuera_de_la_ventana, 1, 'el pago de octubre queda fuera y se cuenta aparte');
+  iguales(r.recibos_sin_fecha, 1, 'un recibo sin fecha no se cuela: se cuenta aparte');
+  iguales(r.renglones_en_cero, 1, 'y el renglón en cero tampoco es un pago');
+  iguales(r.ventana.dias, 7, 'la ventana va declarada');
+  cierto(/puede ser anterior al pago/.test(r.nota),
+    'y se advierte que el saldo del corte puede ser anterior al pago');
+  cierto(!!pagosRecibidos({ error: 'Siigo no respondió' }).no_medible, 'si Siigo falla se declara');
+  iguales(pagosRecibidos([], { hasta: '2026-12-06' }).terceros.length, 0, 'sin recibos, lista vacía');
+
+  /* La alerta: es la unica buena noticia del tablero y aun asi tiene que
+     decir de cuando es el saldo con el que se compara. */
+  const a = alertasDeCartera({ ...cartera, total: 20000000, pagos_recibidos: r });
+  const av = a.find((x) => x.id.startsWith('cartera-pago-entrante'));
+  cierto(!!av, 'sale la alerta de pago entrante');
+  iguales(av.severidad, 'aviso', 'es un aviso: no hay que hacer nada, hay que saberlo');
+  cierto(/6\.800\.000/.test(av.titulo), 'el título trae el total que entró');
+  cierto(/venían con más de 30 días de mora/.test(av.detalle), 'y señala a los que venían en mora');
+  cierto(/lista de cobro/.test(av.accion), 'la acción es sacarlos de la lista de cobro de hoy');
+  iguales(av.id, 'cartera-pago-entrante-2026-12-06', 'el id lleva el día, no el mes');
+
+  const sinPagos = alertasDeCartera({ ...cartera, total: 20000000,
+    pagos_recibidos: pagosRecibidos([], { hasta: '2026-12-06' }) });
+  iguales(sinPagos.filter((x) => x.id.startsWith('cartera-pago-entrante')).length, 0,
+    'sin pagos no se inventa una alerta');
 }
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');

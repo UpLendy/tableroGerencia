@@ -22,7 +22,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { crearCliente, faltaConfiguracion } from './siigo.mjs';
 import { cartera, facturadoPorMes, comprasPorTercero, conciliar,
-         saldosAFavor, carteraNeta, unidadesPorTerceroYMes, saldoAcumulado, digitos } from './conciliacion.mjs';
+         saldosAFavor, carteraNeta, pagosRecibidos, unidadesPorTerceroYMes, saldoAcumulado,
+         digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
 import { ingresoPorLinea, loQueFalta } from './lineas.mjs';
 
@@ -132,6 +133,46 @@ if (fallos.length) {
   process.exit(1);
 }
 
+/* 5.9 / 7.15 · El VENDEDOR. El tablero venia afirmando que «Siigo no entrega
+   el vendedor en lo que el tablero lee», y esa afirmacion nunca se comprobo
+   contra una factura de verdad. En vez de seguir afirmandolo o de suponer lo
+   contrario, se MIDE sobre las facturas ya leidas: si el campo viene, se
+   reparte por el; si no viene, se publican los campos que si trae la factura,
+   que es lo que permite cerrar la pregunta en la siguiente corrida sin volver
+   a sondear nada. */
+{
+  const tiene = (f) => f && f.seller !== undefined && f.seller !== null && String(f.seller) !== '';
+  const con = vigentes.filter(tiene);
+  if (!con.length) {
+    c.vendedor_en_la_factura = {
+      hay: false,
+      facturas_miradas: vigentes.length,
+      campos_vistos: Object.keys(vigentes[0] || {}).sort(),
+      nota: 'Ninguna de las facturas leidas trae el campo «seller». Los campos que si '
+        + 'trae van en campos_vistos: con eso se decide donde registrar el vendedor.',
+    };
+  } else {
+    const por = new Map();
+    for (const f of con) {
+      const k = String(f.seller);
+      const e = por.get(k) || { vendedor: k, facturas: 0, valor: 0 };
+      e.facturas++; e.valor += Number(f.total) || 0;
+      por.set(k, e);
+    }
+    c.vendedor_en_la_factura = {
+      hay: true,
+      campo: 'seller',
+      facturas_miradas: vigentes.length,
+      facturas_con_vendedor: con.length,
+      vendedores: [...por.values()].sort((a, b) => b.valor - a.valor),
+      nota: 'Siigo entrega un identificador de usuario, no un nombre. Para que el reparto '
+        + 'se lea hace falta que BPM diga que persona es cada identificador.',
+    };
+    console.log(`  vendedor en la factura: ${con.length} de ${vigentes.length} facturas, ` +
+      `${por.size} vendedor(es) distintos`);
+  }
+}
+
 await mkdir(new URL('../data', import.meta.url), { recursive: true });
 /* La fecha de la ultima factura emitida, para el aviso de dias habiles sin
    facturar (punto 7.15). Se saca de las facturas ya leidas: no cuesta una
@@ -158,6 +199,14 @@ try {
   const aFavor = saldosAFavor(recibos, { desde, hasta });
   c.saldos_a_favor = aFavor;
   c.cartera_neta = carteraNeta(c, aFavor);
+  /* 7.1 · los pagos de los ultimos dias, del mismo lote de recibos: no
+     cuesta una llamada mas a Siigo. */
+  c.pagos_recibidos = pagosRecibidos(recibos, { hasta, cartera: c });
+  const pg = c.pagos_recibidos;
+  if (!pg.no_medible && pg.terceros.length) {
+    console.log(`  pagos recibidos en ${pg.ventana.dias} dias: ${pg.terceros.length} cliente(s) · ` +
+      `$${Math.round(pg.total).toLocaleString('es-CO')}`);
+  }
   if (aFavor.no_medible) console.log('  (sin saldos a favor: ' + aFavor.no_medible + ')');
   else console.log(`  saldos a favor: ${aFavor.terceros.length} tercero(s) · ` +
     `$${Math.round(aFavor.total).toLocaleString('es-CO')} · cartera neta ` +

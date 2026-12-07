@@ -571,6 +571,15 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
         <div class="kv" id="cobTotal">—</div>
         <div class="kd"><span id="cobTerceros"></span></div>
       </div>
+      <!-- 6.16 · La NETA al lado de la bruta, no en lugar de ella. Las dos
+           juntas y rotuladas es lo unico que impide que alguien cite una
+           creyendo que es la otra. Si no se puede calcular, la tarjeta dice
+           por que en vez de desaparecer. -->
+      <div class="kpi">
+        <div class="kl">Total por cobrar, neto</div>
+        <div class="kv" id="cobNeta">—</div>
+        <div class="kd"><span id="cobNetaSub"></span></div>
+      </div>
       <div class="kpi">
         <div class="kl">Vencido a más de 90 días</div>
         <div class="kv" id="cobViejo">—</div>
@@ -1311,6 +1320,19 @@ function renderCobrar(){
     nf(c.facturas_revisadas) + ' facturas de venta revisadas en Siigo';
   $('cobTotal').textContent = cop(c.total);
   $('cobTerceros').textContent = nf(c.terceros) + ' clientes deben algo';
+
+  /* La neta. Sin color: no es ni buena ni mala noticia, es otra medida. */
+  const nt = c.cartera_neta;
+  if(nt && !nt.no_medible){
+    $('cobNeta').textContent = cop(nt.neta);
+    $('cobNetaSub').textContent = 'menos ' + cop(nt.a_favor) + ' a favor de ' +
+      nf((nt.terceros||[]).length) + ' cliente' + ((nt.terceros||[]).length===1?'':'s');
+  } else {
+    $('cobNeta').textContent = emdash;
+    $('cobNetaSub').textContent = (nt && nt.no_medible)
+      ? 'no se puede calcular hoy'
+      : 'el corte todavía no trae los saldos a favor';
+  }
 
   const ant = c.por_antiguedad || {};
   const viejo = Number(ant['mas de 90']) || 0;

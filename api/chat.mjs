@@ -481,6 +481,55 @@ export function fichaDelCorte(c) {
       `- Es cartera BRUTA: el saldo que Siigo reporta por factura, con las notas crédito ya descontadas por Siigo. ` +
         `No se le han restado anticipos ni saldos a favor, así que NO es la cartera neta de contabilidad y puede no coincidir con ella.`,
     );
+    /* La NETA, 6.16. Se escribe SIEMPRE: cuando se puede calcular, con la
+       cifra; y cuando no, diciendo por que no. Callarlo deja al chat
+       contestando «no tengo esa informacion» a la pregunta que la Gerencia
+       hace primero, que es justo lo que paso con la lista de mora. */
+    if (k.cartera_neta && !k.cartera_neta.no_medible) {
+      const nt = k.cartera_neta;
+      L.push(
+        `- CARTERA NETA: ${cop(nt.neta)}. Es la bruta (${cop(nt.bruta)}) menos ${cop(nt.a_favor)} ` +
+          `en saldos a favor de ${nf((nt.terceros || []).length)} tercero(s), leídos de los recibos de caja ` +
+          `de la cuenta 1305 en Siigo. Si preguntan por la cartera neta, esta es la cifra; ` +
+          `si preguntan por «la cartera» sin más, se da la bruta y se menciona la neta al lado.`,
+      );
+      if ((nt.terceros || []).length) {
+        L.push(`- Saldos a favor por tercero: ` +
+          nt.terceros.slice(0, 12).map((t) => `${t.nombre || t.nit} ${cop(t.a_favor)}`).join(' · ') + '.');
+      }
+      if ((nt.sin_cruzar || []).length) {
+        L.push(`- OJO: ${nf(nt.sin_cruzar.length)} tercero(s) tienen saldo a favor y NO tienen cartera, ` +
+          `así que su saldo no resta de ningún lado: ` +
+          nt.sin_cruzar.slice(0, 8).map((t) => `${t.nombre || t.nit} ${cop(t.a_favor)}`).join(' · ') + '.');
+      }
+    } else {
+      L.push(
+        `- CARTERA NETA: no se puede dar hoy. ` +
+          `${(k.cartera_neta && k.cartera_neta.no_medible) || 'El corte todavía no trae los saldos a favor.'} ` +
+          `Si preguntan por la neta, se dice esto y NO se da la bruta como si fuera la neta.`,
+      );
+    }
+
+    /* 7.1 · lo que acaba de entrar. Tambien se escribe cuando no hay nada:
+       «nadie ha pagado esta semana» es una respuesta, y el silencio no. */
+    const pg = k.pagos_recibidos;
+    if (pg && !pg.no_medible) {
+      if ((pg.terceros || []).length) {
+        L.push(
+          `- PAGOS ENTRANTES: entraron ${cop(pg.total)} de ${nf(pg.terceros.length)} cliente(s) ` +
+            `en los últimos ${nf(pg.ventana.dias)} días (hasta el ${pg.ventana.hasta}). ` +
+            pg.terceros.slice(0, 10).map((t) => `${t.nombre || t.nit} ${cop(t.valor)} el ${t.ultimo}`).join(' · ') + '. ' +
+            `NO CONFUNDIR con el saldo a favor: esto es dinero que entró, no lo que sobra después de pagar. ` +
+            `El saldo que el tablero muestra por cliente es el del corte del ${k.corte} y puede ser anterior al pago.`,
+        );
+      } else {
+        L.push(
+          `- PAGOS ENTRANTES: ninguno en los últimos ${nf(pg.ventana.dias)} días (hasta el ${pg.ventana.hasta}). ` +
+            `No es que falte el dato: no entró ningún pago en ese plazo.`,
+        );
+      }
+    }
+
     const tramos = Object.entries(k.por_antiguedad || {}).filter(([, v]) => Number(v) > 0);
     if (tramos.length) L.push(`- Por antigüedad: ${tramos.map(([t, v]) => `${t} días ${cop(v)}`).join(' · ')}`);
     if ((k.detalle || []).length) {

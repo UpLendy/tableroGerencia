@@ -951,6 +951,86 @@ export function saldosAFavor(recibos, ventana = null) {
   };
 }
 
+/* ---------------------------------------------------------------------------
+ * 7.1 · El aviso de pago entrante.
+ *
+ * El mismo recibo de caja sirve para dos cosas distintas y conviene no
+ * confundirlas: un pago ENTRANTE es dinero que acaba de llegar, y un SALDO A
+ * FAVOR es lo que queda cuando ese dinero supera lo que el cliente debía.
+ * Aquí se mira lo primero, que es lo que hay que avisar el mismo día: quien
+ * pagó deja de ser alguien a quien perseguir.
+ *
+ * Se mide sobre una ventana corta y se dice cuál. Un total «de los últimos
+ * dos años» no es un aviso, es un informe.
+ * ------------------------------------------------------------------------- */
+
+export const DIAS_PAGO_RECIENTE = 7;
+
+export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENTE, cartera = null } = {}) {
+  if (!Array.isArray(recibos)) {
+    return { no_medible: (recibos && recibos.error) || 'No se pudieron leer los recibos de caja.' };
+  }
+  const fin = hasta ? Date.parse(hasta + 'T23:59:59Z') : Date.now();
+  if (!Number.isFinite(fin)) return { no_medible: 'La fecha de corte no es una fecha.' };
+  const desde = fin - dias * 864e5;
+
+  const porTercero = new Map();
+  let enCero = 0, sinFecha = 0, fuera = 0;
+
+  for (const r of recibos) {
+    const nit = digitos((r.customer && r.customer.identification) || '');
+    const t = Date.parse(String(r.date || '') + 'T12:00:00Z');
+    if (!Number.isFinite(t)) { sinFecha++; continue; }
+    if (t < desde || t > fin) { fuera++; continue; }
+    let valor = 0;
+    for (const it of (r.items || [])) {
+      const v = num(it.value ?? it.amount ?? 0);
+      if (v === 0) { enCero++; continue; }
+      const cuenta = String((it.account && (it.account.code ?? it.account)) ?? '');
+      if (!cuenta.startsWith(CUENTA_CLIENTES)) continue;
+      valor += v;
+    }
+    if (valor <= 0 || !nit) continue;
+    const e = porTercero.get(nit) || { nit, nombre: null, valor: 0, recibos: 0, ultimo: null };
+    e.valor += valor; e.recibos++;
+    if (!e.ultimo || String(r.date) > e.ultimo) e.ultimo = String(r.date);
+    const nom = (r.customer && r.customer.name);
+    const texto = Array.isArray(nom) ? nom.filter(Boolean).join(' ') : (nom || '');
+    if (texto && !e.nombre) e.nombre = String(texto).trim();
+    porTercero.set(nit, e);
+  }
+
+  /* Lo que hace útil el aviso: si el que pagó tenía mora, decirlo. Un pago de
+     un cliente al día es una entrada de caja; el de uno en mora cambia a quién
+     hay que llamar hoy. */
+  const detalle = (cartera && Array.isArray(cartera.detalle)) ? cartera.detalle : null;
+  const filas = [...porTercero.values()].map((e) => {
+    const d = detalle ? detalle.find((x) => String(x.nit) === String(e.nit)) : null;
+    return {
+      ...e,
+      nombre: e.nombre || (d && d.nombre) || null,
+      debia_dias: d ? num(d.mas_vieja_dias) : null,
+      /* El saldo es el del último corte de cartera; si el pago es posterior,
+         ese saldo todavía no lo descuenta. Se dice en vez de restarlo a ojo. */
+      saldo_en_el_corte: d ? num(d.saldo) : null,
+    };
+  }).sort((a, b) => b.valor - a.valor);
+
+  return {
+    cuenta: CUENTA_CLIENTES,
+    ventana: { dias, hasta: hasta || new Date(fin).toISOString().slice(0, 10) },
+    terceros: filas,
+    total: Number(filas.reduce((a, f) => a + f.valor, 0).toFixed(2)),
+    recibos: filas.reduce((a, f) => a + f.recibos, 0),
+    fuera_de_la_ventana: fuera,
+    renglones_en_cero: enCero,
+    recibos_sin_fecha: sinFecha,
+    nota: `Pagos recibidos en los últimos ${dias} días, leídos de los recibos de caja de `
+      + `Siigo, solo los renglones de la cuenta ${CUENTA_CLIENTES}. El saldo que se muestra `
+      + 'al lado es el del último corte de cartera y puede ser anterior al pago.',
+  };
+}
+
 /** La cartera neta: lo que debe cada tercero menos su saldo a favor. */
 export function carteraNeta(cartera, aFavor) {
   const detalle = (cartera && Array.isArray(cartera.detalle)) ? cartera.detalle : null;

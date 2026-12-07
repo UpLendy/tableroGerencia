@@ -149,6 +149,47 @@ if (cartera && (cartera.detalle || []).length) {
     'pero el Equipo sí ve los nombres y el volumen');
 }
 
+console.log('\n-- la cartera neta se dice siempre, tambien cuando no se puede (6.16) --');
+{
+  /* Un cero o un hueco callado se acaba rellenando: preguntado por los
+     tramites sin asignar el chat contesto «9» porque la ficha no decia nada.
+     Con la neta el riesgo es peor, porque la respuesta plausible es dar la
+     bruta en su lugar. */
+  const base = JSON.parse(JSON.stringify(corte));
+  const cartera = {
+    corte: '2026-12-06', regla: 'conciliacion-v1', total: 1000, terceros: 2,
+    facturas_revisadas: 10, por_antiguedad: { 'hasta 30': 1000 },
+    detalle: [{ nit: '900', nombre: 'UNA S.A.S', saldo: 600, facturas: 1, mas_vieja_dias: 10, por_antiguedad: { 'hasta 30': 600 } },
+              { nit: '901', nombre: 'OTRA S.A.S', saldo: 400, facturas: 1, mas_vieja_dias: 5, por_antiguedad: { 'hasta 30': 400 } }],
+    mayores: [],
+  };
+
+  const conNeta = adjuntarCartera(JSON.parse(JSON.stringify(base)),
+    { ...cartera, cartera_neta: {
+        bruta: 1000, a_favor: 250, neta: 750,
+        terceros: [{ nit: '900', nombre: 'UNA S.A.S', bruta: 600, a_favor: 250, neta: 350 }],
+        sin_cruzar: [{ nit: '902', nombre: 'TERCERA S.A.S', a_favor: 80 }] } }, null);
+  const f1 = fichaDelCorte(conNeta);
+  cierto(/CARTERA NETA: \$750/.test(f1), 'con los saldos a favor, la ficha da la neta');
+  cierto(/\$250/.test(f1) && /UNA S\.A\.S \$250/.test(f1), 'y dice de quien es el saldo a favor');
+  cierto(/no resta de ningún lado/.test(f1),
+    'avisa del saldo a favor de un tercero que no tiene cartera');
+  cierto(/cuenta 1305/.test(f1), 'y de donde sale: los recibos de caja de la 1305');
+
+  const sinNeta = adjuntarCartera(JSON.parse(JSON.stringify(base)),
+    { ...cartera, cartera_neta: { no_medible: 'Siigo no respondio los recibos.' } }, null);
+  const f2 = fichaDelCorte(sinNeta);
+  cierto(/CARTERA NETA: no se puede dar hoy/.test(f2),
+    'sin saldos a favor NO se calla: se dice que no se puede');
+  cierto(/Siigo no respondio los recibos/.test(f2), 'con el motivo que dio el extractor');
+  cierto(/NO se da la bruta como si fuera la neta/.test(f2),
+    'y se le prohibe al chat pasar la bruta por neta');
+
+  const sinBloque = adjuntarCartera(JSON.parse(JSON.stringify(base)), cartera, null);
+  cierto(/CARTERA NETA: no se puede dar hoy/.test(fichaDelCorte(sinBloque)),
+    'y si el corte es viejo y no trae el bloque, tampoco se calla');
+}
+
 console.log('\n-- tamaño --');
 console.log(`  ficha de Gerencia: ${fichaGerencia.length.toLocaleString('es-CO')} caracteres`);
 console.log(`  ficha de Equipo:   ${fichaEquipo.length.toLocaleString('es-CO')} caracteres`);
