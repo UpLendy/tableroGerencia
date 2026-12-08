@@ -32,7 +32,10 @@ jobs:
       # de que ese otro proceso no corrió.
       - name: Comprobar que los procesos corrieron
         env:
-          TRELLO_CLAVE: ${{ secrets.TRELLO_CLAVE }}
+          # La misma clave de aplicación que la lectura: lo que distingue
+          # leer de escribir es el token, no la clave. TRELLO_CLAVE a secas
+          # es el secreto viejo que estaba mal guardado.
+          TRELLO_CLAVE: ${{ secrets.TRELLO_CLAVE_LECTURA }}
           TRELLO_TOKEN_ESCRITURA: ${{ secrets.TRELLO_TOKEN_ESCRITURA }}
           TRELLO_LISTA_AVISOS: ${{ secrets.TRELLO_LISTA_AVISOS }}
         run: node scripts/correr-vigilante.mjs

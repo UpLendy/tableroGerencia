@@ -20,7 +20,7 @@
    Cencosud, que además exige 360 minutos de dedicación. */
 import {
   resumir, deduplicar, filtrarCompletadas, mesDe, comprobarRuta, dentro,
-  umbralDe, UMBRAL_POR_PROGRAMA, REGLA, PERMANENCIA_SEG,
+  umbralDe, UMBRAL_POR_PROGRAMA, REGLA, PERMANENCIA_SEG, leerCuenta,
 } from '../scripts/cencosud.mjs';
 import { alertasDeCencosud } from '../scripts/alertas.mjs';
 
@@ -288,8 +288,17 @@ iguales(alertasDeCencosud(soloEnCurso).length, 0,
 
 const viejo = base({ '2026-09': mes(100, 95, 100) });
 viejo.generado_en = new Date(Date.now() - 80 * 36e5).toISOString();
-cierto(alertasDeCencosud(viejo).some((a) => /viej/i.test(a.titulo)),
+/* La vara es la del vigilante y no una propia: habia 54 horas aqui y 60 en la
+   pantalla, y durante seis horas el correo y el tablero decian cosas
+   distintas de la misma fuente. */
+const avisoViejo = alertasDeCencosud(viejo).filter((a) => a.id && a.id.startsWith('fuente-detenida-cencosud'));
+iguales(avisoViejo.length, 1,
   'un calculo de hace mas de tres dias se avisa: las cifras no son de hoy');
+iguales(avisoViejo[0].severidad, 'critica', 'y pasada la vara de grave, es critica');
+iguales(alertasDeCencosud(base({ '2026-09': mes(100, 95, 100) }),
+  Date.parse(base({ '2026-09': mes(100, 95, 100) }).generado_en) + 10 * 36e5)
+  .filter((a) => a.id && a.id.startsWith('fuente-detenida-cencosud')).length, 0,
+  'y un calculo de hace diez horas no es noticia');
 
 iguales(alertasDeCencosud(null).length, 0, 'sin datos no hay alertas');
 iguales(alertasDeCencosud({}).length, 0, 'ni con un objeto vacio');
@@ -301,6 +310,49 @@ const ningunaMedida = base({
 });
 iguales(alertasDeCencosud(ningunaMedida).length, 0,
   'si ningun mes mide permanencia, no se avisa de una caida que no se midio');
+
+console.log('\n-- por que no se lee la cuenta de servicio --');
+{
+  /* El 8 de diciembre el Action dijo «CENCOSUD_CUENTA no se pudo interpretar
+     como JSON» y ahi se acabo la pista: no se sabia si el secreto llego
+     cortado, pegado a varias lineas o mal codificado, y son arreglos
+     distintos. Un secreto hay que poder diagnosticarlo sin imprimirlo. */
+  const antes = process.env.CENCOSUD_CUENTA;
+  const probar = (valor) => {
+    process.env.CENCOSUD_CUENTA = valor;
+    try { return { sa: leerCuenta() }; } catch (e) { return { error: e.message }; }
+  };
+  const buena = { client_email: 'a@b.c', private_key: 'k', project_id: 'p' };
+  const json = JSON.stringify(buena);
+
+  iguales(probar(json).sa.client_email, 'a@b.c', 'el JSON crudo se lee');
+  iguales(probar(Buffer.from(json).toString('base64')).sa.client_email, 'a@b.c',
+    'y en base64 tambien, que es como conviene guardarlo en GitHub');
+
+  const cortado = probar(json.slice(0, 20)).error;
+  cierto(/\b20 caracteres\b/.test(cortado), 'si llego cortado, dice cuanto midio el valor');
+  cierto(/empieza por/.test(cortado), 'y que forma tenia');
+
+  const b64malo = probar(Buffer.from('{"client_email":"a@b.c"').toString('base64')).error;
+  cierto(/base64: salieron \d+ caracteres/.test(b64malo),
+    'si venia en base64, dice que salio de descodificarlo');
+
+  const basura = probar('pegue-aqui-la-clave').error;
+  cierto(/NO empiezan por/.test(basura), 'y distingue lo que ni siquiera es base64 de un JSON');
+
+  /* Lo que NO puede pasar: que el diagnostico lleve dentro un trozo del
+     secreto. Node mete en el mensaje de JSON.parse el texto que fallo, y
+     ahi iria parte de la clave privada. */
+  const conClave = probar(JSON.stringify({ private_key: 'SECRETO-NO-IMPRIMIBLE-123' }).slice(0, 30)).error;
+  cierto(!/SECRETO/.test(conClave), 'y el mensaje nunca lleva dentro el contenido del secreto');
+
+  iguales(probar('').error, 'falta CENCOSUD_CUENTA', 'sin secreto, lo dice y ya');
+  cierto(probar(JSON.stringify({ client_email: 'a@b.c' })).error.includes('sin private_key'),
+    'un JSON bueno al que le falta un campo se nombra por el campo que falta');
+
+  if (antes === undefined) delete process.env.CENCOSUD_CUENTA;
+  else process.env.CENCOSUD_CUENTA = antes;
+}
 
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

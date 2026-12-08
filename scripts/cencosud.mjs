@@ -140,19 +140,46 @@ export function faltaConfiguracion() {
   return process.env.CENCOSUD_CUENTA ? [] : ['CENCOSUD_CUENTA'];
 }
 
+/**
+ * Por qué no se pudo leer el secreto, SIN enseñar el secreto.
+ *
+ * El 8 de diciembre esto dijo «no se pudo interpretar como JSON» y ahí se
+ * acabó la pista: con eso no se sabe si el valor llegó cortado, si se pegó
+ * con saltos de línea o si el base64 está mal, y son arreglos distintos.
+ * Un secreto mal guardado hay que poder diagnosticarlo sin imprimirlo, así
+ * que de aquí solo salen la forma y el tamaño, nunca el contenido —y el
+ * mensaje de JSON.parse tampoco, porque Node mete en él un trozo del texto
+ * que falló, que en este caso sería parte de la clave privada—.
+ */
+function porQueNoSeLee(bruto, texto, enBase64, error) {
+  const L = [`CENCOSUD_CUENTA no se pudo interpretar como JSON.`];
+  L.push(`El valor mide ${bruto.length} caracteres y ${enBase64 ? 'NO ' : ''}empieza por «{».`);
+  if (enBase64) {
+    L.push(`Se intentó leerlo como base64: salieron ${texto.length} caracteres, ` +
+      `que ${texto.startsWith('{') ? 'sí' : 'NO'} empiezan por «{».`);
+  }
+  const pos = /position (\d+)/.exec(String((error && error.message) || ''));
+  if (pos) L.push(`JSON.parse falla en la posición ${pos[1]} de ${texto.length}.`);
+  L.push('Lo más probable es que el secreto se pegara cortado, o con el JSON ' +
+    'a varias líneas. Lo que no falla es guardarlo en base64 de UNA sola línea: ' +
+    "base64 < clave.json | tr -d '\\n'");
+  return L.join(' ');
+}
+
 /** La cuenta de servicio, desde el entorno. Admite JSON crudo o en base64,
  *  porque los secretos de GitHub con saltos de línea dan problemas. */
-function leerCuenta() {
-  const bruto = process.env.CENCOSUD_CUENTA || '';
+export function leerCuenta() {
+  const bruto = (process.env.CENCOSUD_CUENTA || '').trim();
   if (!bruto) throw new Error('falta CENCOSUD_CUENTA');
-  let texto = bruto.trim();
-  if (!texto.startsWith('{')) {
-    try { texto = Buffer.from(texto, 'base64').toString('utf8'); }
-    catch { throw new Error('CENCOSUD_CUENTA no es JSON ni base64'); }
-  }
+  const enBase64 = !bruto.startsWith('{');
+  /* Buffer.from(..., 'base64') NO lanza nunca: descarta en silencio lo que no
+     reconoce y devuelve lo que sea. Por eso el diagnóstico no puede salir de
+     un try/catch —el catch que había aquí no se ejecutaba jamás— sino de
+     mirar lo que salió. */
+  const texto = enBase64 ? Buffer.from(bruto, 'base64').toString('utf8').trim() : bruto;
   let sa;
   try { sa = JSON.parse(texto); }
-  catch { throw new Error('CENCOSUD_CUENTA no se pudo interpretar como JSON'); }
+  catch (e) { throw new Error(porQueNoSeLee(bruto, texto, enBase64, e)); }
   for (const campo of ['client_email', 'private_key', 'project_id']) {
     if (!sa[campo]) throw new Error(`CENCOSUD_CUENTA sin ${campo}`);
   }
