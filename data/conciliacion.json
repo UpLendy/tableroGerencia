@@ -146,7 +146,7 @@
       "nombre_siigo": "OPERADORA COLOMBIANA DE CINES SAS",
       "unidades": 7,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 71,
       "certificado_mes_anterior": 9,
       "diferencia": -45,
       "valor_facturado": 80500,
@@ -168,7 +168,7 @@
         "2026-09": 21,
         "2026-10": 31,
         "2026-11": 7,
-        "2026-12": 0
+        "2026-12": 71
       }
     },
     {
@@ -291,7 +291,7 @@
         "2026-09": 22,
         "2026-10": 25,
         "2026-11": 0,
-        "2026-12": 0
+        "2026-12": 22
       }
     },
     {
@@ -377,7 +377,7 @@
         16500,
         17500
       ],
-      "saldo": 445500,
+      "saldo": 0,
       "estado": "difiere",
       "sin_facturar": 0,
       "tarifa_pactada": null,
@@ -521,7 +521,7 @@
       "tarifa": [
         16000
       ],
-      "saldo": 208000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": null,
@@ -560,7 +560,7 @@
         "2026-09": 10,
         "2026-10": 25,
         "2026-11": 0,
-        "2026-12": 0
+        "2026-12": 11
       }
     },
     {
@@ -636,7 +636,10 @@
       "nit": "9000829070",
       "nombre_siigo": "SECURICOL SEGURIDAD PRIVADA",
       "unidades": 0,
-      "estado": "sin_factura_en_el_periodo",
+      "facturado_a": "Gestión Acción Integral CSR S.A.S.",
+      "nota_facturacion": "Septiembre facturado con FV 6690",
+      "estado": "facturado_a_un_tercero",
+      "sin_facturar_antes_del_tercero": 0,
       "sin_facturar": 0,
       "tarifa_pactada": 20000,
       "tarifa_observada": null,
@@ -836,7 +839,7 @@
       "paquetes": 0,
       "unidades_mes_siguiente": 0,
       "certificado_mes_anterior": 4,
-      "diferencia": 8,
+      "diferencia": 6,
       "valor_facturado": 234000,
       "tarifa": [
         13500,
@@ -844,6 +847,15 @@
       ],
       "saldo": 234000,
       "estado": "difiere",
+      "paga_por_otras": [
+        {
+          "empresa": "MERCADOS UNO A",
+          "certificaciones": 2
+        }
+      ],
+      "certificaciones_de_terceros": 2,
+      "diferencia_antes_de_terceros": 8,
+      "nota_pagador": "Esta empresa paga la certificación de otra empresa: MERCADOS UNO A (2). Esas 2 certificaciones se suman a lo que se espera facturarle, porque su factura las cubre.",
       "sin_facturar": 0,
       "tarifa_pactada": 13500,
       "tarifa_observada": 13500,
@@ -1115,7 +1127,7 @@
         "2026-09": 4,
         "2026-10": 2,
         "2026-11": 0,
-        "2026-12": 0
+        "2026-12": 3
       }
     },
     {
@@ -1198,11 +1210,47 @@
       }
     },
     {
+      "codigo": "444ba5",
+      "nombre": "PRICESMART EL POBLADO",
+      "certificados": 2,
+      "nit": "900319753",
+      "nombre_siigo": "PRICESMART COLOMBIA S.A.S.",
+      "unidades": 6,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 8,
+      "diferencia": 4,
+      "valor_facturado": 78000,
+      "tarifa": [
+        13000
+      ],
+      "saldo": 78000,
+      "estado": "difiere",
+      "sin_facturar": 0,
+      "tarifa_pactada": 13000,
+      "tarifa_observada": 13000,
+      "tarifa_usada": 13000,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 42,
+        "2026-07": 100,
+        "2026-08": 13,
+        "2026-09": 1,
+        "2026-10": 44,
+        "2026-11": 6,
+        "2026-12": 0
+      }
+    },
+    {
       "codigo": "7d089c",
       "nombre": "MERCADOS UNO A",
       "certificados": 2,
       "dni": "793998765",
-      "estado": "nit_no_resuelto",
+      "facturado_a": "Sanilab IPS S.A.S.",
+      "nota_facturacion": "Sanilab paga y se le factura (ej.: FV 6926)",
+      "estado": "facturado_a_un_tercero",
+      "sin_facturar_antes_del_tercero": 0,
       "sin_facturar": 0,
       "tarifa_pactada": null,
       "tarifa_observada": null,
@@ -1226,7 +1274,7 @@
       "tarifa": [
         15000
       ],
-      "saldo": 30000,
+      "saldo": 15000,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 15000,
@@ -1274,39 +1322,6 @@
         "2026-09": 0,
         "2026-10": 0,
         "2026-11": 2,
-        "2026-12": 0
-      }
-    },
-    {
-      "codigo": "444ba5",
-      "nombre": "PRICESMART EL POBLADO",
-      "certificados": 2,
-      "nit": "900319753",
-      "nombre_siigo": "PRICESMART COLOMBIA S.A.S.",
-      "unidades": 6,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 8,
-      "diferencia": 4,
-      "valor_facturado": 78000,
-      "tarifa": [
-        13000
-      ],
-      "saldo": 78000,
-      "estado": "difiere",
-      "sin_facturar": 0,
-      "tarifa_pactada": 13000,
-      "tarifa_observada": 13000,
-      "tarifa_usada": 13000,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 42,
-        "2026-07": 100,
-        "2026-08": 13,
-        "2026-09": 1,
-        "2026-10": 44,
-        "2026-11": 6,
         "2026-12": 0
       }
     },
@@ -1716,12 +1731,6 @@
       "valor": 140000
     },
     {
-      "nit": "901147428",
-      "nombre": "ATRACCIONES MECANICAS S.A.S",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
       "nit": "901326580",
       "nombre": "VINCIATTI S.A.S",
       "unidades": 1,
@@ -1742,6 +1751,12 @@
     {
       "nit": "900055948",
       "nombre": "TALLER INDUSTRIAL SERVIACERO SAS",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "901147428",
+      "nombre": "ATRACCIONES MECANICAS S.A.S",
       "unidades": 1,
       "valor": 100000
     },
@@ -1802,14 +1817,16 @@
   ],
   "resumen": {
     "total": 55,
-    "comparables": 49,
+    "comparables": 50,
     "cuadran": 24,
     "difieren": 18,
     "no_comparables": 0,
     "certifican_sin_facturar": 0,
-    "sin_factura_en_el_periodo": 7,
+    "sin_factura_en_el_periodo": 6,
+    "facturado_a_un_tercero": 2,
+    "cuadra_contando_a_quien_paga": 0,
     "sin_nit": 0,
-    "nit_no_resuelto": 4,
+    "nit_no_resuelto": 3,
     "via_consumidor_final": 2,
     "solo_en_siigo": 28,
     "posible_desfase": 1,
@@ -1847,12 +1864,6 @@
         "nombre": "RANCHERO RUSTICO PAISA S.A.S.",
         "certificados": 3,
         "dni": "901618081"
-      },
-      {
-        "codigo": "7d089c",
-        "nombre": "MERCADOS UNO A",
-        "certificados": 2,
-        "dni": "793998765"
       }
     ]
   },
@@ -1866,15 +1877,138 @@
     "2026-11",
     "2026-12"
   ],
+  "lineas": {
+    "regla": "lineas-v1",
+    "fuente": "Mapa de servicio a línea entregado por BPM el 28 de noviembre de 2026",
+    "lineas": [
+      {
+        "linea": "Capacitación presencial y servicios de ingenieros",
+        "valor": 69616523.53999999,
+        "codigos": [
+          {
+            "codigo": "20001",
+            "nombre": "ASESORIAS Y/O CURSOS PRESENCIALES",
+            "valor": 69516523.53999999
+          },
+          {
+            "codigo": "VIA01",
+            "nombre": "VIATICOS",
+            "valor": 100000
+          }
+        ]
+      },
+      {
+        "linea": "Capacitación virtual",
+        "valor": 35799300,
+        "codigos": [
+          {
+            "codigo": "21002",
+            "nombre": "APP DE MANIPULACION DE ALIMENTOS VIRTUAL",
+            "valor": 33799300
+          },
+          {
+            "codigo": "21007",
+            "nombre": "APP  PAQUETE MANIPULADOR",
+            "valor": 2000000
+          }
+        ]
+      },
+      {
+        "linea": "Trámites INVIMA",
+        "valor": 6909360,
+        "codigos": [
+          {
+            "codigo": "210101",
+            "nombre": "INVIMA",
+            "valor": 6909360
+          }
+        ]
+      },
+      {
+        "linea": "Aptos médicos y laboratorio",
+        "valor": 586000,
+        "codigos": [
+          {
+            "codigo": "21004",
+            "nombre": "APTO MÉDICO",
+            "valor": 586000
+          }
+        ]
+      }
+    ],
+    "total": 112911183.53999999,
+    "repartido": 112911183.53999999,
+    "notas_credito": {
+      "valor": 0,
+      "detalle": []
+    },
+    "sin_clasificar": {
+      "valor": 0,
+      "detalle": []
+    },
+    "sin_nombre_del_servicio": {
+      "valor": 0,
+      "detalle": []
+    },
+    "codigos_ambiguos": [
+      {
+        "codigo": "20001",
+        "nombre": "ASESORIAS Y/O CURSOS PRESENCIALES",
+        "otros": [
+          "CURSOS PRESENCIALES",
+          "CURSOS",
+          "ASESORIAS BARRANQUILLA HES 1000853949 OC 5900055666-00010",
+          "ASESORIAS MANIZALES HES 1000853968 OC 5900055668-00010",
+          "ASESORIAS CALI HES 1000853944 OC 5900055676-00010",
+          "ASESORIAS NQS HES 1000854833 OC 5900055783-00010",
+          "ASESORIAS CARTAGENA HES 1000854836 OC 5900055780-00010",
+          "CURSOS PRESENCIALES (HORAS)",
+          "CURSOS DECRETO 1500 OC 3101581556",
+          "CURSOS PRESENCIALES SIERRA OC 3101581555",
+          "CURSOS PRESENCIALES SIERRA OC 3101581554",
+          "CURSOS PRESENCIALES SIERRA OC 3101581553",
+          "CURSOS PRESENCIALES SIERRA OC 3101581552",
+          "CURSOS PRESENCIALES SIERRA OC 3101581551",
+          "PAQUETES MANIPULADORES",
+          "TABLA NUTRICIONAL",
+          "ASESORIAS"
+        ]
+      },
+      {
+        "codigo": "21002",
+        "nombre": "APP DE MANIPULACION DE ALIMENTOS VIRTUAL",
+        "otros": [
+          "MANIPULACION DE ALIMENTOS",
+          "APP DE MANIPULACION DE ALIMENTOS VIRTUAL PEDIDO PO-COE-54273"
+        ]
+      },
+      {
+        "codigo": "210101",
+        "nombre": "INVIMA",
+        "otros": [
+          "INVIMA OC 3101589037",
+          "INVIMA OC 3101589036",
+          "INVIMA OC 3101581558",
+          "INVIMA OC 3101581557",
+          "INVIMA OC 3101581550",
+          "INVIMA OC 3101581549",
+          "INVIMA OC 3101581548"
+        ]
+      }
+    ],
+    "margen": null,
+    "margen_por_que_no": "El margen por línea necesita el costo directo de cada línea. BPM todavía no lo ha entregado, así que el tablero solo reparte el ingreso.",
+    "periodo": "2026-11"
+  },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 27,
+  "facturas_del_siguiente": 45,
   "periodo": "2026-11",
-  "generado_en": "2026-12-06T19:19:30.545Z",
+  "generado_en": "2026-12-08T00:44:06.221Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-06",
-    "generado_en": "2026-12-06T18:13:25.334Z"
+    "corte": "2026-12-07",
+    "generado_en": "2026-12-07T23:15:44.292Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
@@ -2658,6 +2792,38 @@
           "2026-10": {
             "certificado": 2,
             "facturado_al_mes_siguiente": 2
+          }
+        },
+        "meses_sin_facturar": 0
+      },
+      {
+        "codigo": "bb28bf",
+        "nombre": "DISTRITIENDAS DE NARIÑO LTDA C.I.",
+        "nit": "8140028309",
+        "nit_siigo": "814002830",
+        "certificado": 2,
+        "facturado": 2,
+        "saldo": 0,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-07": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-08": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           }
         },
         "meses_sin_facturar": 0
@@ -3956,13 +4122,13 @@
       "saldo_menudas": 17
     },
     "resumen": {
-      "empresas": 63,
+      "empresas": 64,
       "con_saldo": 23,
       "fuera_via_consumidor_final": 2,
       "fuera_sin_nit": 2,
       "agrupadas": 2,
-      "certificado": 4446,
-      "facturado": 4602,
+      "certificado": 4448,
+      "facturado": 4604,
       "saldo": 654,
       "sin_facturar": 654,
       "facturado_de_mas": 810,

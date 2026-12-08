@@ -1,12 +1,12 @@
 {
   "regla": "conciliacion-v1",
-  "corte": "2026-12-06",
-  "total": 103607812.87,
-  "terceros": 106,
+  "corte": "2026-12-08",
+  "total": 104988812.87,
+  "terceros": 107,
   "por_antiguedad": {
-    "hasta 30": 85582620.54,
-    "31 a 60": 9394912.77,
-    "61 a 90": 1270270,
+    "hasta 30": 86696120.54,
+    "31 a 60": 8177412.77,
+    "61 a 90": 2755270,
     "mas de 90": 7360009.56,
     "sin fecha": 0
   },
@@ -16,7 +16,7 @@
       "nombre": "MALL PLAZA  SERVICIOS  S A S",
       "saldo": 37468340,
       "facturas": 5,
-      "mas_vieja_dias": 15,
+      "mas_vieja_dias": 17,
       "por_antiguedad": {
         "hasta 30": 37468340,
         "31 a 60": 0,
@@ -28,11 +28,11 @@
     {
       "nit": "900155107",
       "nombre": "CENCOSUD COLOMBIA S.A",
-      "saldo": 25786110,
-      "facturas": 14,
-      "mas_vieja_dias": 23,
+      "saldo": 26143110,
+      "facturas": 15,
+      "mas_vieja_dias": 25,
       "por_antiguedad": {
-        "hasta 30": 25786110,
+        "hasta 30": 26143110,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -44,7 +44,7 @@
       "nombre": "ARCOS DORADOS COLOMBIA S.A.S",
       "saldo": 6804000,
       "facturas": 2,
-      "mas_vieja_dias": 33,
+      "mas_vieja_dias": 35,
       "por_antiguedad": {
         "hasta 30": 3349500,
         "31 a 60": 3454500,
@@ -58,7 +58,7 @@
       "nombre": "VICTORIA CENTRO COMERCIAL REGIONAL- PROPIEDAD HORIZONTAL",
       "saldo": 5652738,
       "facturas": 3,
-      "mas_vieja_dias": 38,
+      "mas_vieja_dias": 40,
       "por_antiguedad": {
         "hasta 30": 5360355,
         "31 a 60": 292383,
@@ -72,7 +72,7 @@
       "nombre": "DISLICORES",
       "saldo": 3192000,
       "facturas": 1,
-      "mas_vieja_dias": 11,
+      "mas_vieja_dias": 13,
       "por_antiguedad": {
         "hasta 30": 3192000,
         "31 a 60": 0,
@@ -86,7 +86,7 @@
       "nombre": null,
       "saldo": 1489500,
       "facturas": 6,
-      "mas_vieja_dias": 430,
+      "mas_vieja_dias": 432,
       "por_antiguedad": {
         "hasta 30": 330000,
         "31 a 60": 297000,
@@ -100,11 +100,11 @@
       "nombre": "CARNICOS EL HATO SAS",
       "saldo": 1485000,
       "facturas": 1,
-      "mas_vieja_dias": 59,
+      "mas_vieja_dias": 61,
       "por_antiguedad": {
         "hasta 30": 0,
-        "31 a 60": 1485000,
-        "61 a 90": 0,
+        "31 a 60": 0,
+        "61 a 90": 1485000,
         "mas de 90": 0,
         "sin fecha": 0
       }
@@ -114,7 +114,7 @@
       "nombre": "TIENDAS GUAYACAN S.A.S",
       "saldo": 1418480,
       "facturas": 9,
-      "mas_vieja_dias": 565,
+      "mas_vieja_dias": 567,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -128,7 +128,7 @@
       "nombre": "J & D DISTRIBUCIONES DE OCCIDENTE S.A.S",
       "saldo": 1245000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 1245000,
         "31 a 60": 0,
@@ -142,7 +142,7 @@
       "nombre": null,
       "saldo": 1161000,
       "facturas": 9,
-      "mas_vieja_dias": 67,
+      "mas_vieja_dias": 69,
       "por_antiguedad": {
         "hasta 30": 234000,
         "31 a 60": 468000,
@@ -156,7 +156,7 @@
       "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
       "saldo": 1131000,
       "facturas": 2,
-      "mas_vieja_dias": 340,
+      "mas_vieja_dias": 342,
       "por_antiguedad": {
         "hasta 30": 725000,
         "31 a 60": 0,
@@ -170,7 +170,7 @@
       "nombre": "DIEGO ALEJANDRO MEJIA SEPULVEDA",
       "saldo": 1000000,
       "facturas": 1,
-      "mas_vieja_dias": 5,
+      "mas_vieja_dias": 7,
       "por_antiguedad": {
         "hasta 30": 1000000,
         "31 a 60": 0,
@@ -184,7 +184,7 @@
       "nombre": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
       "saldo": 973500,
       "facturas": 3,
-      "mas_vieja_dias": 310,
+      "mas_vieja_dias": 312,
       "por_antiguedad": {
         "hasta 30": 16500,
         "31 a 60": 643500,
@@ -194,11 +194,25 @@
       }
     },
     {
+      "nit": "900185315",
+      "nombre": "OPERADORA COLOMBIANA DE CINES SAS",
+      "saldo": 897000,
+      "facturas": 14,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 816500,
+        "31 a 60": 80500,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "901868260",
       "nombre": "CAFE KUMANDAY S.A.S",
       "saldo": 595000,
       "facturas": 2,
-      "mas_vieja_dias": 211,
+      "mas_vieja_dias": 213,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 119000,
@@ -212,7 +226,7 @@
       "nombre": "U T ZZZ ZOE",
       "saldo": 561000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 561000,
         "31 a 60": 0,
@@ -226,7 +240,7 @@
       "nombre": "MAAZ ALTERNATIVAS S.A.S",
       "saldo": 523000,
       "facturas": 2,
-      "mas_vieja_dias": 310,
+      "mas_vieja_dias": 312,
       "por_antiguedad": {
         "hasta 30": 238000,
         "31 a 60": 0,
@@ -240,7 +254,7 @@
       "nombre": "SUCROAL S.A",
       "saldo": 507500,
       "facturas": 2,
-      "mas_vieja_dias": 39,
+      "mas_vieja_dias": 41,
       "por_antiguedad": {
         "hasta 30": 145000,
         "31 a 60": 362500,
@@ -254,7 +268,7 @@
       "nombre": "MALTAURBANA SAS",
       "saldo": 499840,
       "facturas": 3,
-      "mas_vieja_dias": 356,
+      "mas_vieja_dias": 358,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -268,7 +282,7 @@
       "nombre": null,
       "saldo": 486000,
       "facturas": 2,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 189000,
         "31 a 60": 297000,
@@ -282,24 +296,10 @@
       "nombre": "FASALACT SAS",
       "saldo": 462000,
       "facturas": 2,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 198000,
         "31 a 60": 264000,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "900233026",
-      "nombre": "C.I INTEGRAL DE SERVICIOS S.A.S.",
-      "saldo": 445500,
-      "facturas": 1,
-      "mas_vieja_dias": 6,
-      "por_antiguedad": {
-        "hasta 30": 445500,
-        "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -310,7 +310,7 @@
       "nombre": "SUZETTE SAS",
       "saldo": 435142.54,
       "facturas": 4,
-      "mas_vieja_dias": 144,
+      "mas_vieja_dias": 146,
       "por_antiguedad": {
         "hasta 30": 79332.54,
         "31 a 60": 0,
@@ -324,7 +324,7 @@
       "nombre": "INTEGRATIVA AGROPECUARIA S.A.S",
       "saldo": 432000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 432000,
         "31 a 60": 0,
@@ -338,7 +338,7 @@
       "nombre": "EMPRESA POWER SERVICES LTDA",
       "saldo": 402500,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 402500,
         "31 a 60": 0,
@@ -352,7 +352,7 @@
       "nombre": "R & A FOOD SAS",
       "saldo": 400000,
       "facturas": 3,
-      "mas_vieja_dias": 342,
+      "mas_vieja_dias": 344,
       "por_antiguedad": {
         "hasta 30": 341000,
         "31 a 60": 31000,
@@ -362,25 +362,11 @@
       }
     },
     {
-      "nit": "890801042",
-      "nombre": "CAMARA DE COMERCIO DE MANIZALES POR CALDAS",
-      "saldo": 357000,
-      "facturas": 1,
-      "mas_vieja_dias": 32,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 357000,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "900687096",
       "nombre": "SUPER POLLOS DEL GALPON S.A.S",
       "saldo": 357000,
       "facturas": 2,
-      "mas_vieja_dias": 107,
+      "mas_vieja_dias": 109,
       "por_antiguedad": {
         "hasta 30": 238000,
         "31 a 60": 0,
@@ -390,11 +376,25 @@
       }
     },
     {
+      "nit": "890801042",
+      "nombre": "CAMARA DE COMERCIO DE MANIZALES POR CALDAS",
+      "saldo": 357000,
+      "facturas": 1,
+      "mas_vieja_dias": 34,
+      "por_antiguedad": {
+        "hasta 30": 0,
+        "31 a 60": 357000,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "810004699",
       "nombre": "CORPORACION INCUBADORA Y ACELERADORA DE EMPRESAS DE BASE TECNOLOGICA DE MANIZALES",
       "saldo": 330000,
       "facturas": 1,
-      "mas_vieja_dias": 11,
+      "mas_vieja_dias": 13,
       "por_antiguedad": {
         "hasta 30": 330000,
         "31 a 60": 0,
@@ -408,7 +408,7 @@
       "nombre": null,
       "saldo": 319000,
       "facturas": 1,
-      "mas_vieja_dias": 200,
+      "mas_vieja_dias": 202,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -422,7 +422,7 @@
       "nombre": "NICO JAMONES SL",
       "saldo": 318068.31,
       "facturas": 1,
-      "mas_vieja_dias": 201,
+      "mas_vieja_dias": 203,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -432,11 +432,25 @@
       }
     },
     {
+      "nit": "901164145",
+      "nombre": "RECISERVICIOS LA COSTA S.A.S",
+      "saldo": 308000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 308000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "900659583",
       "nombre": "INVERSIONES RCP S.A.S",
       "saldo": 280000,
       "facturas": 3,
-      "mas_vieja_dias": 97,
+      "mas_vieja_dias": 99,
       "por_antiguedad": {
         "hasta 30": 140000,
         "31 a 60": 98000,
@@ -446,11 +460,25 @@
       }
     },
     {
+      "nit": "901776348",
+      "nombre": "HACEMOS BUENOS MOMENTOS S.A.S.",
+      "saldo": 267000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 267000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "70903381",
       "nombre": "SOTTANO SA",
       "saldo": 254388.71,
       "facturas": 2,
-      "mas_vieja_dias": 212,
+      "mas_vieja_dias": 214,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 23249.77,
@@ -460,11 +488,11 @@
       }
     },
     {
-      "nit": "890800975",
-      "nombre": "FUNDACION OBRAS SOCIALES BETANIA",
+      "nit": "10246343",
+      "nombre": "LUIS ALCIDES SALAZAR BUENO",
       "saldo": 238000,
       "facturas": 1,
-      "mas_vieja_dias": 17,
+      "mas_vieja_dias": 13,
       "por_antiguedad": {
         "hasta 30": 238000,
         "31 a 60": 0,
@@ -474,11 +502,11 @@
       }
     },
     {
-      "nit": "10246343",
-      "nombre": "LUIS ALCIDES SALAZAR BUENO",
+      "nit": "890800975",
+      "nombre": "FUNDACION OBRAS SOCIALES BETANIA",
       "saldo": 238000,
       "facturas": 1,
-      "mas_vieja_dias": 11,
+      "mas_vieja_dias": 19,
       "por_antiguedad": {
         "hasta 30": 238000,
         "31 a 60": 0,
@@ -492,24 +520,10 @@
       "nombre": "CARIBE THIEL S.A.S",
       "saldo": 216000,
       "facturas": 2,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 198000,
         "31 a 60": 18000,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "900728049",
-      "nombre": "CUSTOM MARITIME SERVICES S.A.S.",
-      "saldo": 208000,
-      "facturas": 1,
-      "mas_vieja_dias": 6,
-      "por_antiguedad": {
-        "hasta 30": 208000,
-        "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -520,7 +534,7 @@
       "nombre": "MERCAPLAZA RAMIREZ GONZALEZ S.A.S",
       "saldo": 200000,
       "facturas": 1,
-      "mas_vieja_dias": 38,
+      "mas_vieja_dias": 40,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 200000,
@@ -534,7 +548,7 @@
       "nombre": "JORGE WILMAR PUERTA OSORIO",
       "saldo": 200000,
       "facturas": 1,
-      "mas_vieja_dias": 172,
+      "mas_vieja_dias": 174,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -548,7 +562,7 @@
       "nombre": "INDUSTRIAS BUENA VIBRA S.A.S.",
       "saldo": 198333,
       "facturas": 2,
-      "mas_vieja_dias": 13,
+      "mas_vieja_dias": 15,
       "por_antiguedad": {
         "hasta 30": 198333,
         "31 a 60": 0,
@@ -562,10 +576,10 @@
       "nombre": "NOOR FOODS S.A.S.",
       "saldo": 187000,
       "facturas": 1,
-      "mas_vieja_dias": 30,
+      "mas_vieja_dias": 32,
       "por_antiguedad": {
-        "hasta 30": 187000,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 187000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -576,7 +590,7 @@
       "nombre": "COLOMBIA HELADOS S.A.S",
       "saldo": 186000,
       "facturas": 4,
-      "mas_vieja_dias": 190,
+      "mas_vieja_dias": 192,
       "por_antiguedad": {
         "hasta 30": 93000,
         "31 a 60": 31000,
@@ -586,11 +600,25 @@
       }
     },
     {
+      "nit": "900761374",
+      "nombre": "ECOVIDA INTEGRAL S.A.S",
+      "saldo": 184240,
+      "facturas": 2,
+      "mas_vieja_dias": 174,
+      "por_antiguedad": {
+        "hasta 30": 154000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 30240,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "901643142",
       "nombre": "TALENTOSGROUP SAS",
       "saldo": 180000,
       "facturas": 2,
-      "mas_vieja_dias": 305,
+      "mas_vieja_dias": 307,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -604,7 +632,7 @@
       "nombre": "AXDA COLOMBIA SAS",
       "saldo": 176000,
       "facturas": 2,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 16000,
         "31 a 60": 160000,
@@ -618,7 +646,7 @@
       "nombre": "SOCIEDAD G & GIRALDO SAS",
       "saldo": 169000,
       "facturas": 1,
-      "mas_vieja_dias": 27,
+      "mas_vieja_dias": 29,
       "por_antiguedad": {
         "hasta 30": 169000,
         "31 a 60": 0,
@@ -632,7 +660,7 @@
       "nombre": "SANGUTZ GRUPO EMPRESARIAL S.A.S",
       "saldo": 160650,
       "facturas": 1,
-      "mas_vieja_dias": 12,
+      "mas_vieja_dias": 14,
       "por_antiguedad": {
         "hasta 30": 160650,
         "31 a 60": 0,
@@ -646,7 +674,7 @@
       "nombre": "GASES INDUSTRIALES DE COLOMBIA S.A",
       "saldo": 150000,
       "facturas": 2,
-      "mas_vieja_dias": 186,
+      "mas_vieja_dias": 188,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -660,7 +688,7 @@
       "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
       "saldo": 140000,
       "facturas": 3,
-      "mas_vieja_dias": 220,
+      "mas_vieja_dias": 222,
       "por_antiguedad": {
         "hasta 30": 105000,
         "31 a 60": 0,
@@ -674,9 +702,23 @@
       "nombre": "DOLPHINS PLUS SA",
       "saldo": 135500,
       "facturas": 2,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 135500,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "810004836",
+      "nombre": "INVERSIONES AVICOLA SANTAGUEDA S.A.S.",
+      "saldo": 135000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 135000,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -688,7 +730,7 @@
       "nombre": "ANDORAL CORP S.A.S",
       "saldo": 133280,
       "facturas": 1,
-      "mas_vieja_dias": 51,
+      "mas_vieja_dias": 53,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 133280,
@@ -702,7 +744,7 @@
       "nombre": "ANDRES FELIPE LOPEZ GONZALEZ",
       "saldo": 132000,
       "facturas": 3,
-      "mas_vieja_dias": 190,
+      "mas_vieja_dias": 192,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 33000,
@@ -716,7 +758,7 @@
       "nombre": "DISTRIBUIDORA SIR POLLO SAS",
       "saldo": 126000,
       "facturas": 1,
-      "mas_vieja_dias": 332,
+      "mas_vieja_dias": 334,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -730,7 +772,7 @@
       "nombre": "SERVICIOS DE DISTRIBUCION ALMACENAMIENTO Y LOGISTICA S.A.S",
       "saldo": 120000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 120000,
         "31 a 60": 0,
@@ -744,7 +786,7 @@
       "nombre": "VINCIATTI S.A.S",
       "saldo": 120000,
       "facturas": 1,
-      "mas_vieja_dias": 152,
+      "mas_vieja_dias": 154,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -758,7 +800,7 @@
       "nombre": "SUPER POLLO AL CARBON MALL PLAZA S.A.S",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 23,
+      "mas_vieja_dias": 25,
       "por_antiguedad": {
         "hasta 30": 119000,
         "31 a 60": 0,
@@ -772,7 +814,7 @@
       "nombre": "FRANCY HELENA BURITICA ARIAS",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 119000,
@@ -786,7 +828,7 @@
       "nombre": "PASABOCAS DORITAS S.A.S",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 128,
+      "mas_vieja_dias": 130,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -800,7 +842,7 @@
       "nombre": "PORCICOLA PRADERA S.A",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 291,
+      "mas_vieja_dias": 293,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -814,7 +856,7 @@
       "nombre": "LA FORTUNA COMERCIALIZADORA SAS",
       "saldo": 119000,
       "facturas": 1,
-      "mas_vieja_dias": 317,
+      "mas_vieja_dias": 319,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -828,7 +870,7 @@
       "nombre": "MAESTRI ON TRACK S.A.S",
       "saldo": 112000,
       "facturas": 2,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 42000,
         "31 a 60": 70000,
@@ -842,7 +884,7 @@
       "nombre": "ASEOS COLOMBIANOS ASEO COLBA SA",
       "saldo": 112000,
       "facturas": 4,
-      "mas_vieja_dias": 190,
+      "mas_vieja_dias": 192,
       "por_antiguedad": {
         "hasta 30": 84000,
         "31 a 60": 0,
@@ -856,7 +898,7 @@
       "nombre": "ÜMAN TEMPORAL SERVICES S.A.S",
       "saldo": 111000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 111000,
         "31 a 60": 0,
@@ -870,7 +912,7 @@
       "nombre": "JACOBO ARANGO TABARES",
       "saldo": 100000,
       "facturas": 1,
-      "mas_vieja_dias": 45,
+      "mas_vieja_dias": 47,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 100000,
@@ -884,7 +926,7 @@
       "nombre": "HOTEL CATALUÑA PEREIRA",
       "saldo": 100000,
       "facturas": 1,
-      "mas_vieja_dias": 149,
+      "mas_vieja_dias": 151,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -898,7 +940,7 @@
       "nombre": "LA CURVA SANTAGUEDA SAS",
       "saldo": 100000,
       "facturas": 1,
-      "mas_vieja_dias": 165,
+      "mas_vieja_dias": 167,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -912,7 +954,7 @@
       "nombre": "PROTEGENTE S.A.S",
       "saldo": 90000,
       "facturas": 1,
-      "mas_vieja_dias": 221,
+      "mas_vieja_dias": 223,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -926,7 +968,7 @@
       "nombre": "Inverpapas SAS",
       "saldo": 90000,
       "facturas": 1,
-      "mas_vieja_dias": 332,
+      "mas_vieja_dias": 334,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -940,7 +982,7 @@
       "nombre": "VIVE CAFÉ S.A. BIC",
       "saldo": 87500,
       "facturas": 2,
-      "mas_vieja_dias": 275,
+      "mas_vieja_dias": 277,
       "por_antiguedad": {
         "hasta 30": 17500,
         "31 a 60": 0,
@@ -954,23 +996,9 @@
       "nombre": "SURTIALIADOS S.A.S",
       "saldo": 81000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 81000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "900185315",
-      "nombre": "OPERADORA COLOMBIANA DE CINES SAS",
-      "saldo": 80500,
-      "facturas": 4,
-      "mas_vieja_dias": 30,
-      "por_antiguedad": {
-        "hasta 30": 80500,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -982,7 +1010,7 @@
       "nombre": "ATALAYA 1 SECURITY GROUP LTDA",
       "saldo": 80000,
       "facturas": 1,
-      "mas_vieja_dias": 44,
+      "mas_vieja_dias": 46,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 80000,
@@ -996,7 +1024,7 @@
       "nombre": "MONTALTO TORRES S.A.S",
       "saldo": 80000,
       "facturas": 1,
-      "mas_vieja_dias": 318,
+      "mas_vieja_dias": 320,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1010,7 +1038,7 @@
       "nombre": "PRICESMART COLOMBIA S.A.S.",
       "saldo": 78000,
       "facturas": 1,
-      "mas_vieja_dias": 27,
+      "mas_vieja_dias": 29,
       "por_antiguedad": {
         "hasta 30": 78000,
         "31 a 60": 0,
@@ -1024,7 +1052,7 @@
       "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
       "saldo": 77500,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 77500,
         "31 a 60": 0,
@@ -1038,7 +1066,7 @@
       "nombre": "Aceitunas Cazorla SL",
       "saldo": 77046.31,
       "facturas": 1,
-      "mas_vieja_dias": 212,
+      "mas_vieja_dias": 214,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1052,7 +1080,7 @@
       "nombre": "GRUPO SLAM SAS",
       "saldo": 72500,
       "facturas": 2,
-      "mas_vieja_dias": 128,
+      "mas_vieja_dias": 130,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 14500,
@@ -1066,7 +1094,7 @@
       "nombre": "E&D CAFES S.A.S.",
       "saldo": 70000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 70000,
         "31 a 60": 0,
@@ -1080,7 +1108,7 @@
       "nombre": "ASTEMPRO LTDA",
       "saldo": 66000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 66000,
         "31 a 60": 0,
@@ -1094,7 +1122,7 @@
       "nombre": "MANEL FOODS S.A.S.",
       "saldo": 64000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 64000,
         "31 a 60": 0,
@@ -1108,7 +1136,7 @@
       "nombre": "GALAN Y CIA S EN C AMERICAN CHEESE  CAKE",
       "saldo": 62000,
       "facturas": 2,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 15500,
         "31 a 60": 46500,
@@ -1122,7 +1150,7 @@
       "nombre": "C.I. INVERSIONES ELCER S.A.S.",
       "saldo": 60000,
       "facturas": 1,
-      "mas_vieja_dias": 52,
+      "mas_vieja_dias": 54,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 60000,
@@ -1136,7 +1164,7 @@
       "nombre": "NELSON POSADA GARCIA",
       "saldo": 60000,
       "facturas": 1,
-      "mas_vieja_dias": 167,
+      "mas_vieja_dias": 169,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1150,7 +1178,7 @@
       "nombre": "MULTIGRASAS DE COLOMBIA SAS",
       "saldo": 52500,
       "facturas": 2,
-      "mas_vieja_dias": 220,
+      "mas_vieja_dias": 222,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1164,7 +1192,7 @@
       "nombre": "BIOSERVICIOS S.A.S",
       "saldo": 49500,
       "facturas": 1,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 49500,
@@ -1178,7 +1206,7 @@
       "nombre": "LEONARDO PALACIOS ARRIETA",
       "saldo": 48000,
       "facturas": 1,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 48000,
@@ -1192,7 +1220,7 @@
       "nombre": "GISELA LOPEZ CANO",
       "saldo": 48000,
       "facturas": 1,
-      "mas_vieja_dias": 67,
+      "mas_vieja_dias": 69,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1202,11 +1230,25 @@
       }
     },
     {
+      "nit": "901730593",
+      "nombre": "RECISERVICIOS LOGISTICA CIRCULAR S.A.S.",
+      "saldo": 42000,
+      "facturas": 1,
+      "mas_vieja_dias": 1,
+      "por_antiguedad": {
+        "hasta 30": 42000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "9011789157",
       "nombre": "FLORIUS S.A.S",
       "saldo": 40000,
       "facturas": 1,
-      "mas_vieja_dias": 37,
+      "mas_vieja_dias": 39,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 40000,
@@ -1220,7 +1262,7 @@
       "nombre": "GRUPO MLT SINCE 2004 SAS",
       "saldo": 40000,
       "facturas": 1,
-      "mas_vieja_dias": 74,
+      "mas_vieja_dias": 76,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1234,7 +1276,7 @@
       "nombre": "FRESCOS DE COLOMBIA COLFRESH COFFEE EXPORTADORES S.A.S",
       "saldo": 39666,
       "facturas": 1,
-      "mas_vieja_dias": 113,
+      "mas_vieja_dias": 115,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1248,7 +1290,7 @@
       "nombre": "YENNY TATIANA RAMIREZ TABARES",
       "saldo": 39000,
       "facturas": 1,
-      "mas_vieja_dias": 229,
+      "mas_vieja_dias": 231,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1262,7 +1304,7 @@
       "nombre": "COMERCIALIZADORA SANTANDER SAS",
       "saldo": 35000,
       "facturas": 1,
-      "mas_vieja_dias": 281,
+      "mas_vieja_dias": 283,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1272,53 +1314,11 @@
       }
     },
     {
-      "nit": "900761374",
-      "nombre": "ECOVIDA INTEGRAL S.A.S",
-      "saldo": 30240,
-      "facturas": 1,
-      "mas_vieja_dias": 172,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 30240,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "810004836",
-      "nombre": "INVERSIONES AVICOLA SANTAGUEDA S.A.S.",
-      "saldo": 30000,
-      "facturas": 1,
-      "mas_vieja_dias": 6,
-      "por_antiguedad": {
-        "hasta 30": 30000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "900558491",
       "nombre": "SERVICIOS AUXILIARES DE MANTENIMIENTO Y LIMPIEZA COLOMBIA S.A.S (SAMYL)",
       "saldo": 30000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
-      "por_antiguedad": {
-        "hasta 30": 30000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "900922080",
-      "nombre": "PRO-SER COLOMBIA SAS",
-      "saldo": 30000,
-      "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 30000,
         "31 a 60": 0,
@@ -1332,7 +1332,7 @@
       "nombre": "ALIMENTOS LA PORCINERIA S.A.S",
       "saldo": 30000,
       "facturas": 1,
-      "mas_vieja_dias": 159,
+      "mas_vieja_dias": 161,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1346,7 +1346,7 @@
       "nombre": "SERVICIOS TEMPORALES DE COLOMBIA TEMPOCOLBA SOCIEDAD POR ACCIONES SIMPLIFICADA",
       "saldo": 28000,
       "facturas": 1,
-      "mas_vieja_dias": 27,
+      "mas_vieja_dias": 29,
       "por_antiguedad": {
         "hasta 30": 28000,
         "31 a 60": 0,
@@ -1360,7 +1360,7 @@
       "nombre": "FC Y FC S.A.S.",
       "saldo": 20000,
       "facturas": 1,
-      "mas_vieja_dias": 69,
+      "mas_vieja_dias": 71,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1374,7 +1374,7 @@
       "nombre": "ALÉGRATE RECREACIÓN S.A.S",
       "saldo": 20000,
       "facturas": 1,
-      "mas_vieja_dias": 152,
+      "mas_vieja_dias": 154,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1388,7 +1388,7 @@
       "nombre": "ALMACENES GENERALES DE DEPOSITOS DE CAFE S A ALMACAFE",
       "saldo": 19500,
       "facturas": 1,
-      "mas_vieja_dias": 190,
+      "mas_vieja_dias": 192,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1402,7 +1402,7 @@
       "nombre": "HARISSA FOOD SAS",
       "saldo": 16000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 16000,
         "31 a 60": 0,
@@ -1416,7 +1416,7 @@
       "nombre": "ALADINO SALA DE JUEGOS S.A.S",
       "saldo": 15500,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 15500,
         "31 a 60": 0,
@@ -1430,7 +1430,7 @@
       "nombre": "APLUS COMERCIALIZADORA S.A.S",
       "saldo": 15500,
       "facturas": 1,
-      "mas_vieja_dias": 310,
+      "mas_vieja_dias": 312,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1440,11 +1440,25 @@
       }
     },
     {
+      "nit": "900922080",
+      "nombre": "PRO-SER COLOMBIA SAS",
+      "saldo": 15000,
+      "facturas": 1,
+      "mas_vieja_dias": 8,
+      "por_antiguedad": {
+        "hasta 30": 15000,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "900638594",
       "nombre": "SERVIESTIBAMOS S. A. S",
       "saldo": 15000,
       "facturas": 1,
-      "mas_vieja_dias": 310,
+      "mas_vieja_dias": 312,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1458,7 +1472,7 @@
       "nombre": "PRODUEMPAK S.A.S",
       "saldo": 14500,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 14500,
         "31 a 60": 0,
@@ -1472,7 +1486,7 @@
       "nombre": "MANIMEZ S.A.S",
       "saldo": 10000,
       "facturas": 1,
-      "mas_vieja_dias": 208,
+      "mas_vieja_dias": 210,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1486,7 +1500,7 @@
       "nombre": "BARILLA G. E R. FRATELLI - SOCIETA PER AZIONI",
       "saldo": 490,
       "facturas": 1,
-      "mas_vieja_dias": 93,
+      "mas_vieja_dias": 95,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1502,7 +1516,7 @@
       "nombre": "MALL PLAZA  SERVICIOS  S A S",
       "saldo": 37468340,
       "facturas": 5,
-      "mas_vieja_dias": 15,
+      "mas_vieja_dias": 17,
       "por_antiguedad": {
         "hasta 30": 37468340,
         "31 a 60": 0,
@@ -1514,11 +1528,11 @@
     {
       "nit": "900155107",
       "nombre": "CENCOSUD COLOMBIA S.A",
-      "saldo": 25786110,
-      "facturas": 14,
-      "mas_vieja_dias": 23,
+      "saldo": 26143110,
+      "facturas": 15,
+      "mas_vieja_dias": 25,
       "por_antiguedad": {
-        "hasta 30": 25786110,
+        "hasta 30": 26143110,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -1530,7 +1544,7 @@
       "nombre": "ARCOS DORADOS COLOMBIA S.A.S",
       "saldo": 6804000,
       "facturas": 2,
-      "mas_vieja_dias": 33,
+      "mas_vieja_dias": 35,
       "por_antiguedad": {
         "hasta 30": 3349500,
         "31 a 60": 3454500,
@@ -1544,7 +1558,7 @@
       "nombre": "VICTORIA CENTRO COMERCIAL REGIONAL- PROPIEDAD HORIZONTAL",
       "saldo": 5652738,
       "facturas": 3,
-      "mas_vieja_dias": 38,
+      "mas_vieja_dias": 40,
       "por_antiguedad": {
         "hasta 30": 5360355,
         "31 a 60": 292383,
@@ -1558,7 +1572,7 @@
       "nombre": "DISLICORES",
       "saldo": 3192000,
       "facturas": 1,
-      "mas_vieja_dias": 11,
+      "mas_vieja_dias": 13,
       "por_antiguedad": {
         "hasta 30": 3192000,
         "31 a 60": 0,
@@ -1572,7 +1586,7 @@
       "nombre": null,
       "saldo": 1489500,
       "facturas": 6,
-      "mas_vieja_dias": 430,
+      "mas_vieja_dias": 432,
       "por_antiguedad": {
         "hasta 30": 330000,
         "31 a 60": 297000,
@@ -1586,11 +1600,11 @@
       "nombre": "CARNICOS EL HATO SAS",
       "saldo": 1485000,
       "facturas": 1,
-      "mas_vieja_dias": 59,
+      "mas_vieja_dias": 61,
       "por_antiguedad": {
         "hasta 30": 0,
-        "31 a 60": 1485000,
-        "61 a 90": 0,
+        "31 a 60": 0,
+        "61 a 90": 1485000,
         "mas de 90": 0,
         "sin fecha": 0
       }
@@ -1600,7 +1614,7 @@
       "nombre": "TIENDAS GUAYACAN S.A.S",
       "saldo": 1418480,
       "facturas": 9,
-      "mas_vieja_dias": 565,
+      "mas_vieja_dias": 567,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 0,
@@ -1614,7 +1628,7 @@
       "nombre": "J & D DISTRIBUCIONES DE OCCIDENTE S.A.S",
       "saldo": 1245000,
       "facturas": 1,
-      "mas_vieja_dias": 6,
+      "mas_vieja_dias": 8,
       "por_antiguedad": {
         "hasta 30": 1245000,
         "31 a 60": 0,
@@ -1628,7 +1642,7 @@
       "nombre": null,
       "saldo": 1161000,
       "facturas": 9,
-      "mas_vieja_dias": 67,
+      "mas_vieja_dias": 69,
       "por_antiguedad": {
         "hasta 30": 234000,
         "31 a 60": 468000,
@@ -1642,7 +1656,7 @@
       "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
       "saldo": 1131000,
       "facturas": 2,
-      "mas_vieja_dias": 340,
+      "mas_vieja_dias": 342,
       "por_antiguedad": {
         "hasta 30": 725000,
         "31 a 60": 0,
@@ -1656,7 +1670,7 @@
       "nombre": "DIEGO ALEJANDRO MEJIA SEPULVEDA",
       "saldo": 1000000,
       "facturas": 1,
-      "mas_vieja_dias": 5,
+      "mas_vieja_dias": 7,
       "por_antiguedad": {
         "hasta 30": 1000000,
         "31 a 60": 0,
@@ -1670,7 +1684,7 @@
       "nombre": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
       "saldo": 973500,
       "facturas": 3,
-      "mas_vieja_dias": 310,
+      "mas_vieja_dias": 312,
       "por_antiguedad": {
         "hasta 30": 16500,
         "31 a 60": 643500,
@@ -1680,11 +1694,25 @@
       }
     },
     {
+      "nit": "900185315",
+      "nombre": "OPERADORA COLOMBIANA DE CINES SAS",
+      "saldo": 897000,
+      "facturas": 14,
+      "mas_vieja_dias": 32,
+      "por_antiguedad": {
+        "hasta 30": 816500,
+        "31 a 60": 80500,
+        "61 a 90": 0,
+        "mas de 90": 0,
+        "sin fecha": 0
+      }
+    },
+    {
       "nit": "901868260",
       "nombre": "CAFE KUMANDAY S.A.S",
       "saldo": 595000,
       "facturas": 2,
-      "mas_vieja_dias": 211,
+      "mas_vieja_dias": 213,
       "por_antiguedad": {
         "hasta 30": 0,
         "31 a 60": 119000,
@@ -1692,90 +1720,145 @@
         "mas de 90": 476000,
         "sin fecha": 0
       }
-    },
-    {
-      "nit": "901902595",
-      "nombre": "U T ZZZ ZOE",
-      "saldo": 561000,
-      "facturas": 1,
-      "mas_vieja_dias": 6,
-      "por_antiguedad": {
-        "hasta 30": 561000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
     }
   ],
-  "generado_en": "2026-12-06T19:19:30.522Z",
+  "generado_en": "2026-12-08T00:43:53.507Z",
   "ventana": {
     "desde": "2024-12-01",
-    "hasta": "2026-12-06",
+    "hasta": "2026-12-08",
     "meses": 24
   },
-  "facturas_revisadas": 3930,
+  "facturas_revisadas": 3948,
   "fuente": "api.siigo.com · facturas de venta",
   "facturado_por_mes": {
     "2026-12": {
-      "facturado": 15395358,
-      "saldo": 8674557,
-      "facturas": 27,
+      "facturado": 17969358,
+      "saldo": 10754057,
+      "facturas": 45,
       "por_codigo": {
         "20001": {
           "cantidad": 87,
-          "valor": 4760357
+          "valor": 4760357,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 7,
+            "ASESORIAS NOVIEMBRE": 1,
+            "ASESORIAS DICIEMBRE": 1
+          }
         },
         "21002": {
-          "cantidad": 351,
-          "valor": 8495001
+          "cantidad": 467,
+          "valor": 10355001,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 34,
+            "APP DE MANIPULACION DE ALIMENTOS": 1
+          }
         },
         "21004": {
           "cantidad": 1,
-          "valor": 306000
+          "valor": 306000,
+          "nombres": {
+            "APTO MÉDICO": 1
+          }
         },
         "21007": {
-          "cantidad": 2,
-          "valor": 584000
+          "cantidad": 11,
+          "valor": 941000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 4
+          }
         },
         "21010": {
           "cantidad": 1,
-          "valor": 1250000
+          "valor": 1250000,
+          "nombres": {
+            "TRAMITE INVIMA": 1
+          }
+        },
+        "210101": {
+          "cantidad": 1,
+          "valor": 357000,
+          "nombres": {
+            "INVIMA": 1
+          }
         }
       },
-      "cobrado": 6720801
+      "cobrado": 7215301
     },
     "2026-11": {
-      "facturado": 112911183.53999999,
-      "saldo": 80719563.53999999,
+      "facturado": 112911183.54,
+      "saldo": 80021063.54,
       "facturas": 173,
       "por_codigo": {
         "20001": {
           "cantidad": 168,
-          "valor": 69516523.53999999
+          "valor": 69516523.53999999,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 34,
+            "CURSOS": 1,
+            "ASESORIAS BARRANQUILLA HES 1000853949 OC 5900055666-00010": 1,
+            "ASESORIAS MANIZALES HES 1000853968 OC 5900055668-00010": 1,
+            "ASESORIAS CALI HES 1000853944 OC 5900055676-00010": 1,
+            "ASESORIAS NQS HES 1000854833 OC 5900055783-00010": 1,
+            "ASESORIAS CARTAGENA HES 1000854836 OC 5900055780-00010": 1,
+            "CURSOS PRESENCIALES (HORAS)": 1,
+            "CURSOS PRESENCIALES": 2,
+            "CURSOS DECRETO 1500 OC 3101581556": 1,
+            "CURSOS PRESENCIALES SIERRA OC 3101581555": 1,
+            "CURSOS PRESENCIALES SIERRA OC 3101581554": 1,
+            "CURSOS PRESENCIALES SIERRA OC 3101581553": 1,
+            "CURSOS PRESENCIALES SIERRA OC 3101581552": 1,
+            "CURSOS PRESENCIALES SIERRA OC 3101581551": 1,
+            "PAQUETES MANIPULADORES": 1,
+            "TABLA NUTRICIONAL": 1,
+            "ASESORIAS": 1
+          }
         },
         "21002": {
           "cantidad": 1235,
-          "valor": 33799300
+          "valor": 33799300,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 129,
+            "MANIPULACION DE ALIMENTOS": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL PEDIDO PO-COE-54273": 1
+          }
         },
         "21004": {
           "cantidad": 19,
-          "valor": 586000
+          "valor": 586000,
+          "nombres": {
+            "APTO MÉDICO": 2
+          }
         },
         "21007": {
           "cantidad": 45,
-          "valor": 2000000
+          "valor": 2000000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 4
+          }
         },
         "210101": {
           "cantidad": 11,
-          "valor": 6909360
+          "valor": 6909360,
+          "nombres": {
+            "INVIMA": 3,
+            "INVIMA OC 3101589037": 1,
+            "INVIMA OC 3101589036": 1,
+            "INVIMA OC 3101581558": 1,
+            "INVIMA OC 3101581557": 1,
+            "INVIMA OC 3101581550": 1,
+            "INVIMA OC 3101581549": 1,
+            "INVIMA OC 3101581548": 1
+          }
         },
         "VIA01": {
           "cantidad": 1,
-          "valor": 100000
+          "valor": 100000,
+          "nombres": {
+            "VIATICOS": 1
+          }
         }
       },
-      "cobrado": 32191620
+      "cobrado": 32890120
     },
     "2026-10": {
       "facturado": 76316367.97999999,
@@ -1784,31 +1867,62 @@
       "por_codigo": {
         "20001": {
           "cantidad": 213,
-          "valor": 16961803
+          "valor": 16961803,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 40,
+            "ASESORIAS AUDITORIA MAR 26 CALI OC 5900015753 HES 1000823179": 1,
+            "ASESORIAS AUDITORIA MAR 26 MANIZALES OC 5900015749 HES 1000823232": 1,
+            "ASESORIAS AUDITORIA MAR 26 CARTAGENA OC 5900015751 HES 1000823231": 1,
+            "ASESORIAS AUDITORIA MAR 26 NQS OC 4900413578 HES 1000823492": 1
+          }
         },
         "20004": {
           "cantidad": 1,
-          "valor": 2832200
+          "valor": 2832200,
+          "nombres": {
+            "COMISIONES": 1
+          }
         },
         "21002": {
           "cantidad": 1391,
-          "valor": 43854568
+          "valor": 43854568,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 185
+          }
         },
         "21004": {
           "cantidad": 24,
-          "valor": 728000
+          "valor": 728000,
+          "nombres": {
+            "APTO MÉDICO": 3
+          }
         },
         "21007": {
           "cantidad": 112,
-          "valor": 5556000
+          "valor": 5556000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 16
+          }
         },
         "21010": {
           "cantidad": 1,
-          "valor": 636.98
+          "valor": 636.98,
+          "nombres": {
+            "TRAMITE INVIMA": 1
+          }
         },
         "210101": {
           "cantidad": 7,
-          "valor": 6383160
+          "valor": 6383160,
+          "nombres": {
+            "INVIMA OC 3101574449": 1,
+            "INVIMA OC 3101574447": 1,
+            "INVIMA OC 3101574448": 1,
+            "INVIMA OC 3101566564": 1,
+            "INVIMA OC 3101568372": 1,
+            "INVIMA OC 3101568370": 1,
+            "INVIMA OC 3101568371": 1
+          }
         }
       },
       "cobrado": 70732955.21
@@ -1820,27 +1934,61 @@
       "por_codigo": {
         "20001": {
           "cantidad": 809,
-          "valor": 39817757
+          "valor": 39817757,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 41,
+            "CURSOS": 1,
+            "CURSOS VIRTUALES MANIPULACION DE ALIMENTOS OC 3101549724": 2,
+            "ASESORIAS BARRANQUILLA ABR MAY JUN OC 5900051257 HES 1000839055": 1,
+            "ASESORIAS NQS ABR MAY JUN OC 5900051260 HES 1000839057": 1,
+            "ASESORIAS MANIZALES ABR - MAY - JUN OC 5900051339 HES 1000839054": 1,
+            "ASESORIAS ABR - MAY - JUNIO CARTAGENA OC 5900051338 HES 1000839052": 1
+          }
         },
         "21002": {
           "cantidad": 769,
-          "valor": 31835720
+          "valor": 31835720,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 134,
+            "MANIPULACION DE ALIMENTOS (HIGIENE PERSONAL Y BUENAS PRACTICAS)": 1
+          }
         },
         "21004": {
           "cantidad": 6,
-          "valor": 184000
+          "valor": 184000,
+          "nombres": {
+            "APTO MÉDICO": 2
+          }
         },
         "21007": {
           "cantidad": 70,
-          "valor": 3671000
+          "valor": 3671000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 8
+          }
         },
         "21010": {
           "cantidad": 2,
-          "valor": 550490
+          "valor": 550490,
+          "nombres": {
+            "TRAMITE INVIMA": 2
+          }
         },
         "210101": {
           "cantidad": 12,
-          "valor": 5117000
+          "valor": 5117000,
+          "nombres": {
+            "INVIMA": 3,
+            "INVIMA OC 3101553785": 1,
+            "INVIMA OC 3101553784": 1,
+            "INVIMA OC 3101558559": 1,
+            "INVIMA OC 3101558558": 1,
+            "INVIMA OC 3101550811": 1,
+            "INVIMA OC 3101550809": 1,
+            "INVIMA OC 3101550808": 1,
+            "INVIMA OC 3101550807": 1,
+            "INVIMA OC 3101550806": 1
+          }
         }
       },
       "cobrado": 79657707
@@ -1852,27 +2000,52 @@
       "por_codigo": {
         "20001": {
           "cantidad": 1978,
-          "valor": 40451886.5
+          "valor": 40451886.5,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 32,
+            "ASESORIAS CALI ABRIL-MAYO-JUNIO OC 5900015756-00010\nHES1000836161": 1,
+            "CURSOS VIRTUALES MANIPULACIÓN DE ALIMENTOS OC 3101536251": 1,
+            "CURSOS VIRTUALES MANIPULACION CARNICOS DECRETO 1500 OC 3101533842": 1,
+            "CURSOS MANIPULACION SIERRA OC 3101533841": 1
+          }
         },
         "21002": {
           "cantidad": 1627,
-          "valor": 39209550
+          "valor": 39209550,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 126,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MAYO - JUNIO - JULIO": 1
+          }
         },
         "21007": {
           "cantidad": 45,
-          "valor": 2056000
+          "valor": 2056000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 7
+          }
         },
         "21010": {
           "cantidad": 1,
-          "valor": 550000
+          "valor": 550000,
+          "nombres": {
+            "TRAMITE INVIMA": 1
+          }
         },
         "210101": {
           "cantidad": 3,
-          "valor": 1368500
+          "valor": 1368500,
+          "nombres": {
+            "INVIMA OC 3101541196": 1,
+            "INVIMA": 1,
+            "INVIMA OC 3101539461": 1
+          }
         },
         "VIA01": {
           "cantidad": 2,
-          "valor": 450000
+          "valor": 450000,
+          "nombres": {
+            "VIATICOS": 2
+          }
         }
       },
       "cobrado": 83871270.5
@@ -1884,31 +2057,72 @@
       "por_codigo": {
         "20001": {
           "cantidad": 117,
-          "valor": 7408702
+          "valor": 7408702,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 38,
+            "ASESORIAS Y/O CURSOS": 1
+          }
         },
         "20007": {
           "cantidad": 2,
-          "valor": 238000
+          "valor": 238000,
+          "nombres": {
+            "ASESORIA VIRTUAL": 1
+          }
         },
         "21002": {
           "cantidad": 908,
-          "valor": 36696826
+          "valor": 36696826,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 148,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Pedido 3710051058": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P49374": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P49375": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P49378": 1,
+            "APP PSB": 1
+          }
         },
         "21004": {
           "cantidad": 2,
-          "valor": 45000
+          "valor": 45000,
+          "nombres": {
+            "APTO MÉDICO": 2
+          }
         },
         "21007": {
           "cantidad": 187,
-          "valor": 6650000
+          "valor": 6650000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 15
+          }
         },
         "21010": {
           "cantidad": 1,
-          "valor": 250000
+          "valor": 250000,
+          "nombres": {
+            "TRAMITE INVIMA": 1
+          }
         },
         "210101": {
           "cantidad": 15,
-          "valor": 4284000
+          "valor": 4284000,
+          "nombres": {
+            "INVIMA OC 3101529364": 1,
+            "INVIMA OC 3101529363": 1,
+            "INVIMA OC 3101529943": 1,
+            "INVIMA OC 3101530581": 1,
+            "INVIMA OC 3101530580": 1,
+            "INVIMA OC 3101530579": 1,
+            "INVIMA OC 3101530578": 1,
+            "INVIMA OC 3101530309": 1,
+            "INVIMA OC 3101530308": 1,
+            "INVIMA OC 3101530307": 1,
+            "INVIMA OC 3101530306": 1,
+            "INVIMA OC 3101530305": 1,
+            "INVIMA OC 3101530304": 1,
+            "INVIMA OC 3101530303": 1,
+            "INVIMA OC 3101530302": 1
+          }
         }
       },
       "cobrado": 54886588
@@ -1920,27 +2134,62 @@
       "por_codigo": {
         "20001": {
           "cantidad": 2700,
-          "valor": 43041048.5
+          "valor": 43041048.5,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 46,
+            "CURSOS MANIPULACION VIRTUAL OC 3101507887": 1,
+            "CURSOS MANIPULACION VIRTUAL OC 3101507886": 1,
+            "ASESORIAS PSB": 1,
+            "ASESORIA 29/05": 1,
+            "PSB": 1
+          }
         },
         "21002": {
           "cantidad": 865,
-          "valor": 32964500
+          "valor": 32964500,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 155,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Pedido 3710051058": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL 3710051058": 2,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL OC-1-23622": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL 001-ODS-00004198": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL 002-ODS-00000021": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL \nOrden de compra #P44277": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nOrden de compra #P44281": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nOrden de compra #P44297": 1,
+            "APP VIRTUAL JANNIS": 1,
+            "APP VIRTUAL MONICA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ABRIL": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MAYO": 1
+          }
         },
         "21004": {
           "cantidad": 19,
-          "valor": 880000
+          "valor": 880000,
+          "nombres": {
+            "APTO MÉDICO": 6
+          }
         },
         "21007": {
           "cantidad": 48,
-          "valor": 2660000
+          "valor": 2660000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 12
+          }
         },
         "21010": {
           "cantidad": 1,
-          "valor": 800000
+          "valor": 800000,
+          "nombres": {
+            "Honorarios": 1
+          }
         },
         "VIA01": {
           "cantidad": 1,
-          "valor": 340000
+          "valor": 340000,
+          "nombres": {
+            "VIATICOS": 1
+          }
         }
       },
       "cobrado": 80097808.5
@@ -1952,39 +2201,94 @@
       "por_codigo": {
         "107": {
           "cantidad": 11,
-          "valor": 575960
+          "valor": 575960,
+          "nombres": {
+            "Paquete Manipulación de Alimentos": 1
+          }
         },
         "20001": {
           "cantidad": 6517,
-          "valor": 92589932.27
+          "valor": 92589932.27,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 37,
+            "CURSOS PRESENCIALES": 1,
+            "PSB": 1,
+            "TABLA NUTRICIONAL": 1,
+            "ETIQUETADO": 1,
+            "CURSO MANIPULACION DE ALIMENTOS VIRTUALES OC 3101495171": 1,
+            "CURSO VIRTUAL MANEJO MEDICAMENTOS GRUPO 2 OC 3101495170": 1,
+            "CURSO VIRTUAL MANEJO MEDICAMENTOS GRUPO 1 OC 3101495169": 1,
+            "MANIPULACION\nALIMENTOS NO\nPRESENCIAL OC 3101495171": 1,
+            "CURSO MANIPULACION\nMEDICAMENTOS OC 3101495170": 1,
+            "CURSO MANIPULACION\nMEDICAMENTOS OC 3101495169": 1
+          }
         },
         "20002": {
           "cantidad": 8,
-          "valor": 190400
+          "valor": 190400,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 2
+          }
         },
         "20004": {
           "cantidad": 2,
-          "valor": 3059830.34
+          "valor": 3059830.34,
+          "nombres": {
+            "COMISIONES": 2
+          }
         },
         "21002": {
           "cantidad": 1178,
-          "valor": 33147618
+          "valor": 33147618,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 148,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ABRIL": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL OC No.PO-\nCOE-50577": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL No. ODS-00004132": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL No. ODS-00004131": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ODS-00004125": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ODS-00004107": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ODS-00004123": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ODS-00004124": 1
+          }
         },
         "21004": {
           "cantidad": 71,
-          "valor": 2150000
+          "valor": 2150000,
+          "nombres": {
+            "APTO MÉDICO OC 7348": 1,
+            "APTO MÉDICO": 11
+          }
         },
         "21007": {
           "cantidad": 113,
-          "valor": 5206000
+          "valor": 5206000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 12
+          }
         },
         "21010": {
           "cantidad": 5,
-          "valor": 1873.76
+          "valor": 1873.76,
+          "nombres": {
+            "TRAMITE INVIMA - \nGestion registro sanitario prodcutos LA EXPLANADA GOURMET negociacion CENSOSUD COLOMBIA SA": 1,
+            "TRAMITE INVIMA - \nGestion registro sanitario prodcutos SOTTANO S.A.\nnegociacion CENSOSUD COLOMBIA SA": 1,
+            "TRAMITE INVIMA": 1
+          }
         },
         "210101": {
           "cantidad": 10,
-          "valor": 3213000
+          "valor": 3213000,
+          "nombres": {
+            "INICIO TRÁMITE REGISTRO SANITARIO NUEVO EL CONCHEL PREFACTURA 0014": 1,
+            "TRÁMITE INVIMA CORRECCIÓN GRANOLA MARCA PROPIA PREFACTURA 0009": 1,
+            "INVIMA": 2,
+            "INVIMA INVIMA SOL. ADICION Y/O\nMODIFICACION\nPANADERIA pre-factura 0010": 1,
+            "INVIMA INVIMA SOL. ADICION Y/O\nMODIFICACION\nPANADERIA pre-factura 0005": 1,
+            "INVIMA SOL. ADICION Y/O\nMODIFICACION\nPANADERIA pre-factura 0011": 2,
+            "INVIMA SOL. ADICION Y/O\nMODIFICACION\nPANADERIA pre-factura 0010": 1,
+            "INVIMA SOL. ADICION Y/O\nMODIFICACION\nPANADERIA pre-factura 0005": 1
+          }
         }
       },
       "cobrado": 138587360.81
@@ -1996,47 +2300,95 @@
       "por_codigo": {
         "100": {
           "cantidad": 1,
-          "valor": 952000
+          "valor": 952000,
+          "nombres": {
+            "Gestion registro sanitario prodcutos LA EXPLANADA GOURMET negociacion CENSOSUD COLOMBIA SA": 1
+          }
         },
         "107": {
           "cantidad": 5,
-          "valor": 267750
+          "valor": 267750,
+          "nombres": {
+            "Paquete Manipulación de Alimentos": 1
+          }
         },
         "20001": {
           "cantidad": 2715,
-          "valor": 67303226
+          "valor": 67303226,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 39,
+            "ASESORIAS Y/O CURSOS PRESENCIALES RECINTO DEL PENSAMIENTO 021-OCD-00030287": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES OC EL CABLE : 025-OCD-00014103": 1,
+            "CURSOS ORDEN DE COMPRA 3101482574": 2,
+            "ASESORIAS Y/O CURSOS PRESENCIALES CALI DIC ENE FEB HES 1000812743 OC 4900410999": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES NQS DIC ENE FEB HES 1000812738 OC 4900411000": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MANIZALES DIC ENE FEB HES 1000812741 OC 4900410997": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES BARRANQUILLA DIC ENE FEB HES 1000812742 OC 4900410998": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES CARTAGENA DIC-ENE-FEB HES 1000812739 - OC 4900410996-00010": 1
+          }
         },
         "20002": {
           "cantidad": 67,
-          "valor": 1267350
+          "valor": 1267350,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 4
+          }
         },
         "20005": {
           "cantidad": 8,
-          "valor": 323680
+          "valor": 323680,
+          "nombres": {
+            "EXAMENES DE LABORATORIO": 2
+          }
         },
         "21002": {
           "cantidad": 1770,
-          "valor": 41585400
+          "valor": 41585400,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 145,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL OC No.PO-COE-50577": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MARZO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ENERO Y FEBRERO 2026": 1
+          }
         },
         "21004": {
           "cantidad": 99,
-          "valor": 2695000
+          "valor": 2695000,
+          "nombres": {
+            "APTO MÉDICO": 7
+          }
         },
         "21007": {
           "cantidad": 112,
-          "valor": 4367000
+          "valor": 4367000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 12
+          }
         },
         "21010": {
           "cantidad": 4,
-          "valor": 3406000
+          "valor": 3406000,
+          "nombres": {
+            "TRAMITE INVIMA": 1,
+            "Gestion registro sanitario prodcutos SOTTANO S.A.\nnegociacion CENSOSUD COLOMBIA SA": 1
+          }
         },
         "22001": {
           "cantidad": 2,
-          "valor": 142800
+          "valor": 142800,
+          "nombres": {
+            "Diagnostico": 2
+          }
         },
         "210101": {
           "cantidad": 4,
-          "valor": 1071000
+          "valor": 1071000,
+          "nombres": {
+            "INVIMA NUEV REGISTRO\nSANITARIO IMPOR\nSALUDABLE OC 3101490186": 1,
+            "INVIMA NUEV REGISTRO\nSANITARIO IMPOR\nSALUDABLE OC 3101490187": 1,
+            "INVIMA - TRADUCCION TECNICA\nINGLES - ESPAÑOL OC 3101490188": 1,
+            "INVIMA - TRADUCCION TECNICA\nINGLES - ESPAÑOL OC 3101490189": 1
+          }
         }
       },
       "cobrado": 123099706
@@ -2048,31 +2400,57 @@
       "por_codigo": {
         "20001": {
           "cantidad": 146,
-          "valor": 11143949.5
+          "valor": 11143949.5,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 47,
+            "ASESORIAS": 1
+          }
         },
         "20002": {
           "cantidad": 10,
-          "valor": 214200
+          "valor": 214200,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 2
+          }
         },
         "21002": {
           "cantidad": 751,
-          "valor": 24371100
+          "valor": 24371100,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 111,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - PEDIDO 3710051058": 2,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P23467": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P23419": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P23468": 1
+          }
         },
         "21004": {
           "cantidad": 988,
-          "valor": 49400000
+          "valor": 49400000,
+          "nombres": {
+            "APTO MÉDICO": 2
+          }
         },
         "21007": {
           "cantidad": 312,
-          "valor": 11036000
+          "valor": 11036000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 5
+          }
         },
         "22001": {
           "cantidad": 3,
-          "valor": 214200
+          "valor": 214200,
+          "nombres": {
+            "Diagnostico": 3
+          }
         },
         "210101": {
           "cantidad": 1,
-          "valor": 2142000
+          "valor": 2142000,
+          "nombres": {
+            "INVIMA": 1
+          }
         }
       },
       "cobrado": 98332449.5
@@ -2084,35 +2462,65 @@
       "por_codigo": {
         "20001": {
           "cantidad": 147,
-          "valor": 15128064.3
+          "valor": 15128064.3,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 66
+          }
         },
         "20002": {
           "cantidad": 12,
-          "valor": 257040
+          "valor": 257040,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 1
+          }
         },
         "21002": {
           "cantidad": 1186,
-          "valor": 25580530
+          "valor": 25580530,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 114,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P17091": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P17092": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P17096": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P17094": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL Orden de compra #P17101": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUALOrden de compra #P17102": 1
+          }
         },
         "21004": {
           "cantidad": 1,
-          "valor": 53550
+          "valor": 53550,
+          "nombres": {
+            "APTO MÉDICO": 1
+          }
         },
         "21007": {
           "cantidad": 1161,
-          "valor": 58050000
+          "valor": 58050000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 4
+          }
         },
         "22001": {
           "cantidad": 2,
-          "valor": 142800
+          "valor": 142800,
+          "nombres": {
+            "Diagnostico": 2
+          }
         },
         "210101": {
           "cantidad": 3,
-          "valor": 1963500
+          "valor": 1963500,
+          "nombres": {
+            "INVIMA": 2
+          }
         },
         "VIA01": {
           "cantidad": 1,
-          "valor": 30000
+          "valor": 30000,
+          "nombres": {
+            "VIATICOS": 1
+          }
         }
       },
       "cobrado": 100514484.3
@@ -2124,19 +2532,33 @@
       "por_codigo": {
         "20001": {
           "cantidad": 68,
-          "valor": 4250677.08
+          "valor": 4250677.08,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 32
+          }
         },
         "21002": {
           "cantidad": 378.5,
-          "valor": 16070846.5
+          "valor": 16070846.5,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 70,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nNO. ODS-00003936": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nNO. ODS-00003937": 1
+          }
         },
         "21004": {
           "cantidad": 7,
-          "valor": 189000
+          "valor": 189000,
+          "nombres": {
+            "APTO MÉDICO": 1
+          }
         },
         "21007": {
           "cantidad": 14,
-          "valor": 616000
+          "valor": 616000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 2
+          }
         }
       },
       "cobrado": 20082523.58
@@ -2148,31 +2570,101 @@
       "por_codigo": {
         "20001": {
           "cantidad": 450,
-          "valor": 22967000
+          "valor": 22967000,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 39,
+            "CURSOS PRESENCIALES": 2,
+            "ASESORIAS Y/O CURSOS PRESENCIALES-CUBA": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES-HES-1000797025-5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES-HES-1000797024-OC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES-HES-1000797030-OC.5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES OCTUBRE NOVIEMBRE -HES-1000797020- OC 5900015751-00010": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000790153-OC-5900033532": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000790152-OC-5900033643": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000790151-OC-5900033531": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000790149-OC-5900033516": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000790148-OC-5900033515": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000785824-OC-5900033643-NQS": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000785825-OC-5900033532": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000785824-OC-5900033532": 2,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000785823-OC-5900033531": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOSPRESENCIALES-HES-1000785822-OC-5900033516": 1,
+            "CURSOS PRESENCIALES AREAS COMUNES CURSOS PRESENCIALES-HES-1000785820-OC-5900033515": 1
+          }
         },
         "20002": {
           "cantidad": 1215,
-          "valor": 17907120
+          "valor": 17907120,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 6,
+            "CAPACITACION PRESENCIAL  SECCION 2": 1,
+            "CAPACITACION PRESENCIAL-OC 3101430107": 1,
+            "CAPACITACION PRESENCIAL- OC-3101430108": 1
+          }
         },
         "20010": {
           "cantidad": 9,
-          "valor": 162000
+          "valor": 162000,
+          "nombres": {
+            "CAPACITACION ON LINE": 1
+          }
         },
         "21002": {
           "cantidad": 4087,
-          "valor": 54835000
+          "valor": 54835000,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 106,
+            "APP DE MANIPULACION DE ALIMENTOS PLAZA CLARO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS MEGA MALL": 1,
+            "APP DE MANIPULACION DE ALIMENTOS MALL PLAZA BQUILLA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL LIMONAR": 1,
+            "APP DE MANIPULACION DE ALIMENTOS-FONTANAR": 1,
+            "CURSO DE MANIPULACION NOVIEMBRE 2025": 1,
+            "CURSO DE MANIPULACION AGOSTO 2025": 1,
+            "CURSO DE MANIPULACION OCTUBRE 2025": 1,
+            "CURSO DE MANIPULACION  SEPTIEMBRE 2025": 1,
+            "CURSO DE MANIPULACION  AGOSTO  2025": 1,
+            "CURSO DE MANIPULACION ABRIL 2025": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-No. ODC-00005606": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-No. ODS-00003909": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-ODS-00000016": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL- ODC-00005607": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-OC  #P04952": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-OC  P04954": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-OC #P04948": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-OC #P04956": 1,
+            "CAPACITACION DE MANIPULACION DE ALIMENTOS VIRTUAL-OC 3101430106": 1,
+            "APP DE MANIPULACION DE ALIMENTOS": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL PLAZA CLARO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-MALL PLAZA BQUILLA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL LOS HAYUELOS": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL FONTANAR VIP": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-FONTANAR": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL -EL LIMONAR VIP": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL DIVERPLAZA": 1
+          }
         },
         "21004": {
           "cantidad": 22,
-          "valor": 600000
+          "valor": 600000,
+          "nombres": {
+            "APTO MÉDICO": 4
+          }
         },
         "21007": {
           "cantidad": 9,
-          "valor": 164000
+          "valor": 164000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 2
+          }
         },
         "210101": {
           "cantidad": 5,
-          "valor": 1689800
+          "valor": 1689800,
+          "nombres": {
+            "INVIMA": 2,
+            "TABLA NUTRICIONAL": 1
+          }
         }
       },
       "cobrado": 97574380
@@ -2184,35 +2676,106 @@
       "por_codigo": {
         "20001": {
           "cantidad": 1575.5,
-          "valor": 60892300
+          "valor": 60892300,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 29,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MONTELIBANO": 1,
+            "AREAS COMUNES CURSOS PRESENCIALES-HES-1000778170-OC5900033532-00010- JULI-DIC. CALI": 1,
+            "AREAS COMUNES CURSOS PRESENCIALES-HES-1000778169-OC-5900033643-00010- JULI-DIC. NQS": 1,
+            "AREAS COMUNES CURSOS PRESENCIALES-HES-1000778168-OC-5900033531-00010-JULI-DIC. MANIZALES": 1,
+            "AREAS COMUNES CURSOS PRESENCIALES-HES-1000778167-OC- 5900033516-00010- JULI-DIC. BARRANQUILLA": 1,
+            "AREAS COMUNES-CURSOS PRESENCIALES-HES-1000778166-OC-5900033515-00010 JULI-DIC. CARTAGENA": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES 94 152 HORAS OCTUBRE 2025": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES 74 172.5 HORAS SEPTIEMBRE 2025": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES 50-127 HORAS AGOSTO 2025": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES 90- JULIO 2025": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES SUPERMERCADO LA PRADERA": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE SEPTIEMBRE CARTAGENA-HES 1000784224- OC-5900015751-00010": 2,
+            "ASESORIAS Y/O CURSOS PRESENCIALES CALI-HES-1000787140-OC-5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES NQS AGOSTO HES-1000787138-OC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MANIZALES AGOSTO HES-1000787135-OC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES AGOSTO BARRANQUILLA-HES-1000787134-OC-5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE AGOSTO HES-1000784229-5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE SETPIEMBRECALI-HES-1000784229-OC-5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE SEPTIEMBRE BARRANQUILLA HES - DOCUMENTO RECEPCION : 1000784225  Ref. OC.: 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES DOBLE ASESORIA": 1
+          }
         },
         "20002": {
           "cantidad": 489,
-          "valor": 8752463
+          "valor": 8752463,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 23,
+            "CAPACITACION PRESENCIAL SECCION #3 19 PERSONAS": 1,
+            "CAPACITACION PRESENCIAL CARNICOS 5 PERSONAS": 1,
+            "CURSO MANIPULACION\nALIMENTO CARNICOS VIRTUAL-ORDEN DE COMPRA-3101418648": 1,
+            "CAPACITACION PRESENCIAL SECCION 3": 2,
+            "CAPACITACION PRESENCIAL SUPERMERCADO DEL CENTRO": 1,
+            "CAPACITACION PRESENCIAL SECCIO #2": 1
+          }
         },
         "20003": {
           "cantidad": 1,
-          "valor": 107100
+          "valor": 107100,
+          "nombres": {
+            "AUDITORIA": 1
+          }
         },
         "20004": {
           "cantidad": 1,
-          "valor": 1054244.8
+          "valor": 1054244.8,
+          "nombres": {
+            "COMISIONES POR MUESTRAS": 1
+          }
         },
         "20010": {
           "cantidad": 3,
-          "valor": 382347
+          "valor": 382347,
+          "nombres": {
+            "CAPACITACION ON LINE": 1
+          }
         },
         "21002": {
           "cantidad": 2776,
-          "valor": 41566500
+          "valor": 41566500,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 54,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL No. ODC-00000006": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUALODC-00000006": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL No. ODC-00005578": 1,
+            "MANIPULACION\nALIMENTOS NO\nPRESENCIAL- ORDEN DE COMPRA -3101418649": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL SEPTIEMBRE 2025": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-CESAR": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-ATLANTICO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-MALL PLAZA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL- PLAZA CLARO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MES DE SEPTIEMBRE 2025": 2,
+            "APP DE MANIPULACION DE ALIMENTOS MANZANARES": 2,
+            "APP DE MANIPULACION DE ALIMENTOS MONTE BONITO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS MARULANDA": 2,
+            "APP DE MANIPULACION DE ALIMENTOS PENSILVANIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS NORCASIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VICTORIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS MARQUETALIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS SAMANA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS CHINCHINA-PALESTINA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS DORADA": 1
+          }
         },
         "21004": {
           "cantidad": 30,
-          "valor": 852900
+          "valor": 852900,
+          "nombres": {
+            "APTO MÉDICO": 4
+          }
         },
         "21007": {
           "cantidad": 20,
-          "valor": 4131700
+          "valor": 4131700,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 6,
+            "APP  PAQUETE MANIPULADOR + APTOS MEDICOS": 1
+          }
         }
       },
       "cobrado": 117364674.8
@@ -2224,35 +2787,87 @@
       "por_codigo": {
         "20001": {
           "cantidad": 595,
-          "valor": 19194560
+          "valor": 19194560,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 41,
+            "ASESORIAS Y/O CURSOS PRESENCIALES -POBLADO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES-MONTELIBANO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE AGOSTO BARRANQUILLA HES - DOCUMENTO RECEPCION : 1000784225  Ref. OC.: 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE AGOSTO MANIZALES HES - DOCUMENTO RECEPCION : 1000784226 Ref. OC.: 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES HES - DOCUMENTO RECEPCION : 1000784228  Ref. OC.: 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE AGOSTO  CALI": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE AGOSTO CARTAGENA": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE AGOSTO CALI-HES-1000784229-OC-5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MES DE AGOSTO CARTAGENA-HES 1000784224- OC-5900015751-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES sesion 3": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES SESION 2": 1
+          }
         },
         "20002": {
           "cantidad": 59,
-          "valor": 3319960
+          "valor": 3319960,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 26,
+            "CAPACITACION PRESENCIAL SECCION 1": 1,
+            "CAPACITACION PRESENCIAL SECCION 2": 1,
+            "CAPACITACION PRESENCIAL  SECCION 3": 1
+          }
         },
         "20007": {
           "cantidad": 28,
-          "valor": 2263772.27
+          "valor": 2263772.27,
+          "nombres": {
+            "ASESORIA VIRTUAL": 4,
+            "ACOMPAÑAMIENTO A EMPRESARIOS Y EMPRENDEDORES": 2
+          }
         },
         "20010": {
           "cantidad": 1,
-          "valor": 107100
+          "valor": 107100,
+          "nombres": {
+            "CAPACITACION ON LINE": 1
+          }
         },
         "21002": {
           "cantidad": 1163,
-          "valor": 20727236
+          "valor": 20727236,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 65,
+            "N DE ALIMENTOS VIRTUAL": 1,
+            "APP DE MANIPULACION DE ALIMENTOS": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-CUBA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MONTELIBANO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS- MARQUETALIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS-NORCASIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS -PENSILVANIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS - SAMANÁ": 1,
+            "APP DE MANIPULACION DE ALIMENTOS - VICTORIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS - CHINCHINÁ": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL SEPTIEMBRE": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MES DE SEPTIEMBRE": 1
+          }
         },
         "21004": {
           "cantidad": 34,
-          "valor": 884000
+          "valor": 884000,
+          "nombres": {
+            "APTO MÉDICO": 5
+          }
         },
         "21007": {
           "cantidad": 83,
-          "valor": 7019400
+          "valor": 7019400,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 14,
+            "APP  PAQUETE MANIPULADOR-EXÁMENES + CAPACITACION": 1
+          }
         },
         "210101": {
           "cantidad": 1,
-          "valor": 595000
+          "valor": 595000,
+          "nombres": {
+            "INVIMA": 1
+          }
         }
       },
       "cobrado": 53901028.269999996
@@ -2264,47 +2879,104 @@
       "por_codigo": {
         "100": {
           "cantidad": 5,
-          "valor": 535500
+          "valor": 535500,
+          "nombres": {
+            "Asesoria presencial": 1,
+            "Asesorias": 1
+          }
         },
         "103": {
           "cantidad": 1,
-          "valor": 595000
+          "valor": 595000,
+          "nombres": {
+            "Tramites INVIMA": 1
+          }
         },
         "108": {
           "cantidad": 2,
-          "valor": 2039600
+          "valor": 2039600,
+          "nombres": {
+            "Cursos Virtuales Ingenieros": 2
+          }
         },
         "20001": {
           "cantidad": 201,
-          "valor": 11833735
+          "valor": 11833735,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 59,
+            "ASESORIAS Y/O CURSOS PRESENCIALES SEDE CUBA": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES SEDE POBLADO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIAL- POBLADO - AJSUTE FV 4433": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIAL-  CUBA- AJUSTE FV 4386": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIAL-  MONTELIBANO- AJUSTE FV 4386": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIAL-  POBLADO- AJUSTE FV 4265PRESENCIALES": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIAL-  CUBA- AJUSTE FV 4231": 1,
+            "ASESORIAS  22/08/2025": 1,
+            "ASESORIAS 20 DE AGOSTO": 1,
+            "ASESORIAS 02 DE SEPTIEMBRE": 1
+          }
         },
         "20002": {
           "cantidad": 2,
-          "valor": 214200
+          "valor": 214200,
+          "nombres": {
+            "CAPACITACION PRESENCIAL": 2
+          }
         },
         "20005": {
           "cantidad": 1,
-          "valor": 30000
+          "valor": 30000,
+          "nombres": {
+            "EXAMENES DE LABORATORIO": 1
+          }
         },
         "20010": {
           "cantidad": 13,
-          "valor": 381420
+          "valor": 381420,
+          "nombres": {
+            "CAPACITACION ON LINE": 4
+          }
         },
         "21002": {
           "cantidad": 1319,
-          "valor": 21781540
+          "valor": 21781540,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 57,
+            "APP DE MANIPULACION  DE ALIMENTOS VIRTUAL 29 agosto DAV": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL BAN  30 AGOSTO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL BAN 31 AGOS BAN": 1
+          }
         },
         "21004": {
           "cantidad": 23,
-          "valor": 792400
+          "valor": 792400,
+          "nombres": {
+            "APTO MÉDICO": 6
+          }
         },
         "21007": {
           "cantidad": 232,
-          "valor": 10274260
+          "valor": 10274260,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 42,
+            "APP  PAQUETE MANIPULADOR 08 09 de septiembre": 1,
+            "APP  PAQUETE MANIPULADOR 2,3,4,5,6,7 SEP BAN": 1,
+            "APP  PAQUETE MANIPULADOR 4 SEP": 1,
+            "APP  PAQUETE MANIPULADOR 05 SEP": 1,
+            "APP  PAQUETE MANIPULADOR 6 Y 7 SEPTI": 1,
+            "APP  PAQUETE  MANIPULADOR 31AGOS DAV": 1,
+            "APP  PAQUETE MANIPULADOR 31AGOS DAV": 1,
+            "APP  PAQUETE MANIPULADOR  04 SEPTIEMBRE BAN": 1,
+            "APP  PAQUETE MANIPULADOR MES DE JULIO": 1,
+            "APP  PAQUETE MANIPULADOR AGOSTO": 1
+          }
         },
         "21010": {
           "cantidad": 1,
-          "valor": 595000
+          "valor": 595000,
+          "nombres": {
+            "TRAMITE INVIMA": 1
+          }
         }
       },
       "cobrado": 49072655
@@ -2316,47 +2988,115 @@
       "por_codigo": {
         "100": {
           "cantidad": 5,
-          "valor": 484200
+          "valor": 484200,
+          "nombres": {
+            "Asesorias": 3
+          }
         },
         "103": {
           "cantidad": 4,
-          "valor": 1309000
+          "valor": 1309000,
+          "nombres": {
+            "Tramites INVIMA - TABLAS NUTRICIONALES": 2,
+            "Tramites INVIMA": 1,
+            "Tramites INVIMA - NOTIFICACIONES SANITARIAS": 1
+          }
         },
         "107": {
           "cantidad": 7,
-          "valor": 308000
+          "valor": 308000,
+          "nombres": {
+            "Paquete Manipulación de Alimentos": 1
+          }
         },
         "20001": {
           "cantidad": 535,
-          "valor": 21546160
+          "valor": 21546160,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES - OTCR-345-2025-FONDO PRIVADO": 1,
+            "ASESORIAS Y/O CURSOS - OTCR-141-2025-FONDO PÚBLICO PRESENCIALES": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES JULIO\nMALL PLAZA CALI\nHES 1000774594\nOC 5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES JULIO\nMALL PLAZA NQS\nHES 1000774593\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES JULIO\nMALL PLAZA MANIZALES\nHES 1000774592\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 13,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOrden de Compra # 3101377690\nCURSO MANIPULACION\nALIMENTO CARNICOS VIR": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOrden de Compra #3101377691\nCAP CURSO CERTIFICACIÒN SIERRA Y MOLINO EN CARNES": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES - CUBA": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES - MONTELIBANO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES JULIO\nMALL PLAZA BARRANQUILLA\nHES 1000774590\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES JULIO\nMALL PLAZA CARTAGENA\nHES 1000774587\nOC 5900015751-00010": 1
+          }
         },
         "20004": {
           "cantidad": 1,
-          "valor": 1130627.33
+          "valor": 1130627.33,
+          "nombres": {
+            "COMISIONES": 1
+          }
         },
         "20010": {
           "cantidad": 3,
-          "valor": 720000
+          "valor": 720000,
+          "nombres": {
+            "CAPACITACION ON LINE": 2
+          }
         },
         "21002": {
           "cantidad": 1178,
-          "valor": 30108660
+          "valor": 30108660,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 121,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL- CAT U NAL-BAN": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - DAV": 5,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL- BAN": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - BAN": 4,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - LESLI MENDEZ - 14 AGOSTO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - JORGE SAUCEDO  - 25 AGOSTO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - CARTAGENA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - 25 AGOSTO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL -  27 AGOSTO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL -  29 AGOSTO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL OC 3710051058": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL SERVICIO MES DE JUNIO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL SERVICIO MES DE JULIO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL No. ODC-00005475": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL No. ODC-00005476": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL 04 DE AGOS": 2,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL 05 DE AGOS": 2,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL 06 DE AGOS": 2,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - ( FCS - 101 V2) No 4500305940": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ORDEN DE COMPRA (FCS - 101 V2 ) No 4500305842": 1
+          }
         },
         "21004": {
           "cantidad": 31,
-          "valor": 882000
+          "valor": 882000,
+          "nombres": {
+            "APTO MÉDICO": 3
+          }
         },
         "21007": {
           "cantidad": 132,
-          "valor": 3483000
+          "valor": 3483000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 11,
+            "APP  PAQUETE MANIPULADOR - INTERNADO GESTANTES Y/O PERIODO DE LACTANCIA": 1,
+            "APP  PAQUETE MANIPULADOR - INTERNADO CASA DE ACOGIMIENTO PARD": 1
+          }
         },
         "21010": {
           "cantidad": 1,
-          "valor": 297500
+          "valor": 297500,
+          "nombres": {
+            "TRAMITE INVIMA": 1
+          }
         },
         "210101": {
           "cantidad": 4,
-          "valor": 1190000
+          "valor": 1190000,
+          "nombres": {
+            "INVIMA": 3
+          }
         }
       },
       "cobrado": 61459147.33
@@ -2368,27 +3108,69 @@
       "por_codigo": {
         "200": {
           "cantidad": 1,
-          "valor": 126000
+          "valor": 126000,
+          "nombres": {
+            "Otros Servicios": 1
+          }
         },
         "20001": {
           "cantidad": 1652,
-          "valor": 44178750
+          "valor": 44178750,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 10,
+            "ASESORIAS Y/O CURSOS PRESENCIALES SEDE EL POBLADO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES OTCR-345-2025-FONDO PRIVADO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES OTCR-141-2025-FONDO PÚBLICO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES OTCR-345-2025 FONDO PRIVADO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES OTCR-141-2025- FONDO PÚBLICO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES  CALI 2 \nHES 1000770287\nOC 5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES NQS \nHES 1000770284\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES PA MALL PLAZA MANIZALES \nHES 1000770282\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES BARRANQUILLA JUNIO \nHES 1000770281\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES CARTAGENA JUNIO\n HES 1000770280\nOC 5900015751-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES ORDEN DE COMPRA No 3101363015": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES ORDEN DE COMPRA # 3101363014": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES ABRIL,MAYO Y JUNIO MARRANQUILLA OC 5900031588-00010 HES 1000765127": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES ABRIL, MAYO Y JUNIO CALI OC 5900031591-00010 HES 1000765128": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MANIZALES ABRIL, MAYO Y JUNIO OC 5900031589-00010 \nHES 1000765132": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES NQS ABRIL, MAYO Y JUNIO OC 5900031590-00010\nHES 1000765126": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES CARTAGENA ABRIL, MAYO Y JUNIO OC 5900031587-00010\nHES 1000765130": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES BARRANQUILLA ABRIL. MAYO Y JUNIO  OC.: 5900031588-00010\nHES 1000765130": 1
+          }
         },
         "20010": {
           "cantidad": 2,
-          "valor": 210000
+          "valor": 210000,
+          "nombres": {
+            "CAPACITACION ON LINE": 2
+          }
         },
         "21002": {
           "cantidad": 2477,
-          "valor": 44314057.81
+          "valor": 44314057.81,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 171,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL  -CUBA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL -MONTELIBANO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL SEDE EL POBLADO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL- MAYO - JUNIO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MAYO - JUNIO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ORDEN DE SERVICIO No PO-COE-39751": 1
+          }
         },
         "21007": {
           "cantidad": 5,
-          "valor": 190000
+          "valor": 190000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 1
+          }
         },
         "22001": {
           "cantidad": 1,
-          "valor": 53550
+          "valor": 53550,
+          "nombres": {
+            "Diagnostico": 1
+          }
         }
       },
       "cobrado": 89072357.80999999
@@ -2400,19 +3182,46 @@
       "por_codigo": {
         "20001": {
           "cantidad": 41,
-          "valor": 16558255
+          "valor": 16558255,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 14,
+            "ASESORIAS Y/O CURSOS PRESENCIALES CALI AREAS COMUNES MARZO \nHES 1000750414\nOC 5900027622-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES NQS AREAS COMUNES ENER - MARZ \nHES : 1000750412\nOC 5900027621-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES MANIZALES AREAS COMUNES ENER - MARZ \nHES 1000750407\nOC 5900027620-00010": 1,
+            "ASESORIAS Y/O CURSOS. PRESENCIALES BARRANQUILLA ENE - MARZ AREAS COMUNES \nHES 1000750413\nOC 5900027619-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nCARTAGENA ENERO A MARZO AREAS COMUNES\nHES 1000750410\nOC 5900027618-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nCALI ABRIL\nHES 1000762295\nOC 5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nNQS ABRIL \nHES 1000762294\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMANIZALES ABRIL\nHES 1000762293\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nBARRANQUILLA ABRIL\nHES 1000762292\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nCARTAGENA ABRIL \nHES 1000762291\nOC 5900015751-00010": 1
+          }
         },
         "20010": {
           "cantidad": 5,
-          "valor": 525000
+          "valor": 525000,
+          "nombres": {
+            "CAPACITACION ON LINE": 4
+          }
         },
         "21002": {
           "cantidad": 888,
-          "valor": 24732156
+          "valor": 24732156,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 119,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nORDEN DE SERVICIO\nNo.PO-COE-39751": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL PEDIDO OC 3710051058": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nPEDIDO OC 3710051058": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nNo. ODS-00003733": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nNo. ODS-00003734": 1
+          }
         },
         "21007": {
           "cantidad": 36,
-          "valor": 912000
+          "valor": 912000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 4
+          }
         }
       },
       "cobrado": 42513211
@@ -2424,27 +3233,50 @@
       "por_codigo": {
         "20001": {
           "cantidad": 26,
-          "valor": 4331600
+          "valor": 4331600,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 14,
+            "ASESORIAS Y/O CURSOS PRESENCIALES Hoteles Estelar Manizales, El Cable.\n025-OCD-00013209": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\n021-OCD-00027451\nHoteles Estelar Manizales, Recinto Del Pensamiento.": 1
+          }
         },
         "20010": {
           "cantidad": 6,
-          "valor": 690000
+          "valor": 690000,
+          "nombres": {
+            "CAPACITACION ON LINE": 3
+          }
         },
         "21002": {
           "cantidad": 1965,
-          "valor": 42189008
+          "valor": 42189008,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 119,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nNo. OC-1-23249": 1,
+            "MANIPULACION\nALIMENTOS NO\nPRESENCIAL - ORDEN DE COMPRA 3101334664": 1,
+            "CURSO MANIPULACION\nALIMENTO CARNICOS VIR - ORDEN DE COMPRA 3101334663": 1
+          }
         },
         "21004": {
           "cantidad": 1,
-          "valor": 28000
+          "valor": 28000,
+          "nombres": {
+            "APTO MÉDICO": 1
+          }
         },
         "21007": {
           "cantidad": 501,
-          "valor": 21069000
+          "valor": 21069000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 8
+          }
         },
         "210101": {
           "cantidad": 1,
-          "valor": 595000
+          "valor": 595000,
+          "nombres": {
+            "INVIMA": 1
+          }
         }
       },
       "cobrado": 68581308
@@ -2456,27 +3288,75 @@
       "por_codigo": {
         "20001": {
           "cantidad": 261,
-          "valor": 57460935
+          "valor": 57460935,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMARZO NQS \nHES 1000755489\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMARZO MANIZALES\nHES 1000755485\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMARZO BARRANQUILLA\nHES 1000755484\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMARZO CARTAGENA\nHES 1000755483\nOC 5900015751-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 21,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOrden de Trabajo No. 119\nC. Costo: 0012-1209-12": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOrden de Trabajo No. 25\nC. Costo: 0012-1261": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOrden de Trabajo No. 46\nC. Costo: 0012-1261": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOrden de Trabajo No. 216\nC. Costo: 0012-1209-12": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOTB-216-2025 \nFONDO PUBLICO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES OTB-046-2025 FONDO PRIVADO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOTB-025-2025 FONDO PRIVADO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nOTB-119-2025 FONDO PUBLICO": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nFEBRERO NQS \nHES 1000754698\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nFEBRERO MANIZALES\nHES 1000754696\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nFEBERO BARRANQUILLA\nHES 1000754689\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nFEBRERO CARTAGENA \nHES 1000754687\nOC 5900015751-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nENERO NQS\nHES 1000753765\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nENERO BARRANQUILLA\nHES 1000753752\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nENERO CARTAGENA\nHES 1000753748\nOC 5900015751-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nENERO MANIZALES\nHES 1000753756\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nDIC CALI\nHES 1000753767\nOC 5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nDICIEMBRE NQS\nHES 1000753759\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS \nPRESENCIALES\nDICIEMBRE BARRANQUILLA\nHES 1000753750\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nDICIEMBRE CARTAGENA\nHES 1000753746\nOC 5900015751-00010": 1,
+            "ASESORIAS Y/O CURSOS \nPRESENCIALES\nDICIEMBRE MANIZALES 2024\nHES 1000753754\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nORDEN DE COMPRA # 3101323892": 1
+          }
         },
         "20004": {
           "cantidad": 1,
-          "valor": 2142000
+          "valor": 2142000,
+          "nombres": {
+            "COMISIONES": 1
+          }
         },
         "20010": {
           "cantidad": 3,
-          "valor": 374000
+          "valor": 374000,
+          "nombres": {
+            "CAPACITACION ON LINE": 3
+          }
         },
         "21002": {
           "cantidad": 1655,
-          "valor": 33142184
+          "valor": 33142184,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 118,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL FEBRERO Y MARZO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nORDEN DE SERVICIO: No.PO-COE-37985": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nOP 25003001": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nOP 25003000": 1
+          }
         },
         "21004": {
           "cantidad": 49,
-          "valor": 1078000
+          "valor": 1078000,
+          "nombres": {
+            "APTO MÉDICO": 2
+          }
         },
         "21007": {
           "cantidad": 142,
-          "valor": 3459000
+          "valor": 3459000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 9
+          }
         }
       },
       "cobrado": 97656119
@@ -2488,23 +3368,44 @@
       "por_codigo": {
         "20001": {
           "cantidad": 22,
-          "valor": 6602715
+          "valor": 6602715,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 9,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAREAS COMUNES NQS NOV - DIC\nOC 5900023126\nHES 1000732852": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAREAS COMUNES MANIZALES NOV - DIC\nOC 5900023125\nHES 1000732850": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAREAS COMUNES BARRANQUILLA NOV - DIC\nOC 5900023124\nHES 1000732846": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES \nAREAS COMUNES CARTAGENA NOV-DIC\nOC 5900023123\nHES 1000732843": 1
+          }
         },
         "20010": {
           "cantidad": 7,
-          "valor": 852000
+          "valor": 852000,
+          "nombres": {
+            "CAPACITACION ON LINE": 6
+          }
         },
         "21002": {
           "cantidad": 492,
-          "valor": 20788924
+          "valor": 20788924,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 99
+          }
         },
         "21004": {
           "cantidad": 10,
-          "valor": 220000
+          "valor": 220000,
+          "nombres": {
+            "APTO MÉDICO": 1
+          }
         },
         "21007": {
           "cantidad": 1095,
-          "valor": 53422000
+          "valor": 53422000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 4,
+            "APP  PAQUETE MANIPULADOR (MANIPULADORAS)": 2,
+            "APP  PAQUETE MANIPULADOR (TRANSPORTADORES)": 2
+          }
         }
       },
       "cobrado": 81885639
@@ -2516,27 +3417,50 @@
       "por_codigo": {
         "20001": {
           "cantidad": 18,
-          "valor": 15120140
+          "valor": 15120140,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 9,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nBarranquilla\nOC 5900015749-00010\nHES 1000712774": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMall Plaza NQS\nOC 5900015755-00010\nHES 1000712780": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMall Plaza Manizales\nOC 5900015753-00010\nHES 1000712777": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMall Plaza Cartagena\nOC 5900015751-00010\nHES 1000712776": 1
+          }
         },
         "20004": {
           "cantidad": 1,
-          "valor": 833000
+          "valor": 833000,
+          "nombres": {
+            "COMISIONES": 1
+          }
         },
         "20010": {
           "cantidad": 11,
-          "valor": 1590000
+          "valor": 1590000,
+          "nombres": {
+            "CAPACITACION ON LINE": 6
+          }
         },
         "21002": {
           "cantidad": 985,
-          "valor": 21385144
+          "valor": 21385144,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 111,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL DIC-ENE": 1
+          }
         },
         "21007": {
           "cantidad": 26,
-          "valor": 832000
+          "valor": 832000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 1
+          }
         },
         "VIA01": {
           "cantidad": 2,
-          "valor": 30000
+          "valor": 30000,
+          "nombres": {
+            "VIATICOS": 2
+          }
         }
       },
       "cobrado": 39790284
@@ -2548,27 +3472,52 @@
       "por_codigo": {
         "20001": {
           "cantidad": 16,
-          "valor": 40754025.199999996
+          "valor": 40754025.199999996,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 11,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMall Plaza Manizales Agosto a Diciembre\nHES 1000736657\nOC 5900015753-00010": 1,
+            "ASESORIAS Y/O CURSOS \nPRESENCIALES\nBarranquilla Agosto a Diciembre\nHES 1000736658\nOC 5900015749-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMall Plaza NQS Agosto a Diciembre\nHES 1000736660\nOC 5900015755-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMall Plaza Cali Agosto a Diciembre \nHES 1000734045\nOC 5900015756-00010": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nMall Plaza Cartagena Agosto a Diciembre\nHES 1000736655\nOC 5900015751-00010": 1
+          }
         },
         "20007": {
           "cantidad": 2,
-          "valor": 190400
+          "valor": 190400,
+          "nombres": {
+            "ASESORIA VIRTUAL": 2
+          }
         },
         "20010": {
           "cantidad": 2,
-          "valor": 180000
+          "valor": 180000,
+          "nombres": {
+            "CAPACITACION ON LINE": 2
+          }
         },
         "21002": {
           "cantidad": 337,
-          "valor": 13957478
+          "valor": 13957478,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 64,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL DICIEMBRE": 8,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ENERO": 7
+          }
         },
         "21004": {
           "cantidad": 123,
-          "valor": 2535000
+          "valor": 2535000,
+          "nombres": {
+            "APTO MÉDICO": 4
+          }
         },
         "21007": {
           "cantidad": 26,
-          "valor": 857000
+          "valor": 857000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 4
+          }
         }
       },
       "cobrado": 58473903.199999996
@@ -2580,43 +3529,85 @@
       "por_codigo": {
         "20001": {
           "cantidad": 45,
-          "valor": 7138215
+          "valor": 7138215,
+          "nombres": {
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 24,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias octubre NQS\nOC 5900021562\nHES 1000726506": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias octubre Manizales\nOC 5900021561\nHES 1000726508": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias octubre Barranquilla\nOC 5900021560\nHES 1000726510": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES Auditorias sanitaras octubre Cartagena\nOC 5900021559\nHES 1000726509": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias agosto y septiembre NQS\nOC 5900020869\nHES 1000723459": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias agosto y septiembre Manizales\nOC 5900020740\nHES 1000722762": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES \nAuditorias sanitarias agosto y septiembre Barranquilla\nOC 5900020739\nHES 1000722763": 1,
+            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias agosto y septiembre\nOC 5900020738\nHES 1000722764": 1
+          }
         },
         "20004": {
           "cantidad": 1,
-          "valor": 535500
+          "valor": 535500,
+          "nombres": {
+            "COMISIONES": 1
+          }
         },
         "20010": {
           "cantidad": 2,
-          "valor": 190000
+          "valor": 190000,
+          "nombres": {
+            "CAPACITACION ON LINE": 2
+          }
         },
         "20011": {
           "cantidad": 2,
-          "valor": 19050000
+          "valor": 19050000,
+          "nombres": {
+            "PRODUCTOS DE ASEO": 2
+          }
         },
         "21002": {
           "cantidad": 2047,
-          "valor": 29029982
+          "valor": 29029982,
+          "nombres": {
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 113,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - NOVIEMBRE": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - JULIO-AGOSTO-SEPTIEMBRE": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - JUNIO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - MAYO": 1
+          }
         },
         "21004": {
           "cantidad": 2,
-          "valor": 40000
+          "valor": 40000,
+          "nombres": {
+            "APTO MÉDICO": 1
+          }
         },
         "21007": {
           "cantidad": 63,
-          "valor": 1920000
+          "valor": 1920000,
+          "nombres": {
+            "APP  PAQUETE MANIPULADOR": 5
+          }
         },
         "22001": {
           "cantidad": 5,
-          "valor": 34378500
+          "valor": 34378500,
+          "nombres": {
+            "Diagnostico": 5
+          }
         },
         "210101": {
           "cantidad": 1,
-          "valor": 4500000.01
+          "valor": 4500000.01,
+          "nombres": {
+            "INVIMA": 1
+          }
         },
         "VIA01": {
           "cantidad": 2,
-          "valor": 170000
+          "valor": 170000,
+          "nombres": {
+            "VIATICOS": 2
+          }
         }
       },
       "cobrado": 96952197.01
@@ -2624,6 +3615,68 @@
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 38269
+    "total": 36600
+  },
+  "vendedor_en_la_factura": {
+    "hay": true,
+    "campo": "seller",
+    "facturas_miradas": 3948,
+    "facturas_con_vendedor": 8,
+    "vendedores": [
+      {
+        "vendedor": "1077",
+        "facturas": 6,
+        "valor": 2859000.74
+      },
+      {
+        "vendedor": "318",
+        "facturas": 2,
+        "valor": 1752000
+      }
+    ],
+    "nota": "Siigo entrega un identificador de usuario, no un nombre. Para que el reparto se lea hace falta que BPM diga que persona es cada identificador."
+  },
+  "ultima_factura": {
+    "fecha": "2026-12-07",
+    "facturas_ese_dia": 18,
+    "valor_ese_dia": 2574000
+  },
+  "saldos_a_favor": {
+    "cuenta": "1305",
+    "ventana": {
+      "desde": "2024-12-01",
+      "hasta": "2026-12-08"
+    },
+    "terceros": [],
+    "total": 0,
+    "recibos": 3094,
+    "renglones": 6318,
+    "renglones_en_cero": 0,
+    "renglones_de_otras_cuentas": 3836,
+    "renglones_aplicados_a_factura": 2482,
+    "renglones_sin_aplicar": 0,
+    "nota": "Leído de los recibos de caja de Siigo, solo los renglones de la cuenta 1305 (clientes) que NO están aplicados a una factura, acotado al periodo. Un pago aplicado a su factura no es un saldo a favor. Los renglones en cero se cuentan aparte porque un recibo de cero pesos no es un pago."
+  },
+  "cartera_neta": {
+    "bruta": 104988812.87,
+    "a_favor": 0,
+    "neta": 104988812.87,
+    "terceros": [],
+    "sin_cruzar": [],
+    "nota": "Cartera neta = lo que debe el tercero menos su saldo a favor. La cartera que se publica en el resto del tablero es la BRUTA, y va rotulada como tal."
+  },
+  "pagos_recibidos": {
+    "cuenta": "1305",
+    "ventana": {
+      "dias": 7,
+      "hasta": "2026-12-08"
+    },
+    "terceros": [],
+    "total": 0,
+    "recibos": 0,
+    "fuera_de_la_ventana": 3081,
+    "renglones_en_cero": 0,
+    "recibos_sin_fecha": 0,
+    "nota": "Pagos recibidos en los últimos 7 días, leídos de los recibos de caja de Siigo, solo los renglones de la cuenta 1305. El saldo que se muestra al lado es el del último corte de cartera y puede ser anterior al pago."
   }
 }
