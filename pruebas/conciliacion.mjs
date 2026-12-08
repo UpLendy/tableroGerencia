@@ -1,6 +1,7 @@
 /* Pruebas de la conciliación. Sin red: los datos van escritos aquí, con la
    forma real que devuelve Siigo. Lo que se comprueba no es que el código
    corra, sino que NO afirme cosas que no puede saber. */
+import { incoherencias, ESTADOS_DE_EMPRESA, ESTADOS_COMPARABLES, facturaDelRenglon } from '../scripts/conciliacion.mjs';
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
          unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, saldosAFavor, carteraNeta, pagosRecibidos } from '../scripts/conciliacion.mjs';
 
@@ -853,21 +854,43 @@ console.log('\n-- la tarifa pactada manda sobre el precio observado --');
 
 console.log('\n-- 6.16 · saldos a favor y cartera neta --');
 {
+  /* Lo que cuenta aqui es UNA distincion: el dinero aplicado a una factura no
+     es un saldo a favor, es la factura pagandose. Sumarlo todo dio el 8 de
+     diciembre «saldos a favor» de $1.418.992.876 contra una cartera bruta de
+     $103.607.813, y una cartera neta de menos 795 millones. */
   const recibo = (nit, items) => ({ customer: { identification: nit }, items });
+  const aplicado = (v, factura) => ({ account: { code: '130505' }, value: v, due: { consecutive: factura } });
+  const anticipo = (v) => ({ account: { code: '130505' }, value: v });
+
   const r = saldosAFavor([
-    recibo('800244387', [{ account: { code: '130505' }, value: 500000 }]),
-    recibo('800244387', [{ account: { code: '130505' }, value: 200000 }]),
+    recibo('800244387', [aplicado(900000, 5641), anticipo(500000)]),
+    recibo('800244387', [anticipo(200000)]),
     recibo('891300959', [{ account: { code: '280505' }, value: 999999 }]),  // otra cuenta
     recibo('900445797', [{ account: { code: '130505' }, value: 0 }]),       // recibo en cero
   ], { desde: '2026-11-01', hasta: '2026-11-30' });
 
   iguales(r.cuenta, '1305', 'se lee la cuenta de clientes, la 1305');
-  iguales(r.total, 700000, 'se suman los dos recibos del mismo tercero');
+  iguales(r.total, 700000, 'se suman los anticipos del mismo tercero');
+  iguales(r.renglones_aplicados_a_factura, 1,
+    'y lo que pago una factura NO se cuenta: eso no es un saldo a favor');
   iguales(r.terceros.length, 1, 'y solo hay un tercero con saldo a favor');
   iguales(r.renglones_de_otras_cuentas, 1, 'el renglón de la 2805 se cuenta aparte, no se suma');
   iguales(r.renglones_en_cero, 1, 'y el recibo en cero también: no es un pago');
   cierto(!!r.ventana, 'la ventana consultada viaja con el dato');
   cierto(!!saldosAFavor({ error: 'no se pudo' }).no_medible, 'si Siigo falla se declara');
+
+  cierto(facturaDelRenglon(aplicado(1, 5641)) === '5641', 'la factura del renglón se lee del recibo');
+  cierto(facturaDelRenglon(anticipo(1)) === null, 'y un anticipo no tiene ninguna');
+
+  /* El caso que de verdad mordio: si la lectura NO trae la factura imputada en
+     ningun renglon, no es que no haya pagos aplicados; es que no se puede
+     saber. Entonces no se publica una cifra, se dice que falta. */
+  const sinDato = saldosAFavor([recibo('800244387', [anticipo(500000)]),
+                                recibo('891300959', [anticipo(900000)])]);
+  cierto(!!sinDato.no_medible, 'sin la factura imputada en ningún renglón, no se publica cifra');
+  cierto(/anticipo de un pago corriente/.test(sinDato.no_medible), 'y se dice por qué');
+  iguales(sinDato.renglones_sin_factura_imputada, 2, 'con cuántos renglones se quedó sin poder decidir');
+  cierto(sinDato.total === undefined, 'y sobre todo: no inventa un total');
 
   const cartera = { detalle: [
     { nit: '800244387', nombre: 'ARCOS', saldo: 2000000 },
@@ -881,6 +904,13 @@ console.log('\n-- 6.16 · saldos a favor y cartera neta --');
   cierto(/BRUTA/.test(neta.nota), 'y se recuerda que el resto del tablero publica la bruta');
   cierto(!!carteraNeta(cartera, null).no_medible, 'sin saldos a favor no se inventa una neta');
   cierto(!!carteraNeta(null, r).no_medible, 'ni sin cartera');
+
+  /* El cable trampa, por si algun dia vuelve a entrar basura por aqui: un
+     saldo a favor mayor que toda la cartera no es un dato raro, es un dato
+     mal medido, y una neta negativa de 795 millones no se publica. */
+  const absurda = carteraNeta(cartera, { terceros: [{ nit: '800244387', a_favor: 99000000 }] });
+  cierto(!!absurda.no_medible, 'un saldo a favor mayor que la cartera entera no se publica');
+  cierto(/no son saldos a favor/.test(absurda.no_medible), 'y se dice que el dato está mal, no el cliente');
 }
 
 console.log('\n-- 7.1 · el aviso de pago entrante --');
@@ -934,6 +964,70 @@ console.log('\n-- 7.1 · el aviso de pago entrante --');
     pagos_recibidos: pagosRecibidos([], { hasta: '2026-12-06' }) });
   iguales(sinPagos.filter((x) => x.id.startsWith('cartera-pago-entrante')).length, 0,
     'sin pagos no se inventa una alerta');
+}
+
+console.log('\n-- lo que impide publicar un cruce --');
+{
+  /* El 8 de diciembre la cartera no se publico en todo el dia: dos empresas
+     pasaron a «cuadra_contando_a_quien_paga» —un descuadre que desaparece al
+     contar a quien paga por otras— y la comprobacion, que tenia su propia
+     lista de estados escrita a mano, sumo 53 contra 55. La comprobacion hizo
+     bien en parar. Lo que estaba mal era tener la lista dos veces. */
+  const fila = (estado, extra = {}) => ({ nombre: 'E', estado, diferencia: 0, ...extra });
+  const resumenDe = (filas) => {
+    const r = { total: filas.length };
+    for (const [estado, clave] of Object.entries(ESTADOS_DE_EMPRESA)) {
+      r[clave] = filas.filter((f) => f.estado === estado).length;
+    }
+    r.comparables = filas.filter((f) => ESTADOS_COMPARABLES.includes(f.estado)).length;
+    return r;
+  };
+  const cruce = (filas) => ({ empresas: filas, resumen: resumenDe(filas) });
+
+  const sanas = [fila('cuadra'), fila('difiere', { diferencia: 3 }),
+                 fila('cuadra_contando_a_quien_paga'), fila('sin_nit', { diferencia: null }),
+                 fila('via_consumidor_final', { diferencia: null })];
+  iguales(incoherencias(cruce(sanas)), [], 'un cruce bien armado no tiene nada que decir');
+
+  /* El caso real de ese dia, exacto: el estado existe y se publica, pero el
+     que comprueba no lo conoce. Con la lista en un solo sitio no puede pasar. */
+  cierto(ESTADOS_DE_EMPRESA.cuadra_contando_a_quien_paga !== undefined,
+    'cuadra_contando_a_quien_paga esta en la lista de estados');
+  cierto(ESTADOS_DE_EMPRESA.facturado_a_un_tercero !== undefined,
+    'y facturado_a_un_tercero tambien, que era el otro que faltaba');
+
+  const conInventado = cruce(sanas.concat(fila('estado_que_nadie_declaro')));
+  cierto(incoherencias(conInventado).some((m) => /no sabe contar/.test(m)),
+    'un estado que nadie declaro no se publica en silencio');
+
+  const contadorViejo = cruce(sanas);
+  contadorViejo.resumen.cuadran = 0;
+  cierto(incoherencias(contadorViejo).some((m) => /el resumen dice 0/.test(m)),
+    'un contador que se quedo atras tambien para la publicacion');
+
+  const totalMalo = cruce(sanas);
+  totalMalo.resumen.total = 99;
+  cierto(incoherencias(totalMalo).some((m) => /los estados suman/.test(m)),
+    'y si los estados no suman el total, se dice con las dos cifras');
+
+  const comparablesMal = cruce(sanas);
+  comparablesMal.resumen.comparables += 1;
+  cierto(incoherencias(comparablesMal).some((m) => /comparables dejan/.test(m)),
+    'presentar como comparable algo que quedo fuera tampoco pasa');
+
+  cierto(incoherencias(cruce([fila('cuadra', { diferencia: 7 })]))
+    .some((m) => /cuadra con diferencia distinta de cero/.test(m)),
+    'una empresa que «cuadra» con diferencia no es una empresa que cuadra');
+  cierto(incoherencias(cruce([fila('no_comparable_por_paquetes', { diferencia: 2 })]))
+    .some((m) => /no comparable con diferencia/.test(m)),
+    'ni un no comparable con una diferencia que no se puede saber');
+
+  /* Lo que de verdad protege: que los dos sitios que usan la lista usen LA
+     MISMA. Si alguien añade un estado al cruce y no lo declara, la prueba de
+     arriba lo caza; si lo declara pero no lo cuenta, esta. */
+  for (const clave of Object.values(ESTADOS_DE_EMPRESA)) {
+    cierto(resumenDe(sanas)[clave] !== undefined, `el resumen cuenta «${clave}»`);
+  }
 }
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');

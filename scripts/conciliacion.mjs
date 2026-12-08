@@ -51,6 +51,89 @@ export const CONSUMIDOR_FINAL = '222222222';
 export const UMBRAL_MENUDO = 5;
 
 /**
+ * Cada estado que puede tener una empresa en el cruce, y en qué clave del
+ * resumen se cuenta.
+ *
+ * Vive aquí y en un solo sitio porque la lista estaba escrita DOS veces: aquí
+ * y en la comprobación que corre antes de publicar. El 8 de diciembre dos
+ * empresas pasaron a `cuadra_contando_a_quien_paga` —un descuadre que
+ * desaparece al contar a quien paga por otras—, la comprobación no conocía ese
+ * estado, la suma dio 53 contra 55 y la cartera no se publicó en todo el día.
+ * La comprobación hizo bien en parar; lo que estaba mal era tener dos listas.
+ */
+export const ESTADOS_DE_EMPRESA = {
+  cuadra: 'cuadran',
+  difiere: 'difieren',
+  no_comparable_por_paquetes: 'no_comparables',
+  certifica_sin_facturar: 'certifican_sin_facturar',
+  sin_factura_en_el_periodo: 'sin_factura_en_el_periodo',
+  facturado_a_un_tercero: 'facturado_a_un_tercero',
+  cuadra_contando_a_quien_paga: 'cuadra_contando_a_quien_paga',
+  via_consumidor_final: 'via_consumidor_final',
+  sin_nit: 'sin_nit',
+  nit_no_resuelto: 'nit_no_resuelto',
+};
+
+/** Los que SÍ entran en la comparación. Los otros tres quedan fuera y se
+ *  dicen aparte: sin NIT, NIT que no resuelve, y vía consumidor final. */
+export const ESTADOS_COMPARABLES = [
+  'cuadra', 'difiere', 'no_comparable_por_paquetes', 'certifica_sin_facturar',
+  'sin_factura_en_el_periodo', 'facturado_a_un_tercero', 'cuadra_contando_a_quien_paga',
+];
+
+/**
+ * Lo que impide publicar un cruce. Devuelve una lista de frases; vacía es que
+ * cuadra consigo mismo.
+ *
+ * Es pura y vive aquí, al lado de los estados que comprueba, para que añadir
+ * un estado y olvidarse de contarlo sea imposible en vez de ser un fallo que
+ * aparece meses después y deja un proceso sin publicar.
+ */
+export function incoherencias(conc) {
+  const malos = [];
+  const r = (conc && conc.resumen) || {};
+  const filas = (conc && conc.empresas) || [];
+
+  const porEstado = new Map();
+  for (const f of filas) porEstado.set(f.estado, (porEstado.get(f.estado) || 0) + 1);
+
+  const desconocidos = [...porEstado.keys()].filter((e) => !(e in ESTADOS_DE_EMPRESA));
+  if (desconocidos.length) {
+    malos.push(`el cruce no sabe contar estos estados: ${desconocidos.join(', ')}`);
+  }
+
+  /* Que lo que se PUBLICA de cada estado sea lo que de verdad hay. Un
+     contador que se quedó atrás es tan malo como uno que falta. */
+  for (const [estado, clave] of Object.entries(ESTADOS_DE_EMPRESA)) {
+    const hay = porEstado.get(estado) || 0;
+    const dice = Number(r[clave] || 0);
+    if (hay !== dice) malos.push(`${hay} empresas en «${estado}» y el resumen dice ${dice}`);
+  }
+
+  const suma = Object.values(ESTADOS_DE_EMPRESA)
+    .reduce((a, clave) => a + Number(r[clave] || 0), 0);
+  if (suma !== Number(r.total)) malos.push(`los estados suman ${suma} y hay ${r.total} empresas`);
+
+  /* Y la otra mitad del mismo problema: que lo que se presenta como
+     comparable cuadre con lo que de verdad se comparó. El cruce podía sumar
+     bien por dentro y aun así publicar «de 57 comparables» cuando 6 de esas
+     57 estaban fuera de la comparación. */
+  const fuera = Number(r.total) - Number(r.comparables || 0);
+  const fueraDeVerdad = Object.entries(ESTADOS_DE_EMPRESA)
+    .filter(([e]) => !ESTADOS_COMPARABLES.includes(e))
+    .reduce((a, [, clave]) => a + Number(r[clave] || 0), 0);
+  if (fuera !== fueraDeVerdad) {
+    malos.push(`${r.comparables} comparables dejan ${fuera} fuera, y fuera hay ${fueraDeVerdad}`);
+  }
+
+  if (filas.some((e) => e.estado === 'cuadra' && e.diferencia !== 0))
+    malos.push('hay una empresa marcada como que cuadra con diferencia distinta de cero');
+  if (filas.some((e) => e.estado === 'no_comparable_por_paquetes' && e.diferencia !== null))
+    malos.push('hay un no comparable con diferencia calculada, que no se puede saber');
+  return malos;
+}
+
+/**
  * Empresas que NO se facturan aparte: su consumo va dentro de la factura a
  * consumidor final. Confirmado por BPM el 18 de noviembre de 2026, y dicho
  * alli que son exactamente estas tres y no hay mas.
@@ -846,9 +929,7 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
 
          Con los datos del 4 de diciembre: 55 en total, de las cuales 4 por NIT
          sin resolver y 2 via consumidor final; comparables, 49. */
-      comparables: cuenta('cuadra') + cuenta('difiere') + cuenta('no_comparable_por_paquetes')
-        + cuenta('certifica_sin_facturar') + cuenta('sin_factura_en_el_periodo')
-        + cuenta('facturado_a_un_tercero') + cuenta('cuadra_contando_a_quien_paga'),
+      comparables: ESTADOS_COMPARABLES.reduce((a, e) => a + cuenta(e), 0),
       cuadran: cuenta('cuadra'),
       difieren: cuenta('difiere'),
       no_comparables: cuenta('no_comparable_por_paquetes'),
@@ -909,12 +990,27 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
 
 export const CUENTA_CLIENTES = '1305';
 
+/**
+ * A qué factura se aplicó un renglón de recibo, si se aplicó a alguna.
+ *
+ * Es la distinción de la que depende todo lo de abajo: un pago aplicado a una
+ * factura NO es un saldo a favor —es la factura pagándose—, y solo el dinero
+ * que entró sin factura que lo consuma queda a favor del cliente. Siigo lo
+ * dice en el renglón, con la factura a la que se imputa.
+ */
+export function facturaDelRenglon(it) {
+  const d = (it && (it.due || it.invoice)) || null;
+  if (!d) return null;
+  const id = d.consecutive ?? d.number ?? d.name ?? d.id ?? d.quote ?? null;
+  return id === null || id === '' ? null : String(id);
+}
+
 export function saldosAFavor(recibos, ventana = null) {
   if (!Array.isArray(recibos)) {
     return { no_medible: (recibos && recibos.error) || 'No se pudieron leer los recibos de caja.' };
   }
   const porTercero = new Map();
-  let enCero = 0, sinCuenta = 0, renglones = 0;
+  let enCero = 0, sinCuenta = 0, renglones = 0, aplicados = 0, sinAplicar = 0;
 
   for (const r of recibos) {
     const nit = digitos((r.customer && r.customer.identification) || '');
@@ -926,9 +1022,34 @@ export function saldosAFavor(recibos, ventana = null) {
          cuentas y sumarlos daría un saldo a favor que no existe. */
       const cuenta = String((it.account && (it.account.code ?? it.account)) ?? '');
       if (!cuenta.startsWith(CUENTA_CLIENTES)) { sinCuenta++; continue; }
+      /* Y solo lo que NO se aplicó a una factura. Sumar también lo aplicado
+         daba «saldos a favor» de $1.418.992.876 el 8 de diciembre, con una
+         cartera bruta de $103.607.813: no era un saldo a favor, era todo lo
+         cobrado en dos años, y la neta salía en menos 795 millones. */
+      if (facturaDelRenglon(it)) { aplicados++; continue; }
+      sinAplicar++;
       if (!nit) continue;
       porTercero.set(nit, (porTercero.get(nit) || 0) + valor);
     }
+  }
+
+  /* Si NINGÚN renglón dice a qué factura se aplicó, no es que no haya pagos
+     aplicados: es que esta lectura no trae ese dato. Y entonces no hay forma
+     de distinguir un anticipo de un pago corriente. Antes que publicar una
+     cifra catorce veces mayor que la cartera, se dice qué falta. */
+  if (aplicados === 0 && sinAplicar > 0) {
+    return {
+      no_medible: 'Los recibos de caja no dicen a qué factura se aplicó cada renglón, '
+        + 'así que no se puede distinguir un anticipo de un pago corriente. Sin esa '
+        + 'distinción, sumar los renglones da lo COBRADO en el periodo, que no es un '
+        + 'saldo a favor. Hace falta leerlo del balance por tercero de Siigo o de los '
+        + 'recibos con su factura imputada.',
+      cuenta: CUENTA_CLIENTES,
+      ventana,
+      recibos: recibos.length,
+      renglones,
+      renglones_sin_factura_imputada: sinAplicar,
+    };
   }
 
   const filas = [...porTercero.entries()]
@@ -945,9 +1066,12 @@ export function saldosAFavor(recibos, ventana = null) {
     renglones,
     renglones_en_cero: enCero,
     renglones_de_otras_cuentas: sinCuenta,
+    renglones_aplicados_a_factura: aplicados,
+    renglones_sin_aplicar: sinAplicar,
     nota: `Leído de los recibos de caja de Siigo, solo los renglones de la cuenta `
-      + `${CUENTA_CLIENTES} (clientes), acotado al periodo. Los renglones en cero se `
-      + 'cuentan aparte porque un recibo de cero pesos no es un pago.',
+      + `${CUENTA_CLIENTES} (clientes) que NO están aplicados a una factura, acotado al `
+      + 'periodo. Un pago aplicado a su factura no es un saldo a favor. Los renglones en '
+      + 'cero se cuentan aparte porque un recibo de cero pesos no es un pago.',
   };
 }
 
@@ -1047,6 +1171,15 @@ export function carteraNeta(cartera, aFavor) {
   });
   const bruta = Number(filas.reduce((a, f) => a + f.bruta, 0).toFixed(2));
   const favor = Number(filas.reduce((a, f) => a + f.a_favor, 0).toFixed(2));
+  /* Un saldo a favor mayor que toda la cartera no es un dato raro: es un dato
+     mal medido. Pasó el 8 de diciembre —$1.419 M contra $104 M de cartera— y
+     la neta salía en menos 795 millones. Antes que publicar eso con cara de
+     cifra, se dice que no se puede medir. */
+  if (favor > bruta) {
+    return { no_medible: `Los saldos a favor (${Math.round(favor).toLocaleString('es-CO')}) `
+      + `superan la cartera entera (${Math.round(bruta).toLocaleString('es-CO')}), así que `
+      + 'no son saldos a favor. Revisar de dónde salen antes de publicar una neta.' };
+  }
   return {
     bruta, a_favor: favor, neta: Number((bruta - favor).toFixed(2)),
     terceros: filas.filter((f) => f.a_favor > 0).sort((a, b) => b.a_favor - a.a_favor),

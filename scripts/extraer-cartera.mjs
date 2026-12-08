@@ -21,6 +21,7 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { crearCliente, faltaConfiguracion } from './siigo.mjs';
+import { incoherencias } from './conciliacion.mjs';
 import { cartera, facturadoPorMes, comprasPorTercero, conciliar,
          saldosAFavor, carteraNeta, pagosRecibidos, unidadesPorTerceroYMes, saldoAcumulado,
          digitos } from './conciliacion.mjs';
@@ -354,29 +355,11 @@ try {
     'detrás de la certificación y un mes a medias daría un descuadre falso.';
 
   /* Comprobaciones antes de publicar. Un cruce que no cuadra consigo mismo
-     haría que alguien llamara a un cliente a reclamarle algo que no debe. */
-  const malos = [];
-  const r = conc.resumen;
-  /* Todos los estados posibles tienen que estar en esta suma. Si se agrega
-     uno nuevo y se olvida aqui, esta comprobacion lo caza y no se publica,
-     que es justo lo que paso al añadir via_consumidor_final. */
-  const suma = r.cuadran + r.difieren + r.no_comparables + r.certifican_sin_facturar +
-               r.sin_factura_en_el_periodo + r.sin_nit + r.nit_no_resuelto +
-               (r.via_consumidor_final || 0);
-  if (suma !== r.total) malos.push(`los estados suman ${suma} y hay ${r.total} empresas`);
-
-  /* Y la otra mitad del mismo problema: que lo que se PRESENTA como
-     comparable cuadre con lo que de verdad se comparo. El cruce podia sumar
-     bien por dentro y aun asi publicar «de 57 comparables» cuando 6 de esas
-     57 estaban fuera de la comparacion. */
-  const fuera = r.sin_nit + r.nit_no_resuelto + (r.via_consumidor_final || 0);
-  if (r.comparables + fuera !== r.total) {
-    malos.push(`${r.comparables} comparables y ${fuera} fuera no dan las ${r.total} del cruce`);
-  }
-  if (conc.empresas.some((e) => e.estado === 'cuadra' && e.diferencia !== 0))
-    malos.push('hay una empresa marcada como que cuadra con diferencia distinta de cero');
-  if (conc.empresas.some((e) => e.estado === 'no_comparable_por_paquetes' && e.diferencia !== null))
-    malos.push('hay un no comparable con diferencia calculada, que no se puede saber');
+     haria que alguien llamara a un cliente a reclamarle algo que no debe.
+     Viven en conciliacion.mjs, al lado de los estados que comprueban: tenerlas
+     aqui significaba mantener la lista de estados por duplicado, y el 8 de
+     diciembre eso dejo la cartera sin publicar un dia entero. */
+  const malos = incoherencias(conc);
   if (malos.length) {
     console.error('\n✗ La conciliación no cuadra consigo misma. No se publica:\n');
     for (const f of malos) console.error('   ' + f);
