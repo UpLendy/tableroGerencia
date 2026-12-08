@@ -522,10 +522,10 @@
       ]
     },
     "2026-12": {
-      "certificaciones": 23,
-      "personas": 23,
-      "cumplen_permanencia": 21,
-      "permanencia_medida": 23,
+      "certificaciones": 47,
+      "personas": 47,
+      "cumplen_permanencia": 42,
+      "permanencia_medida": 47,
       "permanencia_sin_umbral": 0,
       "empresas": [
         "416279f7-0d75-454d-aca0-59470b7a6163"
@@ -534,17 +534,17 @@
         {
           "id": "396c29a7-0934-40ba-b883-f1b40d5f7730",
           "nombre": "MANIPULACIÓN DE ALIMENTOS CENCOSUD",
-          "certificaciones": 23,
-          "personas": 23,
-          "cumplen_permanencia": 21,
+          "certificaciones": 47,
+          "personas": 47,
+          "cumplen_permanencia": 42,
           "umbral_permanencia_seg": 21600
         }
       ]
     }
   },
   "total": {
-    "certificaciones": 6787,
-    "personas": 4996,
+    "certificaciones": 6811,
+    "personas": 5013,
     "meses": [
       "2025-06",
       "2025-07",
@@ -572,8 +572,8 @@
     "hasta": "2026-12"
   },
   "copias_por_documento": 2,
-  "avances_totales": 12203,
-  "avances_completados": 6787,
-  "generado_en": "2026-12-04T15:48:13.576Z",
+  "avances_totales": 12383,
+  "avances_completados": 6811,
+  "generado_en": "2026-12-08T00:24:43.081Z",
   "proyecto": "bpm-platform-cb92e"
 }
