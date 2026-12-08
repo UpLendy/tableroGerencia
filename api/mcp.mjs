@@ -157,7 +157,9 @@ export const HERRAMIENTAS = {
     description:
       'Las alertas vigentes del tablero, de más grave a menos: qué pasa, por qué importa y ' +
       'qué hacer. Cubre volumen, vencimientos, cartera, facturación pendiente, trámites, ' +
-      'Alimentia y Trello.',
+      'Alimentia y Trello. Avisa también cuando una de las fuentes lleva demasiado sin ' +
+      'leerse, con las mismas tolerancias del vigilante: si sale esa alerta, las cifras de ' +
+      'esa fuente son de la fecha que indica y no de hoy.',
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => {
       const al = corte.alertas || [];

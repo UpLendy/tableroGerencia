@@ -25,6 +25,54 @@ import { cabecera, listasDeCartera, flujoDeCartera, moraA45, recompraEnJuego,
          ventasPorCanal, mesOnce, sinFacturarDesdeHace } from './vistas-derivadas.mjs';
 import { procedencia } from './procedencia.mjs';
 import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
+/* Las tolerancias de cada fuente las fija el vigilante y se leen de ahi, no
+   se vuelven a escribir aqui. Habia dos varas para lo mismo: la pantalla y el
+   vigilante daban Cencosud por grave a las 60 horas y esta alerta a las 54, de
+   modo que durante seis horas el tablero decia una cosa y el correo otra. */
+import { FUENTES } from './vigilar.mjs';
+
+/** Las horas de aviso y de grave de una fuente del vigilante. */
+export const toleranciaDe = (clave) => {
+  const f = FUENTES.find((x) => x.clave === clave);
+  return { aviso: f ? f.aviso : 30, grave: f ? f.grave : 54 };
+};
+
+/**
+ * Una fuente que se lee de archivo y lleva demasiado sin refrescarse.
+ *
+ * Existe porque faltaba justo donde mas se notaba: Trello llevo tres dias
+ * sin leerse —del 4 al 7 de diciembre— y de las tres cosas que miran lo
+ * mismo, la pantalla lo pintaba en rojo, el vigilante hacia fallar el Action
+ * y las alertas no decian nada. O sea que la Direccion, que pregunta por las
+ * alertas y no por la pantalla, leia las 118 tarjetas vencidas del jueves
+ * como si fueran las de hoy.
+ *
+ * La cartera y el cruce NO pasan por aqui: tienen su propia alerta, que
+ * ademas distingue el caso de que la cartera corra y el corte no.
+ */
+export function alertaDeFuenteDetenida(clave, nombre, datos, ahora = Date.now(), extra = {}) {
+  if (!datos || !datos.generado_en) return null;
+  const t = Date.parse(datos.generado_en);
+  if (!Number.isFinite(t)) return null;
+  const horas = (ahora - t) / 36e5;
+  const { aviso, grave } = toleranciaDe(clave);
+  if (horas < aviso) return null;
+  const dias = Math.floor(horas / 24);
+  const cuanto = dias >= 1 ? `${nf(dias)} dia${dias === 1 ? '' : 's'}` : `${nf(Math.floor(horas))} horas`;
+  return {
+    id: `fuente-detenida-${clave}-${String(datos.generado_en).slice(0, 10)}`,
+    severidad: horas >= grave ? 'critica' : 'atencion',
+    para: 'gerencia',
+    titulo: `${nombre} lleva ${cuanto} sin refrescarse`,
+    detalle: `Lo ultimo que se leyo es del ${String(datos.generado_en).slice(0, 10)}. ` +
+      'Las cifras de esta seccion son de entonces y no de hoy, y el resto del tablero ' +
+      'no esta afectado: cada fuente corre por su cuenta.' +
+      (horas >= grave ? ' Han fallado al menos dos lecturas seguidas.' : ''),
+    cifra: Math.round(horas),
+    ...extra,
+  };
+}
+
 
 export const UMBRALES = {
   saludCritica: 50,
@@ -735,10 +783,19 @@ export function alertasDeFrescura(cartera, conciliacion, ahora = Date.now()) {
    nombre de persona. Es la misma clase de dato que la carga de los
    ingenieros, así que estas alertas son de Gerencia y el bloque entero se
    le quita al Equipo en vista.mjs. */
-export function alertasDeTrello(trello, umbrales = {}) {
+/* `ahora` se puede pasar para que las pruebas no dependan del dia en que se
+   corren: la frescura se mide contra un instante y el instante es un dato. */
+export function alertasDeTrello(trello, umbrales = {}, ahora = Date.now()) {
   const U = { ...UMBRALES, ...umbrales };
   const a = [];
   if (!trello || !trello.resumen) return a;
+
+  /* Lo primero, si la lectura esta detenida: todo lo que sigue son cifras de
+     ese dia y no de hoy, y leer «118 vencidas» sin saberlo es el orden
+     equivocado. Va delante dentro de su severidad, como la de dato viejo. */
+  const detenida = alertaDeFuenteDetenida('trello', 'La lectura de Trello', trello,
+    ahora, { seccion: 'trello', accion: 'Revisar el flujo «Trello» en GitHub Actions: es esa lectura la que no esta corriendo, no el tablero.' });
+  if (detenida) a.push(detenida);
 
   /* Lo vencido de verdad: más de una semana. Una tarjeta de ayer no. */
   const tarde = (trello.vencidas || []).filter((v) => Number(v.dias) >= U.trelloVencidaDias);
@@ -863,7 +920,7 @@ export function adjuntarTrello(corte, trello) {
  * Mónica ya tiene veintidós alertas y pidió podarlas, así que esta fuente no
  * añade una por cada mes flojo.
  */
-export function alertasDeCencosud(c) {
+export function alertasDeCencosud(c, ahora = Date.now()) {
   if (!c || !c.por_mes) return [];
   const salida = [];
   const meses = (c.total && c.total.meses) || Object.keys(c.por_mes).sort();
@@ -871,18 +928,9 @@ export function alertasDeCencosud(c) {
 
   /* Dato viejo. Lo produce un proceso diario; si lleva más de dos días sin
      correr, las cifras que se están mostrando no son de esta semana. */
-  if (c.generado_en) {
-    const horas = (Date.now() - new Date(c.generado_en).getTime()) / 36e5;
-    if (horas >= UMBRALES.datoMuyViejoHoras) {
-      salida.push({
-        severidad: 'atencion',
-        titulo: 'Las certificaciones de Cencosud están viejas',
-        detalle: `El último cálculo es de hace ${Math.round(horas)} horas. ` +
-          'Las cifras de esta sección no son de hoy.',
-        ir: 'cencosud',
-      });
-    }
-  }
+  const detenida = alertaDeFuenteDetenida('cencosud', 'La lectura de Cencosud', c,
+    ahora, { ir: 'cencosud', seccion: 'cencosud', accion: 'Revisar el flujo «Cencosud» en GitHub Actions.' });
+  if (detenida) salida.push(detenida);
 
   /* La permanencia, solo sobre lo que tiene umbral. Se compara el último mes
      cerrado contra la mediana de los anteriores: un mes en curso va a medias

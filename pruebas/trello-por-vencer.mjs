@@ -147,7 +147,7 @@ console.log('\n-- la alerta --');
     })),
   });
 
-  const a0 = alertasDeTrello(base([0, 4]));
+  const a0 = alertasDeTrello(base([0, 4]), {}, AHORA);
   const av = a0.find((x) => x.id.startsWith('trello-por-vencer'));
   cierto(!!av, 'con algo que vence hoy, sale la alerta');
   iguales(av.severidad, 'critica', 'lo que vence hoy es crítico: ya no hay margen');
@@ -159,21 +159,21 @@ console.log('\n-- la alerta --');
          'y declara el piso: de las que no llevan fecha no se puede avisar');
   cierto(/ANTES del plazo/.test(av.accion), 'la acción es avisar antes, no explicar después');
 
-  const a3 = alertasDeTrello(base([3]));
+  const a3 = alertasDeTrello(base([3]), {}, AHORA);
   const av3 = a3.find((x) => x.id.startsWith('trello-por-vencer'));
   iguales(av3.severidad, 'atencion', 'a tres días es atención, no crítica');
   cierto(/dentro de 3 días/.test(av3.titulo), 'y el título dice el plazo');
 
-  iguales(alertasDeTrello(base([5, 6])).filter((x) => x.id.startsWith('trello-por-vencer')).length, 0,
+  iguales(alertasDeTrello(base([5, 6]), {}, AHORA).filter((x) => x.id.startsWith('trello-por-vencer')).length, 0,
           'a cinco días todavía no se avisa: el ruido mata la alerta');
-  iguales(alertasDeTrello(base([])).filter((x) => x.id.startsWith('trello-por-vencer')).length, 0,
+  iguales(alertasDeTrello(base([]), {}, AHORA).filter((x) => x.id.startsWith('trello-por-vencer')).length, 0,
           'sin nada por vencer, no hay alerta');
 
   /* El id tiene que cambiar de un día al otro. Con el id mensual el aviso del
      lunes bloquea el del martes en trello-avisar.mjs, y el del martes es el
      que llega a tiempo. */
-  const lunes = alertasDeTrello(base([0]))[0].id;
-  const martes = alertasDeTrello({ ...base([0]), generado_en: '2026-12-08T15:00:00.000Z' })[0].id;
+  const lunes = alertasDeTrello(base([0]), {}, AHORA)[0].id;
+  const martes = alertasDeTrello({ ...base([0]), generado_en: '2026-12-08T15:00:00.000Z' }, {}, AHORA)[0].id;
   cierto(lunes !== martes, 'el id lleva el día, así que el aviso de mañana no queda bloqueado');
   iguales(lunes, 'trello-por-vencer-2026-12-07', 'y se lee de un vistazo');
 

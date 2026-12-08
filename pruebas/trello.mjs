@@ -7,7 +7,7 @@
    esas 70 haría que el informe dijera que hay 222 pendientes cuando hay 152,
    y que lo más grande del tablero fuera trabajo ya terminado. */
 import { resumirTablero, armarTrello, esHistorial, DIAS_QUIETA } from '../scripts/trello.mjs';
-import { alertasDeTrello, adjuntarTrello, UMBRALES } from '../scripts/alertas.mjs';
+import { alertasDeTrello, adjuntarTrello, UMBRALES, toleranciaDe } from '../scripts/alertas.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 
 let fallos = 0;
@@ -120,34 +120,34 @@ console.log('\n-- cuándo avisa, y de qué --');
   });
   const v = (dias, columna, nombre = 'x') => ({ tablero: 'T', columna, nombre, dias, url: null });
 
-  iguales(alertasDeTrello(base([])).length, 0, 'sin vencidas, callado');
-  iguales(alertasDeTrello(base([v(3, 'Pagos'), v(1, 'Ana')])).length, 0,
+  iguales(alertasDeTrello(base([]), {}, AHORA).length, 0, 'sin vencidas, callado');
+  iguales(alertasDeTrello(base([v(3, 'Pagos'), v(1, 'Ana')]), {}, AHORA).length, 0,
     'una tarjeta de ayer no es noticia: por debajo de los 7 días no avisa');
 
-  const unaSemana = alertasDeTrello(base([v(UMBRALES.trelloVencidaDias, 'Pagos')]));
+  const unaSemana = alertasDeTrello(base([v(UMBRALES.trelloVencidaDias, 'Pagos')]), {}, AHORA);
   iguales(unaSemana.length, 1, 'a los 7 días sí');
   iguales(unaSemana[0].severidad, 'atencion', 'y es de atención');
   iguales(unaSemana[0].para, 'gerencia', 'va a Gerencia: nombra columnas de personas');
 
-  const tresSemanas = alertasDeTrello(base([v(UMBRALES.trelloVencidaDiasGrave, 'Pagos')]));
+  const tresSemanas = alertasDeTrello(base([v(UMBRALES.trelloVencidaDiasGrave, 'Pagos')]), {}, AHORA);
   iguales(tresSemanas[0].severidad, 'critica', 'a las tres semanas, crítica');
 
   /* Dónde se acumula manda sobre cuál es la peor. */
   const concentrada = alertasDeTrello(base([
     v(30, 'Ventas'), v(20, 'Sebas'), v(19, 'Sebas'), v(18, 'Sebas'), v(17, 'Sebas'),
-  ]));
+  ]), {}, AHORA);
   cierto(/4 de las 5 están en una sola columna, «Sebas»/.test(concentrada[0].detalle),
     'si la mitad están en una columna, eso va primero');
   cierto(concentrada[0].detalle.indexOf('una sola columna') < concentrada[0].detalle.indexOf('La más atrasada'),
     'antes que la más atrasada, que al lado es una anécdota');
 
-  const repartida = alertasDeTrello(base([v(30, 'A'), v(20, 'B'), v(19, 'C'), v(18, 'D'), v(17, 'E')]));
+  const repartida = alertasDeTrello(base([v(30, 'A'), v(20, 'B'), v(19, 'C'), v(18, 'D'), v(17, 'E')]), {}, AHORA);
   cierto(/Repartidas entre 5 columnas/.test(repartida[0].detalle),
     'y si están repartidas, lo dice así en vez de señalar a nadie');
 
   /* El piso, que es la misma disciplina que la tasa de renovación. */
   const conSinFecha = alertasDeTrello(base([v(10, 'Pagos')], {
-    resumen: { tableros: 1, vivas: 100, vencidas: 1, sin_fecha: 53, columnas_paradas: 0, excluidas: 0 } }));
+    resumen: { tableros: 1, vivas: 100, vencidas: 1, sin_fecha: 53, columnas_paradas: 0, excluidas: 0 } }), {}, AHORA);
   cierto(/piso y no un total/.test(conSinFecha[0].detalle),
     'avisa de que es un piso cuando hay tarjetas sin fecha');
   cierto(!/piso/.test(unaSemana[0].detalle),
@@ -163,12 +163,40 @@ console.log('\n-- las columnas paradas --');
   const a = alertasDeTrello(con([
     { tablero: 'T', columna: '💰 Ventas', tarjetas: 6, dias: 28 },
     { tablero: 'T', columna: 'Mensuales todos', tarjetas: 5, dias: 30 },
-  ]));
+  ]), {}, AHORA);
   iguales(a.length, 2, 'una alerta por columna parada');
   cierto(a.every((x) => /No es una tarjeta olvidada/.test(x.detalle)),
     'y cada una explica que lo quieto es la columna entera, no una tarjeta');
-  iguales(alertasDeTrello(con([{ tablero: 'T', columna: 'X', tarjetas: 2, dias: 3 }])).length, 0,
+  iguales(alertasDeTrello(con([{ tablero: 'T', columna: 'X', tarjetas: 2, dias: 3 }]), {}, AHORA).length, 0,
     'tres días quieta no es estar parada');
+}
+
+console.log('\n-- la lectura detenida --');
+{
+  /* Del 4 al 7 de diciembre de 2026 la lectura de Trello no corrio y las
+     alertas no dijeron nada: la pantalla lo pintaba en rojo y el vigilante
+     hacia fallar el Action, pero quien pregunta por las alertas —la
+     Direccion— leia las tarjetas del jueves como si fueran las de hoy. */
+  const t = (horas) => ({
+    regla: 'trello-v1', generado_en: new Date(AHORA - horas * 36e5).toISOString(),
+    resumen: { tableros: 1, vivas: 1, vencidas: 0, por_vencer: 0, sin_fecha: 0,
+               columnas_paradas: 0, excluidas: 0 },
+    vencidas: [], columnas_paradas: [], por_vencer: [],
+  });
+  const det = (h) => alertasDeTrello(t(h), {}, AHORA).filter((a) => a.id.startsWith('fuente-detenida-trello'));
+  iguales(det(10).length, 0, 'una lectura de esta manana no es noticia');
+  iguales(det(40).length, 1, 'pasada la tolerancia, se avisa');
+  iguales(det(40)[0].severidad, 'atencion', 'una corrida perdida es atencion');
+  iguales(det(72)[0].severidad, 'critica', 'tres dias es critica: han fallado dos lecturas');
+  cierto(/3 dias/.test(det(72)[0].titulo), 'y el titulo dice cuanto lleva');
+  cierto(/Actions/.test(det(72)[0].accion), 'la accion apunta al flujo que no corre, no al tablero');
+  iguales(toleranciaDe('trello').grave, 60,
+    'la tolerancia es la del vigilante, no una copia: una sola vara para pantalla, correo y alertas');
+  /* Y lo que importaba: va delante de las cifras que vuelve viejas. */
+  const conVencidas = { ...t(72), vencidas: [{ dias: 30, columna: 'Pagos', nombre: 'x', tablero: 'T' }],
+    resumen: { ...t(72).resumen, vencidas: 1 } };
+  iguales(alertasDeTrello(conVencidas, {}, AHORA)[0].id.startsWith('fuente-detenida-trello'), true,
+    'y se lee antes que las 118 vencidas que acaba de volver viejas');
 }
 
 console.log('\n-- el Equipo no ve nada de esto --');
