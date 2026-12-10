@@ -89,7 +89,7 @@
         "2026-09": 0,
         "2026-10": 186,
         "2026-11": 0,
-        "2026-12": 0
+        "2026-12": 60
       }
     },
     {
@@ -129,14 +129,25 @@
       "codigo": "d489a4",
       "nombre": "DISPROLACTEOS .",
       "certificados": 71,
-      "dni": "901022172",
-      "estado": "nit_no_resuelto",
+      "nit": "901022172",
+      "nombre_siigo": "SOLANO ESCUDERO S.A.S",
+      "unidades": 0,
+      "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
       "tarifa_pactada": null,
       "tarifa_observada": null,
       "tarifa_usada": null,
       "origen_tarifa": null,
-      "valor_sin_facturar": 0
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 0,
+        "2026-12": 71
+      }
     },
     {
       "codigo": "2b5b45",
@@ -415,8 +426,10 @@
       "nombre_siigo": "DECAMERON CINCO HERRADURAS S.A.S.",
       "unidades": 65,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 15,
       "certificado_mes_anterior": 16,
+      "posible_desfase": true,
+      "diferencia_si_mes_vencido": 0,
       "diferencia": 50,
       "valor_facturado": 942500,
       "tarifa": [
@@ -437,7 +450,7 @@
         "2026-09": 0,
         "2026-10": 0,
         "2026-11": 65,
-        "2026-12": 0
+        "2026-12": 15
       }
     },
     {
@@ -797,39 +810,6 @@
       }
     },
     {
-      "codigo": "c2779c",
-      "nombre": "ÜMAN TEMPORAL SERVICES SAS",
-      "certificados": 6,
-      "nit": "900670625",
-      "nombre_siigo": "ÜMAN TEMPORAL SERVICES S.A.S",
-      "unidades": 6,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 0,
-      "diferencia": 0,
-      "valor_facturado": 111000,
-      "tarifa": [
-        18500
-      ],
-      "saldo": 111000,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 18500,
-      "tarifa_observada": 18500,
-      "tarifa_usada": 18500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 0,
-        "2026-07": 0,
-        "2026-08": 2,
-        "2026-09": 3,
-        "2026-10": 0,
-        "2026-11": 6,
-        "2026-12": 0
-      }
-    },
-    {
       "codigo": "ba0a51",
       "nombre": "SANILAB IPS SAS",
       "certificados": 6,
@@ -869,6 +849,39 @@
         "2026-09": 28,
         "2026-10": 27,
         "2026-11": 14,
+        "2026-12": 0
+      }
+    },
+    {
+      "codigo": "c2779c",
+      "nombre": "ÜMAN TEMPORAL SERVICES SAS",
+      "certificados": 6,
+      "nit": "900670625",
+      "nombre_siigo": "ÜMAN TEMPORAL SERVICES S.A.S",
+      "unidades": 6,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 0,
+      "diferencia": 0,
+      "valor_facturado": 111000,
+      "tarifa": [
+        18500
+      ],
+      "saldo": 111000,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 18500,
+      "tarifa_observada": 18500,
+      "tarifa_usada": 18500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 2,
+        "2026-09": 3,
+        "2026-10": 0,
+        "2026-11": 6,
         "2026-12": 0
       }
     },
@@ -1078,11 +1091,9 @@
       "nombre_siigo": "ASEOS COLOMBIANOS ASEO COLBA SA",
       "unidades": 2,
       "paquetes": 0,
-      "unidades_mes_siguiente": 4,
+      "unidades_mes_siguiente": 6,
       "certificado_mes_anterior": 2,
       "facturado_corresponde_al_mes_anterior": true,
-      "posible_desfase": true,
-      "diferencia_si_mes_vencido": 0,
       "diferencia": -2,
       "valor_facturado": 28000,
       "tarifa": [
@@ -1090,12 +1101,12 @@
       ],
       "saldo": 28000,
       "estado": "difiere",
-      "sin_facturar": 0,
+      "sin_facturar": 2,
       "tarifa_pactada": 14000,
       "tarifa_observada": 14000,
       "tarifa_usada": 14000,
       "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
+      "valor_sin_facturar": 28000,
       "facturado_por_mes": {
         "2026-06": 0,
         "2026-07": 0,
@@ -1103,7 +1114,7 @@
         "2026-09": 0,
         "2026-10": 1,
         "2026-11": 2,
-        "2026-12": 4
+        "2026-12": 6
       }
     },
     {
@@ -1167,14 +1178,25 @@
       "codigo": "21d93a",
       "nombre": "RANCHERO RUSTICO PAISA S.A.S.",
       "certificados": 3,
-      "dni": "901618081",
-      "estado": "nit_no_resuelto",
+      "nit": "901618081",
+      "nombre_siigo": "RANCHERO RUSTICO PAISA S.A.S.",
+      "unidades": 0,
+      "estado": "sin_factura_en_el_periodo",
       "sin_facturar": 0,
       "tarifa_pactada": null,
       "tarifa_observada": null,
       "tarifa_usada": null,
       "origen_tarifa": null,
-      "valor_sin_facturar": 0
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 0,
+        "2026-12": 2
+      }
     },
     {
       "codigo": "5cdd15",
@@ -1323,6 +1345,40 @@
         "2026-10": 0,
         "2026-11": 2,
         "2026-12": 0
+      }
+    },
+    {
+      "codigo": "dadd5b",
+      "nombre": "SERVICIOS TEMPORALES DE COLOMBIA - TEMPOCOLBA",
+      "certificados": 1,
+      "nit": "802010216",
+      "nombre_siigo": "SERVICIOS TEMPORALES DE COLOMBIA TEMPOCOLBA SOCIEDAD POR ACCIONES SIMPLIFICADA",
+      "unidades": 2,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 3,
+      "certificado_mes_anterior": 2,
+      "facturado_corresponde_al_mes_anterior": true,
+      "diferencia": 1,
+      "valor_facturado": 28000,
+      "tarifa": [
+        14000
+      ],
+      "saldo": 28000,
+      "estado": "difiere",
+      "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 14000,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "observada en las facturas",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 9,
+        "2026-09": 2,
+        "2026-10": 2,
+        "2026-11": 2,
+        "2026-12": 3
       }
     },
     {
@@ -1590,40 +1646,6 @@
       }
     },
     {
-      "codigo": "dadd5b",
-      "nombre": "SERVICIOS TEMPORALES DE COLOMBIA - TEMPOCOLBA",
-      "certificados": 1,
-      "nit": "802010216",
-      "nombre_siigo": "SERVICIOS TEMPORALES DE COLOMBIA TEMPOCOLBA SOCIEDAD POR ACCIONES SIMPLIFICADA",
-      "unidades": 2,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 2,
-      "facturado_corresponde_al_mes_anterior": true,
-      "diferencia": 1,
-      "valor_facturado": 28000,
-      "tarifa": [
-        14000
-      ],
-      "saldo": 28000,
-      "estado": "difiere",
-      "sin_facturar": 0,
-      "tarifa_pactada": null,
-      "tarifa_observada": 14000,
-      "tarifa_usada": 14000,
-      "origen_tarifa": "observada en las facturas",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 0,
-        "2026-07": 0,
-        "2026-08": 9,
-        "2026-09": 2,
-        "2026-10": 2,
-        "2026-11": 2,
-        "2026-12": 0
-      }
-    },
-    {
       "codigo": "ae06f2",
       "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
       "certificados": 1,
@@ -1731,6 +1753,12 @@
       "valor": 140000
     },
     {
+      "nit": "900055948",
+      "nombre": "TALLER INDUSTRIAL SERVIACERO SAS",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
       "nit": "901326580",
       "nombre": "VINCIATTI S.A.S",
       "unidades": 1,
@@ -1745,12 +1773,6 @@
     {
       "nit": "1094932526",
       "nombre": "JUAN RAMIREZ MARTINEZ",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "900055948",
-      "nombre": "TALLER INDUSTRIAL SERVIACERO SAS",
       "unidades": 1,
       "valor": 100000
     },
@@ -1817,21 +1839,21 @@
   ],
   "resumen": {
     "total": 55,
-    "comparables": 50,
+    "comparables": 52,
     "cuadran": 24,
     "difieren": 18,
     "no_comparables": 0,
     "certifican_sin_facturar": 0,
-    "sin_factura_en_el_periodo": 6,
+    "sin_factura_en_el_periodo": 8,
     "facturado_a_un_tercero": 2,
     "cuadra_contando_a_quien_paga": 0,
     "sin_nit": 0,
-    "nit_no_resuelto": 3,
+    "nit_no_resuelto": 1,
     "via_consumidor_final": 2,
     "solo_en_siigo": 28,
     "posible_desfase": 1,
-    "sin_facturar": 67,
-    "valor_sin_facturar": 793000,
+    "sin_facturar": 69,
+    "valor_sin_facturar": 821000,
     "espera_orden_compra": {
       "empresas": 0,
       "personas": 0,
@@ -1852,18 +1874,6 @@
         "nombre": "COMPAÑIA LECHERA DE EL MORTIÑO S.A.S",
         "certificados": 8,
         "dni": "8320084649"
-      },
-      {
-        "codigo": "d489a4",
-        "nombre": "DISPROLACTEOS .",
-        "certificados": 71,
-        "dni": "901022172"
-      },
-      {
-        "codigo": "21d93a",
-        "nombre": "RANCHERO RUSTICO PAISA S.A.S.",
-        "certificados": 3,
-        "dni": "901618081"
       }
     ]
   },
@@ -1956,22 +1966,22 @@
         "nombre": "ASESORIAS Y/O CURSOS PRESENCIALES",
         "otros": [
           "CURSOS PRESENCIALES",
-          "CURSOS",
           "ASESORIAS BARRANQUILLA HES 1000853949 OC 5900055666-00010",
           "ASESORIAS MANIZALES HES 1000853968 OC 5900055668-00010",
           "ASESORIAS CALI HES 1000853944 OC 5900055676-00010",
           "ASESORIAS NQS HES 1000854833 OC 5900055783-00010",
           "ASESORIAS CARTAGENA HES 1000854836 OC 5900055780-00010",
-          "CURSOS PRESENCIALES (HORAS)",
+          "PAQUETES MANIPULADORES",
           "CURSOS DECRETO 1500 OC 3101581556",
           "CURSOS PRESENCIALES SIERRA OC 3101581555",
           "CURSOS PRESENCIALES SIERRA OC 3101581554",
           "CURSOS PRESENCIALES SIERRA OC 3101581553",
           "CURSOS PRESENCIALES SIERRA OC 3101581552",
           "CURSOS PRESENCIALES SIERRA OC 3101581551",
-          "PAQUETES MANIPULADORES",
+          "CURSOS",
           "ASESORIAS",
-          "TABLA NUTRICIONAL"
+          "TABLA NUTRICIONAL",
+          "CURSOS PRESENCIALES (HORAS)"
         ]
       },
       {
@@ -1988,11 +1998,11 @@
         "otros": [
           "INVIMA OC 3101589037",
           "INVIMA OC 3101589036",
+          "INVIMA OC 3101581549",
+          "INVIMA OC 3101581548",
           "INVIMA OC 3101581558",
           "INVIMA OC 3101581557",
-          "INVIMA OC 3101581550",
-          "INVIMA OC 3101581549",
-          "INVIMA OC 3101581548"
+          "INVIMA OC 3101581550"
         ]
       }
     ],
@@ -2001,14 +2011,14 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 45,
+  "facturas_del_siguiente": 54,
   "periodo": "2026-11",
-  "generado_en": "2026-12-08T22:27:18.665Z",
+  "generado_en": "2026-12-10T01:33:06.316Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-08",
-    "generado_en": "2026-12-08T21:33:40.439Z"
+    "corte": "2026-12-09",
+    "generado_en": "2026-12-10T00:21:18.429Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
@@ -4088,18 +4098,7 @@
           "nombre": "PUNTO EMPLEO S.A.S."
         }
       ],
-      "sin_nit": [
-        {
-          "codigo": "d489a4",
-          "nombre": "DISPROLACTEOS .",
-          "nit_en_plataforma": "901022172"
-        },
-        {
-          "codigo": "21d93a",
-          "nombre": "RANCHERO RUSTICO PAISA S.A.S.",
-          "nit_en_plataforma": "901618081"
-        }
-      ],
+      "sin_nit": [],
       "en_grupo": [
         {
           "codigo": "044787",
@@ -4125,7 +4124,7 @@
       "empresas": 64,
       "con_saldo": 23,
       "fuera_via_consumidor_final": 2,
-      "fuera_sin_nit": 2,
+      "fuera_sin_nit": 0,
       "agrupadas": 2,
       "certificado": 4448,
       "facturado": 4604,
