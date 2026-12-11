@@ -791,7 +791,7 @@
       "tarifa": [
         13500
       ],
-      "saldo": 81000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 13500,
@@ -1092,8 +1092,7 @@
       "unidades": 2,
       "paquetes": 0,
       "unidades_mes_siguiente": 6,
-      "certificado_mes_anterior": 2,
-      "facturado_corresponde_al_mes_anterior": true,
+      "certificado_mes_anterior": 0,
       "diferencia": -2,
       "valor_facturado": 28000,
       "tarifa": [
@@ -1415,39 +1414,6 @@
       }
     },
     {
-      "codigo": "9b149c",
-      "nombre": "Produempak EFC",
-      "certificados": 1,
-      "nit": "900445797",
-      "nombre_siigo": "PRODUEMPAK S.A.S",
-      "unidades": 1,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 6,
-      "diferencia": 0,
-      "valor_facturado": 14500,
-      "tarifa": [
-        14500
-      ],
-      "saldo": 14500,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": null,
-      "tarifa_observada": 14500,
-      "tarifa_usada": 14500,
-      "origen_tarifa": "observada en las facturas",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 14,
-        "2026-07": 12,
-        "2026-08": 17,
-        "2026-09": 11,
-        "2026-10": 16,
-        "2026-11": 1,
-        "2026-12": 0
-      }
-    },
-    {
       "codigo": "7f6fc3",
       "nombre": "AMERICAN CHEESE CAKES",
       "certificados": 1,
@@ -1481,6 +1447,39 @@
       }
     },
     {
+      "codigo": "9b149c",
+      "nombre": "Produempak EFC",
+      "certificados": 1,
+      "nit": "900445797",
+      "nombre_siigo": "PRODUEMPAK S.A.S",
+      "unidades": 1,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 6,
+      "diferencia": 0,
+      "valor_facturado": 14500,
+      "tarifa": [
+        14500
+      ],
+      "saldo": 14500,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 14500,
+      "tarifa_usada": 14500,
+      "origen_tarifa": "observada en las facturas",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 14,
+        "2026-07": 12,
+        "2026-08": 17,
+        "2026-09": 11,
+        "2026-10": 16,
+        "2026-11": 1,
+        "2026-12": 0
+      }
+    },
+    {
       "codigo": "3b0e79",
       "nombre": "EL GURU NUTRICIONAL SAS",
       "certificados": 1,
@@ -1509,6 +1508,39 @@
         "2026-08": 4,
         "2026-09": 2,
         "2026-10": 1,
+        "2026-11": 1,
+        "2026-12": 0
+      }
+    },
+    {
+      "codigo": "e7c194",
+      "nombre": "VIVE CAFÉ S.A. BIC",
+      "certificados": 1,
+      "nit": "830131726",
+      "nombre_siigo": "VIVE CAFÉ S.A. BIC",
+      "unidades": 1,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 18,
+      "diferencia": 0,
+      "valor_facturado": 17500,
+      "tarifa": [
+        17500
+      ],
+      "saldo": 17500,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 17500,
+      "tarifa_observada": 17500,
+      "tarifa_usada": 17500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 2,
+        "2026-07": 2,
+        "2026-08": 3,
+        "2026-09": 0,
+        "2026-10": 18,
         "2026-11": 1,
         "2026-12": 0
       }
@@ -1575,39 +1607,6 @@
         "2026-08": 0,
         "2026-09": 0,
         "2026-10": 10,
-        "2026-11": 1,
-        "2026-12": 0
-      }
-    },
-    {
-      "codigo": "e7c194",
-      "nombre": "VIVE CAFÉ S.A. BIC",
-      "certificados": 1,
-      "nit": "830131726",
-      "nombre_siigo": "VIVE CAFÉ S.A. BIC",
-      "unidades": 1,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 18,
-      "diferencia": 0,
-      "valor_facturado": 17500,
-      "tarifa": [
-        17500
-      ],
-      "saldo": 17500,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 17500,
-      "tarifa_observada": 17500,
-      "tarifa_usada": 17500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 2,
-        "2026-07": 2,
-        "2026-08": 3,
-        "2026-09": 0,
-        "2026-10": 18,
         "2026-11": 1,
         "2026-12": 0
       }
@@ -1711,14 +1710,14 @@
       "valor": 234000
     },
     {
-      "nit": "10246343",
-      "nombre": "LUIS ALCIDES SALAZAR BUENO",
+      "nit": "28548916",
+      "nombre": "EGNA MILENA OSTOS LINARES",
       "unidades": 2,
       "valor": 200000
     },
     {
-      "nit": "28548916",
-      "nombre": "EGNA MILENA OSTOS LINARES",
+      "nit": "10246343",
+      "nombre": "LUIS ALCIDES SALAZAR BUENO",
       "unidades": 2,
       "valor": 200000
     },
@@ -1759,6 +1758,12 @@
       "valor": 100000
     },
     {
+      "nit": "901147428",
+      "nombre": "ATRACCIONES MECANICAS S.A.S",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
       "nit": "901326580",
       "nombre": "VINCIATTI S.A.S",
       "unidades": 1,
@@ -1773,12 +1778,6 @@
     {
       "nit": "1094932526",
       "nombre": "JUAN RAMIREZ MARTINEZ",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
-      "nit": "901147428",
-      "nombre": "ATRACCIONES MECANICAS S.A.S",
       "unidades": 1,
       "valor": 100000
     },
@@ -1966,22 +1965,22 @@
         "nombre": "ASESORIAS Y/O CURSOS PRESENCIALES",
         "otros": [
           "CURSOS PRESENCIALES",
+          "CURSOS",
           "ASESORIAS BARRANQUILLA HES 1000853949 OC 5900055666-00010",
           "ASESORIAS MANIZALES HES 1000853968 OC 5900055668-00010",
           "ASESORIAS CALI HES 1000853944 OC 5900055676-00010",
           "ASESORIAS NQS HES 1000854833 OC 5900055783-00010",
           "ASESORIAS CARTAGENA HES 1000854836 OC 5900055780-00010",
-          "PAQUETES MANIPULADORES",
+          "CURSOS PRESENCIALES (HORAS)",
           "CURSOS DECRETO 1500 OC 3101581556",
           "CURSOS PRESENCIALES SIERRA OC 3101581555",
           "CURSOS PRESENCIALES SIERRA OC 3101581554",
           "CURSOS PRESENCIALES SIERRA OC 3101581553",
           "CURSOS PRESENCIALES SIERRA OC 3101581552",
           "CURSOS PRESENCIALES SIERRA OC 3101581551",
-          "CURSOS",
+          "PAQUETES MANIPULADORES",
           "ASESORIAS",
-          "TABLA NUTRICIONAL",
-          "CURSOS PRESENCIALES (HORAS)"
+          "TABLA NUTRICIONAL"
         ]
       },
       {
@@ -1996,10 +1995,10 @@
         "codigo": "210101",
         "nombre": "INVIMA",
         "otros": [
-          "INVIMA OC 3101589037",
-          "INVIMA OC 3101589036",
           "INVIMA OC 3101581549",
           "INVIMA OC 3101581548",
+          "INVIMA OC 3101589037",
+          "INVIMA OC 3101589036",
           "INVIMA OC 3101581558",
           "INVIMA OC 3101581557",
           "INVIMA OC 3101581550"
@@ -2011,14 +2010,14 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 54,
+  "facturas_del_siguiente": 67,
   "periodo": "2026-11",
-  "generado_en": "2026-12-10T01:33:06.316Z",
+  "generado_en": "2026-12-11T04:29:39.777Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-09",
-    "generado_en": "2026-12-10T00:21:18.429Z"
+    "corte": "2026-12-10",
+    "generado_en": "2026-12-11T02:53:00.989Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
