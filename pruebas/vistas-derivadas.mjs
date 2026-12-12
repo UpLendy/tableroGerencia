@@ -9,7 +9,8 @@
 import { REGLA, listasDeCartera, cabecera, flujoDeCartera, moraA45, nuncaSeBloquea,
   recompraEnJuego, ventasPorCanal, mesOnce, diasHabiles, sinFacturarDesdeHace,
   festivosEnMedio, porVendedor, bloqueables, DIAS_BLOQUEO, avisoDeBloqueo,
-  SALDO_QUE_DA_QUE_PENSAR, codigoDeEmpresa, mismoNit, digitoDeVerificacion, directorioDeEmpresas }
+  SALDO_QUE_DA_QUE_PENSAR, codigoDeEmpresa, mismoNit, digitoDeVerificacion, directorioDeEmpresas,
+  directorioSirve }
   from '../scripts/vistas-derivadas.mjs';
 
 let fallos = 0;
@@ -609,6 +610,13 @@ console.log('\n7.1 · de NIT a código de empresa: la traducción que no puede f
   iguales(directorioDeEmpresas(null, empresas).length, 3, 'sin directorio, el corte basta');
   iguales(directorioDeEmpresas(dir, null).length, 2, 'y sin corte, el directorio también');
   iguales(directorioDeEmpresas(null, null), [], 'sin ninguna de las dos, lista vacía');
+
+  /* Existir no es servir: el directorio se escribió vacío una vez y el fallo
+     solo se notó al no poder bloquear a nadie. */
+  iguales(directorioSirve(dir), true, 'un directorio con empresas sirve');
+  iguales(directorioSirve({ version: 1, empresas: {} }), false, 'uno vacío NO sirve, aunque exista');
+  iguales(directorioSirve(null), false, 'y uno que no está, tampoco');
+  iguales(directorioSirve({ version: 1 }), false, 'ni uno sin el campo empresas');
 
 }
 

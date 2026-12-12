@@ -381,7 +381,16 @@ export function bloqueables(mora, { dias = DIAS_BLOQUEO } = {}) {
     regla: REGLA,
     dias_bloqueo: dias,
     corte: mora.corte || null,
-    candidatas: candidatas.map(fila),
+    /* Cada candidata lleva lo VARIABLE de su ventana de confirmacion —su
+       titulo, su saldo escrito y sus reparos—, y lo que es igual para todas va
+       una sola vez en `aviso_comun`. Las dos cosas salen del mismo compositor,
+       avisoDeBloqueo(), para que la redaccion viva en un solo sitio; repetir
+       las cuatro consecuencias 46 veces costaba 30 KB en cada corte. */
+    candidatas: candidatas.map((c) => {
+      const f = fila(c);
+      const a = avisoDeBloqueo(f);
+      return { ...f, aviso: { titulo: a.titulo, saldo_texto: a.saldo_texto, reparos: a.reparos } };
+    }),
     saldo_candidatas: candidatas.reduce((a, c) => a + n(c.saldo), 0),
     /* Las que cumplen el criterio pero la Gerencia dejo fuera. Se publican
        para que se vea que no se olvidaron, con el motivo al lado. */
@@ -390,6 +399,12 @@ export function bloqueables(mora, { dias = DIAS_BLOQUEO } = {}) {
       + 'VENCIMIENTO: Siigo no entrega la fecha de vencimiento en lo que el tablero lee. '
       + 'Una empresa con 30 dias de plazo pactado aparece aqui llevando 30 dias de mora '
       + 'real, no 60. Revisar el plazo de cada una antes de bloquear.',
+    /* Lo que no cambia de una empresa a otra, escrito una vez. */
+    aviso_comun: (() => {
+      const a = avisoDeBloqueo({ nombre: 'x', saldo: 0, dias_de_mora_desde_la_factura: 0 });
+      return { consecuencias: a.consecuencias, reversible: a.reversible,
+               confirmar: a.confirmar, cancelar: a.cancelar };
+    })(),
     que_hace_el_bloqueo: 'En la plataforma de formacion: nadie nuevo se inscribe con el '
       + 'codigo de la empresa, y sus estudiantes no pueden seguir el curso ni descargar el '
       + 'certificado a partir de su siguiente inicio de sesion. Alcanza tambien a quien ya '
@@ -465,6 +480,16 @@ export function mismoNit(a, b) {
   };
   return conDv(x, y) || conDv(y, x);
 }
+
+/**
+ * ¿El directorio sirve para traducir?
+ *
+ * Existir no es lo mismo que servir: el directorio se escribio una vez VACIO,
+ * por pedirle a la plataforma la ruta equivocada, y el error solo se noto al
+ * no poder bloquear a nadie. Un directorio sin empresas cuenta como ausente,
+ * para que el mensaje diga que hay que sembrarlo.
+ */
+export const directorioSirve = (d) => !!(d && Object.keys(d.empresas || {}).length);
 
 /**
  * Una sola lista de empresas para traducir, juntando las dos fuentes.

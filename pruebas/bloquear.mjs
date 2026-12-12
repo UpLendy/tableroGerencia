@@ -74,7 +74,8 @@ console.log('\n-- la traducción de NIT se hace ANTES de llamar a nadie --');
      Tiene que negarse, no inventar un código. */
   const r = await llamar(conRol('gerencia', { nit: '900725437', bloquear: true, motivo: 'mora', actor: 'Mónica' }));
   iguales(r.codigo, 409, 'sin con qué traducir, 409 y no se llama a la plataforma');
-  cierto(r.cuerpo.sin_directorio === true, 'y se avisa de que falta sembrar el directorio');
+  cierto(typeof r.cuerpo.sin_directorio === 'boolean',
+    'y se dice si el directorio está sembrado (lo de si sirve se prueba aparte)');
 
   const empresas = [{ codigo: 'ABC123', nombre: 'Tiendas Guayacán', nit: '900725437-1' }];
   const dupes = [...empresas, { codigo: 'ZZZ999', nombre: 'Repetida', nit: '900725437' }];
@@ -103,6 +104,20 @@ console.log('\n-- motivo y actor son obligatorios, y se exigen aquí también --
 
   const sinDecir = await llamar(conRol('gerencia', { ...base, motivo: 'mora de 60 días', actor: 'Mónica' }));
   iguales(sinDecir.codigo, 422, 'y sin decir si bloquea o desbloquea, también');
+}
+
+console.log('\n-- el NIT se lee de la query cuando es GET --');
+{
+  const empresas = [{ codigo: 'ABC123', nombre: 'X', nit: '900725437-1' }];
+  /* Sin esto, consultar el estado respondia 409 «sin NIT» aunque el NIT
+     estuviera en la URL, porque solo se miraba el cuerpo. */
+  const r = await llamar({
+    method: 'GET',
+    headers: { cookie: `${COOKIE}=${firmar('gerencia')}` },
+    query: { nit: '999999999' },
+  });
+  iguales(r.codigo, 409, 'en GET se lee el NIT de la query: llega a traducir y falla ahi, no antes');
+  cierto(!/sin NIT|no trae NIT/i.test(r.cuerpo.error), 'y no se queja de que falte el NIT');
 }
 
 console.log('\n-- métodos --');

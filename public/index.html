@@ -104,6 +104,26 @@ section.resaltada{border-radius:13px;animation:resaltar 1.9s ease-out}
    que el servidor no lo envíe —eso está en scripts/vista.mjs—; esto solo
    evita que queden tarjetas vacías donde antes había cifras. */
 :root[data-vista="equipo"] [data-solo="gerencia"]{display:none !important}
+/* La ventana de confirmacion del bloqueo (7.1). */
+.dlg{border:none;border-radius:14px;padding:22px 24px;max-width:540px;width:92vw;
+  background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.dlg::backdrop{background:rgba(0,0,0,.45)}
+.dlg h3{margin:0 0 6px;font-size:18px}
+.dlgsub{margin:16px 0 6px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.dlg ul{margin:0;padding-left:18px}
+.dlg li{margin:4px 0;font-size:13px}
+.dlgcaja{margin:10px 0;padding:10px 12px;border-radius:9px;background:var(--bg2);font-size:13px}
+.dlgcampo{display:block;margin:12px 0 0;font-size:13px}
+.dlgcampo input{display:block;width:100%;margin-top:5px;padding:8px 10px;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.dlgreparo{margin:10px 0;padding:10px 12px;border-radius:9px;font-size:13px;
+  background:rgba(214,69,69,.10);border-left:3px solid var(--rojo,#d64545)}
+.dlgerror{margin:12px 0 0;padding:10px 12px;border-radius:9px;font-size:13px;
+  background:rgba(214,69,69,.14);border-left:3px solid var(--rojo,#d64545)}
+.dlgbotones{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.peligro{padding:9px 16px;border-radius:9px;border:none;cursor:pointer;
+  background:var(--rojo,#d64545);color:#fff;font-size:14px;font-weight:600}
+.peligro[disabled]{opacity:.5;cursor:default}
 .vistaAviso{background:var(--card2);border:1px solid var(--border);border-radius:10px;
   padding:9px 13px;font-size:11.5px;color:var(--ink2);margin-bottom:16px}
 .vistaAviso b{color:var(--ink)}
@@ -775,6 +795,40 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
     <div id="tablaMor"></div>
     <p class="metaq" id="morPie"></p>
   </section>
+
+  <!-- ============ 6g-bis · BLOQUEO A 60 DIAS (7.1) ============
+       Solo Gerencia. El rol de desarrollo ve el tablero entero y aun asi no
+       ve esta seccion: cortarle el curso a una empresa no es mirar datos. -->
+  <section id="sec-bloqueo" hidden>
+    <div class="shead">
+      <h2>Bloqueo &middot; quien pasa de 60 dias</h2>
+      <span class="note" id="bloNota">&mdash;</span>
+    </div>
+    <p class="sub" id="bloSub"></p>
+    <div id="tablaBlo"></div>
+    <p class="metaq" id="bloPie"></p>
+  </section>
+
+  <dialog id="dlgBloqueo" class="dlg">
+    <h3 id="dlgTitulo">&mdash;</h3>
+    <p class="sub" id="dlgCifras"></p>
+    <div id="dlgPlataforma" class="dlgcaja"></div>
+    <p class="dlgsub">Que pasa si confirmas</p>
+    <ul id="dlgConsec"></ul>
+    <div id="dlgReparos"></div>
+    <label class="dlgcampo">Motivo <span class="metaq">(queda en la bitacora)</span>
+      <input id="dlgMotivo" type="text" maxlength="500" placeholder="60+ dias de mora">
+    </label>
+    <label class="dlgcampo">Quien lo pide
+      <input id="dlgActor" type="text" maxlength="120" placeholder="Nombre y apellido">
+    </label>
+    <p class="metaq" id="dlgReversible"></p>
+    <p id="dlgError" class="dlgerror" hidden></p>
+    <div class="dlgbotones">
+      <button class="ghost" onclick="cerrarBloqueo()">Cancelar</button>
+      <button id="dlgConfirmar" class="peligro" onclick="confirmarBloqueo()">Bloquear</button>
+    </div>
+  </dialog>
 
   <!-- ============ 6h · EMPRESAS PARADAS (7.5) ============ -->
   <section id="sec-inactivas" hidden>
@@ -2110,6 +2164,121 @@ function renderMora(){
   $('morPie').innerHTML=avisos.filter(Boolean).map(t=>esc(t)).join('<br>');
 }
 
+/* ---- 7.1 · bloqueo a 60 dias ----------------------------------------
+   Solo Gerencia. Se comprueba ROL, no VISTA: VISTA vale 'gerencia' tambien
+   para el rol de desarrollo, que ve el tablero entero para poder arreglarlo.
+   Mirar datos y cortarle el curso a una empresa no son lo mismo, y el
+   servidor hace la misma distincion en /api/bloquear. */
+let BLO_ACTUAL = null;
+
+function renderBloqueo(){
+  const b=CORTE.bloqueables_60, sec=$('sec-bloqueo');
+  if(ROL!=='gerencia'||!b||b.no_medible||!b.candidatas||!b.candidatas.length){ sec.hidden=true; return; }
+  sec.hidden=false;
+  $('bloNota').textContent='Bloquea a los '+b.dias_bloqueo+' dias';
+  $('bloSub').textContent=
+    b.candidatas.length+' empresas cumplen el criterio, '+cop(b.saldo_candidatas)+' en total. '+
+    'El boton no bloquea al primer clic: abre una ventana para confirmar.';
+
+  $('tablaBlo').innerHTML='<table><thead><tr>'+
+    '<th>Empresa</th><th>Dias</th><th>Saldo</th><th>Facturas</th><th></th>'+
+    '</tr></thead><tbody>'+
+    b.candidatas.map((c,i)=>'<tr><td>'+esc(c.nombre)+'</td>'+
+      '<td><b>'+nf(c.dias_de_mora_desde_la_factura)+'</b></td>'+
+      '<td>'+cop(c.saldo)+'</td>'+
+      '<td style="color:var(--ink3)">'+nf(c.facturas)+'</td>'+
+      '<td><button class="ghost" onclick="abrirBloqueo('+i+')">Bloquear&hellip;</button></td>'+
+      '</tr>').join('')+
+    '</tbody></table>';
+
+  const pie=[
+    'No todas tienen cuenta en la plataforma de formacion: quien debe por tramites, '+
+    'laboratorio o capacitacion presencial no se puede bloquear ahi. Al abrir la ventana '+
+    'se comprueba contra la plataforma y se dice, antes de dejar confirmar.',
+    b.aviso_antiguedad, b.que_hace_el_bloqueo];
+  if(b.exentas_en_umbral&&b.exentas_en_umbral.length)
+    pie.push('Cumplen el criterio pero la Gerencia las dejo fuera: '+
+      b.exentas_en_umbral.map(e=>e.nombre).join(', ')+'.');
+  $('bloPie').innerHTML=pie.filter(Boolean).map(t=>esc(t)).join('<br>');
+}
+
+async function abrirBloqueo(i){
+  const b=CORTE.bloqueables_60, c=b.candidatas[i];
+  if(!c) return;
+  BLO_ACTUAL=c;
+  $('dlgTitulo').textContent=c.aviso.titulo;
+  $('dlgCifras').textContent='Debe '+c.aviso.saldo_texto+' en '+nf(c.facturas)+
+    ' factura'+(c.facturas===1?'':'s')+' · '+nf(c.dias_de_mora_desde_la_factura)+' dias';
+  $('dlgConsec').innerHTML=(b.aviso_comun.consecuencias||[]).map(t=>'<li>'+esc(t)+'</li>').join('');
+  $('dlgReparos').innerHTML=(c.aviso.reparos||[]).map(t=>'<div class="dlgreparo">'+esc(t)+'</div>').join('');
+  $('dlgReversible').textContent=b.aviso_comun.reversible||'';
+  $('dlgMotivo').value=b.dias_bloqueo+'+ dias de mora';
+  $('dlgActor').value='';
+  $('dlgError').hidden=true;
+  $('dlgConfirmar').disabled=true;
+  /* Antes de dejar apretar, se le pregunta a la plataforma por ese NIT y se
+     muestra el nombre que ELLA devuelve. Es la comprobacion que impide
+     bloquear a la empresa equivocada: si el nombre no es el que esperabas,
+     la traduccion de NIT a codigo fallo y aqui se ve. */
+  $('dlgPlataforma').textContent='Consultando la plataforma…';
+  $('dlgBloqueo').showModal();
+  try{
+    const r=await fetch('/api/bloquear?nit='+encodeURIComponent(c.nit||''));
+    const d=await r.json();
+    if(!r.ok){
+      $('dlgPlataforma').innerHTML='<b>No se puede bloquear.</b> '+esc(d.error||'error')+
+        ((d.candidatas||[]).length
+          ? '<br>Cuentas con ese NIT: '+d.candidatas.map(c=>esc(c.nombre)+' ('+esc(c.codigo)+')').join(', ')
+          : '');
+      return;                                   // el boton sigue deshabilitado
+    }
+    const nom=(d.empresa&&d.empresa.nombre_en_plataforma)||d.nombre||'(sin nombre)';
+    $('dlgPlataforma').innerHTML='En la plataforma es <b>'+esc(nom)+'</b> (codigo '+
+      esc((d.empresa&&d.empresa.codigo)||'?')+')'+
+      (d.bloqueada?' &middot; <b>ya esta bloqueada</b>':'');
+    $('dlgConfirmar').disabled=!!d.bloqueada;
+    if(d.bloqueada) $('dlgConfirmar').textContent='Ya bloqueada';
+    else $('dlgConfirmar').textContent='Bloquear';
+  }catch(e){
+    /* El boton se queda deshabilitado a proposito: si no se pudo confirmar a
+       QUE empresa corresponde el NIT, bloquear seria apostar. */
+    $('dlgPlataforma').innerHTML='<b>No se pudo consultar la plataforma.</b> '+
+      'Sin esa confirmacion no se deja bloquear, porque no hay como saber si el NIT '+
+      'corresponde a la empresa que crees. Intentalo de nuevo en un momento.'+
+      '<br><span class="metaq">'+esc(String(e.message||e))+'</span>';
+  }
+}
+
+function cerrarBloqueo(){ $('dlgBloqueo').close(); BLO_ACTUAL=null; }
+
+async function confirmarBloqueo(){
+  const c=BLO_ACTUAL; if(!c) return;
+  const motivo=$('dlgMotivo').value.trim(), actor=$('dlgActor').value.trim();
+  const err=(t)=>{ $('dlgError').textContent=t; $('dlgError').hidden=false; };
+  if(motivo.length<3) return err('Falta el motivo: queda en la bitacora.');
+  if(actor.length<2)  return err('Falta decir quien lo pide: queda en la bitacora.');
+
+  $('dlgConfirmar').disabled=true;
+  $('dlgConfirmar').textContent='Bloqueando…';
+  $('dlgError').hidden=true;
+  try{
+    const r=await fetch('/api/bloquear',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nit:c.nit,bloquear:true,motivo,actor})});
+    const d=await r.json();
+    if(!r.ok||d.ok===false){
+      $('dlgConfirmar').disabled=false; $('dlgConfirmar').textContent='Bloquear';
+      return err(d.error||d.message||('La plataforma respondio '+r.status+'.'));
+    }
+    $('dlgPlataforma').innerHTML='<b>'+esc(d.message||'Bloqueada.')+'</b>'+
+      (d.aviso?'<br>'+esc(d.aviso):'');
+    $('dlgConfirmar').textContent='Hecho';
+    $('dlgError').hidden=true;
+  }catch(e){
+    $('dlgConfirmar').disabled=false; $('dlgConfirmar').textContent='Bloquear';
+    err('No se pudo llamar: '+String(e.message||e));
+  }
+}
+
 /* ---- 7.5 · empresas paradas ---- */
 function renderInactivas(){
   const i=CORTE.inactivas, sec=$('sec-inactivas');
@@ -3210,7 +3379,7 @@ function pintar(opts){
 
   renderSalud(); renderKpis(); renderPrio(); renderVenc(); renderYoy();
   renderEmp(); renderCursos(); renderCalidad(); renderSerie(); renderRecompra();
-  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderMora(); renderInactivas(); renderCarteraVistas();
+  renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderMora(); renderBloqueo(); renderInactivas(); renderCarteraVistas();
   renderLineas(); renderRenovacion(); renderConexiones(); renderAtribucion(); renderMetas();
   /* Al final a propósito: cada alerta enlaza a su sección y para saber si esa
      sección existe y es visible para este rol hay que haberla pintado ya. */

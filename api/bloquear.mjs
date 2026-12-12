@@ -20,7 +20,7 @@
  * ------------------------------------------------------------------------- */
 import { rolDe } from '../scripts/sesion.mjs';
 import { leerDirectorio } from '../scripts/datos.mjs';
-import { codigoDeEmpresa, directorioDeEmpresas } from '../scripts/vistas-derivadas.mjs';
+import { codigoDeEmpresa, directorioDeEmpresas, directorioSirve } from '../scripts/vistas-derivadas.mjs';
 
 export const config = { maxDuration: 30 };
 
@@ -43,16 +43,15 @@ export default async function handler(req, res) {
   }
 
   const cuerpo = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-  const nit = String(cuerpo.nit || '').trim();
+  /* En GET no hay cuerpo: el NIT viene como parametro. Se lee de los dos sitios
+     para que consultar el estado y cambiarlo usen la misma ruta. */
+  const nit = String(cuerpo.nit || (req.query && req.query.nit) || '').trim();
   const motivo = String(cuerpo.motivo || '').trim();
   const actor = String(cuerpo.actor || '').trim();
 
   /* 2 · De NIT a código. Si no hay UNA empresa, no se llama a nadie. */
   const directorio = await leerDirectorio();
-  /* Vacio cuenta como ausente. El directorio se escribio vacio una vez, por
-     pedirle a la plataforma la ruta equivocada, y «existe» no es lo mismo que
-     «sirve»: quien vea el error tiene que saber que hay que sembrarlo. */
-  const sinDirectorio = !directorio || !Object.keys(directorio.empresas || {}).length;
+  const sinDirectorio = !directorioSirve(directorio);
   const lista = directorioDeEmpresas(directorio, (cuerpo.empresas_del_corte || null));
   const hallada = codigoDeEmpresa(lista, nit);
   if (!hallada.codigo) {
