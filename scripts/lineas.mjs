@@ -96,7 +96,113 @@ export function nombreDelCodigo(entrada) {
  * @param porCodigo  facturado_por_mes[mes].por_codigo
  * @param anexos     data/anexos-bpm.json
  */
-export function ingresoPorLinea(porCodigo, anexos) {
+/**
+ * Las líneas de UNA factura, con cuánto vale cada una.
+ *
+ * Una factura puede mezclar líneas —capacitación virtual y trámites en el
+ * mismo documento—, así que no devuelve «la línea» sino el reparto. Lo que no
+ * se puede clasificar va en `sin_linea`, con su valor, para que nadie suponga
+ * que una nota crédito se restó de algún sitio cuando no se restó de ninguno.
+ */
+export function lineasDeFactura(factura, indice) {
+  const por = new Map();
+  let total = 0, sinLinea = 0;
+  for (const it of (factura && factura.items) || []) {
+    const valor = Number(it.total ?? (Number(it.price) || 0) * (Number(it.quantity) || 0)) || 0;
+    if (!valor) continue;
+    total += valor;
+    const nombre = String(it.description ?? '').trim();
+    const m = nombre ? lineaDeServicio(indice, nombre) : null;
+    if (!m || ES_NOTA_CREDITO.test(m.linea)) { sinLinea += valor; continue; }
+    const clave = ES_POR_DEFINIR.test(m.linea) ? 'Por definir con la Gerencia'
+      : ES_POR_CLIENTE.test(m.linea) ? 'Alimentia' : m.linea;
+    por.set(clave, (por.get(clave) || 0) + valor);
+  }
+  return { por, total, sin_linea: sinLinea };
+}
+
+/**
+ * Las notas crédito, imputadas a la línea de la factura que anulan.
+ *
+ * BPM lo pidió con estas palabras en el anexo del 28 de noviembre: «NC: restan
+ * de la línea de la factura que anulan». El tablero decía que no podía porque
+ * «no sabe qué factura anula cada nota», y era falso: Siigo manda el campo
+ * `invoice` en cada nota —lo comprobamos sobre 559 notas el 7 de diciembre, y
+ * ninguna venía sin él—. Lo que faltaba era usarlo.
+ *
+ * Una nota contra una factura que mezcla líneas se reparte a PRORRATA de esa
+ * factura, que es la única forma defendible sin inventar: si la factura era
+ * mitad virtual y mitad trámites, la nota también.
+ *
+ * Lo que no se puede imputar NO se reparte ni se esconde: sale listado con su
+ * motivo. Una nota de una factura de otro periodo es el caso normal —se anula
+ * en diciembre algo facturado en octubre— y no es un error, pero resta de un
+ * mes que ya está cerrado y por eso se dice aparte.
+ */
+export function imputarNotasCredito(notas, facturas, anexos) {
+  const indice = indexarLineas(anexos);
+  const porFactura = new Map();
+  for (const f of facturas || []) {
+    if (f && f.id) porFactura.set(String(f.id), f);
+    if (f && f.name) porFactura.set(String(f.name), f);
+  }
+
+  const porLinea = new Map();
+  const imputadas = [];
+  const noImputadas = [];
+  let total = 0, imputado = 0;
+
+  for (const n of notas || []) {
+    const valor = Math.abs(Number(n.total) || 0);
+    if (!valor) continue;
+    total += valor;
+    const ref = n.invoice || {};
+    const clave = ref.id != null ? String(ref.id) : (ref.name != null ? String(ref.name) : null);
+    const factura = clave ? porFactura.get(clave) : null;
+
+    if (!clave) {
+      noImputadas.push({ nota: n.name || null, valor, motivo: 'la nota no dice a qué factura aplica' });
+      continue;
+    }
+    if (!factura) {
+      noImputadas.push({ nota: n.name || null, valor, factura: ref.name || clave,
+        motivo: 'la factura que anula no está en el periodo leído' });
+      continue;
+    }
+    const { por, total: totalFactura, sin_linea: sinLinea } = lineasDeFactura(factura, indice);
+    if (!por.size || totalFactura <= 0) {
+      noImputadas.push({ nota: n.name || null, valor, factura: factura.name || clave,
+        motivo: 'no se pudo clasificar ninguna línea de esa factura' });
+      continue;
+    }
+    /* A prorrata de lo clasificado, no del total: si parte de la factura no se
+       pudo clasificar, repartir sobre el total mandaría a las líneas menos de
+       lo que les toca y la resta se perdería sin que nadie lo note. */
+    const base = totalFactura - sinLinea;
+    const reparto = [];
+    for (const [linea, v] of por) {
+      const parte = base > 0 ? (valor * v) / base : 0;
+      porLinea.set(linea, (porLinea.get(linea) || 0) + parte);
+      reparto.push({ linea, valor: Math.round(parte) });
+    }
+    imputado += valor;
+    imputadas.push({ nota: n.name || null, valor, factura: factura.name || clave, reparto });
+  }
+
+  return {
+    por_linea: Object.fromEntries([...porLinea].map(([k, v]) => [k, Math.round(v)])),
+    total: Math.round(total),
+    imputado: Math.round(imputado),
+    imputadas,
+    no_imputadas: noImputadas,
+    nota: 'Cada nota crédito resta de la línea de la factura que anula, como pidió BPM el '
+      + '28 de noviembre. Si la factura mezcla líneas, la nota se reparte a prorrata de esa '
+      + 'factura. Las que no se pudieron imputar se listan con el motivo y NO se restan de '
+      + 'ninguna línea.',
+  };
+}
+
+export function ingresoPorLinea(porCodigo, anexos, notas = null) {
   const indice = indexarLineas(anexos);
   const lineas = new Map();
   const sinClasificar = [];
@@ -129,6 +235,18 @@ export function ingresoPorLinea(porCodigo, anexos) {
     lineas.set(clave, acc);
   }
 
+  /* Las notas crédito, restadas de su línea. El bruto se conserva al lado:
+     BPM pidió la resta, pero ver solo el neto esconde cuánto se anuló. */
+  if (notas && notas.por_linea) {
+    for (const [linea, valor] of Object.entries(notas.por_linea)) {
+      const acc = lineas.get(linea);
+      if (!acc) continue;
+      acc.bruto = acc.valor;
+      acc.notas_credito = valor;
+      acc.valor = acc.bruto - valor;
+    }
+  }
+
   const repartido = [...lineas.values()].sort((a, b) => b.valor - a.valor);
   const valorNC = notasCredito.reduce((a, x) => a + x.valor, 0);
   const valorSin = sinClasificar.reduce((a, x) => a + x.valor, 0);
@@ -140,7 +258,15 @@ export function ingresoPorLinea(porCodigo, anexos) {
     lineas: repartido,
     total,
     repartido: repartido.reduce((a, x) => a + x.valor, 0),
-    notas_credito: { valor: valorNC, detalle: notasCredito },
+    /* Dos cosas distintas que se llamaban igual. `renglones_nc` son renglones
+       de factura cuyo servicio mapea a la línea «NC» del anexo, que en la
+       práctica nunca aparecen. `imputadas` son las notas crédito de verdad,
+       documentos aparte de Siigo, restadas de la línea de su factura. */
+    notas_credito: notas
+      ? { ...notas, renglones_nc: { valor: valorNC, detalle: notasCredito } }
+      : { valor: valorNC, detalle: notasCredito,
+          por_que_no: 'No se leyeron las notas crédito del periodo, así que las líneas '
+            + 'de arriba son BRUTAS: no tienen restado lo anulado.' },
     sin_clasificar: { valor: valorSin, detalle: sinClasificar },
     sin_nombre_del_servicio: { valor: valorSinNombre, detalle: sinNombre },
     codigos_ambiguos: codigosAmbiguos,

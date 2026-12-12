@@ -13,6 +13,7 @@
 import {
   REGLA, normalizarServicio, indexarLineas, lineaDeServicio,
   nombreDelCodigo, ingresoPorLinea, loQueFalta,
+  lineasDeFactura, imputarNotasCredito,
 } from '../scripts/lineas.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -127,6 +128,74 @@ iguales(ingresoPorLinea({ A: { valor: 10, nombres: { 'COMISIONES': 1 } } }, anex
   'Por definir con la Gerencia', 'las comisiones van a su cajón, que BPM dejó sin definir');
 
 cierto(REGLA === 'lineas-v1', 'el módulo declara su regla');
+
+
+console.log('\n-- las notas credito restan de la linea de su factura --');
+{
+  /* BPM lo pidio con estas palabras el 28 de noviembre: «NC: restan de la
+     linea de la factura que anulan». El tablero decia que no podia porque
+     «no sabe que factura anula cada nota». Era falso: Siigo manda el campo
+     `invoice` en cada nota, comprobado sobre 559 el 7 de diciembre. Mientras
+     tanto el reparto por linea salia BRUTO, sin restar nada. */
+  const anexos = { linea_por_servicio: [
+    { servicio: 'APP DE MANIPULACION DE ALIMENTOS VIRTUAL', linea: 'Capacitación virtual' },
+    { servicio: 'TRAMITE INVIMA', linea: 'Trámites INVIMA' },
+    { servicio: 'NC', linea: 'Notas crédito: restan de la línea de la factura que anulan' },
+  ] };
+  const virtual = (total) => ({ code: 'A', description: 'APP DE MANIPULACION DE ALIMENTOS VIRTUAL', total });
+  const tramite = (total) => ({ code: 'B', description: 'TRAMITE INVIMA', total });
+  const facturas = [
+    { id: 'i1', name: 'FV-1-100', items: [virtual(1000000)] },
+    { id: 'i2', name: 'FV-1-200', items: [virtual(600000), tramite(400000)] },
+  ];
+
+  const r = imputarNotasCredito([
+    { name: 'NC-1', total: 200000, invoice: { id: 'i1', name: 'FV-1-100' } },
+    { name: 'NC-2', total: 100000, invoice: { id: 'i2' } },
+    { name: 'NC-3', total: 50000, invoice: { name: 'FV-9-999' } },
+    { name: 'NC-4', total: 30000 },
+  ], facturas, anexos);
+
+  iguales(r.por_linea['Capacitación virtual'], 260000,
+    'la nota de una factura de una sola linea va entera a esa linea, y la mixta a prorrata');
+  iguales(r.por_linea['Trámites INVIMA'], 40000,
+    'la parte de tramites de la factura mixta se lleva su parte de la nota');
+  iguales(r.imputado, 300000, 'se imputa lo que se pudo');
+  iguales(r.total, 380000, 'y se informa el total, imputado o no');
+
+  /* Lo que NO se reparte ni se esconde. Una nota contra una factura de otro
+     periodo es el caso normal —se anula en diciembre algo de octubre— y resta
+     de un mes ya cerrado: por eso sale listada en vez de repartirse aqui. */
+  iguales(r.no_imputadas.length, 2, 'las que no se pueden imputar se listan');
+  cierto(r.no_imputadas.some((x) => /no esta en el periodo/.test(x.motivo.replace(/[áéíóú]/g, (c) => 'aeiou'['áéíóú'.indexOf(c)]))),
+    'una nota de una factura de otro periodo se dice, no se reparte');
+  cierto(r.no_imputadas.some((x) => /no dice a que factura/.test(x.motivo.replace(/[áéíóú]/g, (c) => 'aeiou'['áéíóú'.indexOf(c)]))),
+    'y una nota sin referencia tambien');
+
+  /* El bruto no se pierde: BPM pidio la resta, pero ver solo el neto esconde
+     cuanto se anulo, que es justo lo que se queria saber. */
+  const porCodigo = { A: { valor: 1600000, nombres: { 'APP DE MANIPULACION DE ALIMENTOS VIRTUAL': 2 } },
+                      B: { valor: 400000, nombres: { 'TRAMITE INVIMA': 1 } } };
+  const l = ingresoPorLinea(porCodigo, anexos, r);
+  const v = l.lineas.find((x) => x.linea === 'Capacitación virtual');
+  iguales(v.bruto, 1600000, 'la linea conserva su bruto');
+  iguales(v.notas_credito, 260000, 'dice cuanto se le resto');
+  iguales(v.valor, 1340000, 'y el valor publicado es el neto');
+
+  /* Y sin notas, el reparto sigue siendo bruto y lo dice: antes salia bruto
+     sin avisar, que es lo que BPM llevaba reclamando. */
+  const sinNotas = ingresoPorLinea(porCodigo, anexos);
+  cierto(/BRUTAS/.test(sinNotas.notas_credito.por_que_no),
+    'sin leer las notas, el tablero avisa de que las lineas van en bruto');
+  cierto(sinNotas.lineas.every((x) => x.bruto === undefined),
+    'y no finge una resta que no hizo');
+
+  /* El reparto de UNA factura, que es la pieza de abajo. */
+  const { por, total, sin_linea } = lineasDeFactura(facturas[1], indexarLineas(anexos));
+  iguales(total, 1000000, 'la factura mixta suma su total');
+  iguales(sin_linea, 0, 'y no deja nada sin clasificar');
+  iguales(por.get('Capacitación virtual'), 600000, 'con su parte de cada linea');
+}
 
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

@@ -26,7 +26,7 @@ import { cartera, facturadoPorMes, comprasPorTercero, conciliar,
          saldosAFavor, carteraNeta, pagosRecibidos, unidadesPorTerceroYMes, saldoAcumulado,
          digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
-import { ingresoPorLinea, loQueFalta } from './lineas.mjs';
+import { ingresoPorLinea, imputarNotasCredito, loQueFalta } from './lineas.mjs';
 
 const args = process.argv.slice(2);
 const valor = (f, d) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : d; };
@@ -54,6 +54,16 @@ console.log('  autenticado · el token dura ' + (cli.duracionToken / 3600).toFix
 console.log('  trayendo facturas…');
 const { todas, vigentes } = await cli.facturas(desde, hasta);
 console.log(`  ${todas.length} facturas · ${todas.length - vigentes.length} anuladas, que no cuentan`);
+
+/* Las notas crédito son documentos distintos de las facturas en Siigo, y por
+   eso el reparto por línea salía en bruto: la línea «Notas crédito» del anexo
+   de BPM nunca casaba con ningún renglón porque no hay ninguno. Se leen aquí
+   para poder restarlas de la línea de la factura que anulan. */
+console.log('  trayendo las notas crédito…');
+const notasCredito = await cli.notasCredito(desde, hasta);
+console.log(Array.isArray(notasCredito)
+  ? `  ${notasCredito.length} notas crédito`
+  : `  no se pudieron leer las notas crédito: ${(notasCredito && notasCredito.error) || 'sin detalle'}`);
 
 console.log('  trayendo el maestro de terceros…');
 const terceros = await cli.terceros();
@@ -327,7 +337,21 @@ try {
   try {
     const mesCruzado = (c.facturado_por_mes || {})[periodo];
     if (mesCruzado && mesCruzado.por_codigo) {
-      conc.lineas = ingresoPorLinea(mesCruzado.por_codigo, anexos);
+      /* Las notas crédito del periodo, para restarlas de la línea de la
+         factura que anulan, que es como lo pidió BPM. Se leen aparte porque
+         en Siigo son documentos distintos de las facturas: por eso el reparto
+         venía en BRUTO y la línea «Notas crédito» salía siempre en cero. */
+      const notasDelMes = (Array.isArray(notasCredito) ? notasCredito : []).filter(
+        (n) => String(n.date || '').slice(0, 7) === periodo);
+      const imputacion = notasDelMes.length
+        ? imputarNotasCredito(notasDelMes, vigentes, anexos) : null;
+      conc.lineas = ingresoPorLinea(mesCruzado.por_codigo, anexos, imputacion);
+      if (imputacion) {
+        const pesos = (n) => '$' + Math.round(n).toLocaleString('es-CO');
+        console.log(`  notas credito de ${periodo}: ${notasDelMes.length} · `
+          + `${pesos(imputacion.imputado)} imputados de ${pesos(imputacion.total)}`
+          + (imputacion.no_imputadas.length ? ` · ${imputacion.no_imputadas.length} sin imputar` : ''));
+      }
       conc.lineas.periodo = periodo;
       const falta = loQueFalta(conc.lineas);
       console.log(`  lineas de negocio: ${conc.lineas.lineas.length} con ingreso`
