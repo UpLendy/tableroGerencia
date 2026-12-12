@@ -9,7 +9,7 @@
 import { REGLA, listasDeCartera, cabecera, flujoDeCartera, moraA45, nuncaSeBloquea,
   recompraEnJuego, ventasPorCanal, mesOnce, diasHabiles, sinFacturarDesdeHace,
   festivosEnMedio, porVendedor, bloqueables, DIAS_BLOQUEO, avisoDeBloqueo,
-  SALDO_QUE_DA_QUE_PENSAR, codigoDeEmpresa, mismoNit, digitoDeVerificacion }
+  SALDO_QUE_DA_QUE_PENSAR, codigoDeEmpresa, mismoNit, digitoDeVerificacion, directorioDeEmpresas }
   from '../scripts/vistas-derivadas.mjs';
 
 let fallos = 0;
@@ -594,6 +594,22 @@ console.log('\n7.1 · de NIT a código de empresa: la traducción que no puede f
   // Una empresa sin código no cuenta como candidata.
   iguales(codigoDeEmpresa([{ nombre: 'Sin código', nit: '900725437' }], '900725437').codigo, undefined,
     'una empresa sin código no sirve para bloquear');
+
+  // Las dos fuentes, juntadas.
+  const dir = { empresas: {
+    AAA111: { codigo: 'AAA111', nombre: 'Vieja', nit: '800111222' },
+    ABC123: { codigo: 'ABC123', nombre: 'Nombre viejo', nit: '900725437-1' },
+  } };
+  const junto = directorioDeEmpresas(dir, empresas);
+  iguales(junto.length, 4, 'juntar las dos fuentes no duplica por código');
+  iguales(junto.find((e) => e.codigo === 'ABC123').nombre, 'Tiendas Guayacán',
+    'cuando una está en las dos, manda el corte, que es lo más fresco');
+  iguales(codigoDeEmpresa(junto, '800111222').codigo, 'AAA111',
+    'y una que solo está en el directorio sí se puede traducir: es el caso de los morosos');
+  iguales(directorioDeEmpresas(null, empresas).length, 3, 'sin directorio, el corte basta');
+  iguales(directorioDeEmpresas(dir, null).length, 2, 'y sin corte, el directorio también');
+  iguales(directorioDeEmpresas(null, null), [], 'sin ninguna de las dos, lista vacía');
+
 }
 
 cierto(REGLA === 'vistas-derivadas-v1', 'el módulo declara su regla');

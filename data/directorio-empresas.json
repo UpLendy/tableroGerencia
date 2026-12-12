@@ -1,0 +1,666 @@
+{
+  "version": 1,
+  "empresas": {
+    "8ac087": {
+      "codigo": "8ac087",
+      "nombre": "ARCOS DORADOS COLOMBIA  S.A.S.",
+      "nit": "8002443874",
+      "visto_en": "2026-12"
+    },
+    "2b5b45": {
+      "codigo": "2b5b45",
+      "nombre": "Cinépolis .",
+      "nit": "900185315",
+      "visto_en": "2026-12"
+    },
+    "603a8e": {
+      "codigo": "603a8e",
+      "nombre": "ROYAL FILMS S.A.S",
+      "nit": "8901056523",
+      "visto_en": "2026-12"
+    },
+    "66accf": {
+      "codigo": "66accf",
+      "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
+      "nit": "901817612",
+      "visto_en": "2026-12"
+    },
+    "4a1320": {
+      "codigo": "4a1320",
+      "nombre": "EMPRESA POWER SERVICES LTDA",
+      "nit": "900008662",
+      "visto_en": "2026-12"
+    },
+    "dad4ef": {
+      "codigo": "dad4ef",
+      "nombre": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S.",
+      "nit": "890916575",
+      "visto_en": "2026-12"
+    },
+    "d53a9f": {
+      "codigo": "d53a9f",
+      "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
+      "nit": "9001496931",
+      "visto_en": "2026-12"
+    },
+    "23375f": {
+      "codigo": "23375f",
+      "nombre": "OSYA OCUPACIONAL IPS S.A.S",
+      "nit": "9006411565",
+      "visto_en": "2026-12"
+    },
+    "99b3d6": {
+      "codigo": "99b3d6",
+      "nombre": "SURTIALIADOS SAS",
+      "nit": "900269636",
+      "visto_en": "2026-12"
+    },
+    "444ba5": {
+      "codigo": "444ba5",
+      "nombre": "PRICESMART EL POBLADO",
+      "nit": "900319753",
+      "visto_en": "2026-12"
+    },
+    "044787": {
+      "codigo": "044787",
+      "nombre": "COMPAÑIA LECHERA DE EL MORTIÑO  S.A.S",
+      "nit": "8320084649",
+      "visto_en": "2026-12"
+    },
+    "1689a7": {
+      "codigo": "1689a7",
+      "nombre": "ECO VIDA INTEGRAL",
+      "nit": "9007613749",
+      "visto_en": "2026-12"
+    },
+    "d4d8c7": {
+      "codigo": "d4d8c7",
+      "nombre": "OSTI EST SAS",
+      "nit": "9005096555",
+      "visto_en": "2026-12"
+    },
+    "0f8001": {
+      "codigo": "0f8001",
+      "nombre": "MAS SOLUCIONES INTEGRALES",
+      "nit": "10053421298",
+      "visto_en": "2026-12"
+    },
+    "1ba628": {
+      "codigo": "1ba628",
+      "nombre": "RECISERVICIOS LA COSTA S.A.S",
+      "nit": "9011641451",
+      "visto_en": "2026-12"
+    },
+    "14f27a": {
+      "codigo": "14f27a",
+      "nombre": "GESA  GESTIONES ADMINISTRATIVAS & TALENTO HUMANO SAS",
+      "nit": "9017939810",
+      "visto_en": "2026-12"
+    },
+    "dadd5b": {
+      "codigo": "dadd5b",
+      "nombre": "SERVICIOS TEMPORALES DE COLOMBIA  - TEMPOCOLBA",
+      "nit": "8020102166",
+      "visto_en": "2026-12"
+    },
+    "b459c8": {
+      "codigo": "b459c8",
+      "nombre": "EMBOTELLADORA CAPRI LTDA",
+      "nit": "8000320712",
+      "visto_en": "2026-12"
+    },
+    "2ca4f9": {
+      "codigo": "2ca4f9",
+      "nombre": "R & A FOOD SAS BRAZZEIRO",
+      "nit": "901103672",
+      "visto_en": "2026-12"
+    },
+    "721afa": {
+      "codigo": "721afa",
+      "nombre": "U T ZZZ ZOE",
+      "nit": "901902595",
+      "visto_en": "2026-12"
+    },
+    "637b9c": {
+      "codigo": "637b9c",
+      "nombre": "ARCOS (Disabled) DORADOS (Disabled)",
+      "nit": "8002443871",
+      "visto_en": "2026-12"
+    },
+    "c7d780": {
+      "codigo": "c7d780",
+      "nombre": "HARISSA FOODS",
+      "nit": "901437119",
+      "visto_en": "2026-12"
+    },
+    "7f6fc3": {
+      "codigo": "7f6fc3",
+      "nombre": "AMERICAN CHEESE CAKES",
+      "nit": "860352254",
+      "visto_en": "2026-12"
+    },
+    "cc43d6": {
+      "codigo": "cc43d6",
+      "nombre": "Integrativa Agropecuaria S.A.S.",
+      "nit": "9010711571",
+      "visto_en": "2026-12"
+    },
+    "ba0a51": {
+      "codigo": "ba0a51",
+      "nombre": "SANILAB IPS SAS",
+      "nit": "9012165371",
+      "visto_en": "2026-12"
+    },
+    "ea6e74": {
+      "codigo": "ea6e74",
+      "nombre": "C.I. INTEGRAL DE SERVICIOS S.A.S B.I.C.",
+      "nit": "9002330266",
+      "visto_en": "2026-12"
+    },
+    "564a3b": {
+      "codigo": "564a3b",
+      "nombre": "PUNTO EMPLEO S.A.S.",
+      "nit": "8010027754",
+      "visto_en": "2026-12"
+    },
+    "af42d4": {
+      "codigo": "af42d4",
+      "nombre": "INVERSIONES PAYSANDU  S.A.S",
+      "nit": "810006450",
+      "visto_en": "2026-12"
+    },
+    "eb8357": {
+      "codigo": "eb8357",
+      "nombre": "LOGISTICA CIRCULAR S.A.S",
+      "nit": "9017305936",
+      "visto_en": "2026-12"
+    },
+    "c2779c": {
+      "codigo": "c2779c",
+      "nombre": "ÜMAN TEMPORAL SERVICES SAS",
+      "nit": "9006706251",
+      "visto_en": "2026-12"
+    },
+    "e5a3fc": {
+      "codigo": "e5a3fc",
+      "nombre": "Mallplaza cc",
+      "nit": "9011209433",
+      "visto_en": "2026-12"
+    },
+    "9b149c": {
+      "codigo": "9b149c",
+      "nombre": "Produempak EFC",
+      "nit": "900445797-6",
+      "visto_en": "2026-12"
+    },
+    "3b0e79": {
+      "codigo": "3b0e79",
+      "nombre": "EL GURU NUTRICIONAL SAS",
+      "nit": "901806035",
+      "visto_en": "2026-12"
+    },
+    "c404e8": {
+      "codigo": "c404e8",
+      "nombre": "J&D DISTRIBUCIONES DEL OCCIDENTE",
+      "nit": "900417713",
+      "visto_en": "2026-12"
+    },
+    "bb28bf": {
+      "codigo": "bb28bf",
+      "nombre": "DISTRITIENDAS DE NARIÑO LTDA C.I.",
+      "nit": "8140028309",
+      "visto_en": "2026-12"
+    },
+    "bd17d3": {
+      "codigo": "bd17d3",
+      "nombre": "PAPELES Y NEGOCIOS",
+      "nit": "811039091",
+      "visto_en": "2026-12"
+    },
+    "e1ba56": {
+      "codigo": "e1ba56",
+      "nombre": "CARIBE THIEL  S.A.S",
+      "nit": "9020309724",
+      "visto_en": "2026-12"
+    },
+    "d85ce6": {
+      "codigo": "d85ce6",
+      "nombre": "FASALACT SAS",
+      "nit": "900589003",
+      "visto_en": "2026-12"
+    },
+    "c57e9b": {
+      "codigo": "c57e9b",
+      "nombre": "INVERSIONES RCP SAS",
+      "nit": "9006595836",
+      "visto_en": "2026-12"
+    },
+    "39a3fe": {
+      "codigo": "39a3fe",
+      "nombre": "VICTORIA C SAS",
+      "nit": "9011326511",
+      "visto_en": "2026-12"
+    },
+    "e7c194": {
+      "codigo": "e7c194",
+      "nombre": "VIVE CAFÉ S.A. BIC",
+      "nit": "8301317261",
+      "visto_en": "2026-12"
+    },
+    "1f2ad1": {
+      "codigo": "1f2ad1",
+      "nombre": "Centro Aseo",
+      "nit": "9000732541",
+      "visto_en": "2026-12"
+    },
+    "d489a4": {
+      "codigo": "d489a4",
+      "nombre": "DISPROLACTEOS .",
+      "nit": "901022172",
+      "visto_en": "2026-11"
+    },
+    "705a1a": {
+      "codigo": "705a1a",
+      "nombre": "CUSTOM MARITIME SERVICES S.A.S.",
+      "nit": "900728049",
+      "visto_en": "2026-11"
+    },
+    "9fec23": {
+      "codigo": "9fec23",
+      "nombre": "SECURICOL SEGURIDAD PRIVADA LIMITADA",
+      "nit": "9000829070",
+      "visto_en": "2026-11"
+    },
+    "7016fa": {
+      "codigo": "7016fa",
+      "nombre": "SUCROAL S.A",
+      "nit": "8913009598",
+      "visto_en": "2026-11"
+    },
+    "a3eda9": {
+      "codigo": "a3eda9",
+      "nombre": "Sedial Group",
+      "nit": "9002177843",
+      "visto_en": "2026-11"
+    },
+    "e14b95": {
+      "codigo": "e14b95",
+      "nombre": "COLOMBIA HELADOS SAS",
+      "nit": "900529422",
+      "visto_en": "2026-11"
+    },
+    "692cd9": {
+      "codigo": "692cd9",
+      "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
+      "nit": "9004208881",
+      "visto_en": "2026-11"
+    },
+    "e76e26": {
+      "codigo": "e76e26",
+      "nombre": "ASTEMPRO LTDA",
+      "nit": "900818593",
+      "visto_en": "2026-11"
+    },
+    "0d090b": {
+      "codigo": "0d090b",
+      "nombre": "Integrativa Agropecuaria S.A.S.",
+      "nit": "7897879879789",
+      "visto_en": "2026-11"
+    },
+    "9a107d": {
+      "codigo": "9a107d",
+      "nombre": "MANEL FOODS S.A.S.",
+      "nit": "901412787",
+      "visto_en": "2026-11"
+    },
+    "b92576": {
+      "codigo": "b92576",
+      "nombre": "SERVICIOS AUXILIARES DE MANTENIMIENTO Y LIMPIEZA-SAMYL COLOMBIA SAS",
+      "nit": "900558491",
+      "visto_en": "2026-11"
+    },
+    "04379a": {
+      "codigo": "04379a",
+      "nombre": "⁠E&D cafés  S.A.S.",
+      "nit": "900407343",
+      "visto_en": "2026-11"
+    },
+    "63b7c5": {
+      "codigo": "63b7c5",
+      "nombre": "FLORIUS  S.A.S.",
+      "nit": "9011789157",
+      "visto_en": "2026-11"
+    },
+    "21d93a": {
+      "codigo": "21d93a",
+      "nombre": "RANCHERO RUSTICO PAISA S.A.S.",
+      "nit": "901618081",
+      "visto_en": "2026-11"
+    },
+    "5cdd15": {
+      "codigo": "5cdd15",
+      "nombre": "DOLPHINS PLUS S.A",
+      "nit": "8110147333",
+      "visto_en": "2026-11"
+    },
+    "7d089c": {
+      "codigo": "7d089c",
+      "nombre": "MERCADOS  UNO A",
+      "nit": "793998765",
+      "visto_en": "2026-11"
+    },
+    "2e62ce": {
+      "codigo": "2e62ce",
+      "nombre": "PRO-SER COLOMBIA  SAS",
+      "nit": "9009220800",
+      "visto_en": "2026-11"
+    },
+    "15daa2": {
+      "codigo": "15daa2",
+      "nombre": "MULTIGRASAS DE COLOMBIA SAS",
+      "nit": "901426815",
+      "visto_en": "2026-11"
+    },
+    "af291e": {
+      "codigo": "af291e",
+      "nombre": "ASEOS COLOMBIANOS ASEOCOLBA SA",
+      "nit": "800146077",
+      "visto_en": "2026-11"
+    },
+    "c4d643": {
+      "codigo": "c4d643",
+      "nombre": "AXDA COLOMBIA SAS",
+      "nit": "901935596",
+      "visto_en": "2026-11"
+    },
+    "8340e0": {
+      "codigo": "8340e0",
+      "nombre": "ALADINO SALAS DE JUEGOS",
+      "nit": "810000870",
+      "visto_en": "2026-11"
+    },
+    "ae06f2": {
+      "codigo": "ae06f2",
+      "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
+      "nit": "900236520-7",
+      "visto_en": "2026-11"
+    },
+    "e1529e": {
+      "codigo": "e1529e",
+      "nombre": "OUTSOURCING SEASIN LIMITADA",
+      "nit": "900229503",
+      "visto_en": "2026-10"
+    },
+    "a6824d": {
+      "codigo": "a6824d",
+      "nombre": "GRUPO EMPRESARIAL PUERTO DE BARRANQUILLA S.A",
+      "nit": "8001868916",
+      "visto_en": "2026-10"
+    },
+    "c19b6a": {
+      "codigo": "c19b6a",
+      "nombre": "INDUSTRIAS LA CABAÑA S.A.S",
+      "nit": "9001921346",
+      "visto_en": "2026-10"
+    },
+    "4a81fb": {
+      "codigo": "4a81fb",
+      "nombre": "Grupo Éxito",
+      "nit": "890900608",
+      "visto_en": "2026-10"
+    },
+    "5a73a4": {
+      "codigo": "5a73a4",
+      "nombre": "Bioservicios S.A.S",
+      "nit": "8100013663",
+      "visto_en": "2026-10"
+    },
+    "7b14f4": {
+      "codigo": "7b14f4",
+      "nombre": "Dr. Leonardo Palacios",
+      "nit": "10635626279",
+      "visto_en": "2026-10"
+    },
+    "be428a": {
+      "codigo": "be428a",
+      "nombre": "CAMARON PAISA",
+      "nit": "10412029556",
+      "visto_en": "2026-10"
+    },
+    "adafe6": {
+      "codigo": "adafe6",
+      "nombre": "CERCAFE COOPERATIVA DE PORCICULTORES DEL EJE CAFETERO",
+      "nit": "8160039545",
+      "visto_en": "2026-10"
+    },
+    "701bc2": {
+      "codigo": "701bc2",
+      "nombre": "ALMACAFÉ ARMENIA",
+      "nit": "860010973",
+      "visto_en": "2026-10"
+    },
+    "4w32sa": {
+      "codigo": "4w32sa",
+      "nombre": "Waytic S.A.S",
+      "nit": "1053827666",
+      "visto_en": "2026-10"
+    },
+    "ac3f36": {
+      "codigo": "ac3f36",
+      "nombre": "HOTEL HILTON GARDEN INN",
+      "nit": "900694108",
+      "visto_en": "2026-10"
+    },
+    "c777a6": {
+      "codigo": "c777a6",
+      "nombre": "Super Admini Andrés",
+      "nit": "102369789661066",
+      "visto_en": "2026-10"
+    },
+    "f767b5": {
+      "codigo": "f767b5",
+      "nombre": "COMERCIALIZADORA MALTA  SAS",
+      "nit": "9004565572",
+      "visto_en": "2026-09"
+    },
+    "2c6b61": {
+      "codigo": "2c6b61",
+      "nombre": "CONSORCIO 1A",
+      "nit": "9019019514",
+      "visto_en": "2026-09"
+    },
+    "72a1cc": {
+      "codigo": "72a1cc",
+      "nombre": "AGROINDUSTRIAL SAN JOSE S.A \"AGRINSA\"",
+      "nit": "800035120",
+      "visto_en": "2026-09"
+    },
+    "3e129c": {
+      "codigo": "3e129c",
+      "nombre": "HELADERIA LAS MAS FRESAS",
+      "nit": "11935481610",
+      "visto_en": "2026-09"
+    },
+    "f3bad2": {
+      "codigo": "f3bad2",
+      "nombre": "ALMACENES GENERALES DE DEPOSITO DE CAFE S A ALMACAFE",
+      "nit": "8600109734",
+      "visto_en": "2026-09"
+    },
+    "f6a145": {
+      "codigo": "f6a145",
+      "nombre": "COMERCIALIZADORA DE FRUTAS Y VERDURAS  ROMERO Y ROMERO S A S",
+      "nit": "9004147278",
+      "visto_en": "2026-09"
+    },
+    "7415b1": {
+      "codigo": "7415b1",
+      "nombre": "RECUPERAR REGIONAL CENTRO",
+      "nit": "9004422012",
+      "visto_en": "2026-09"
+    },
+    "9626c1": {
+      "codigo": "9626c1",
+      "nombre": "CELEMA CENTRAL LECHERA DE MANIZALES",
+      "nit": "9000838631",
+      "visto_en": "2026-09"
+    },
+    "984e41": {
+      "codigo": "984e41",
+      "nombre": "PRICESMART LAS AMERICAS",
+      "nit": "1216720337",
+      "visto_en": "2026-08"
+    },
+    "5c4938": {
+      "codigo": "5c4938",
+      "nombre": "RENACIMIENTO S.A.S",
+      "nit": "812002335",
+      "visto_en": "2026-08"
+    },
+    "a849aa": {
+      "codigo": "a849aa",
+      "nombre": "CAFE IGUANA .",
+      "nit": "901225185",
+      "visto_en": "2026-07"
+    },
+    "cbee32": {
+      "codigo": "cbee32",
+      "nombre": "INDUSTRIAS NORMANDY SA",
+      "nit": "890807529",
+      "visto_en": "2026-07"
+    },
+    "24e633": {
+      "codigo": "24e633",
+      "nombre": "OPERADORA HOTELERA DE LA SABANA S.A.S",
+      "nit": "9012706384",
+      "visto_en": "2026-06"
+    },
+    "84418c": {
+      "codigo": "84418c",
+      "nombre": "ALIMENTOS LA PORCINERIA  S.A.S",
+      "nit": "9014844853",
+      "visto_en": "2026-06"
+    },
+    "f4a5b8": {
+      "codigo": "f4a5b8",
+      "nombre": "GASES INDUSTRIALES  DE COLOMBIA",
+      "nit": "8600137043",
+      "visto_en": "2026-05"
+    },
+    "d62afb": {
+      "codigo": "d62afb",
+      "nombre": "Inversiones  1ya Sas",
+      "nit": "9012266981",
+      "visto_en": "2026-05"
+    },
+    "8ec1e0": {
+      "codigo": "8ec1e0",
+      "nombre": "SOLUCIONES ENVIEXPRESS",
+      "nit": "900301751",
+      "visto_en": "2026-05"
+    },
+    "b1a952": {
+      "codigo": "b1a952",
+      "nombre": "DISTRITIENDAS DEL EJE CAFETERO",
+      "nit": "816007215-9",
+      "visto_en": "2026-04"
+    },
+    "4e1306": {
+      "codigo": "4e1306",
+      "nombre": "COMESTIBLES MAPY S.A.S",
+      "nit": "810002942",
+      "visto_en": "2026-04"
+    },
+    "e9daf0": {
+      "codigo": "e9daf0",
+      "nombre": "OLYMPIA ENTRETENIMIENTO SAS",
+      "nit": "9016680851",
+      "visto_en": "2026-03"
+    },
+    "d4e6c2": {
+      "codigo": "d4e6c2",
+      "nombre": "PROTEGENTE SAS",
+      "nit": "1058817744",
+      "visto_en": "2026-03"
+    },
+    "b17cce": {
+      "codigo": "b17cce",
+      "nombre": "RESTAURANTES HERREROS SAS",
+      "nit": "901493441",
+      "visto_en": "2026-03"
+    },
+    "8e2495": {
+      "codigo": "8e2495",
+      "nombre": "UNIVERSIDAD LA GRAN COLOMBIA",
+      "nit": "860015685",
+      "visto_en": "2026-03"
+    },
+    "03b7a5": {
+      "codigo": "03b7a5",
+      "nombre": "CONSORCIO KLEAN Y LOGISTIC",
+      "nit": "9019121641",
+      "visto_en": "2026-03"
+    },
+    "a3f567": {
+      "codigo": "a3f567",
+      "nombre": "FUNDACIÓN PROYECTO DE VIDA",
+      "nit": "8300637901",
+      "visto_en": "2026-02"
+    },
+    "b03b40": {
+      "codigo": "b03b40",
+      "nombre": "UNION TEMPORAL COLOMBIA COMPRA EFICIENTE",
+      "nit": "9016774481",
+      "visto_en": "2026-02"
+    },
+    "c28e76": {
+      "codigo": "c28e76",
+      "nombre": "PRICESMART COLOMBIA SAS",
+      "nit": "9003197533",
+      "visto_en": "2026-01"
+    },
+    "0a5b93": {
+      "codigo": "0a5b93",
+      "nombre": "CLINICA VERSALLES S.A",
+      "nit": "8000489540",
+      "visto_en": "2026-01"
+    },
+    "b5be3b": {
+      "codigo": "b5be3b",
+      "nombre": "Hotel Carretero",
+      "nit": "890804955",
+      "visto_en": "2026-01"
+    },
+    "87b305": {
+      "codigo": "87b305",
+      "nombre": "HOTEL TERMALES DEL RUIZ",
+      "nit": "8908049559",
+      "visto_en": "2026-01"
+    },
+    "8366a1": {
+      "codigo": "8366a1",
+      "nombre": "APLUS COMERCIALIZADORA S.A.S",
+      "nit": "9015430736",
+      "visto_en": "2026-01"
+    },
+    "6ac898": {
+      "codigo": "6ac898",
+      "nombre": "MERCADOS BM SAS",
+      "nit": "901556595",
+      "visto_en": "2026-01"
+    },
+    "df0968": {
+      "codigo": "df0968",
+      "nombre": "SERVIESTIBAMOS S. A. S.",
+      "nit": "9006385947",
+      "visto_en": "2026-01"
+    },
+    "f08e53": {
+      "codigo": "f08e53",
+      "nombre": "Aliados laborales",
+      "nit": "9004261643",
+      "visto_en": "2026-01"
+    }
+  },
+  "actualizado_en": "2026-12-12T16:42:57.590Z"
+}

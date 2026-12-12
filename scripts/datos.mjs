@@ -76,6 +76,23 @@ export async function leerNoSeBloquean() {
 }
 
 /** La lista de los 39 indicadores de la revisión del 25 de octubre. */
+/**
+ * El directorio de empresas de la plataforma (codigo, nombre, NIT).
+ *
+ * Lo siembra scripts/sembrar-directorio.mjs mirando doce meses hacia atras.
+ * Hace falta para traducir el NIT que da Siigo al codigo con el que la
+ * plataforma bloquea: el corte solo conoce las empresas que certificaron en
+ * SU mes, y una empresa morosa es justamente la que dejo de certificar.
+ *
+ * Mismo criterio que la cartera: si no esta, se devuelve null y el tablero
+ * sigue pintando. Lo unico que se pierde es poder bloquear a las que no
+ * aparecen en el mes del corte, y eso se dice en pantalla.
+ */
+export async function leerDirectorio() {
+  try { return await leerDato('directorio-empresas.json'); }
+  catch { return null; }
+}
+
 export async function leerIndicadores39() {
   try { return await leerDato('indicadores-39.json'); }
   catch { return null; }

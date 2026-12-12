@@ -467,6 +467,29 @@ export function mismoNit(a, b) {
 }
 
 /**
+ * Una sola lista de empresas para traducir, juntando las dos fuentes.
+ *
+ * El corte trae las que certificaron en SU mes, con su NIT. El directorio trae
+ * las de los ultimos doce meses, sembrado aparte. Se juntan porque ninguna de
+ * las dos basta: el corte se queda corto justo con los morosos —que dejaron de
+ * certificar— y el directorio puede estar sin sembrar o desactualizado.
+ *
+ * Gana el corte cuando una empresa esta en las dos: es el dato mas fresco.
+ */
+export function directorioDeEmpresas(directorio, empresasDelCorte) {
+  const porCodigo = new Map();
+  const guardar = (e) => {
+    if (!e || !e.codigo) return;
+    porCodigo.set(String(e.codigo), {
+      codigo: String(e.codigo), nombre: e.nombre ?? null, nit: e.nit ?? null,
+    });
+  };
+  for (const e of Object.values((directorio && directorio.empresas) || {})) guardar(e);
+  for (const e of (Array.isArray(empresasDelCorte) ? empresasDelCorte : [])) guardar(e);
+  return [...porCodigo.values()];
+}
+
+/**
  * El codigo de empresa de la plataforma para un NIT de Siigo.
  *
  * @param empresas  corte.empresas, que trae {codigo, nombre, nit}
