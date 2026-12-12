@@ -1,4 +1,4 @@
-import { congelar, deriva, sePuedeCongelar, registroVacio } from '../scripts/congelado.mjs';
+import { congelar, congelarTarde, deriva, sePuedeCongelar, registroVacio } from '../scripts/congelado.mjs';
 const iguales = (a, b, q) => {
   const bien = JSON.stringify(a) === JSON.stringify(b);
   console.log((bien ? '  ok   ' : '  FALLA ') + q);
@@ -35,7 +35,7 @@ iguales(registro.meses['2026-10'].por_curso.length, 1, 'guarda el precio junto c
 iguales(registro.meses['2026-10'].cerrado_en, '2026-11-12', 'anota cuando se cerro');
 
 console.log('\n-- de donde salio la cifra congelada --');
-iguales(registro.meses['2026-10'].al_cierre, true, 'lo congelado es siempre cifra de cierre');
+iguales(registro.meses['2026-10'].al_cierre, true, 'lo que congela congelar() es cifra de cierre');
 iguales(Object.keys(registro.meses), ['2026-10'], 'y no hay nada mas en el registro');
 
 console.log('\n-- no se vuelve a tocar --');
@@ -91,6 +91,40 @@ console.log('\n-- la llamada incompleta no puede pasar callada --');
   try { aplicarCerrados({ meses: [{ id: '2026-10' }], serie: [] }, reg); }
   catch { reventó = true; }
   iguales(reventó, true, 'sin corte.empresas revienta en vez de saltarse la cartera');
+}
+
+console.log('\n-- congelar tarde: el mes viejo deja de moverse, pero no se disfraza --');
+{
+  const c = corte('2026-12-11', 1845, 36900000);
+  c.serie.push({ periodo: '2026-09', certificados: 1753, personas: 1706, empresas_activas: 53 });
+
+  // Primero el camino normal, para tener noviembre cerrado como en la realidad.
+  const base = congelar(registroVacio(), c).registro;
+
+  const r = congelarTarde(base, c, '2026-09');
+  iguales(r.motivo, null, 'septiembre si se puede congelar tarde');
+  iguales(r.retrato.cert, 1753, 'guarda la cifra que la plataforma reporta hoy');
+  iguales(r.retrato.al_cierre, false, 'y dice que NO es la cifra de cierre');
+  iguales(r.retrato.congelado_tarde, true, 'queda marcado como congelado tarde');
+  iguales(r.retrato.cerrado_en, '2026-12-11', 'anota de que corte salio');
+  iguales(typeof r.retrato.motivo === 'string' && r.retrato.motivo.length > 80, true, 'y lleva el motivo escrito');
+  iguales(r.retrato.origen, 'serie', 'de la serie, que es lo unico que trae un mes viejo');
+
+  // Las cuatro negativas.
+  iguales(congelarTarde(r.registro, c, '2026-09').retrato, null, 'no vuelve a tocar lo ya congelado');
+  iguales(congelarTarde(base, c, '2026-12').retrato, null, 'el mes en curso no');
+  iguales(congelarTarde(base, c, '2027-01').retrato, null, 'un mes futuro tampoco');
+  iguales(congelarTarde(base, c, 'septiembre').retrato, null, 'un periodo que no es YYYY-MM tampoco');
+  iguales(congelarTarde(base, c, '2026-08').retrato, null, 'un mes que no viene en el corte tampoco');
+
+  // La frontera que importa: lo que congelar() aun puede hacer bien no se hace mal.
+  const cNov = corte('2026-12-11', 1845, 36900000);
+  iguales(congelarTarde(registroVacio(), cNov, '2026-11').retrato, null,
+          'noviembre no se congela tarde: congelar() todavia puede darle su cifra de cierre');
+
+  // Y no estropea la deriva.
+  iguales(deriva(r.registro, c).filter((x) => x.periodo === '2026-09').length, 0,
+          'recien congelado no deriva de si mismo');
 }
 
 console.log('\n-- deriva --');

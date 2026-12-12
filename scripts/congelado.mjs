@@ -165,6 +165,64 @@ export function congelar(reg, corte) {
 }
 
 /**
+ * Congela un mes que cerró hace tiempo, diciendo que NO es su cifra de cierre.
+ *
+ * `congelar()` solo admite el mes inmediatamente anterior, y por una razón que
+ * sigue siendo buena: la cifra de hoy de un mes viejo ya viene derivada —los
+ * certificados que se mudaron de mes se fueron y no vuelven—, así que guardarla
+ * como «cifra de cierre» sería declarar oficial un número que no lo es.
+ *
+ * Pero hay un caso que esa regla no cubre: un mes viejo que se sigue leyendo en
+ * vivo se sigue moviendo en pantalla, y eso es justo lo que la Dirección pidió
+ * que dejara de pasar. La salida no es relajar la regla sino separar las dos
+ * cosas: este congelado deja el mes quieto y se marca `al_cierre: false`, con
+ * la fecha en que se congeló y el motivo, para que nadie lo lea como la cifra
+ * del cierre. Un mes así es «la cifra que la plataforma reportaba el día que se
+ * congeló», y el archivo lo dice con esas palabras.
+ *
+ * No toca un mes ya congelado —la primera cifra sigue siendo la que vale— ni
+ * uno que todavía puede congelarse bien: para ese, `congelar()` es mejor.
+ */
+export function congelarTarde(reg, corte, periodo, { ahora = new Date() } = {}) {
+  const r = reg && reg.meses ? reg : registroVacio();
+  const fecha = corte && corte.corte;
+  const no = (motivo) => ({ registro: r, retrato: null, motivo });
+
+  if (!/^\d{4}-\d{2}$/.test(String(periodo || ''))) return no(`«${periodo}» no es un periodo YYYY-MM`);
+  if (!fecha) return no('el corte no trae su fecha');
+  if (r.meses[periodo]) return no(`${periodo} ya está congelado; la primera cifra es la que vale`);
+  if (periodo >= mesDe(fecha)) return no(`${periodo} no ha cerrado todavía (el corte es del ${fecha})`);
+  if (sePuedeCongelar(periodo, fecha)) {
+    return no(`${periodo} todavía se puede congelar bien, con su cifra de cierre: eso lo hace congelar(), no esto`);
+  }
+
+  const delResumen = (corte.meses || []).find((m) => m && m.id === periodo);
+  const deLaSerie = (corte.serie || []).find((p) => p && p.periodo === periodo);
+  if (!delResumen && !deLaSerie) return no(`${periodo} no viene en este corte, ni en el resumen ni en la serie`);
+
+  const retrato = delResumen ? retratoDeMes(delResumen) : retratoDeSerie(deLaSerie);
+  if (!Number.isFinite(retrato.cert)) return no(`${periodo} no trae un total de certificados legible`);
+
+  if (delResumen) {
+    const cartera = carteraDe(corte.empresas, periodo);
+    if (cartera.length) retrato.por_empresa = cartera;
+  }
+  retrato.cerrado_en = fecha;
+  retrato.regla = (corte && corte.regla) || null;
+  retrato.al_cierre = false;
+  retrato.congelado_tarde = true;
+  retrato.congelado_en = new Date(ahora).toISOString();
+  retrato.motivo = `Congelado el ${retrato.congelado_en.slice(0, 10)}, no al cerrar el mes. `
+    + 'Es la cifra que la plataforma reportaba ese día, no la del cierre: los '
+    + 'certificados que se mudaron de mes ya se habían ido. Se congela para que '
+    + 'deje de moverse en pantalla, no para declararla oficial.';
+
+  r.meses[periodo] = retrato;
+  r.actualizado_en = retrato.congelado_en;
+  return { registro: r, retrato, motivo: null };
+}
+
+/**
  * Compara lo cerrado contra lo que la plataforma reporta hoy.
  * Devuelve una entrada por campo que se movió.
  */

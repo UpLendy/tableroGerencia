@@ -20,6 +20,9 @@ import { esFestivo, nombreDelFestivo } from './festivos.mjs';
 export const REGLA = 'vistas-derivadas-v1';
 
 const n = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
+/* Local a proposito: alertas.mjs importa de aqui, asi que traer su cop() de
+   vuelta cerraria el circulo. Son dos lineas. */
+const pesos = (x) => '$' + Number(Math.round(n(x))).toLocaleString('es-CO');
 const pct = (a, b) => (n(b) ? Number(((n(a) / n(b)) * 100).toFixed(2)) : null);
 
 /** El saldo de un cliente en un tramo, o la suma de varios tramos. */
@@ -216,12 +219,13 @@ export function flujoDeCartera(hoy, ayer) {
 /* ---------------------------------------------------------------------------
  * 7.1 · La mora a 45 dias, por empresa.
  *
- * BPM pidio tres cosas y aqui van las tres que se pueden hacer: avisar a los
- * 45 dias, la lista de vencidas por empresa con sus dias de mora, y el
- * responsable del cobro. La cuarta —bloquear a los 60 con un clic— no esta
- * cotizada y no se hace; lo que si queda es la lista de quien nunca se
- * bloquea, preparada y editable por la Gerencia sin tocar codigo, que es como
- * BPM lo pidio.
+ * BPM pidio cuatro cosas: avisar a los 45 dias, la lista de vencidas por
+ * empresa con sus dias de mora, el responsable del cobro, y bloquear a los 60
+ * con un clic. Las tres primeras se entregaron el 7 de diciembre. La cuarta la
+ * confirmo BPM el 12 de diciembre y va aparte, en `bloqueables()`: aqui se
+ * calcula A QUIEN le tocaria, que es lo unico que el tablero puede decidir por
+ * su cuenta. Apretar el boton escribe en la plataforma de formacion, que la
+ * COT excluye, y por eso va cotizado.
  *
  * Los dias salen de `mas_vieja_dias`, la antiguedad de la factura mas vieja de
  * cada cliente. OJO: es desde la FECHA DE LA FACTURA, no desde su vencimiento,
@@ -320,6 +324,246 @@ export function moraA45(cartera, lista = null, anexos = null) {
     /* Si una de la lista no aparece en la cartera, puede que el nombre esté
        escrito distinto. Se reporta en vez de darlo por emparejado. */
     exentas_sin_emparejar: exentasSinEmparejar(lista, cartera, anexos),
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * 7.1 (segunda parte) · A quien le tocaria el bloqueo a los 60 dias.
+ *
+ * Esto NO bloquea. Calcula la lista de candidatas y nada mas: quien aprieta es
+ * una persona, y el bloqueo ocurre en la plataforma de formacion.
+ *
+ * Y hay una advertencia que en una alerta era un matiz y aqui es el centro del
+ * asunto. Los dias salen de la fecha de la FACTURA, no de su vencimiento,
+ * porque Siigo no entrega la fecha de vencimiento en lo que el tablero lee. A
+ * los 45 dias eso solo adelantaba una llamada. A los 60, con el bloqueo de por
+ * medio, significa que una empresa con 30 dias de plazo pactado aparece como
+ * candidata llevando 30 dias de mora real, no 60. Cortarle el curso a sus
+ * empleados por eso seria un error caro y dificil de deshacer.
+ *
+ * Por eso cada fila publica `dias_de_mora_desde_la_factura` con ese nombre
+ * largo a proposito, y la lista entera va con el aviso. Mientras el plazo
+ * pactado por empresa no este en el tablero, esta lista es para MIRARLA, no
+ * para ejecutarla en bloque.
+ * ------------------------------------------------------------------------- */
+
+export const DIAS_BLOQUEO = 60;
+
+/**
+ * Las empresas que cumplen el criterio de bloqueo a los 60 dias.
+ * @param mora  lo que devuelve moraA45()
+ */
+export function bloqueables(mora, { dias = DIAS_BLOQUEO } = {}) {
+  if (!mora || mora.no_medible) {
+    return { regla: REGLA, no_medible: (mora && mora.no_medible) || 'No hay lista de mora.' };
+  }
+  if (dias < DIAS_AVISO) {
+    /* moraA45 ya filtro por DIAS_AVISO, asi que pedir menos devolveria una
+       lista incompleta sin decirlo. Mejor negarse que mentir. */
+    return { regla: REGLA, no_medible: `El umbral de bloqueo (${dias}) no puede ser menor que el de aviso (${DIAS_AVISO}).` };
+  }
+
+  const enUmbral = (mora.clientes || []).filter((c) => n(c.dias_de_mora) >= dias);
+  const candidatas = enUmbral.filter((c) => !c.nunca_se_bloquea);
+  const exentas = enUmbral.filter((c) => c.nunca_se_bloquea);
+
+  const fila = (c) => ({
+    nit: c.nit,
+    nombre: c.nombre,
+    dias_de_mora_desde_la_factura: n(c.dias_de_mora),
+    saldo: n(c.saldo),
+    vencido: n(c.vencido),
+    facturas: n(c.facturas),
+    ...(c.motivo_exencion ? { motivo_exencion: c.motivo_exencion } : {}),
+  });
+
+  return {
+    regla: REGLA,
+    dias_bloqueo: dias,
+    corte: mora.corte || null,
+    candidatas: candidatas.map(fila),
+    saldo_candidatas: candidatas.reduce((a, c) => a + n(c.saldo), 0),
+    /* Las que cumplen el criterio pero la Gerencia dejo fuera. Se publican
+       para que se vea que no se olvidaron, con el motivo al lado. */
+    exentas_en_umbral: exentas.map(fila),
+    aviso_antiguedad: 'LOS DIAS SE CUENTAN DESDE LA FECHA DE LA FACTURA, NO DESDE SU '
+      + 'VENCIMIENTO: Siigo no entrega la fecha de vencimiento en lo que el tablero lee. '
+      + 'Una empresa con 30 dias de plazo pactado aparece aqui llevando 30 dias de mora '
+      + 'real, no 60. Revisar el plazo de cada una antes de bloquear.',
+    que_hace_el_bloqueo: 'En la plataforma de formacion: nadie nuevo se inscribe con el '
+      + 'codigo de la empresa, y sus estudiantes no pueden seguir el curso ni descargar el '
+      + 'certificado a partir de su siguiente inicio de sesion. Alcanza tambien a quien ya '
+      + 'termino. Se deshace con el mismo boton.',
+    lista_editable: mora.lista_editable || null,
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * 7.1 · De NIT a codigo de empresa. La parte peligrosa.
+ *
+ * La cartera viene de Siigo y nombra a cada cliente por NIT. La plataforma de
+ * formacion bloquea por `user_enter_code`, su codigo de empresa. Alguien tiene
+ * que traducir, y esa traduccion la hace el tablero con lo que ya lee de
+ * /v1/metrics/empresas, que trae codigo y NIT de cada una.
+ *
+ * Es el unico punto de todo el 7.1 donde un error no se nota y hace dano: si
+ * la traduccion falla por lo bajo no pasa nada —no se bloquea a nadie—, pero
+ * si devuelve el codigo equivocado se le corta el curso a una empresa que no
+ * debe un peso, y eso se descubre por un reclamo, no por una alerta.
+ *
+ * Por eso aqui no se adivina. Se exige UNA coincidencia: ni cero ni dos. Y el
+ * NIT se compara con cuidado, porque Siigo lo guarda como lo escribio quien lo
+ * creo —con guion, con digito de verificacion, con puntos o sin nada— y la
+ * plataforma tambien. Se comparan solo los digitos, y se acepta que a uno de
+ * los dos le sobre el digito de verificacion; nada mas. Cortar digitos a lo
+ * bruto haria que 900123456 y 900123457 casaran, que es exactamente el error
+ * que no nos podemos permitir.
+ * ------------------------------------------------------------------------- */
+
+/** Solo los digitos. «900.725.437-1» -> «9007254371». */
+const soloDigitos = (x) => String(x == null ? '' : x).replace(/\D/g, '');
+
+/**
+ * El digito de verificacion de un NIT, por el algoritmo de la DIAN.
+ *
+ * Hace falta porque «aceptar una cifra de mas al final» no basta: con esa
+ * regla, 90012345 y 900123456 pasarian por el mismo NIT, y son dos empresas
+ * distintas. Con el digito calculado, solo casan si esa cifra es de verdad el
+ * digito de verificacion del otro numero, que es una comprobacion y no una
+ * suposicion.
+ */
+export function digitoDeVerificacion(nit) {
+  const d = soloDigitos(nit);
+  if (!d) return null;
+  const PESOS = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71];
+  let suma = 0;
+  for (let i = 0; i < d.length; i++) {
+    const cifra = Number(d[d.length - 1 - i]);
+    const peso = PESOS[i];
+    if (peso === undefined) return null;          // NIT absurdamente largo
+    suma += cifra * peso;
+  }
+  const resto = suma % 11;
+  return resto < 2 ? resto : 11 - resto;
+}
+
+/**
+ * ¿Son el mismo NIT? Iguales, o iguales salvo el digito de verificacion, pero
+ * solo si esa cifra de mas ES el digito de verificacion calculado del otro.
+ */
+export function mismoNit(a, b) {
+  const x = soloDigitos(a);
+  const y = soloDigitos(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+
+  const conDv = (largo, corto) => {
+    if (largo.length !== corto.length + 1) return false;
+    if (largo.slice(0, -1) !== corto) return false;
+    const dv = digitoDeVerificacion(corto);
+    return dv !== null && String(dv) === largo.slice(-1);
+  };
+  return conDv(x, y) || conDv(y, x);
+}
+
+/**
+ * El codigo de empresa de la plataforma para un NIT de Siigo.
+ *
+ * @param empresas  corte.empresas, que trae {codigo, nombre, nit}
+ * @param nit       el NIT como lo da la cartera
+ * @returns {codigo, nombre} si hay UNA, o {no_medible, candidatas}
+ */
+export function codigoDeEmpresa(empresas, nit) {
+  if (!soloDigitos(nit)) return { no_medible: 'La empresa no trae NIT en la cartera.' };
+  const filas = Array.isArray(empresas) ? empresas : [];
+  if (!filas.length) return { no_medible: 'El corte no trae la lista de empresas de la plataforma.' };
+
+  const casan = filas.filter((e) => e && e.codigo && mismoNit(e.nit, nit));
+
+  if (!casan.length) {
+    return { no_medible: `Ninguna empresa de la plataforma tiene el NIT ${nit}. `
+      + 'Puede que el cliente no use la plataforma, o que el NIT este escrito distinto '
+      + 'en Siigo y en la plataforma. No se bloquea nada.' };
+  }
+  if (casan.length > 1) {
+    return {
+      no_medible: `El NIT ${nit} corresponde a ${casan.length} empresas de la plataforma. `
+        + 'No se bloquea ninguna: hay que resolver el duplicado primero.',
+      candidatas: casan.map((e) => ({ codigo: e.codigo, nombre: e.nombre })),
+    };
+  }
+  return { codigo: casan[0].codigo, nombre: casan[0].nombre };
+}
+
+/* ---------------------------------------------------------------------------
+ * 7.1 (tercera parte) · Lo que dice la ventana de confirmacion.
+ *
+ * El boton no bloquea al primer clic: abre una ventana con lo que la empresa
+ * debe y con lo que el bloqueo le hace a sus empleados, y hay que confirmar.
+ *
+ * La razon es un numero concreto. Al 12 de diciembre, de las 46 empresas que
+ * cumplen el criterio de 60 dias, 13 deben menos de $50.000 y entre todas
+ * suman $322.396: el 2 % de la plata y el 28 % de las empresas. Una debe
+ * $15.000. Un umbral fijo decidiria eso en silencio y mal; la ventana pone la
+ * cifra delante de quien aprieta y deja que lo decida caso por caso.
+ *
+ * Esta funcion NO decide: arma el texto. Nada de lo que devuelve impide
+ * bloquear a nadie.
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Saldo por debajo del cual la ventana lo subraya.
+ *
+ * Solo cambia lo que se resalta, NUNCA quien se puede bloquear. Se eligio en
+ * $50.000 porque es el corte donde la cola larga empieza: por debajo hay 13
+ * empresas que juntas no llegan al 2,4 % de la cartera bloqueable. Si la
+ * Gerencia prefiere otro numero, se cambia aqui y no afecta a nada mas.
+ */
+export const SALDO_QUE_DA_QUE_PENSAR = 50000;
+
+/**
+ * Lo que debe mostrar la ventana antes de bloquear a una empresa.
+ * @param empresa  una fila de bloqueables().candidatas
+ */
+export function avisoDeBloqueo(empresa) {
+  if (!empresa || !empresa.nombre) {
+    return { regla: REGLA, no_medible: 'No hay empresa que confirmar.' };
+  }
+  const saldo = n(empresa.saldo);
+  const dias = n(empresa.dias_de_mora_desde_la_factura);
+  const reparos = [];
+
+  if (saldo > 0 && saldo < SALDO_QUE_DA_QUE_PENSAR) {
+    reparos.push(`Esta empresa debe ${pesos(saldo)}. Bloquearla le corta el curso y la `
+      + 'descarga del certificado a todos sus empleados, incluidos los que ya terminaron. '
+      + 'Vale la pena preguntarse si la deuda lo justifica.');
+  }
+  /* El que de verdad puede hacer dano: los dias no son de mora real. */
+  reparos.push(`Los ${dias} dias se cuentan desde la fecha de la factura, no desde su `
+    + 'vencimiento, porque Siigo no entrega la fecha de vencimiento. Si esta empresa tiene '
+    + 'plazo pactado, su mora real es menor. Comprobarlo antes de confirmar.');
+
+  return {
+    regla: REGLA,
+    titulo: `Bloquear a ${empresa.nombre}`,
+    nit: empresa.nit || null,
+    saldo,
+    saldo_texto: pesos(saldo),
+    vencido: n(empresa.vencido),
+    facturas: n(empresa.facturas),
+    dias_desde_la_factura: dias,
+    /* Lo que pasa, en el orden en que le va a doler a alguien. */
+    consecuencias: [
+      'Sus empleados no podran seguir el curso ni descargar el certificado, a partir '
+      + 'de su siguiente inicio de sesion.',
+      'Alcanza tambien a quien ya termino el curso y solo queria bajar su certificado.',
+      'Nadie nuevo podra inscribirse con el codigo de esta empresa.',
+      'La cuenta de la empresa si puede seguir entrando.',
+    ],
+    reparos,
+    reversible: 'Se deshace con el mismo boton, en cualquier momento.',
+    confirmar: 'Bloquear',
+    cancelar: 'Cancelar',
   };
 }
 

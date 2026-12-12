@@ -21,7 +21,7 @@
 
 import { evaluar as evaluarMetas, cobertura39 } from './metas.mjs';
 import { clasificar, alertasDeInactivas } from './inactivas.mjs';
-import { cabecera, listasDeCartera, flujoDeCartera, moraA45, recompraEnJuego,
+import { cabecera, listasDeCartera, flujoDeCartera, moraA45, bloqueables, recompraEnJuego,
          ventasPorCanal, mesOnce, sinFacturarDesdeHace } from './vistas-derivadas.mjs';
 import { procedencia } from './procedencia.mjs';
 import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
@@ -1077,6 +1077,9 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
   if (corte.cartera) {
     corte.cartera_listas = listasDeCartera(corte.cartera);
     corte.mora_45 = moraA45(corte.cartera, noSeBloquean, anexos);
+    /* A quién le tocaría el bloqueo a los 60. Se calcula, no se ejecuta: el
+       botón escribe en la plataforma de formación y eso va aparte. */
+    corte.bloqueables_60 = bloqueables(corte.mora_45);
     corte.sin_facturar_desde = sinFacturarDesdeHace(corte.cartera);
     if (carteraAyer) corte.cartera_flujo = flujoDeCartera(corte.cartera, carteraAyer);
   }

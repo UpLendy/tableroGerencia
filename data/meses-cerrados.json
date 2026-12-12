@@ -718,9 +718,21 @@
       "cerrado_en": "2026-12-02",
       "regla": "virtual-metrics-v1",
       "al_cierre": true
+    },
+    "2026-09": {
+      "periodo": "2026-09",
+      "cert": 1753,
+      "personas": 1706,
+      "origen": "serie",
+      "cerrado_en": "2026-12-11",
+      "regla": "virtual-metrics-v1",
+      "al_cierre": false,
+      "congelado_tarde": true,
+      "congelado_en": "2026-12-12T14:44:10.996Z",
+      "motivo": "Congelado el 2026-12-12, no al cerrar el mes. Es la cifra que la plataforma reportaba ese día, no la del cierre: los certificados que se mudaron de mes ya se habían ido. Se congela para que deje de moverse en pantalla, no para declararla oficial."
     }
   },
-  "actualizado_en": "2026-12-12T02:49:51.415Z",
+  "actualizado_en": "2026-12-12T14:44:10.996Z",
   "sembrado": {
     "por": "pruebas/corte-offline.mjs",
     "desde": "muestras/ · volcado del 2026-11-05",

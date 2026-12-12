@@ -8,7 +8,8 @@
    saliendo, con su cifra, y no simplemente borrado. */
 import { REGLA, listasDeCartera, cabecera, flujoDeCartera, moraA45, nuncaSeBloquea,
   recompraEnJuego, ventasPorCanal, mesOnce, diasHabiles, sinFacturarDesdeHace,
-  festivosEnMedio, porVendedor }
+  festivosEnMedio, porVendedor, bloqueables, DIAS_BLOQUEO, avisoDeBloqueo,
+  SALDO_QUE_DA_QUE_PENSAR, codigoDeEmpresa, mismoNit, digitoDeVerificacion }
   from '../scripts/vistas-derivadas.mjs';
 
 let fallos = 0;
@@ -448,6 +449,152 @@ iguales(sinFacturarDesdeHace(
   'pero un viernes seguido de fin de semana no dispara nada');
 cierto(!!sinFacturarDesdeHace({}).no_medible,
   'y mientras el extractor no publique la fecha, se declara en vez de callar');
+
+console.log('\n7.1 (segunda parte) · a quién le tocaría el bloqueo a los 60 días');
+
+{
+  const b = bloqueables(m);
+
+  iguales(DIAS_BLOQUEO, 60, 'el bloqueo es a los 60 días, como pidió BPM');
+  iguales(b.dias_bloqueo, 60, 'y la lista lo dice');
+  iguales(b.candidatas.map((c) => c.nit), ['1', '3'],
+    'candidatas: las que pasan de 60 y NO están exentas');
+  iguales(b.exentas_en_umbral.map((c) => c.nit), ['2', '4'],
+    'y las exentas que cumplen el criterio salen aparte, no desaparecen');
+  cierto(!!b.exentas_en_umbral[0].motivo_exencion, 'con su motivo al lado');
+  iguales(b.saldo_candidatas, 1418480 + 300000, 'el saldo es el de las candidatas, no el de todas');
+  iguales(b.corte, '2026-12-07', 'y arrastra la fecha del corte');
+
+  /* El nombre largo del campo es deliberado: quien lea esta lista tiene que
+     tropezar con que los días no son desde el vencimiento. */
+  iguales(b.candidatas[0].dias_de_mora_desde_la_factura, 565,
+    'los días se publican con su nombre completo, no como «días de mora»');
+  cierto(/FECHA DE LA FACTURA/.test(b.aviso_antiguedad),
+    'y la lista entera lleva el aviso de que el dato adelanta la mora real');
+  cierto(/certificado/.test(b.que_hace_el_bloqueo),
+    'se dice qué hace el bloqueo, incluido que corta la descarga del certificado');
+  cierto(/siguiente inicio de sesion/.test(b.que_hace_el_bloqueo),
+    'y que no es inmediato');
+
+  // El umbral filtra de verdad.
+  const cerca = { corte: '2026-12-07', detalle: [
+    conDias('JUSTO DEBAJO S.A.S', '7', 59, 100000),
+    conDias('JUSTO ENCIMA S.A.S', '8', 60, 100000),
+  ] };
+  const bc = bloqueables(moraA45(cerca, null));
+  iguales(bc.candidatas.map((c) => c.nit), ['8'],
+    '59 días no entra y 60 sí: el umbral es «60 o más»');
+
+  // Negativas.
+  cierto(!!bloqueables(null).no_medible, 'sin lista de mora se dice, no se inventa');
+  cierto(!!bloqueables(moraA45(null, lista)).no_medible, 'y si la mora no era medible, se arrastra');
+  cierto(!!bloqueables(m, { dias: 30 }).no_medible,
+    'pedir un umbral menor que el aviso se rechaza: daría una lista incompleta sin decirlo');
+
+  // Sin lista de exentas no se exenta a nadie, que es lo prudente.
+  const sinLista = bloqueables(moraA45(cart, null));
+  iguales(sinLista.candidatas.map((c) => c.nit), ['1', '3', '2', '4'],
+    'sin lista de exentas salen todas como candidatas');
+  iguales(sinLista.exentas_en_umbral, [], 'y ninguna exenta');
+}
+
+console.log('\n7.1 (tercera parte) · la ventana de confirmación');
+
+{
+  const b = bloqueables(m);
+  const grande = b.candidatas.find((c) => c.nit === '1');   // debe $1.418.480
+  const a = avisoDeBloqueo(grande);
+
+  iguales(a.titulo, 'Bloquear a TIENDAS GUAYACAN S.A.S', 'la ventana nombra a la empresa');
+  iguales(a.saldo_texto, '$1.418.480', 'y dice cuánto debe, en pesos y con puntos');
+  iguales(a.dias_desde_la_factura, 565, 'con los días a la vista');
+  iguales(a.confirmar, 'Bloquear', 'hay botón de confirmar');
+  cierto(/mismo boton/.test(a.reversible), 'y se dice que es reversible');
+
+  /* Las cuatro consecuencias, con la que más se olvida de primera. */
+  iguales(a.consecuencias.length, 4, 'se enumeran las cuatro consecuencias');
+  cierto(/certificado/.test(a.consecuencias[0]),
+    'la primera es que no podrán seguir el curso NI bajar el certificado');
+  cierto(/ya termino/.test(a.consecuencias[1]),
+    'la segunda, que alcanza a quien ya terminó: es la que se olvida');
+
+  /* El reparo de los días va SIEMPRE, deba lo que deba. */
+  cierto(a.reparos.some((r) => /fecha de la factura/.test(r)),
+    'siempre se advierte que los días no son de mora real');
+
+  // Una que debe poco: reparo extra.
+  const chica = avisoDeBloqueo({ nit: '9', nombre: 'LA QUE DEBE POCO S.A.S',
+    dias_de_mora_desde_la_factura: 316, saldo: 15000, vencido: 15000, facturas: 1 });
+  iguales(chica.reparos.length, 2, 'si debe poco, la ventana pone dos reparos');
+  cierto(/\$15\.000/.test(chica.reparos[0]), 'y el primero dice la cifra exacta');
+  cierto(/ya terminaron/.test(chica.reparos[0]),
+    'recordando a quién le cae encima');
+
+  // Una que debe mucho: solo el reparo de los días.
+  iguales(a.reparos.length, 1, 'si debe bastante, solo queda el reparo de los días');
+
+  // La frontera del subrayado.
+  const justo = (saldo) => avisoDeBloqueo({ nombre: 'X', saldo, dias_de_mora_desde_la_factura: 100 }).reparos.length;
+  iguales(SALDO_QUE_DA_QUE_PENSAR, 50000, 'el subrayado está en $50.000');
+  iguales(justo(49999), 2, 'justo por debajo se subraya');
+  iguales(justo(50000), 1, 'y justo en el umbral ya no');
+  iguales(justo(0), 1, 'un saldo cero no se subraya: no es el caso que preocupa');
+
+  cierto(!!avisoDeBloqueo(null).no_medible, 'sin empresa no se arma ventana');
+}
+
+console.log('\n7.1 · de NIT a código de empresa: la traducción que no puede fallar');
+
+{
+  /* El dígito de verificación, contra un caso conocido: el NIT de BPM es
+     900.725.437-1, y así está escrito en su propia política de privacidad. */
+  iguales(digitoDeVerificacion('900725437'), 1, 'el DV de BPM es 1, como en su política de privacidad');
+  iguales(digitoDeVerificacion('90012345'), 5, 'y se calcula, no se supone');
+  iguales(digitoDeVerificacion(''), null, 'sin NIT no hay DV');
+
+  // Lo que Siigo y la plataforma hacen de verdad con el NIT.
+  iguales(mismoNit('900725437', '900725437'), true, 'el mismo NIT, igual escrito');
+  iguales(mismoNit('900.725.437-1', '900725437'), true, 'con puntos y DV correcto, casa');
+  iguales(mismoNit('900725437', '900.725.437-1'), true, 'y al revés también');
+  iguales(mismoNit('900725437-1', '9007254371'), true, 'el guion no cambia nada');
+  iguales(mismoNit('900725437-9', '900725437'), false, 'un DV equivocado delata que no es el mismo');
+
+  /* La que importa: dos NIT consecutivos NO son el mismo. Recortar dígitos a
+     lo bruto los haría casar, y eso bloquearía a la empresa equivocada. */
+  iguales(mismoNit('900123456', '900123457'), false, 'dos NIT seguidos NO son el mismo');
+  iguales(mismoNit('900123456', '90012345'), false,
+    'ni uno que sea el otro sin su última cifra: el DV de 90012345 es 5, no 6');
+  iguales(mismoNit('900123456', '9001234568'), true, 'pero sí con su DV de verdad (8) al final');
+  iguales(mismoNit('900123456', '9001234567'), false, 'y una cifra de más que NO es el DV, no casa');
+  iguales(mismoNit('900123456', '90012345678'), false, 'dos cifras de más ya no');
+  iguales(mismoNit('', '900123456'), false, 'sin NIT no casa');
+  iguales(mismoNit(null, null), false, 'y dos vacíos tampoco');
+
+  const empresas = [
+    { codigo: 'ABC123', nombre: 'Tiendas Guayacán', nit: '900725437-1' },
+    { codigo: 'DEF456', nombre: 'Maltaurbana', nit: '901222069' },
+    { codigo: 'GHI789', nombre: 'Otra', nit: '900123456' },
+  ];
+
+  iguales(codigoDeEmpresa(empresas, '900725437').codigo, 'ABC123', 'encuentra el código por NIT');
+  iguales(codigoDeEmpresa(empresas, '900725437').nombre, 'Tiendas Guayacán', 'y devuelve el nombre para confirmar');
+  iguales(codigoDeEmpresa(empresas, '901222069').codigo, 'DEF456', 'y el de otra');
+
+  // Las tres negativas, que son las que de verdad protegen.
+  cierto(!!codigoDeEmpresa(empresas, '999999999').no_medible,
+    'un NIT que no está en la plataforma no devuelve código: no se bloquea nada');
+  cierto(!!codigoDeEmpresa(empresas, '').no_medible, 'sin NIT tampoco');
+  cierto(!!codigoDeEmpresa([], '900725437').no_medible, 'sin lista de empresas tampoco');
+
+  const duplicado = [...empresas, { codigo: 'ZZZ999', nombre: 'Repetida', nit: '900725437' }];
+  const dup = codigoDeEmpresa(duplicado, '900725437');
+  cierto(!!dup.no_medible, 'un NIT en dos empresas NO devuelve código');
+  iguales(dup.candidatas.map((c) => c.codigo), ['ABC123', 'ZZZ999'], 'y nombra las dos, para resolverlo');
+
+  // Una empresa sin código no cuenta como candidata.
+  iguales(codigoDeEmpresa([{ nombre: 'Sin código', nit: '900725437' }], '900725437').codigo, undefined,
+    'una empresa sin código no sirve para bloquear');
+}
 
 cierto(REGLA === 'vistas-derivadas-v1', 'el módulo declara su regla');
 
