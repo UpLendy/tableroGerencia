@@ -195,5 +195,42 @@ console.log(`  ficha de Gerencia: ${fichaGerencia.length.toLocaleString('es-CO')
 console.log(`  ficha de Equipo:   ${fichaEquipo.length.toLocaleString('es-CO')} caracteres`);
 cierto(fichaGerencia.length < 120000, 'la ficha cabe de sobra en el contexto del modelo');
 
+console.log('\n-- 7.11 · el origen de los registros, y su cobertura --');
+{
+  /* La plataforma SÍ captura el UTM de cada registro y el tablero ya lo
+     traía; lo que faltaba era decirlo. Pero el dato trae una trampa: en
+     diciembre vienen 2 registros atribuidos de 270, y un reparto sobre esa
+     minoria se leeria en una reunion como «de donde vienen nuestros
+     clientes». La cobertura va antes que el reparto, y cuando es baja la
+     ficha lo dice con todas las letras. */
+  const base = (atribucion) => fichaDelCorte({
+    corte: '2026-12-07', meses: [], atribucion,
+  });
+
+  const flaca = base({ desde: '2026-12-01', hasta: '2026-12-31', registros_periodo: 270,
+    con_atribucion: 2, sin_atribucion: 268, cobertura: 0.0074,
+    por_fuente: [{ fuente: 'chatgpt.com', registros: 2 }],
+    por_campana: [{ campana: '(sin campaña)', registros: 2 }] });
+  cierto(/2 de 270 registros traen origen/.test(flaca), 'la ficha dice cuántos traen origen y de cuántos');
+  cierto(/cobertura del 0,7 %/.test(flaca), 'con su cobertura, y en castellano');
+  cierto(/no es que vengan de otro lado/.test(flaca),
+    'y explica que un registro sin origen no es un registro de otra fuente');
+  cierto(/describe una minoría/.test(flaca),
+    'avisa de que con esa cobertura el reparto no describe el mes');
+  cierto(/chatgpt\.com/.test(flaca), 'aun así publica el reparto, que para eso está');
+
+  const gorda = base({ desde: '2026-11-01', hasta: '2026-11-30', registros_periodo: 200,
+    con_atribucion: 160, sin_atribucion: 40, cobertura: 0.8,
+    por_fuente: [{ fuente: 'adwords', registros: 148 }, { fuente: 'chatgpt.com', registros: 12 }],
+    por_campana: [{ campana: 'Google Ads — Manipulación', registros: 74 }] });
+  cierto(!/describe una minoría/.test(gorda),
+    'con cobertura alta no se mete el aviso: seria ruido');
+  cierto(/adwords/.test(gorda) && /Google Ads/.test(gorda),
+    'y el reparto por fuente y por campaña sí va');
+
+  cierto(!/Origen de los registros/.test(fichaDelCorte({ corte: '2026-12-07', meses: [] })),
+    'sin el bloque de atribucion la ficha no inventa una seccion vacia');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

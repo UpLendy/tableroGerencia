@@ -9,6 +9,77 @@ import { EMPRESAS_DEMO_ALIMENTIA } from './fuentes.mjs';
 
 import { resumir as resumirCuentas } from './cuentas-de-ingeniero.mjs';
 
+/**
+ * Las citas del periodo, separadas por estado (punto 7.13).
+ *
+ * El tablero declaraba este indicador como no medible porque «la plataforma
+ * registra citas, pero no distingue agendado de cumplido». Era falso: el campo
+ * `status` de una cita es un enum de cinco valores —PROGRAMADA, CONFIRMADA,
+ * EN_PROGRESO, COMPLETADA, CANCELADA— y el endpoint ya lo leía; lo que hacía
+ * era publicar solo el total. Con el total no se puede decir cuántas se
+ * cumplieron, y una tasa sobre el total habría sido inventada.
+ *
+ * Se leen las dos formas a propósito: el agregado que publica el endpoint
+ * nuevo, y la suma del detalle por ingeniero. Mientras la plataforma no esté
+ * desplegada no llega ninguna de las dos, y entonces esto NO devuelve ceros:
+ * devuelve el total que sí llega y dice qué falta. Un cero aquí se leería como
+ * «ninguna cita se cumplió», que es lo contrario de «no lo sabemos».
+ */
+export function citasDelPeriodo(carga) {
+  if (!carga) return null;
+  const suma = (filas, clave) => filas.reduce((a, f) => a + Number((f.citas || {})[clave] || 0), 0);
+  const detalle = (carga.detalle || []).filter((f) => f && f.citas);
+
+  /* La versión que se desplegó el 8 de diciembre publicaba el cumplimiento
+     como porcentaje entero y la siguiente lo publica como fracción, que es la
+     unidad del resto de ese API. Entre un despliegue y otro pueden llegar las
+     dos, y multiplicar un 100 por cien pinta «10.000 %» en la pantalla de la
+     Gerencia. Se normaliza aquí, a fracción, y se quita cuando no queden
+     versiones viejas sirviendo. */
+  const aFraccion = (v) => (v === null || v === undefined ? null : (v > 1 ? v / 100 : v));
+
+  let r = null;
+  if (carga.citas && carga.citas.completadas !== undefined) {
+    r = { ...carga.citas, cumplimiento: aFraccion(carga.citas.cumplimiento) };
+  } else if (detalle.length) {
+    const filas = detalle;
+    r = {
+      total: suma(filas, 'total'),
+      completadas: suma(filas, 'completadas'),
+      canceladas: suma(filas, 'canceladas'),
+      programadas: suma(filas, 'programadas'),
+      confirmadas: suma(filas, 'confirmadas'),
+      en_progreso: suma(filas, 'en_progreso'),
+    };
+    r.resueltas = r.completadas + r.canceladas;
+    r.pendientes = r.total - r.resueltas;
+    /* Fracción de 0 a 1, la misma unidad que publica la plataforma y que usa
+       el resto de su API. La primera versión devolvía porcentaje entero y en
+       la misma respuesta convivían 0,85 queriendo decir 85 % y 100 queriendo
+       decir lo mismo: quien lo pinte acaba enseñando «8500 %». */
+    r.cumplimiento = r.resueltas > 0 ? Math.round((r.completadas / r.resueltas) * 1e4) / 1e4 : null;
+  }
+
+  if (!r) {
+    return {
+      no_medible: 'El endpoint de trámites publica el total de citas pero todavía no su '
+        + 'estado. La plataforma SÍ lo distingue —el campo es un enum de cinco valores—, '
+        + 'así que lo que falta es desplegar la lectura, no un dato que no exista.',
+      total: (carga.detalle || []).reduce((a, f) => a + Number(f.citas_periodo || 0), 0),
+    };
+  }
+
+  if (r.pendientes === undefined) r.pendientes = Math.max(0, Number(r.total || 0) - Number(r.resueltas || 0));
+  r.como_se_mide =
+    'El cumplimiento se mide sobre las citas RESUELTAS (completadas + canceladas). '
+    + 'Las programadas, confirmadas y en progreso no han fallado todavía y van aparte: '
+    + 'contarlas abajo haría que un mes en curso saliera peor solo por tener citas por '
+    + 'delante. Sin citas resueltas sale sin dato, no en cero. Y cuidado con la lectura '
+    + 'fácil: un cumplimiento del 100 % con citas por delante no dice que se atendieran '
+    + 'todas, dice que de las resueltas no se canceló ninguna.';
+  return r;
+}
+
 /** Trámites: lo que pide el bloque C sobre ingenieros. */
 export function armarTramites(m) {
   const carga = m.tr_carga && m.tr_carga.datos;
@@ -60,6 +131,8 @@ export function armarTramites(m) {
                        Number(f.citas_periodo || 0) > 0).length,
       citas_periodo_total: (carga.detalle || [])
         .reduce((a, f) => a + Number(f.citas_periodo || 0), 0),
+      /* 7.13 · cuántas de esas citas se cumplieron. */
+      citas: citasDelPeriodo(carga),
 
       /* Cuales de esas cuentas no parecen una persona. NO se excluyen: se
          marcan para que BPM decida, que es lo que pidio. Excluir a alguien
@@ -77,28 +150,35 @@ export function armarTramites(m) {
       sin_asignar: tiempos.sin_asignar || [],
       sin_asignar_total: tiempos.sin_asignar_total ?? null,
       dias_del_mas_viejo_sin_asignar: tiempos.dias_del_mas_viejo_sin_asignar ?? null,
-      /* Hay etapas que se abren y se cierran en el mismo instante: su fecha
-         de cierre registra cuándo alguien marcó la casilla, no cuánto duró la
-         gestión. Mezclarlas con las demás en un ranking de lentitud compara
-         cosas que no son comparables.
+      /* Hay etapas que se abren y se cierran el mismo día: su duración medida
+         es cero, y un cero en un ranking de lentitud se lee como «rápida»
+         cuando lo que dice es que no transcurrió tiempo entre las dos marcas.
 
-         Dos casos distintos. «No registra»: mediana, promedio y máximo en
-         cero, o sea que ningún trámite dejó rastro de duración. «Registro
-         mixto»: mediana en cero pero con máximos de meses, o sea que más de
-         la mitad se cerraron al instante y unos pocos sí se midieron; su
-         mediana no significa «rápido», significa «no anotado». */
+         ESTOS CAMPOS SE LLAMABAN «no_registra» Y «registro_mixto», y ese
+         nombre nos costó caro: lo leímos —y lo escribimos en un documento que
+         fue a la Gerencia— como «la plataforma no guarda las fechas». Es
+         falso. Las fechas están: al 8 de diciembre, 598 etapas completadas en
+         producción y las 598 con fecha de inicio y de cierre. Lo que vale
+         cero es el tiempo transcurrido, no el registro. Los nombres dicen
+         ahora lo que miden y nada más.
+
+         Dos casos. `duracion_cero`: mediana, promedio y máximo en cero, o sea
+         que todas las de esa etapa se cerraron el mismo día que se abrieron.
+         `mayoria_instantanea`: mediana en cero pero con máximos de meses, o
+         sea que más de la mitad se cerraron al instante y unas pocas sí
+         duraron; su mediana no significa «rápido». */
       detalle: (tiempos.detalle || []).map((e) => {
         const med = Number(e.dias_mediana || 0);
         const prom = Number(e.dias_promedio || 0);
         const max = Number(e.dias_max || 0);
         return {
           ...e,
-          no_registra: med === 0 && prom === 0 && max === 0,
-          registro_mixto: med === 0 && max > 0,
+          duracion_cero: med === 0 && prom === 0 && max === 0,
+          mayoria_instantanea: med === 0 && max > 0,
         };
       }),
       /* Cuántas de las medidas sirven de verdad para hablar de tiempos. */
-      etapas_sin_registro: (tiempos.detalle || []).filter((e) =>
+      etapas_con_duracion_cero: (tiempos.detalle || []).filter((e) =>
         Number(e.dias_mediana || 0) === 0 && Number(e.dias_promedio || 0) === 0 &&
         Number(e.dias_max || 0) === 0).length,
       etapas_con_duracion_real: (tiempos.detalle || []).filter((e) =>

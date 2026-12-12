@@ -294,9 +294,27 @@ export const NO_MEDIBLES = [
   { indicador: 'Rentabilidad por cliente',
     por_que: 'Requiere una regla de asignación de costos que solo la Dirección puede fijar.' },
   { indicador: 'Leads sin gestión y conversión por canal',
-    por_que: 'El formulario de la web no entrega los leads a un sistema de BPM. Hasta que lo haga no hay nada que medir.' },
+    /* Esto decía que el formulario no entrega los leads a ningún sistema de
+       BPM, y hay que matizarlo: la plataforma de formación SÍ captura el
+       origen —cada registro puede traer su UTM y hay pantalla que lo lista—,
+       y el tablero ya lo publica. Lo que no existe es el estado del lead:
+       quién lo llamó y qué pasó. Sin eso se puede decir de dónde llegan,
+       pero no cuántos se quedaron sin gestionar ni cuántos convirtieron. */
+    por_que: 'El origen SÍ se captura: la plataforma de formación guarda el UTM de cada '
+           + 'registro y el tablero publica el reparto por fuente y por campaña. Lo que falta '
+           + 'para medir ESTE indicador es el estado de cada lead —si alguien lo gestionó y '
+           + 'en qué acabó—, que hoy no vive en ninguna plataforma sino en tarjetas de Trello '
+           + 'escritas a mano. Y la cobertura del origen es baja, así que el reparto describe '
+           + 'una minoría de los registros.' },
   { indicador: 'Producción de ingenieros (servicios agendados)',
-    por_que: 'La plataforma registra citas, pero no distingue agendado de cumplido.' },
+    /* Esto decía que la plataforma no distingue agendado de cumplido, y era
+       falso: el estado de una cita es un enum de cinco valores y el endpoint
+       ya lo leía, pero publicaba solo el total. El tablero ya sabe leerlo; lo
+       que falta es desplegar la plataforma de trámites. Se deja declarado con
+       el motivo exacto en vez de borrarlo, que es la regla de esta sección. */
+    por_que: 'La plataforma SÍ distingue agendado de cumplido —el estado de una cita es '
+           + 'un enum de cinco valores—, pero el endpoint publica solo el total. El cálculo '
+           + 'ya está escrito en el tablero y en la plataforma: falta desplegarla.' },
   { indicador: 'Recompra de empresas (compraron hace 12 meses y volvieron a comprar)',
     por_que: 'El corte publica el detalle por empresa de los últimos tres meses, no de los últimos doce. '
            + 'La serie larga por empresa existe en la plataforma: hay que publicarla en el corte, y es un cambio del tablero, no un dato que falte de BPM.' },

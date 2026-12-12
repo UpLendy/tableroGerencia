@@ -872,6 +872,8 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
     <div id="trCaja" hidden>
       <div class="grid kpis" id="trKpis"></div>
       <div id="trAvisoCarga" style="margin-top:14px"></div>
+      <!-- 7.13 · cuantas de las visitas del periodo se cumplieron -->
+      <div id="trCitas" style="margin-top:10px"></div>
       <div class="grid" style="grid-template-columns:1.2fr 1fr;align-items:start;margin-top:14px">
         <div class="chartcard" data-solo="gerencia">
           <div class="ct">Quién tiene qué encima</div>
@@ -920,6 +922,26 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
   </section>
 
   <!-- ============ 8 · CALIDAD DEL DATO ============ -->
+  <!-- ============ 6k · ORIGEN DE LOS REGISTROS (UTM) ============ -->
+  <!-- El punto 7.11. La plataforma de formación SÍ captura el origen: cada
+       usuario puede traer un objeto `utm` con fuente, medio y campaña, y hay
+       una pantalla de administración que lo lista. Lo que faltaba no era el
+       dato sino traerlo aquí. Lo primero que se enseña es la COBERTURA: un
+       reparto calculado sobre el 0,7 % de los registros no describe el mes,
+       y sin ese aviso cualquiera lo leería como si lo describiera. -->
+  <section id="sec-atribucion" hidden>
+    <div class="shead">
+      <h2>De dónde llegan &middot; origen de los registros</h2>
+      <span class="note" id="atrNota">&mdash;</span>
+    </div>
+    <p class="sub" id="atrSub"></p>
+    <div id="atrAviso"></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:12px">
+      <div class="chartcard"><div class="ct">Por fuente</div><div id="tablaAtrF"></div></div>
+      <div class="chartcard"><div class="ct">Por campaña</div><div id="tablaAtrC"></div></div>
+    </div>
+  </section>
+
   <section id="sec-calidad">
     <div class="shead">
       <h2>Calidad del dato</h2>
@@ -2274,6 +2296,39 @@ function renderConexiones(){
     '</tbody></table>';
 }
 
+/* ---- 7.11 · de dónde llegan los registros ---- */
+function renderAtribucion(){
+  const a = CORTE.atribucion, sec = $('sec-atribucion');
+  if(!a || !a.registros_periodo){ sec.hidden = true; return; }
+  sec.hidden = false;
+
+  const cob = Number(a.cobertura || 0);
+  const pcCob = (100*cob).toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+  $('atrNota').textContent = 'del '+a.desde+' al '+a.hasta;
+  $('atrSub').textContent =
+    nf(a.con_atribucion)+' de '+nf(a.registros_periodo)+' registros del periodo traen de dónde vienen '+
+    '('+pcCob+'). Los demás no vienen de otro lado: nadie marcó su origen.';
+
+  /* El aviso no es cosmético. Con cobertura baja, el reparto de abajo
+     describe a un puñado de personas, y es justo la cifra que alguien citaría
+     en una reunión como «de dónde vienen nuestros clientes». */
+  $('atrAviso').innerHTML = cob < 0.5
+    ? '<div class="alert r"><div class="ai">!</div><div><b>El reparto de abajo no describe el mes.</b> '+
+      'Está calculado sobre '+nf(a.con_atribucion)+' de '+nf(a.registros_periodo)+' registros. '+
+      'Sirve para ver qué campañas están trayendo gente, no para repartir el total ni para '+
+      'calcular conversión por canal. Para eso hace falta que el formulario marque el origen '+
+      'de todos los registros, no solo de los que llegan con etiqueta.</div></div>'
+    : '';
+
+  const tabla = (filas, clave, titulo) => !filas || !filas.length
+    ? '<p class="metaq">Sin dato en el periodo.</p>'
+    : '<table><thead><tr><th>'+titulo+'</th><th class="n">Registros</th></tr></thead><tbody>'+
+      filas.map(f=>'<tr><td>'+esc(String(f[clave]))+'</td><td class="n">'+nf(f.registros)+'</td></tr>').join('')+
+      '</tbody></table>';
+  $('tablaAtrF').innerHTML = tabla(a.por_fuente, 'fuente', 'Fuente');
+  $('tablaAtrC').innerHTML = tabla(a.por_campana, 'campana', 'Campaña');
+}
+
 function renderMetas(){
   const m=CORTE.metas;
   const sec=$('sec-metas');
@@ -2445,6 +2500,7 @@ const ANCLAS = {
   empresas:'sec-empresas', tramites:'sec-tramites', alimentia:'sec-alimentia',
   cursos:'sec-cursos', calidad:'sec-calidad', cobrar:'secCobrar', cruce:'secCruce',
   trello:'sec-trello', cencosud:'sec-cencosud', metas:'sec-metas', conexiones:'sec-conexiones',
+  atribucion:'sec-atribucion',
   mora:'sec-mora', inactivas:'sec-inactivas', cartera_vistas:'sec-cartera-vistas',
   lineas:'sec-lineas', renovacion:'sec-renovacion',
 };
@@ -2703,6 +2759,33 @@ function renderTramites(){
       `carga se restringe a quienes llevan trámites INVIMA o si las visitas suman con algún peso.`+
       `</div></div>` : '';
 
+  /* 7.13 · cuántas de esas visitas se cumplieron. El cumplimiento se mide
+     sobre las RESUELTAS —completadas más canceladas— y no sobre el total: una
+     cita todavía programada no ha fallado, y contarla abajo haría que un mes
+     en curso saliera peor solo por tener citas por delante. Si la lectura del
+     estado no está desplegada, se dice; no se pinta un cero, que se leería
+     como «ninguna se cumplió». */
+  const ct = ing && ing.citas;
+  $('trCitas').innerHTML = !ct ? '' : (ct.no_medible
+    ? `<div class="alert w"><div class="ai">i</div><div><b>Cumplimiento de visitas: sin dato todavía.</b> `+
+      `${esc(ct.no_medible)}`+
+      (hayNum(ct.total)?` En el periodo hay ${nf(ct.total)} citas, pero no se sabe cuántas se cumplieron.`:'')+
+      `</div></div>`
+    : `<div class="metaq"><b>Visitas del periodo:</b> ${nf(ct.total)} en total · `+
+      `<b>${nf(ct.completadas)} cumplidas</b>, ${nf(ct.canceladas)} canceladas, `+
+      `${nf(hayNum(ct.pendientes)?ct.pendientes:(ct.programadas+ct.confirmadas+ct.en_progreso))} todavía por delante`+
+      (hayNum(ct.sin_ingeniero)&&ct.sin_ingeniero?` · ${nf(ct.sin_ingeniero)} sin ingeniero asignado`:'')+
+      `. `+
+      /* El porcentaje nunca va solo. En diciembre salió 100 % con 6 de 14
+         citas todavía por delante, y leído a secas eso parece «se atendieron
+         las catorce». Se escribe siempre contra su denominador. */
+      (ct.cumplimiento===null
+        ? 'Sin citas resueltas no hay cumplimiento que medir todavía.'
+        : `Cumplimiento: <b>${nf(Math.round(ct.cumplimiento*100))} %</b> `+
+          `(${nf(ct.completadas)} de ${nf(ct.resueltas)} resueltas)`+
+          (ct.pendientes ? `, con ${nf(ct.pendientes)} sin resolver.` : '.'))+
+      `<br>${esc(ct.como_se_mide)}</div>`);
+
   /* carga por ingeniero */
   const sv=$('svgCarga'); sv.innerHTML='';
   const filas=(ing&&ing.detalle||[]).filter(f=>f.solicitudes_abiertas>0).slice(0,12);
@@ -2751,26 +2834,26 @@ function renderTramites(){
     $('trEtapas').innerHTML=`<table><thead><tr><th>Etapa</th>`+
       `<th class="n">Mediana</th><th class="n">Máximo</th><th class="n">Completadas</th>`+
       `</tr></thead><tbody>${et.detalle.slice(0,10).map(e=>{
-        /* Una etapa que se abre y se cierra en el mismo instante no es rápida:
-           no está anotada. Mostrar «0 d» sin decirlo invita a leer como
-           eficiencia lo que es ausencia de registro. */
-        const marca = e.no_registra ? ' <span style="color:var(--ink3)">· no registra duración</span>'
-                    : (e.registro_mixto ? ' <span style="color:var(--ink3)">· registro mixto</span>' : '');
-        const gris = (e.no_registra||e.registro_mixto) ? ' style="color:var(--ink3)"' : '';
+        /* Una etapa que se abre y se cierra el mismo día no es rápida: no
+           transcurrió tiempo entre las dos marcas. Mostrar «0 d» sin decirlo
+           invita a leer como eficiencia lo que es una marca instantánea. */
+        const marca = e.duracion_cero ? ' <span style="color:var(--ink3)">· se cierra el mismo día</span>'
+                    : (e.mayoria_instantanea ? ' <span style="color:var(--ink3)">· la mayoría, el mismo día</span>' : '');
+        const gris = (e.duracion_cero||e.mayoria_instantanea) ? ' style="color:var(--ink3)"' : '';
         return `<tr><td>${esc(e.nombre)}${marca}</td>`+
           `<td class="n"${gris}>${nf(e.dias_mediana)} d</td>`+
           `<td class="n"${gris}>${nf(e.dias_max)} d</td>`+
           `<td class="n">${nf(e.completadas)}</td></tr>`;
       }).join('')}`+
       `</tbody></table>`+
-      (hayNum(et.etapas_sin_registro) && et.etapas_sin_registro
+      (hayNum(et.etapas_con_duracion_cero) && et.etapas_con_duracion_cero
         ? `<div class="alert w" style="margin-top:12px"><div class="ai">i</div><div>`+
-          `<b>${nf(et.etapas_sin_registro)} de ${nf(et.detalle.length)} etapas no registran duración.</b> `+
-          `Se abren y se cierran en el mismo instante, de modo que su fecha de cierre dice cuándo `+
-          `alguien marcó la casilla y no cuánto duró la gestión. Las marcadas como «registro mixto» `+
-          `tienen mediana en cero y máximos de meses: más de la mitad se cerraron al instante. `+
-          `Un cero en esta tabla no significa que la etapa sea rápida, significa que no está medida, `+
-          `y por eso estas cifras no son comparables con las de la etapa que sí lo está.`+
+          `<b>${nf(et.etapas_con_duracion_cero)} de ${nf(et.detalle.length)} etapas se abren y se cierran `+
+          `el mismo día.</b> Su duración medida es cero, y eso no quiere decir que sean rápidas ni que `+
+          `falten fechas: las fechas están. Quiere decir que entre la marca de inicio y la de cierre no `+
+          `transcurrió tiempo, que es lo que pasa cuando las etapas se marcan de corrido al cerrar el `+
+          `trámite en vez de a medida que ocurren. Un cero aquí no es comparable con la mediana de una `+
+          `etapa que sí se marcó por el camino.`+
           `</div></div>` : '')+
 
       /* Sin asignar y asignadas-y-lentas son dos problemas distintos: reparto
@@ -3128,7 +3211,7 @@ function pintar(opts){
   renderSalud(); renderKpis(); renderPrio(); renderVenc(); renderYoy();
   renderEmp(); renderCursos(); renderCalidad(); renderSerie(); renderRecompra();
   renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderMora(); renderInactivas(); renderCarteraVistas();
-  renderLineas(); renderRenovacion(); renderConexiones(); renderMetas();
+  renderLineas(); renderRenovacion(); renderConexiones(); renderAtribucion(); renderMetas();
   /* Al final a propósito: cada alerta enlaza a su sección y para saber si esa
      sección existe y es visible para este rol hay que haberla pintado ya. */
   renderAlertas();

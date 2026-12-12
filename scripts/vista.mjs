@@ -158,6 +158,10 @@ export function despojarParaEquipo(corte) {
         que_mide_la_carga: i.que_mide_la_carga,
         sin_carga_con_citas: i.sin_carga_con_citas,
         citas_periodo_total: i.citas_periodo_total,
+        /* El cumplimiento de visitas es del equipo entero, no de una persona:
+           no nombra a nadie y no lleva pesos, así que el Equipo también lo ve.
+           Lo que se le quita es el detalle por ingeniero, como todo lo demás. */
+        citas: i.citas,
         /* Cuántos superan el criterio sí; quiénes son, no. */
         sobrecargados_total: (i.sobrecargados || []).length,
       };

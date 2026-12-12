@@ -1029,6 +1029,24 @@ export function fichaDelCorte(c) {
     Object.values(c.calidad || {}).forEach((q) => L.push(`- ${q.n}: ${q.r}${q.p ? ` · descuenta ${q.p} %` : ''}`));
   }
 
+  /* 7.11 · de dónde llega cada registro. Lo que importa aquí no es el reparto
+     sino la COBERTURA: con el 0,7 % de los registros atribuidos, decir «el
+     74 % viene de Google Ads» sería describir una muestra de dos personas
+     como si fuera el mes. La cobertura va primero y el reparto después. */
+  if (c.atribucion && c.atribucion.registros_periodo) {
+    const a = c.atribucion;
+    const pcCob = (100 * Number(a.cobertura || 0)).toFixed(1).replace('.', ',');
+    L.push(`\n## Origen de los registros (UTM) del ${a.desde} al ${a.hasta}`);
+    L.push(`- ${nf(a.con_atribucion)} de ${nf(a.registros_periodo)} registros traen origen: cobertura del ${pcCob} %.`);
+    if (Number(a.cobertura || 0) < 0.5) {
+      L.push('- OJO: con esa cobertura el reparto de abajo describe una minoría de los registros, '
+        + 'no el mes. No se puede decir «la mayoría de los clientes viene de X» con este dato. '
+        + 'Los que no traen origen no es que vengan de otro lado: es que nadie marcó de dónde vienen.');
+    }
+    for (const f of (a.por_fuente || [])) L.push(`- Fuente ${f.fuente}: ${nf(f.registros)}`);
+    for (const x of (a.por_campana || [])) L.push(`- Campaña ${x.campana}: ${nf(x.registros)}`);
+  }
+
   if (c.universo)
     L.push(`\n## Universo: ${nf(c.universo.user_course)} inscripciones, ${nf(c.universo.users)} usuarios, ${nf(c.universo.courses)} cursos.`);
 
