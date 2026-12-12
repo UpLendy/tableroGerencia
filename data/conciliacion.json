@@ -1979,8 +1979,8 @@
           "CURSOS PRESENCIALES SIERRA OC 3101581552",
           "CURSOS PRESENCIALES SIERRA OC 3101581551",
           "PAQUETES MANIPULADORES",
-          "ASESORIAS",
-          "TABLA NUTRICIONAL"
+          "TABLA NUTRICIONAL",
+          "ASESORIAS"
         ]
       },
       {
@@ -2012,12 +2012,12 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 67,
   "periodo": "2026-11",
-  "generado_en": "2026-12-11T04:29:39.777Z",
+  "generado_en": "2026-12-12T04:16:16.320Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-10",
-    "generado_en": "2026-12-11T02:53:00.989Z"
+    "corte": "2026-12-11",
+    "generado_en": "2026-12-12T02:49:51.413Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
