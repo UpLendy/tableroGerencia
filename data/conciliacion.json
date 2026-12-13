@@ -1710,14 +1710,14 @@
       "valor": 234000
     },
     {
-      "nit": "28548916",
-      "nombre": "EGNA MILENA OSTOS LINARES",
+      "nit": "10246343",
+      "nombre": "LUIS ALCIDES SALAZAR BUENO",
       "unidades": 2,
       "valor": 200000
     },
     {
-      "nit": "10246343",
-      "nombre": "LUIS ALCIDES SALAZAR BUENO",
+      "nit": "28548916",
+      "nombre": "EGNA MILENA OSTOS LINARES",
       "unidades": 2,
       "valor": 200000
     },
@@ -1758,12 +1758,6 @@
       "valor": 100000
     },
     {
-      "nit": "901147428",
-      "nombre": "ATRACCIONES MECANICAS S.A.S",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
       "nit": "901326580",
       "nombre": "VINCIATTI S.A.S",
       "unidades": 1,
@@ -1778,6 +1772,12 @@
     {
       "nit": "1094932526",
       "nombre": "JUAN RAMIREZ MARTINEZ",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "901147428",
+      "nombre": "ATRACCIONES MECANICAS S.A.S",
       "unidades": 1,
       "valor": 100000
     },
@@ -1892,7 +1892,7 @@
     "lineas": [
       {
         "linea": "Capacitación presencial y servicios de ingenieros",
-        "valor": 69616523.53999999,
+        "valor": 62671683.53999999,
         "codigos": [
           {
             "codigo": "20001",
@@ -1904,11 +1904,13 @@
             "nombre": "VIATICOS",
             "valor": 100000
           }
-        ]
+        ],
+        "bruto": 69616523.53999999,
+        "notas_credito": 6944840
       },
       {
         "linea": "Capacitación virtual",
-        "valor": 35799300,
+        "valor": 33315800,
         "codigos": [
           {
             "codigo": "21002",
@@ -1920,7 +1922,9 @@
             "nombre": "APP  PAQUETE MANIPULADOR",
             "valor": 2000000
           }
-        ]
+        ],
+        "bruto": 35799300,
+        "notas_credito": 2483500
       },
       {
         "linea": "Trámites INVIMA",
@@ -1946,10 +1950,178 @@
       }
     ],
     "total": 112911183.53999999,
-    "repartido": 112911183.53999999,
+    "repartido": 103482843.53999999,
     "notas_credito": {
-      "valor": 0,
-      "detalle": []
+      "por_linea": {
+        "Capacitación virtual": 2483500,
+        "Capacitación presencial y servicios de ingenieros": 6944840
+      },
+      "total": 26838040,
+      "imputado": 9428340,
+      "imputadas": [
+        {
+          "nota": "NC-1-549",
+          "valor": 217500,
+          "factura": "FV-3-7045",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 217500
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-548",
+          "valor": 100000,
+          "factura": "FV-3-7019",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 100000
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-547",
+          "valor": 507500,
+          "factura": "FV-3-6933",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 507500
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-546",
+          "valor": 100000,
+          "factura": "FV-3-7017",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 100000
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-545",
+          "valor": 13000,
+          "factura": "FV-3-5215",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 13000
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-544",
+          "valor": 618800,
+          "factura": "FV-3-6765",
+          "reparto": [
+            {
+              "linea": "Capacitación presencial y servicios de ingenieros",
+              "valor": 618800
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-543",
+          "valor": 1454180,
+          "factura": "FV-3-6764",
+          "reparto": [
+            {
+              "linea": "Capacitación presencial y servicios de ingenieros",
+              "valor": 1454180
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-542",
+          "valor": 1423240,
+          "factura": "FV-3-6763",
+          "reparto": [
+            {
+              "linea": "Capacitación presencial y servicios de ingenieros",
+              "valor": 1423240
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-541",
+          "valor": 2258620,
+          "factura": "FV-3-6761",
+          "reparto": [
+            {
+              "linea": "Capacitación presencial y servicios de ingenieros",
+              "valor": 2258620
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-540",
+          "valor": 1190000,
+          "factura": "FV-3-6980",
+          "reparto": [
+            {
+              "linea": "Capacitación presencial y servicios de ingenieros",
+              "valor": 1190000
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-539",
+          "valor": 1050000,
+          "factura": "FV-3-6770",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 1050000
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-538",
+          "valor": 320000,
+          "factura": "FV-3-6884",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 320000
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-536",
+          "valor": 175500,
+          "factura": "FV-3-6940",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 175500
+            }
+          ]
+        }
+      ],
+      "no_imputadas": [
+        {
+          "nota": "NC-1-550",
+          "valor": 392700,
+          "factura": "FV-3-7055",
+          "motivo": "no se pudo clasificar ninguna línea de esa factura"
+        },
+        {
+          "nota": "NC-1-537",
+          "valor": 17017000,
+          "factura": "FV-3-5647",
+          "motivo": "no se pudo clasificar ninguna línea de esa factura"
+        }
+      ],
+      "nota": "Cada nota crédito resta de la línea de la factura que anula, como pidió BPM el 28 de noviembre. Si la factura mezcla líneas, la nota se reparte a prorrata de esa factura. Las que no se pudieron imputar se listan con el motivo y NO se restan de ninguna línea.",
+      "renglones_nc": {
+        "valor": 0,
+        "detalle": []
+      }
     },
     "sin_clasificar": {
       "valor": 0,
@@ -1965,22 +2137,22 @@
         "nombre": "ASESORIAS Y/O CURSOS PRESENCIALES",
         "otros": [
           "CURSOS PRESENCIALES",
-          "CURSOS",
           "ASESORIAS BARRANQUILLA HES 1000853949 OC 5900055666-00010",
           "ASESORIAS MANIZALES HES 1000853968 OC 5900055668-00010",
           "ASESORIAS CALI HES 1000853944 OC 5900055676-00010",
           "ASESORIAS NQS HES 1000854833 OC 5900055783-00010",
           "ASESORIAS CARTAGENA HES 1000854836 OC 5900055780-00010",
-          "CURSOS PRESENCIALES (HORAS)",
+          "PAQUETES MANIPULADORES",
           "CURSOS DECRETO 1500 OC 3101581556",
           "CURSOS PRESENCIALES SIERRA OC 3101581555",
           "CURSOS PRESENCIALES SIERRA OC 3101581554",
           "CURSOS PRESENCIALES SIERRA OC 3101581553",
           "CURSOS PRESENCIALES SIERRA OC 3101581552",
           "CURSOS PRESENCIALES SIERRA OC 3101581551",
-          "PAQUETES MANIPULADORES",
+          "CURSOS",
+          "ASESORIAS",
           "TABLA NUTRICIONAL",
-          "ASESORIAS"
+          "CURSOS PRESENCIALES (HORAS)"
         ]
       },
       {
@@ -1995,10 +2167,10 @@
         "codigo": "210101",
         "nombre": "INVIMA",
         "otros": [
-          "INVIMA OC 3101581549",
-          "INVIMA OC 3101581548",
           "INVIMA OC 3101589037",
           "INVIMA OC 3101589036",
+          "INVIMA OC 3101581549",
+          "INVIMA OC 3101581548",
           "INVIMA OC 3101581558",
           "INVIMA OC 3101581557",
           "INVIMA OC 3101581550"
@@ -2012,12 +2184,12 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 67,
   "periodo": "2026-11",
-  "generado_en": "2026-12-12T04:16:16.320Z",
+  "generado_en": "2026-12-13T02:59:16.296Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-11",
-    "generado_en": "2026-12-12T02:49:51.413Z"
+    "corte": "2026-12-12",
+    "generado_en": "2026-12-13T01:33:05.084Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
