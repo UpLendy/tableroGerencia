@@ -7,8 +7,19 @@
  * Termina con código 1 si algo está caído, para que el Action falle y quede
  * registrado. Con --solo-mirar informa y termina en 0, para poder probarlo
  * sin generar avisos.
+ *
+ * Y deja constancia en data/vigilante.json de SI PUDO AVISAR, que es lo que
+ * faltaba. El aviso va por Trello, y Trello es una de las fuentes que este
+ * mismo vigilante vigila: comparten la clave de aplicación. Del 4 al 7 de
+ * diciembre de 2026 esa clave estaba mal guardada en los secretos, así que la
+ * extracción de Trello se cayó y el aviso de que se había caído tampoco pudo
+ * publicarse. El vigilante se quedó mudo exactamente cuando hacía falta, y
+ * nadie se entero hasta que alguien miro a mano.
+ *
+ * Esta constancia no comparte credencial con ninguna fuente: es un archivo del
+ * repositorio. Que el aviso falle puede pasar; que falle en silencio, no.
  * ------------------------------------------------------------------------- */
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { FUENTES, revisar, caidos, redactar } from './vigilar.mjs';
 import * as aviso from './trello-avisar.mjs';
 
@@ -37,8 +48,28 @@ for (const x of r) {
 }
 console.log('');
 
+/* La constancia. Se escribe SIEMPRE, caiga algo o no y se avise o no: un
+   archivo que solo aparece cuando hay problemas no distingue «todo bien» de
+   «el vigilante no corrio», que es la diferencia que importa. */
+async function dejarConstancia(avisoHecho) {
+  const constancia = {
+    regla: 'vigilante-v1',
+    revisado_en: new Date().toISOString(),
+    fuentes: r.map((x) => ({ clave: x.clave, nombre: x.nombre, estado: x.estado, horas: x.horas })),
+    caidas: malos.map((x) => x.nombre),
+    aviso: avisoHecho,
+  };
+  try {
+    await writeFile(new URL('../data/vigilante.json', import.meta.url),
+      JSON.stringify(constancia, null, 2) + '\n', 'utf8');
+  } catch (e) {
+    console.log(`No se pudo dejar constancia en data/vigilante.json: ${e.message}`);
+  }
+}
+
 if (!malos.length) {
   console.log('Todos los procesos corrieron.\n');
+  await dejarConstancia({ enviado: false, motivo: 'no hacia falta: nada caido' });
   process.exit(0);
 }
 
@@ -51,18 +82,25 @@ console.log('');
    hay canal configurado se dice y se sigue: lo que no puede fallar es que
    quede constancia de que algo no corrió. */
 const faltan = aviso.faltaConfiguracion();
+let avisoHecho;
 if (soloMirar) {
   console.log('(--solo-mirar: no se avisa a nadie)\n');
+  avisoHecho = { enviado: false, motivo: 'solo-mirar' };
 } else if (faltan.length) {
   console.log(`AVISO NO ENVIADO a BPM: falta configurar ${faltan.join(', ')}.`);
   console.log('El fallo de este proceso sí queda registrado en el Action.\n');
+  avisoHecho = { enviado: false, motivo: `falta configurar ${faltan.join(', ')}` };
 } else {
   try {
     const t = await aviso.crearTarjeta({ titulo: texto.titulo, cuerpo: texto.cuerpo });
     console.log(`Aviso publicado en Trello: ${t.url}\n`);
+    avisoHecho = { enviado: true, url: t.url };
   } catch (e) {
     console.log(`No se pudo avisar en Trello: ${e.message}\n`);
+    avisoHecho = { enviado: false, motivo: String(e.message).slice(0, 200) };
   }
 }
+
+await dejarConstancia(avisoHecho);
 
 process.exit(soloMirar ? 0 : 1);

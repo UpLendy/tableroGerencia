@@ -88,6 +88,16 @@ export async function leerNoSeBloquean() {
  * sigue pintando. Lo unico que se pierde es poder bloquear a las que no
  * aparecen en el mes del corte, y eso se dice en pantalla.
  */
+/**
+ * La constancia del vigilante, si esta publicada.
+ *
+ * Trae si pudo avisar o no. Mismo criterio que la cartera: si no esta, null.
+ */
+export async function leerVigilante() {
+  try { return await leerDato('vigilante.json'); }
+  catch { return null; }
+}
+
 export async function leerDirectorio() {
   try { return await leerDato('directorio-empresas.json'); }
   catch { return null; }

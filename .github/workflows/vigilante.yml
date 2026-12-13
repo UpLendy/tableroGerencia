@@ -15,7 +15,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # Pasa de read a write porque ahora publica data/vigilante.json: la
+  # constancia de si pudo avisar. Sigue sin tocar nada mas.
+  contents: write
 
 jobs:
   vigilar:
@@ -39,3 +41,30 @@ jobs:
           TRELLO_TOKEN_ESCRITURA: ${{ secrets.TRELLO_TOKEN_ESCRITURA }}
           TRELLO_LISTA_AVISOS: ${{ secrets.TRELLO_LISTA_AVISOS }}
         run: node scripts/correr-vigilante.mjs
+
+      # La constancia se publica SIEMPRE, aunque el paso anterior haya salido
+      # con codigo 1 —que es lo normal cuando algo esta caido—. Sin el `if`,
+      # el dia que hay algo que contar es justo el dia que no se publica.
+      - name: Publicar la constancia del vigilante
+        if: always()
+        run: |
+          set -e
+          if [ ! -f data/vigilante.json ]; then
+            echo "No hay constancia que publicar."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/vigilante.json; then
+            echo "La constancia no cambio."
+            exit 0
+          fi
+          for i in 1 2 3; do
+            git add data/vigilante.json
+            git commit -m "Constancia del vigilante $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+            git push && exit 0
+            # Otro flujo publico mientras tanto: se rebasa sobre lo que haya.
+            git pull --rebase || true
+          done
+          echo "No se pudo publicar la constancia tras tres intentos."
+          exit 0

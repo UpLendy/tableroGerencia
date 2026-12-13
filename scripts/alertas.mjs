@@ -50,6 +50,37 @@ export const toleranciaDe = (clave) => {
  * La cartera y el cruce NO pasan por aqui: tienen su propia alerta, que
  * ademas distingue el caso de que la cartera corra y el corte no.
  */
+/**
+ * El vigilante no pudo avisar.
+ *
+ * El aviso de que una fuente se detuvo va por Trello, y Trello es una de las
+ * fuentes vigiladas: comparten la clave de aplicacion. Del 4 al 7 de diciembre
+ * de 2026 esa clave estaba mal guardada, la lectura de Trello se cayo y el
+ * aviso de que se habia caido tampoco pudo publicarse. El vigilante enmudecio
+ * justo cuando hacia falta.
+ *
+ * Esta alerta es el canal que no comparte credencial con nada: sale en la
+ * pantalla y en la herramienta `alertas` del conector, que es por donde la
+ * Gerencia pregunta. Si el aviso de Trello falla, este llega igual.
+ */
+export function alertaDeVigilanteMudo(vig) {
+  if (!vig || !vig.aviso || vig.aviso.enviado) return null;
+  const caidas = vig.caidas || [];
+  if (!caidas.length) return null;                 // no habia nada que avisar
+  return {
+    id: `vigilante-mudo-${String(vig.revisado_en || '').slice(0, 10)}`,
+    severidad: 'critica',
+    para: 'gerencia',
+    titulo: 'El vigilante detecto fuentes detenidas y NO pudo avisar',
+    detalle: `Detenidas: ${caidas.join(', ')}. El aviso no salio: ${vig.aviso.motivo || 'sin motivo registrado'}. `
+      + 'El aviso automatico va por Trello y Trello es una de las fuentes vigiladas, asi que '
+      + 'un problema con esa credencial deja mudo al vigilante. Esta alerta es el canal de respaldo.',
+    accion: 'Revisar los secretos TRELLO_CLAVE_LECTURA, TRELLO_TOKEN_ESCRITURA y '
+      + 'TRELLO_LISTA_AVISOS en GitHub, y el ultimo flujo «vigilante» en Actions.',
+    seccion: 'trello',
+  };
+}
+
 export function alertaDeFuenteDetenida(clave, nombre, datos, ahora = Date.now(), extra = {}) {
   if (!datos || !datos.generado_en) return null;
   const t = Date.parse(datos.generado_en);
@@ -1066,8 +1097,12 @@ export function alertasDeFacturacion(corte) {
   }];
 }
 
-export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBloquean = null) {
+export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBloquean = null, vigilante = null) {
   if (!corte) return corte;
+  /* Si el vigilante detecto algo caido y no pudo avisar, eso va en las
+     alertas: es el canal que no comparte credencial con las fuentes. */
+  const mudo = alertaDeVigilanteMudo(vigilante);
+  if (mudo) corte.alertas = [mudo, ...(Array.isArray(corte.alertas) ? corte.alertas : [])];
   corte.inactivas = clasificar(corte);
   corte.cabecera = cabecera(corte);
   corte.recompra_en_juego = recompraEnJuego(corte, anexos);

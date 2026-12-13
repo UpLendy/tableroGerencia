@@ -52,10 +52,21 @@ jobs:
             node scripts/extraer-cartera.mjs
           fi
 
+      # Aparte de la cartera y con continue-on-error: la lectura de compras
+      # puede fallar por permisos del plan de Siigo, y eso no tiene por que
+      # dejar a BPM sin cartera.
+      - name: Leer las compras (costo por línea)
+        continue-on-error: true
+        env:
+          SIIGO_USERNAME: ${{ secrets.SIIGO_USERNAME }}
+          SIIGO_ACCESS_KEY: ${{ secrets.SIIGO_ACCESS_KEY }}
+          SIIGO_PARTNER_ID: ${{ secrets.SIIGO_PARTNER_ID }}
+        run: node scripts/extraer-costos.mjs --meses 2
+
       - name: Publicar si cambió
         run: |
-          if git diff --quiet -- data/cartera.json data/conciliacion.json \
-             && [ -z "$(git ls-files --others --exclude-standard -- data/cartera.json data/conciliacion.json)" ]; then
+          if git diff --quiet -- data/cartera.json data/conciliacion.json data/costos.json \
+             && [ -z "$(git ls-files --others --exclude-standard -- data/cartera.json data/conciliacion.json data/costos.json)" ]; then
             echo "La cartera no cambió. No se publica nada."
             exit 0
           fi
@@ -70,17 +81,21 @@ jobs:
           # La conciliación puede no existir: necesita un corte con algún mes
           # cerrado, y la primera vez puede no haberlo.
           cp data/conciliacion.json /tmp/conciliacion.json 2>/dev/null || true
+          # Los costos pueden no existir: el paso que los lee puede fallar
+          # sin tumbar esto, que es justo para lo que esta el || true.
+          cp data/costos.json /tmp/costos.json 2>/dev/null || true
 
           for i in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/cartera.json data/cartera.json
             cp /tmp/conciliacion.json data/conciliacion.json 2>/dev/null || true
-            if git diff --quiet -- data/cartera.json data/conciliacion.json; then
+            cp /tmp/costos.json data/costos.json 2>/dev/null || true
+            if git diff --quiet -- data/cartera.json data/conciliacion.json data/costos.json; then
               echo "Nada cambió respecto a lo publicado. No se publica."
               exit 0
             fi
-            git add data/cartera.json data/conciliacion.json
+            git add data/cartera.json data/conciliacion.json data/costos.json
             git commit -m "Cartera $(date -u +%Y-%m-%d)"
             # El otro flujo también empuja a main. Si publicó mientras tanto,
             # este push se cae y el ciclo vuelve a empezar sobre lo que haya

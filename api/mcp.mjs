@@ -20,7 +20,7 @@
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarCorte } from '../scripts/mapeo.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerIndicadores39 } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39 } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
@@ -263,15 +263,15 @@ export default async function handler(req, res) {
     const periodo = new Date().toISOString().slice(0, 7);
     const { muestras, fallaron } = await traerTodasLasFuentes(periodo);
     const corte = armarCorte(muestras, {}, fallaron);
-    const [cartera, conciliacion, trello, cencosud, anexos, noSeBloquean, lista39] = await Promise.all([
-      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerNoSeBloquean(), leerIndicadores39(),
+    const [cartera, conciliacion, trello, cencosud, anexos, noSeBloquean, lista39, vigilante] = await Promise.all([
+      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
     ]);
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
     /* Al final: las metas se evaluan sobre el corte ya completo. */
     adjuntarReferencias(corte, anexos);
-    adjuntarVistas(corte, null, anexos, noSeBloquean);
+    adjuntarVistas(corte, null, anexos, noSeBloquean, vigilante);
     adjuntarMetas(corte, lista39);
     const texto = HERRAMIENTAS[d.ejecutar.nombre].correr(corte, d.ejecutar.argumentos);
     return res.status(200).json(resultado(d.ejecutar.id, texto, false, d.antiguo === true));

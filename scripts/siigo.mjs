@@ -179,6 +179,19 @@ export async function crearCliente() {
       return { todas, vigentes: todas.filter((f) => f.annulled !== true) };
     },
 
+    /**
+     * Compras del periodo. Es el costo, y sin costo no hay margen.
+     *
+     * Trae los renglones con su cuenta contable, que es lo que permite separar
+     * el costo de ventas (grupo 61 del PUC) de los gastos de administracion.
+     * Medido en octubre y noviembre de 2026: 864 compras, de las que el grupo
+     * 61 eran 64,8 de 320,5 millones.
+     */
+    async compras(desde, hasta) {
+      if (!desde || !hasta) throw new Error('compras(): hace falta el periodo.');
+      return paginar('/v1/purchases', { date_start: desde, date_end: hasta });
+    },
+
     /** Notas crédito del periodo. Sin ellas lo facturado queda inflado. */
     async notasCredito(desde, hasta) {
       try { return await paginar('/v1/credit-notes', { date_start: desde, date_end: hasta }); }

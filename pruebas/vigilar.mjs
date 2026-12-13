@@ -87,5 +87,34 @@ cierto(FUENTES.length === 5 && new Set(FUENTES.map((f) => f.clave)).size === 5,
 console.log('\nLa regla');
 cierto(REGLA === 'vigilar-v1', 'el modulo declara su regla');
 
+console.log('\n-- el vigilante que no pudo avisar --');
+{
+  const { alertaDeVigilanteMudo } = await import('../scripts/alertas.mjs');
+
+  const mudo = alertaDeVigilanteMudo({
+    revisado_en: '2026-12-05T15:30:00.000Z',
+    caidas: ['Lectura de Trello', 'Plataforma de Cencosud'],
+    aviso: { enviado: false, motivo: 'falta configurar TRELLO_TOKEN_ESCRITURA' },
+  });
+  iguales(!!mudo, true, 'si hay fuentes caidas y el aviso no salio, se alerta');
+  iguales(mudo.severidad, 'critica', 'y es critica: nadie se entero de que algo estaba caido');
+  iguales(/Lectura de Trello/.test(mudo.detalle), true, 'se nombran las fuentes caidas');
+  iguales(/TRELLO_TOKEN_ESCRITURA/.test(mudo.detalle), true, 'y el motivo por el que no salio');
+  iguales(/canal de respaldo/.test(mudo.detalle), true, 'y se dice que esto ES el respaldo');
+
+  /* Las tres negativas: esta alerta solo existe para el fallo silencioso. */
+  iguales(alertaDeVigilanteMudo({ caidas: ['x'], aviso: { enviado: true, url: 'u' } }), null,
+    'si el aviso salio, no se alerta');
+  iguales(alertaDeVigilanteMudo({ caidas: [], aviso: { enviado: false, motivo: 'nada caido' } }), null,
+    'si no habia nada caido, tampoco: no avisar de nada no es un fallo');
+  iguales(alertaDeVigilanteMudo(null), null, 'sin constancia no se inventa una alerta');
+  iguales(alertaDeVigilanteMudo({ caidas: ['x'] }), null, 'ni sin el campo aviso');
+
+  /* El id lleva la fecha: dos dias seguidos mudos son dos alertas, no una. */
+  const otro = alertaDeVigilanteMudo({
+    revisado_en: '2026-12-06T15:30:00.000Z', caidas: ['x'], aviso: { enviado: false, motivo: 'y' } });
+  iguales(mudo.id !== otro.id, true, 'un dia mudo y el siguiente son dos alertas distintas');
+}
+
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "nota": "A que linea de negocio va cada cuenta de COSTO DE VENTAS de Siigo. Lo llena la Gerencia de BPM: se cambia aqui, no en el codigo. Mientras una cuenta tenga linea null, su costo NO se reparte y el margen de las lineas afectadas se publica como no medible, con su cobertura al lado.",
+  "por_que_solo_estas_cuentas": "El margen bruto se calcula con el grupo 61 del PUC (costo de ventas) y nada mas. Los gastos de administracion (grupo 51) son costo indirecto, y como repartirlos entre lineas es una decision de la Gerencia que su propio documento dejo pendiente. En octubre y noviembre de 2026 el grupo 61 fueron $64.822.219 de $320.557.113 comprados.",
+  "medido_en": "2026-10-01 a 2026-11-30",
+  "lineas_validas": [
+    "Capacitacion virtual",
+    "Capacitacion presencial y servicios de ingenieros",
+    "Tramites INVIMA",
+    "Aptos medicos y laboratorio",
+    "Alimentia"
+  ],
+  "cuentas": [
+    {
+      "cuenta": "61559509",
+      "descripcion_en_siigo": "INSUMOS",
+      "valor_medido": 30314478,
+      "linea": null,
+      "propuesta": null,
+      "nota": "La mas grande: el 47 % del costo de ventas. Su nombre no dice la linea. De esta depende que el margen se pueda publicar entero o solo a medias."
+    },
+    {
+      "cuenta": "61559503",
+      "descripcion_en_siigo": "Servicios de laboratorio",
+      "valor_medido": 23592920,
+      "linea": null,
+      "propuesta": "Aptos medicos y laboratorio",
+      "nota": "El nombre de la cuenta es el de la linea. Se propone, no se aplica: hasta que BPM lo confirme, linea sigue en null."
+    },
+    {
+      "cuenta": "61559508",
+      "descripcion_en_siigo": "Servicios Adquiridos en la nube - Costo",
+      "valor_medido": 10276821,
+      "linea": null,
+      "propuesta": "Capacitacion virtual",
+      "nota": "Es la infraestructura de la plataforma. Se propone, no se aplica."
+    },
+    {
+      "cuenta": "61559506",
+      "descripcion_en_siigo": "Costo prestacion de servicios personales",
+      "valor_medido": 638000,
+      "linea": null,
+      "propuesta": null,
+      "nota": "Podria ser ingenieros, podria ser otra cosa. El 1 % del costo."
+    }
+  ],
+  "reparto_entre_varias_lineas": "Si una cuenta se reparte entre varias lineas, en vez de un texto en `linea` pon un objeto en `reparto`: {\"Linea A\": 0.6, \"Linea B\": 0.4}. Las fracciones tienen que sumar 1."
+}
