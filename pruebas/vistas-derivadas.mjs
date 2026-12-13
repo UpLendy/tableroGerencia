@@ -250,7 +250,10 @@ cierto(/FECHA DE LA FACTURA/.test(m.aviso_antiguedad),
   'se avisa de que los días son desde la factura y no desde el vencimiento');
 cierto(/sin tocar código/.test(m.lista_editable),
   'y de que la lista la edita la Gerencia');
-iguales(m.bloqueo.estado, 'no cotizado', 'el bloqueo a 60 días va marcado como no cotizado');
+iguales(m.bloqueo.estado, 'no cotizado', 'el estado del bloqueo viaja con la lista, tal como la Gerencia lo deje');
+/* El fixture dice «no cotizado» porque es un fixture. Lo que se comprueba es que el
+   estado VIAJE desde el archivo a la pantalla, no cual sea: hoy el archivo real dice
+   «hecho», y el dia que cambie no hay que tocar ninguna prueba. */
 
 console.log('\nSin cartera no se inventa una lista de cobro');
 
