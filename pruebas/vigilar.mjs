@@ -116,5 +116,36 @@ console.log('\n-- el vigilante que no pudo avisar --');
   iguales(mudo.id !== otro.id, true, 'un dia mudo y el siguiente son dos alertas distintas');
 }
 
+
+/* ---------------------------------------------------------------------------
+ * Canal caido frente a canal ausente: no es lo mismo y no se dice igual.
+ * ------------------------------------------------------------------------- */
+console.log('\n-- el vigilante distingue una averia de una ausencia --');
+{
+  const { alertaDeVigilanteMudo } = await import('../scripts/alertas.mjs');
+  const base = { revisado_en: '2026-12-14T05:47:00Z', caidas: ['Trello', 'Cencosud'] };
+
+  const fallo = alertaDeVigilanteMudo({ ...base,
+    aviso: { enviado: false, por_que: 'fallo', motivo: '401 unauthorized' } });
+  iguales(fallo.severidad, 'critica', 'un canal configurado que falla es critico');
+  cierto(/FALLO/.test(fallo.titulo), 'y el titulo dice que fallo');
+  cierto(/401 unauthorized/.test(fallo.detalle), 'con el motivo real dentro');
+
+  const sinCanal = alertaDeVigilanteMudo({ ...base,
+    aviso: { enviado: false, por_que: 'sin-canal', motivo: 'no hay canal', falta: ['TRELLO_TOKEN_ESCRITURA'] } });
+  iguales(sinCanal.severidad, 'atencion', 'no tener canal no es una averia: no va como critica');
+  cierto(/no hay canal automatico/.test(sinCanal.titulo), 'y se dice lo que es');
+  cierto(/no es una averia/i.test(sinCanal.detalle), 'sin llamarlo fallo');
+  cierto(/TRELLO_TOKEN_ESCRITURA/.test(sinCanal.detalle), 'nombrando que falta');
+  cierto(sinCanal.id !== fallo.id, 'y con id distinto, para que no se pisen en Trello');
+
+  cierto(alertaDeVigilanteMudo({ ...base, aviso: { enviado: false, por_que: 'solo-mirar' } }) === null,
+    'un ensayo no genera alerta de silencio');
+  cierto(alertaDeVigilanteMudo({ ...base, aviso: { enviado: true, url: 'x' } }) === null,
+    'si el aviso salio, no hay nada que alertar');
+  cierto(alertaDeVigilanteMudo({ revisado_en: 'x', caidas: [], aviso: { enviado: false, por_que: 'no-hacia-falta' } }) === null,
+    'y sin fuentes caidas tampoco');
+}
+
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

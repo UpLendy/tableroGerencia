@@ -55,6 +55,52 @@ export function faltaConfiguracion() {
  * Un cliente con el token ya resuelto. Se crea uno por corrida.
  * No guarda nada en disco y no imprime las credenciales en ningún caso.
  */
+/* ---------------------------------------------------------------------------
+ * ACOTAR POR FECHA, EN EL CLIENTE.
+ *
+ * Siigo acepta `date_start` y `date_end` y los IGNORA en /v1/purchases,
+ * /v1/credit-notes y /v1/vouchers: devuelve el historico completo, sin error y
+ * sin aviso. Comprobado el 14 de diciembre de 2026 pidiendo un solo dia, el
+ * 2026-12-01: devolvio 864 compras, 560 notas credito y 3.107 recibos, los
+ * mismos que pidiendo cualquier otra ventana, y la primera compra del resultado
+ * estaba fechada el 29 de octubre.
+ *
+ * Lo que costo no verificarlo: a BPM se le informo un costo de ventas de
+ * «octubre y noviembre» de $64.822.219 que en realidad eran cuatro anos. Los
+ * dos meses son $4.038.110. Un factor de dieciseis, y nadie lo vio porque nada
+ * comprobaba que lo que volvia estuviera dentro de lo que se pidio.
+ *
+ * Asi que se acota aqui, por la fecha propia de cada documento, y se CUENTA lo
+ * que se descarta en vez de descartarlo en silencio. Un documento sin fecha no
+ * se cuela: se descarta y se cuenta aparte, porque uno que no dice cuando
+ * ocurrio no se puede imputar a ningun periodo.
+ *
+ * Los contadores viajan como propiedades del arreglo devuelto. No salen en el
+ * JSON —`JSON.stringify` las ignora— y por eso no cambian la forma de nada;
+ * estan para que quien extrae pueda publicarlas y para el log.
+ * ------------------------------------------------------------------------- */
+export function acotarPorFecha(lista, desde, hasta, ruta = '') {
+  const dentro = [];
+  let fuera = 0, sinFecha = 0;
+  for (const x of lista || []) {
+    const f = String((x && x.date) || '').slice(0, 10);
+    if (!f) { sinFecha++; continue; }
+    if (f < desde || f > hasta) { fuera++; continue; }
+    dentro.push(x);
+  }
+  dentro.fuera_de_la_ventana = fuera;
+  dentro.sin_fecha = sinFecha;
+  dentro.ventana = { desde, hasta };
+  dentro.devueltos_por_la_api = (lista || []).length;
+  if (fuera || sinFecha) {
+    console.warn(`  [siigo] ${ruta}: la API devolvio ${(lista || []).length} documentos y solo `
+      + `${dentro.length} caen en ${desde}..${hasta} `
+      + `(${fuera} fuera de la ventana, ${sinFecha} sin fecha). `
+      + 'La API no acota por fecha; se acota aqui.');
+  }
+  return dentro;
+}
+
 export async function crearCliente() {
   const faltan = faltaConfiguracion();
   if (faltan.length) {
@@ -173,10 +219,23 @@ export async function crearCliente() {
 
     /** Facturas de venta del periodo, sin las anuladas. */
     async facturas(desde, hasta) {
-      const todas = await paginar('/v1/invoices', { date_start: desde, date_end: hasta });
+      if (!desde || !hasta) throw new Error('facturas(): hace falta el periodo.');
+      const todas = acotarPorFecha(
+        await paginar('/v1/invoices', { date_start: desde, date_end: hasta }),
+        desde, hasta, '/v1/invoices');
       /* Una factura anulada que se cuente infla el mes. El campo existe y se
          usa; no se descubre después cuando el cruce no cuadre. */
-      return { todas, vigentes: todas.filter((f) => f.annulled !== true) };
+      const vigentes = todas.filter((f) => f.annulled !== true);
+      return {
+        todas,
+        vigentes,
+        acotado: {
+          devueltos_por_la_api: todas.devueltos_por_la_api,
+          fuera_de_la_ventana: todas.fuera_de_la_ventana,
+          sin_fecha: todas.sin_fecha,
+          ventana: { desde, hasta },
+        },
+      };
     },
 
     /**
@@ -184,18 +243,35 @@ export async function crearCliente() {
      *
      * Trae los renglones con su cuenta contable, que es lo que permite separar
      * el costo de ventas (grupo 61 del PUC) de los gastos de administracion.
-     * Medido en octubre y noviembre de 2026: 864 compras, de las que el grupo
-     * 61 eran 64,8 de 320,5 millones.
+     *
+     * OJO: /v1/purchases ignora el periodo y devuelve el historico. Se acota
+     * aqui. Medido asi, octubre y noviembre de 2026 son $4.038.110 de costo de
+     * ventas, no los $64,8 millones que salen de sumar las cuatro anualidades.
      */
     async compras(desde, hasta) {
       if (!desde || !hasta) throw new Error('compras(): hace falta el periodo.');
-      return paginar('/v1/purchases', { date_start: desde, date_end: hasta });
+      return acotarPorFecha(
+        await paginar('/v1/purchases', { date_start: desde, date_end: hasta }),
+        desde, hasta, '/v1/purchases');
     },
 
-    /** Notas crédito del periodo. Sin ellas lo facturado queda inflado. */
+    /**
+     * Notas crédito del periodo. Sin ellas lo facturado queda inflado.
+     *
+     * /v1/credit-notes tampoco acota: el 14 de diciembre devolvio las mismas
+     * 560 para un dia que para once meses. Se acota aqui.
+     */
     async notasCredito(desde, hasta) {
-      try { return await paginar('/v1/credit-notes', { date_start: desde, date_end: hasta }); }
-      catch (e) { return { error: e.message }; }
+      if (!desde || !hasta) {
+        return { error: 'notasCredito(): hace falta el periodo. La API no acota por '
+                      + 'fecha, asi que sin periodo no hay nada que acotar y lo que '
+                      + 'volveria seria el historico entero.' };
+      }
+      try {
+        return acotarPorFecha(
+          await paginar('/v1/credit-notes', { date_start: desde, date_end: hasta }),
+          desde, hasta, '/v1/credit-notes');
+      } catch (e) { return { error: e.message }; }
     },
 
     /**
@@ -204,18 +280,25 @@ export async function crearCliente() {
      * eso la cartera que se publica es bruta y no neta.
      *
      * La Gerencia dio tres instrucciones sobre esta lectura el 18 de noviembre
-     * y las tres se respetan aquí: se filtra por FECHA DEL DOCUMENTO —por eso
-     * se exige el periodo y la función no corre sin él—, no se devuelve nada
-     * sin acotar, y los renglones en cero se cuentan aparte en vez de
-     * mezclarse, porque un recibo de cero pesos no es un pago.
+     * y las tres se respetan aquí: se filtra por FECHA DEL DOCUMENTO, no se
+     * devuelve nada sin acotar, y los renglones en cero se cuentan aparte en
+     * vez de mezclarse, porque un recibo de cero pesos no es un pago.
+     *
+     * Hasta el 14 de diciembre de 2026 este comentario decia que se filtraba
+     * por fecha del documento y NO ERA CIERTO: se le pasaba el periodo a Siigo,
+     * que lo ignora. /v1/vouchers devolvio 3.107 recibos para un solo dia. El
+     * filtro existe ahora, aqui, y no en una promesa del comentario.
      */
     async recibos(desde, hasta) {
       if (!desde || !hasta) {
         return { error: 'Los recibos se piden siempre acotados por fecha del documento. ' +
                         'Sin periodo no se consulta, para no publicar un total sin acotar.' };
       }
-      try { return await paginar('/v1/vouchers', { date_start: desde, date_end: hasta }); }
-      catch (e) { return { error: e.message }; }
+      try {
+        return acotarPorFecha(
+          await paginar('/v1/vouchers', { date_start: desde, date_end: hasta }),
+          desde, hasta, '/v1/vouchers');
+      } catch (e) { return { error: e.message }; }
     },
 
     /** El maestro de terceros: NIT → nombre. */

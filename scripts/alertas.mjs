@@ -67,12 +67,38 @@ export function alertaDeVigilanteMudo(vig) {
   if (!vig || !vig.aviso || vig.aviso.enviado) return null;
   const caidas = vig.caidas || [];
   if (!caidas.length) return null;                 // no habia nada que avisar
+
+  /* Un ensayo no es un silencio. */
+  if (vig.aviso.por_que === 'solo-mirar') return null;
+
+  /* NO HAY CANAL frente a EL CANAL FALLO. La primera no es una averia: es que
+     nadie configuro por donde avisar, y gritarlo como fallo critico cada noche
+     entrena a la Gerencia a ignorar la alerta. Se dice lo que es, con la
+     severidad que le toca, y se nombra la consecuencia real: el aviso vive solo
+     en esta pantalla. */
+  if (vig.aviso.por_que === 'sin-canal') {
+    return {
+      id: `vigilante-sin-canal-${String(vig.revisado_en || '').slice(0, 10)}`,
+      severidad: 'atencion',
+      para: 'gerencia',
+      titulo: 'Hay fuentes detenidas y no hay canal automatico para avisar',
+      detalle: `Detenidas: ${caidas.join(', ')}. No es una averia del aviso: no hay canal `
+        + 'automatico configurado' + (vig.aviso.falta ? ` (falta ${vig.aviso.falta.join(', ')})` : '')
+        + '. La consecuencia practica es que este aviso vive solo aqui y en la herramienta '
+        + '`alertas` del conector: nadie recibe nada fuera del tablero.',
+      accion: 'Decidir si BPM quiere canal automatico. Si lo quiere, configurar los secretos '
+        + 'en GitHub; si no, esta pantalla es el canal y conviene mirarla a diario.',
+      seccion: 'trello',
+    };
+  }
+
   return {
     id: `vigilante-mudo-${String(vig.revisado_en || '').slice(0, 10)}`,
     severidad: 'critica',
     para: 'gerencia',
-    titulo: 'El vigilante detecto fuentes detenidas y NO pudo avisar',
-    detalle: `Detenidas: ${caidas.join(', ')}. El aviso no salio: ${vig.aviso.motivo || 'sin motivo registrado'}. `
+    titulo: 'El vigilante detecto fuentes detenidas y el aviso FALLO',
+    detalle: `Detenidas: ${caidas.join(', ')}. El canal esta configurado y aun asi el aviso no `
+      + `salio: ${vig.aviso.motivo || 'sin motivo registrado'}. `
       + 'El aviso automatico va por Trello y Trello es una de las fuentes vigiladas, asi que '
       + 'un problema con esa credencial deja mudo al vigilante. Esta alerta es el canal de respaldo.',
     accion: 'Revisar los secretos TRELLO_CLAVE_LECTURA, TRELLO_TOKEN_ESCRITURA y '
@@ -208,12 +234,27 @@ export function generarAlertas(c, umbrales = {}) {
         id: `mes-cerrado-deriva-${x.periodo}-${x.campo}`,
         severidad: Math.abs(x.diferencia) > 5 ? 'critica' : 'atencion',
         para: esDinero ? 'gerencia' : 'todos',
-        titulo: `${x.periodo} se cerró con ${fmt(antes)} y la plataforma hoy reporta ${fmt(ahora)}`,
-        detalle: `Se movió ${x.diferencia > 0 ? '+' : ''}${fmt(Math.abs(x.diferencia))} en ` +
-                 `${unidad[x.campo] || x.campo}` +
-                 (x.cerrado_en ? `, desde que el mes se cerró el ${x.cerrado_en}.` : '.') +
-                 ' El tablero sigue mostrando la cifra cerrada. La causa habitual es una ' +
-                 'renovación: el certificado anterior cambia de fecha y se muda de mes.',
+        /* Las dos cifras, cada una con dueño en el propio título.
+           
+           Antes decía «2026-10 se cerró con 1.848 y la plataforma hoy reporta
+           1.843», que es correcto y aun así se leyó al revés: la auditoría de
+           BPM del 14 de diciembre de 2026 tomó el 1.843 como la cifra del
+           tablero y reportó que octubre «varió tres veces». Entre 24 alertas,
+           el último número de una frase se lee como el vigente. Así que ahora
+           cada número lleva de quién es, antes de decirlo. */
+        titulo: `${x.periodo} · el tablero publica ${fmt(antes)} · la plataforma reporta `
+              + `${fmt(ahora)} (${x.diferencia > 0 ? '+' : '−'}${fmt(Math.abs(x.diferencia))})`,
+        detalle: `LA CIFRA DEL TABLERO PARA ${x.periodo} ES ${fmt(antes)}, la del cierre, y no `
+               + 'cambia. Lo que se movió es la plataforma de formación, que hoy reporta '
+               + `${fmt(ahora)} en ${unidad[x.campo] || x.campo}`
+               + (x.cerrado_en ? `, ${fmt(Math.abs(x.diferencia))} menos que cuando el mes se cerró el ${x.cerrado_en}.` : '.')
+               + ' Esta alerta informa de esa diferencia para que sea auditable; no es un '
+               + 'cambio del tablero. La causa habitual es una renovación: el certificado '
+               + 'anterior cambia de fecha y se muda de mes.',
+        /* Y por separado, para que ningún lector —ni humano ni máquina— tenga
+           que deducir cuál es cuál de una frase. */
+        cifra_del_tablero: antes,
+        cifra_de_la_plataforma: ahora,
         cifra: x.diferencia,
         seccion: 'volumen',
         accion: x.diferencia < 0

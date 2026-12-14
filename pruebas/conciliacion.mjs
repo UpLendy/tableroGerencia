@@ -903,6 +903,25 @@ console.log('\n-- 6.16 · saldos a favor y cartera neta --');
   iguales(neta.terceros.length, 1, 'solo sale el que tiene saldo a favor');
   cierto(/BRUTA/.test(neta.nota), 'y se recuerda que el resto del tablero publica la bruta');
   cierto(!!carteraNeta(cartera, null).no_medible, 'sin saldos a favor no se inventa una neta');
+
+  /* EL CERO QUE NO ERA UNA MEDICION (BPM, 14 dic 2026).
+     Si todos los renglones de la 1305 estan aplicados a su factura, no queda
+     ninguno suelto y el total da cero. Publicar «$0 a favor de 0 clientes»
+     presenta como medido lo que solo es el limite de esta via: el balance por
+     tercero de BPM daba $22,92 M donde el tablero decia cero. */
+  const todoAplicado = saldosAFavor([
+    recibo('800244387', [aplicado(900000, 5641)]),
+    recibo('891300959', [aplicado(400000, 5642)]),
+  ], { desde: '2024-12-01', hasta: '2026-12-13' });
+  cierto(!!todoAplicado.no_medible, 'con todo aplicado NO se publica un cero medido');
+  cierto(todoAplicado.total === undefined, 'y no hay total: ni cero');
+  cierto(!todoAplicado.terceros, 'ni una lista vacia de terceros que parezca una medicion');
+  iguales(todoAplicado.renglones_aplicados_a_factura, 2, 'se dice cuantos estaban aplicados');
+  iguales(todoAplicado.renglones_sin_aplicar, 0, 'y que no quedo ninguno suelto');
+  cierto(/balance por tercero/i.test(todoAplicado.no_medible), 'y se dice donde esta la cifra de verdad');
+  cierto(/BRUTA/.test(todoAplicado.no_medible), 'y que mientras tanto la cartera publicada es bruta');
+  cierto(!!carteraNeta(cartera, todoAplicado).no_medible,
+    'y la cartera neta se declara no medible en vez de salir igual a la bruta');
   cierto(!!carteraNeta(null, r).no_medible, 'ni sin cartera');
 
   /* El cable trampa, por si algun dia vuelve a entrar basura por aqui: un
@@ -1029,6 +1048,57 @@ console.log('\n-- lo que impide publicar un cruce --');
     cierto(resumenDe(sanas)[clave] !== undefined, `el resumen cuenta «${clave}»`);
   }
 }
+/* ---------------------------------------------------------------------------
+ * La fecha de vencimiento: existe en parte de las facturas, y eso se declara.
+ * ------------------------------------------------------------------------- */
+console.log('\n-- el vencimiento se lee donde esta y no se inventa donde no --');
+{
+  const fac = (nit, fecha, saldo, vencs) => ({
+    customer: { identification: nit }, name: 'FV-' + fecha, date: fecha, balance: saldo,
+    payments: (vencs || []).map((d, i) => ({ id: i, value: saldo, ...(d ? { due_date: d } : {}) })),
+  });
+  /* Corte el 2026-12-14. Una factura con vencimiento, una con dos cuotas y una
+     sin ninguno: los tres casos que trae Siigo de verdad. */
+  const c = cartera([
+    fac('900111', '2026-09-01', 1000, ['2026-10-01']),
+    fac('900111', '2026-10-01', 500, ['2026-11-01', '2026-12-01']),
+    fac('900222', '2026-09-15', 300, [null]),
+  ], new Map(), '2026-12-14');
+
+  const a = c.detalle.find((x) => x.nit === '900111');
+  const b = c.detalle.find((x) => x.nit === '900222');
+
+  iguales(a.mas_vieja_dias, 104, 'desde la factura sigue contandose igual');
+  iguales(a.mas_vieja_vencida_dias, 74, 'y desde el vencimiento son menos dias: 2026-10-01 a 2026-12-14');
+  cierto(a.mas_vieja_vencida_dias < a.mas_vieja_dias,
+    'contar desde el vencimiento SIEMPRE da menos mora, que es el sesgo prudente para bloquear');
+  iguales(a.facturas_sin_vencimiento, 0, 'las dos de este cliente traen vencimiento');
+
+  iguales(b.mas_vieja_vencida_dias, null, 'sin vencimiento NO se inventa un numero');
+  iguales(b.facturas_sin_vencimiento, 1, 'se cuenta cuantas no lo traen');
+  iguales(b.saldo_sin_vencimiento, 300, 'y cuanto saldo queda sin poder medirse asi');
+
+  console.log('\n-- de varias cuotas se toma la mas tardia, que es el sesgo prudente --');
+  /* Una sola factura con dos cuotas: 2026-11-01 y 2026-12-01. Si se tomara la
+     primera serian 43 dias de mora; tomando la ultima son 13. Importa porque
+     de este numero cuelga bloquearle el curso a una empresa. */
+  const cuotas = cartera([fac('900333', '2026-10-01', 500, ['2026-11-01', '2026-12-01'])],
+    new Map(), '2026-12-14');
+  const d = cuotas.detalle.find((x) => x.nit === '900333');
+  iguales(d.mas_vieja_vencida_dias, 13, 'se cuenta desde la ULTIMA cuota (2026-12-01), no desde la primera');
+  cierto(d.mas_vieja_vencida_dias !== 43, 'y no desde la primera, que daria 30 dias de mas');
+
+  console.log('\n-- la cobertura se publica, para que nadie mezcle dos bases sin saberlo --');
+  iguales(c.cobertura_vencimiento.facturas, 3, 'cuenta todas las facturas con saldo');
+  iguales(c.cobertura_vencimiento.con_vencimiento, 2, 'y cuantas traen vencimiento');
+  iguales(c.cobertura_vencimiento.sin_vencimiento, 1, 'y cuantas no');
+  iguales(c.cobertura_vencimiento.saldo_sin_vencimiento, 300, 'con su saldo');
+  iguales(c.base_de_los_tramos, 'fecha de la factura',
+    'y los tramos siguen declarando su base, que no cambia');
+  cierto(/no en todas las facturas/.test(c.cobertura_vencimiento.nota),
+    'y se dice que Siigo SI la da, pero no siempre');
+}
+
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);

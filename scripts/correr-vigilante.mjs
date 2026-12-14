@@ -69,7 +69,7 @@ async function dejarConstancia(avisoHecho) {
 
 if (!malos.length) {
   console.log('Todos los procesos corrieron.\n');
-  await dejarConstancia({ enviado: false, motivo: 'no hacia falta: nada caido' });
+  await dejarConstancia({ enviado: false, por_que: 'no-hacia-falta', motivo: 'no hacia falta: nada caido' });
   process.exit(0);
 }
 
@@ -83,21 +83,33 @@ console.log('');
    quede constancia de que algo no corrió. */
 const faltan = aviso.faltaConfiguracion();
 let avisoHecho;
+/* POR QUE no salio el aviso, no solo QUE no salio.
+ *
+ * No es lo mismo un canal configurado que fallo —eso es una averia y hay que
+ * gritarla— que no haber canal automatico en absoluto, que es una decision de
+ * montaje. Mientras las dos cosas se escribian igual, la ausencia de Trello se
+ * reportaba como fallo critico cada noche, y una alerta que siempre suena deja
+ * de leerse. */
 if (soloMirar) {
   console.log('(--solo-mirar: no se avisa a nadie)\n');
-  avisoHecho = { enviado: false, motivo: 'solo-mirar' };
+  avisoHecho = { enviado: false, por_que: 'solo-mirar', motivo: 'solo-mirar' };
 } else if (faltan.length) {
-  console.log(`AVISO NO ENVIADO a BPM: falta configurar ${faltan.join(', ')}.`);
-  console.log('El fallo de este proceso sí queda registrado en el Action.\n');
-  avisoHecho = { enviado: false, motivo: `falta configurar ${faltan.join(', ')}` };
+  console.log(`SIN CANAL AUTOMATICO: no esta configurado ${faltan.join(', ')}.`);
+  console.log('No es una averia: es que no hay por donde avisar. Queda en la pantalla.\n');
+  avisoHecho = {
+    enviado: false,
+    por_que: 'sin-canal',
+    motivo: `no hay canal automatico configurado (falta ${faltan.join(', ')})`,
+    falta: faltan,
+  };
 } else {
   try {
     const t = await aviso.crearTarjeta({ titulo: texto.titulo, cuerpo: texto.cuerpo });
     console.log(`Aviso publicado en Trello: ${t.url}\n`);
-    avisoHecho = { enviado: true, url: t.url };
+    avisoHecho = { enviado: true, por_que: 'enviado', url: t.url };
   } catch (e) {
     console.log(`No se pudo avisar en Trello: ${e.message}\n`);
-    avisoHecho = { enviado: false, motivo: String(e.message).slice(0, 200) };
+    avisoHecho = { enviado: false, por_que: 'fallo', motivo: String(e.message).slice(0, 200) };
   }
 }
 

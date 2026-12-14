@@ -279,8 +279,34 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
       || { nit, nombre: mejorNombre(terceros.get(nit), nombresPlataforma.get(nit)), saldo: 0, facturas: [] };
     const dias = Number.isFinite(ref) && f.date
       ? Math.round((ref - Date.parse(f.date)) / 86400000) : null;
+
+    /* LA FECHA DE VENCIMIENTO, cuando Siigo la trae.
+     *
+     * Hasta el 14 de diciembre de 2026 este modulo afirmaba en cinco sitios que
+     * «Siigo no entrega la fecha de vencimiento en lo que el tablero lee». Era
+     * falso y nunca se comprobo: viene en payments[].due_date. Comprobado ese
+     * dia sobre noviembre: 77 de 129 facturas la traen, el 60 %.
+     *
+     * De varios renglones de pago se toma el MAS TARDIO: la factura no esta
+     * vencida del todo hasta su ultima cuota. Es el sesgo conservador y aqui
+     * importa, porque de esta cifra cuelga bloquearle el curso a una empresa:
+     * equivocarse por exceso deja a gente sin su certificado.
+     *
+     * Y donde no hay vencimiento NO se inventa ni se promedia: queda en null y
+     * se cuenta aparte, para que quien use el dato sepa sobre que parte de la
+     * cartera esta hablando. */
+    const vencimientos = (f.payments || [])
+      .map((pg) => String((pg && pg.due_date) || '').slice(0, 10))
+      .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+    const vence = vencimientos.length ? vencimientos.sort().pop() : null;
+    const diasVencido = (vence && Number.isFinite(ref))
+      ? Math.round((ref - Date.parse(vence)) / 86400000) : null;
+
     e.saldo += saldo;
-    e.facturas.push({ documento: f.name || String(f.number || ''), fecha: f.date, saldo, dias });
+    e.facturas.push({
+      documento: f.name || String(f.number || ''), fecha: f.date, saldo, dias,
+      vence, dias_vencido: diasVencido,
+    });
     porNit.set(nit, e);
   }
 
@@ -312,9 +338,36 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
       nit: x.nit, nombre: x.nombre, saldo: x.saldo,
       facturas: x.facturas.length,
       mas_vieja_dias: x.facturas[0]?.dias ?? null,
+      /* La misma antiguedad, contada desde el vencimiento, para las facturas
+         que lo traen. Y cuantas no lo traen, que es lo que dice si esta cifra
+         se puede usar o hay que decir que falta. */
+      mas_vieja_vencida_dias: x.facturas
+        .map((f) => f.dias_vencido).filter((d) => d !== null)
+        .reduce((a, d) => (a === null || d > a ? d : a), null),
+      facturas_con_vencimiento: x.facturas.filter((f) => f.vence).length,
+      facturas_sin_vencimiento: x.facturas.filter((f) => !f.vence).length,
+      saldo_sin_vencimiento: x.facturas.filter((f) => !f.vence).reduce((a, f) => a + f.saldo, 0),
       por_antiguedad: t,
     };
   });
+
+  /* Cobertura del vencimiento sobre TODA la cartera. Sin esto, cualquier cifra
+     que se cuente desde el vencimiento es una media de dos bases distintas sin
+     que nadie pueda saber la mezcla. */
+  const todas = filas.flatMap((x) => x.facturas);
+  const conVenc = todas.filter((f) => f.vence);
+  const coberturaVencimiento = {
+    facturas: todas.length,
+    con_vencimiento: conVenc.length,
+    sin_vencimiento: todas.length - conVenc.length,
+    saldo_con_vencimiento: conVenc.reduce((a, f) => a + f.saldo, 0),
+    saldo_sin_vencimiento: todas.filter((f) => !f.vence).reduce((a, f) => a + f.saldo, 0),
+    cobertura: todas.length ? conVenc.length / todas.length : null,
+    nota: 'Siigo SI entrega la fecha de vencimiento, en payments[].due_date, pero no en '
+        + 'todas las facturas. Donde falta, la antiguedad solo se puede contar desde la '
+        + 'fecha de la factura, que no es lo mismo. Las dos cifras se publican por separado '
+        + 'y no se mezclan.',
+  };
 
   return {
     regla: REGLA,
@@ -322,6 +375,12 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
     total: filas.reduce((a, x) => a + x.saldo, 0),
     terceros: filas.length,
     por_antiguedad: tramos,
+    /* Los tramos de arriba siguen contandose desde la FECHA DE LA FACTURA, a
+       proposito: son los que BPM lleva semanas reconciliando y cambiarles la
+       base en silencio haria que dejaran de cuadrar con todo lo entregado. El
+       vencimiento se publica al lado, no encima. */
+    base_de_los_tramos: 'fecha de la factura',
+    cobertura_vencimiento: coberturaVencimiento,
     /* Todos, no los quince primeros. Son cien terceros: cabe de sobra y
        permite contestar preguntas que antes obligaban a volver a Siigo. */
     detalle,
@@ -374,6 +433,36 @@ export function unidadesPorTerceroYMes(facturas) {
     }
   }
   return m;
+}
+
+/**
+ * El canal particular MES A MES.
+ *
+ * Existe por un defecto que BPM encontro el 14 de diciembre de 2026: la
+ * pantalla de ventas por canal mostraba $16.075.000 de Particular en
+ * septiembre, octubre y noviembre, los tres iguales. No era que el canal
+ * estuviera congelado: es que solo habia UN particular, el del periodo de la
+ * conciliacion, y se restaba del total de cualquier mes que se mirara.
+ *
+ * Y el dano era mayor de lo que se veia: como el canal Empresa se calcula
+ * restando el particular al total, Empresa tambien salia mal en todo mes que
+ * no fuera el de la conciliacion, sin que nada lo delatara.
+ *
+ * Particular es lo facturado al NIT de consumidor final. Se agrupa por la
+ * fecha de la factura, igual que facturadoPorMes.
+ */
+export function particularPorMes(facturas) {
+  const meses = {};
+  for (const f of facturas || []) {
+    const mes = String(f.date || '').slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(mes)) continue;
+    if (digitos(f?.customer?.identification) !== CONSUMIDOR_FINAL) continue;
+    const e = meses[mes] || { valor: 0, facturas: 0 };
+    e.valor += num(f.total);
+    e.facturas++;
+    meses[mes] = e;
+  }
+  return meses;
 }
 
 export function facturadoPorMes(facturas) {
@@ -1049,6 +1138,37 @@ export function saldosAFavor(recibos, ventana = null) {
       recibos: recibos.length,
       renglones,
       renglones_sin_factura_imputada: sinAplicar,
+    };
+  }
+
+  /* Y si TODOS los renglones estan aplicados a su factura, el total sale cero.
+   *
+   * Ese cero no es una medicion: es el limite de esta via. Un saldo a favor que
+   * viene de antes de la ventana, o que no nace de un recibo de caja —una nota
+   * credito, un anticipo registrado de otro modo—, no se ve por aqui. Publicar
+   * «menos $0 a favor de 0 clientes» lo presenta como un hecho medido, y la
+   * cartera bruta queda igual a la neta sin que nadie sepa que no se comprobo.
+   *
+   * Lo encontro BPM el 14 de diciembre de 2026: su balance por tercero da
+   * $22,92 millones en la cuenta 1305 donde el tablero publicaba cero. Tenian
+   * razon, y el fallo no fue el numero: fue afirmarlo. */
+  if (sinAplicar === 0) {
+    return {
+      no_medible: 'Por los recibos de caja no se puede medir: los ' + aplicados + ' renglones '
+        + 'de la cuenta ' + CUENTA_CLIENTES + ' estan todos aplicados a una factura, asi que '
+        + 'no queda ninguno suelto que sea un saldo a favor. Eso NO significa que no haya '
+        + 'saldos a favor: un saldo anterior a la ventana, o que no venga de un recibo, no se '
+        + 've por esta via. La cifra firme esta en el balance por tercero de Siigo, que el '
+        + 'tablero todavia no lee. Mientras tanto la cartera que se publica es BRUTA.',
+      cuenta: CUENTA_CLIENTES,
+      ventana,
+      recibos: recibos.length,
+      renglones,
+      renglones_en_cero: enCero,
+      renglones_de_otras_cuentas: sinCuenta,
+      renglones_aplicados_a_factura: aplicados,
+      renglones_sin_aplicar: 0,
+      donde_esta_la_cifra: 'Balance por tercero de Siigo, cuenta ' + CUENTA_CLIENTES + '.',
     };
   }
 

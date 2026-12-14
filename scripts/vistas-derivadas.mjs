@@ -229,7 +229,7 @@ export function flujoDeCartera(hoy, ayer) {
  *
  * Los dias salen de `mas_vieja_dias`, la antiguedad de la factura mas vieja de
  * cada cliente. OJO: es desde la FECHA DE LA FACTURA, no desde su vencimiento,
- * porque Siigo no entrega la fecha de vencimiento en lo que el tablero lee. Un
+ * y Siigo solo entrega el vencimiento en parte de las facturas. Un
  * cliente a 30 dias de plazo aparece aqui 30 dias antes de estar realmente en
  * mora. Se dice en el propio dato en vez de dejar que alguien llame a cobrar
  * algo que todavia no vence.
@@ -300,6 +300,18 @@ export function moraA45(cartera, lista = null, anexos = null) {
         dias_de_mora: n(f.mas_vieja_dias),
         saldo: n(f.saldo),
         vencido: ['31 a 60', '61 a 90', 'mas de 90'].reduce((a, t) => a + n((f.por_antiguedad || {})[t]), 0),
+        /* Los tramos viajan tal cual para que quien aplique un umbral pueda
+           separar lo que de verdad lo pasa de lo que el cliente debe ademas.
+           Sin esto, la lista de bloqueo solo sabe decir «este cliente debe X»
+           y no «de X, esto es lo vencido». */
+        por_antiguedad: { ...(f.por_antiguedad || {}) },
+        /* Los dos conteos, cada uno con su nombre. El de vencimiento es el
+           bueno y es el que manda donde existe; el de factura es el que hay
+           cuando Siigo no trae el vencimiento de esa factura. Nunca se
+           promedian, porque una media de dos bases no es ninguna de las dos. */
+        dias_desde_el_vencimiento: f.mas_vieja_vencida_dias ?? null,
+        facturas_sin_vencimiento: n(f.facturas_sin_vencimiento),
+        saldo_sin_vencimiento: n(f.saldo_sin_vencimiento),
         facturas: n(f.facturas),
         nunca_se_bloquea: !!exenta,
         ...(exenta ? { motivo_exencion: exenta.motivo } : {}),
@@ -316,9 +328,10 @@ export function moraA45(cartera, lista = null, anexos = null) {
     exentas: filas.filter((f) => f.nunca_se_bloquea).length,
     responsable_del_cobro: (lista && lista.responsable_del_cobro) || null,
     bloqueo: (lista && lista.bloqueo) || null,
-    aviso_antiguedad: 'Los días se cuentan desde la FECHA DE LA FACTURA, no desde su '
-      + 'vencimiento: Siigo no entrega la fecha de vencimiento en lo que el tablero lee. '
-      + 'Un cliente con 30 días de plazo aparece aquí 30 días antes de estar en mora de verdad.',
+    aviso_antiguedad: 'El umbral se aplica sobre los días desde la FECHA DE LA FACTURA. '
+      + 'Cada fila trae además sus días desde el VENCIMIENTO cuando Siigo lo entrega, que es '
+      + 'en parte de las facturas y no en todas. Un cliente con 30 días de plazo aparece aquí '
+      + '30 días antes de estar en mora de verdad, así que conviene mirar las dos cifras.',
     lista_editable: 'La lista de empresas que nunca se bloquean está en '
       + 'data/no-se-bloquean.json y la edita la Gerencia, sin tocar código.',
     /* Si una de la lista no aparece en la cartera, puede que el nombre esté
@@ -335,7 +348,7 @@ export function moraA45(cartera, lista = null, anexos = null) {
  *
  * Y hay una advertencia que en una alerta era un matiz y aqui es el centro del
  * asunto. Los dias salen de la fecha de la FACTURA, no de su vencimiento,
- * porque Siigo no entrega la fecha de vencimiento en lo que el tablero lee. A
+ * y Siigo solo entrega el vencimiento en parte de las facturas. A
  * los 45 dias eso solo adelantaba una llamada. A los 60, con el bloqueo de por
  * medio, significa que una empresa con 30 dias de plazo pactado aparece como
  * candidata llevando 30 dias de mora real, no 60. Cortarle el curso a sus
@@ -367,15 +380,52 @@ export function bloqueables(mora, { dias = DIAS_BLOQUEO } = {}) {
   const candidatas = enUmbral.filter((c) => !c.nunca_se_bloquea);
   const exentas = enUmbral.filter((c) => c.nunca_se_bloquea);
 
-  const fila = (c) => ({
-    nit: c.nit,
-    nombre: c.nombre,
-    dias_de_mora_desde_la_factura: n(c.dias_de_mora),
-    saldo: n(c.saldo),
-    vencido: n(c.vencido),
-    facturas: n(c.facturas),
-    ...(c.motivo_exencion ? { motivo_exencion: c.motivo_exencion } : {}),
-  });
+  /* LO QUE DE VERDAD PASA DEL UMBRAL, separado de lo que el cliente debe ademas.
+   *
+   * BPM encontro el 14 de diciembre que esta lista ($13,6 M) no cuadraba con
+   * los tramos de cartera ($9,0 M) y lo atribuyo a contar desde la factura. No
+   * era eso: los tramos meten cada FACTURA en el cajon de su edad, y esta lista
+   * mete el saldo COMPLETO del cliente en cuanto su factura mas vieja cruza el
+   * umbral. La diferencia, $4.630.832, son facturas recientes de esos mismos 46
+   * clientes, que no estan en mora.
+   *
+   * Las dos formas de sumar son defendibles —se bloquea a la empresa, no a una
+   * factura— pero publicar solo una invita justo a la lectura que hizo BPM. Y
+   * sobre todo: bloquear por un saldo del que un tercio no esta vencido es otra
+   * decision que bloquear por lo vencido, y eso lo decide quien aprieta. */
+  const TRAMOS_SOBRE = { 30: ['31 a 60', '61 a 90', 'mas de 90'], 60: ['61 a 90', 'mas de 90'], 90: ['mas de 90'] };
+  const cortes = Object.keys(TRAMOS_SOBRE).map(Number).sort((a, b) => a - b);
+  /* El tramo mas fino que no se pasa del umbral. Si el umbral no cae en un
+     borde de tramo (30/60/90), la cifra sale del borde inferior y se dice, en
+     vez de fingir una precision que los tramos no dan. */
+  const borde = cortes.filter((x) => x <= dias).pop() ?? null;
+  const exacto = borde === dias;
+  const enMora = (c) => borde === null ? null
+    : TRAMOS_SOBRE[borde].reduce((a, k) => a + n((c.por_antiguedad || {})[k]), 0);
+
+  const fila = (c) => {
+    const mora = enMora(c);
+    return {
+      nit: c.nit,
+      nombre: c.nombre,
+      dias_de_mora_desde_la_factura: n(c.dias_de_mora),
+      /* La cifra que de verdad corresponde, donde Siigo da el vencimiento. */
+      dias_de_mora_desde_el_vencimiento: c.dias_desde_el_vencimiento ?? null,
+      base_del_conteo: c.dias_desde_el_vencimiento != null
+        ? (n(c.facturas_sin_vencimiento) ? 'vencimiento, con facturas sin vencimiento mezcladas'
+                                         : 'vencimiento')
+        : 'fecha de la factura (Siigo no da el vencimiento de ninguna de sus facturas)',
+      facturas_sin_vencimiento: n(c.facturas_sin_vencimiento),
+      saldo: n(c.saldo),
+      /* Las dos cifras, siempre juntas. La de arriba es lo que se le bloquea;
+         esta es lo que de verdad lleva vencido mas del umbral. */
+      saldo_en_mora: mora,
+      saldo_no_vencido: mora === null ? null : n(c.saldo) - mora,
+      vencido: n(c.vencido),
+      facturas: n(c.facturas),
+      ...(c.motivo_exencion ? { motivo_exencion: c.motivo_exencion } : {}),
+    };
+  };
 
   return {
     regla: REGLA,
@@ -392,13 +442,28 @@ export function bloqueables(mora, { dias = DIAS_BLOQUEO } = {}) {
       return { ...f, aviso: { titulo: a.titulo, saldo_texto: a.saldo_texto, reparos: a.reparos } };
     }),
     saldo_candidatas: candidatas.reduce((a, c) => a + n(c.saldo), 0),
+    /* El mismo total, contado como lo cuentan los tramos de cartera. Publicar
+       los dos es lo que permite reconciliar las dos pantallas sin salir del
+       tablero. */
+    saldo_en_mora_candidatas: candidatas.reduce((a, c) => a + (n(enMora(c)) || 0), 0),
+    por_que_no_cuadra_con_los_tramos:
+      'Esta lista suma el saldo COMPLETO de cada empresa cuya factura mas vieja pasa el '
+      + 'umbral, porque el bloqueo alcanza a la empresa entera y no a una factura. Los '
+      + 'tramos de cartera meten cada factura en el cajon de su propia antiguedad. La '
+      + 'diferencia entre «saldo_candidatas» y «saldo_en_mora_candidatas» es lo que esas '
+      + 'mismas empresas deben en facturas que todavia no pasan el umbral.'
+      + (exacto ? '' : ` El umbral de ${dias} dias no cae en un borde de tramo (30/60/90), `
+        + `asi que «saldo_en_mora» se mide desde ${borde} dias y es una cota inferior.`),
     /* Las que cumplen el criterio pero la Gerencia dejo fuera. Se publican
        para que se vea que no se olvidaron, con el motivo al lado. */
     exentas_en_umbral: exentas.map(fila),
-    aviso_antiguedad: 'LOS DIAS SE CUENTAN DESDE LA FECHA DE LA FACTURA, NO DESDE SU '
-      + 'VENCIMIENTO: Siigo no entrega la fecha de vencimiento en lo que el tablero lee. '
-      + 'Una empresa con 30 dias de plazo pactado aparece aqui llevando 30 dias de mora '
-      + 'real, no 60. Revisar el plazo de cada una antes de bloquear.',
+    aviso_antiguedad: 'EL UMBRAL SE APLICA SOBRE LOS DIAS DESDE LA FECHA DE LA FACTURA, y cada fila '
+      + 'publica ademas sus dias desde el VENCIMIENTO cuando Siigo lo entrega. Hasta el 14 '
+      + 'de diciembre de 2026 este tablero afirmaba que Siigo no daba el vencimiento: era '
+      + 'falso, viene en payments[].due_date, pero no en todas las facturas. Donde no esta, '
+      + 'la unica base posible es la fecha de la factura, y una empresa con 30 dias de plazo '
+      + 'pactado aparece con 60 dias desde la factura llevando 30 de mora real. Mirar '
+      + '`base_del_conteo` de cada fila antes de bloquear.',
     /* Lo que no cambia de una empresa a otra, escrito una vez. */
     aviso_comun: (() => {
       const a = avisoDeBloqueo({ nombre: 'x', saldo: 0, dias_de_mora_desde_la_factura: 0 });
@@ -588,7 +653,7 @@ export function avisoDeBloqueo(empresa) {
   }
   /* El que de verdad puede hacer dano: los dias no son de mora real. */
   reparos.push(`Los ${dias} dias se cuentan desde la fecha de la factura, no desde su `
-    + 'vencimiento, porque Siigo no entrega la fecha de vencimiento. Si esta empresa tiene '
+    + 'vencimiento, que Siigo solo da en parte de las facturas. Si esta empresa tiene '
     + 'plazo pactado, su mora real es menor. Comprobarlo antes de confirmar.');
 
   return {
@@ -714,15 +779,42 @@ export function ventasPorCanal(corte) {
   }
 
   const total = n(mes.facturado);
-  /* El canal particular es lo facturado a consumidor final, que la conciliación
-     ya separa por valor porque esa factura trae una línea por venta. */
-  const particular = n((((c.conciliacion || {}).particular) || {}).valor_total);
+
+  /* El canal particular es lo facturado a consumidor final, DEL MES QUE SE
+     ESTA MOSTRANDO.
+     
+     Antes se leia de `conciliacion.particular.valor_total`, que es un unico
+     valor: el del periodo de la conciliacion. Como se restaba del total de
+     cualquier mes, Particular salia identico en todos —BPM lo vio el 14 de
+     diciembre: $16.075.000 en septiembre, octubre y noviembre— y Empresa, que
+     se calcula restando, salia mal con el sin que nada lo delatara.
+
+     Si no hay particular de ESE mes, no se inventa ni se cae al valor de otro
+     periodo: se dice que no se puede repartir. Un canal mal repartido es peor
+     que un canal sin repartir. */
+  const porMesParticular = ((c.cartera || {}).particular_por_mes) || {};
+  const delMes = porMesParticular[cerrado.id];
+  if (!delMes) {
+    return {
+      regla: REGLA,
+      periodo: cerrado.id,
+      total,
+      no_medible: `No hay lectura del canal particular de ${cerrado.id}, asi que no se `
+        + 'reparte entre Empresa y Particular. El total del mes si es firme.',
+      certificaciones: cerrado.canal
+        ? { empresa: n(cerrado.canal.emp), particular: n(cerrado.canal.par) }
+        : null,
+      por_vendedor: porVendedor((c.cartera || {}).vendedor_en_la_factura),
+    };
+  }
+  const particular = n(delMes.valor);
   const empresa = total - particular;
 
   return {
     regla: REGLA,
     periodo: cerrado.id,
     total,
+    facturas_particulares: n(delMes.facturas),
     canales: [
       { canal: 'Empresa',    valor: empresa,    porcentaje: pct(empresa, total) },
       { canal: 'Particular', valor: particular, porcentaje: pct(particular, total) },
@@ -732,7 +824,8 @@ export function ventasPorCanal(corte) {
       : null,
     nota: 'Las ventas son las facturas de Siigo del mes, como definió la Gerencia el 28 de '
       + 'noviembre. Incluyen todo lo que BPM factura, no solo certificaciones. El canal '
-      + 'particular es lo facturado a consumidor final.',
+      + 'particular es lo facturado a consumidor final EN ESE MES, no en el periodo de la '
+      + 'conciliación.',
     /* El reparto por vendedor sale de lo que el extractor MIDE en las facturas,
        no de lo que creíamos. Mientras no haya corrido una lectura con la
        medición, se dice eso y no se afirma que el campo no exista. */

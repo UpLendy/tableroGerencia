@@ -197,5 +197,50 @@ console.log('\n-- las notas credito restan de la linea de su factura --');
   iguales(por.get('Capacitación virtual'), 600000, 'con su parte de cada linea');
 }
 
+
+/* ---------------------------------------------------------------------------
+ * El canal particular, mes a mes (defecto que BPM encontro el 14 dic 2026).
+ * ------------------------------------------------------------------------- */
+{
+  const { particularPorMes } = await import('../scripts/conciliacion.mjs');
+  const { ventasPorCanal } = await import('../scripts/vistas-derivadas.mjs');
+
+  const f = (date, nit, total) => ({ date, total, customer: { identification: nit } });
+  const CF = '222222222';
+  const facturas = [
+    f('2026-09-10', CF, 5000), f('2026-09-20', CF, 1000), f('2026-09-15', '900111222', 90000),
+    f('2026-10-05', CF, 7000), f('2026-10-25', '900111222', 50000),
+    f('2026-11-11', CF, 3000), f('2026-11-12', '900111222', 20000),
+  ];
+  const pm = particularPorMes(facturas);
+
+  console.log('\n-- el particular se separa por mes y no se repite --');
+  iguales(pm['2026-09'].valor, 6000, 'septiembre suma sus dos facturas de consumidor final');
+  iguales(pm['2026-10'].valor, 7000, 'octubre el suyo');
+  iguales(pm['2026-11'].valor, 3000, 'noviembre el suyo');
+  cierto(pm['2026-09'].valor !== pm['2026-10'].valor, 'y NO son el mismo numero en todos los meses');
+  iguales(pm['2026-09'].facturas, 2, 'cuenta cuantas facturas, no solo el valor');
+  cierto(pm['2026-12'] === undefined, 'un mes sin consumidor final no aparece inventado');
+
+  console.log('\n-- la vista usa el del mes que muestra, y Empresa sale bien --');
+  const corte = (mes, facturado, particularPorMesMapa) => ({
+    meses: [{ id: mes, cerrado: true, canal: { emp: 1, par: 2 } }],
+    cartera: { facturado_por_mes: { [mes]: { facturado } }, particular_por_mes: particularPorMesMapa },
+  });
+  const oct = ventasPorCanal(corte('2026-10', 57000, pm));
+  iguales(oct.canales.find((x) => x.canal === 'Particular').valor, 7000, 'octubre reparte 7.000 a Particular');
+  iguales(oct.canales.find((x) => x.canal === 'Empresa').valor, 50000, 'y los 50.000 restantes a Empresa');
+
+  const nov = ventasPorCanal(corte('2026-11', 23000, pm));
+  iguales(nov.canales.find((x) => x.canal === 'Particular').valor, 3000, 'noviembre reparte el suyo, no el de octubre');
+  iguales(nov.canales.find((x) => x.canal === 'Empresa').valor, 20000, 'y Empresa cuadra');
+
+  console.log('\n-- sin lectura del mes no se reparte, en vez de caer a otro periodo --');
+  const dic = ventasPorCanal(corte('2026-12', 99000, pm));
+  cierto(dic.no_medible, 'un mes sin particular leido se declara no medible');
+  iguales(dic.total, 99000, 'pero el total del mes sigue siendo firme');
+  cierto(!dic.canales, 'y no se publica un reparto inventado');
+}
+
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

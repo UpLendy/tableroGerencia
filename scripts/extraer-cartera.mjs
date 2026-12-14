@@ -22,7 +22,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { crearCliente, faltaConfiguracion } from './siigo.mjs';
 import { incoherencias } from './conciliacion.mjs';
-import { cartera, facturadoPorMes, comprasPorTercero, conciliar,
+import { cartera, facturadoPorMes, particularPorMes, comprasPorTercero, conciliar,
          saldosAFavor, carteraNeta, pagosRecibidos, unidadesPorTerceroYMes, saldoAcumulado,
          digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
@@ -96,6 +96,12 @@ c.fuente = 'api.siigo.com · facturas de venta';
    memoria. Es lo que llena la tarjeta de ingreso del tablero, que llevaba
    desde el primer dia diciendo "pendiente del cruce con Siigo". */
 c.facturado_por_mes = facturadoPorMes(vigentes);
+/* El canal particular MES A MES, al lado de lo facturado por mes y sacado de
+   las mismas facturas. Hasta el 14 de diciembre de 2026 la pantalla de ventas
+   por canal restaba un particular unico —el del periodo de la conciliacion— al
+   total de cualquier mes, y por eso mostraba $16.075.000 en septiembre,
+   octubre y noviembre. Empresa, que se calcula restando, salia mal con el. */
+c.particular_por_mes = particularPorMes(vigentes);
 c.nota_facturado =
   'Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, ' +
   'asesorias presenciales y apto medico. No es comparable con el valor a ' +

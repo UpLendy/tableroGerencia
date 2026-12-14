@@ -290,10 +290,15 @@ iguales(recompraEnJuego(corteVenc, null).valor, 0, 'y sin anexo no se valora nad
 
 console.log('\n5.9 · las ventas por canal');
 
+/* El particular sale del MES, no de `conciliacion.particular`, que era un valor
+   unico y hacia que los tres meses mostraran la misma cifra. */
 const corteVentas = {
   meses: [{ id: '2026-11', cerrado: true, canal: { emp: 1283, par: 697 } }],
-  cartera: { facturado_por_mes: { '2026-11': { facturado: 1000 } } },
-  conciliacion: { particular: { valor_total: 200 } },
+  cartera: {
+    facturado_por_mes: { '2026-11': { facturado: 1000 } },
+    particular_por_mes: { '2026-10': { valor: 999, facturas: 9 }, '2026-11': { valor: 200, facturas: 3 } },
+  },
+  conciliacion: { particular: { valor_total: 999 } },
 };
 const vc = ventasPorCanal(corteVentas);
 
@@ -308,6 +313,20 @@ cierto(/Todavía no se ha mirado/.test(vc.por_vendedor.por_que_no),
   'y se dice por qué no: todavía no se ha mirado, que no es lo mismo que no existir');
 cierto(!!ventasPorCanal({ meses: [{ id: '2026-11', cerrado: true }] }).no_medible,
   'sin la facturación de Siigo del mes no se calcula');
+cierto(vc.canales.find((x) => x.canal === 'Particular').valor !== 999,
+  'y NO usa el particular de la conciliación, que es de otro periodo');
+iguales(vc.facturas_particulares, 3, 'dice cuántas facturas de consumidor final hubo ese mes');
+{
+  /* Un mes del que no hay lectura del particular: no se reparte, y se dice. */
+  const sinLectura = ventasPorCanal({
+    meses: [{ id: '2026-09', cerrado: true }],
+    cartera: { facturado_por_mes: { '2026-09': { facturado: 500 } },
+               particular_por_mes: { '2026-11': { valor: 200, facturas: 3 } } },
+  });
+  cierto(!!sinLectura.no_medible, 'un mes sin su particular se declara no medible');
+  iguales(sinLectura.total, 500, 'pero el total del mes sigue firme');
+  cierto(!sinLectura.canales, 'y no se inventa un reparto con el particular de otro mes');
+}
 cierto(!!ventasPorCanal({}).no_medible, 'ni sin mes cerrado');
 
 console.log('\n7.6 · el mes 11 de vigencia');
@@ -624,6 +643,77 @@ console.log('\n7.1 · de NIT a código de empresa: la traducción que no puede f
 }
 
 cierto(REGLA === 'vistas-derivadas-v1', 'el módulo declara su regla');
+
+/* ---------------------------------------------------------------------------
+ * Las dos cifras de la lista de bloqueo (descuadre que BPM vio el 14 dic 2026).
+ * ------------------------------------------------------------------------- */
+console.log('\n-- la lista de bloqueo separa lo vencido de lo que el cliente debe ademas --');
+{
+  const cli = (nit, saldo, dias, tramos) => ({
+    nit, nombre: 'E' + nit, saldo, dias_de_mora: dias, vencido: saldo,
+    facturas: 2, por_antiguedad: tramos, nunca_se_bloquea: false,
+  });
+  /* Un cliente con una factura vieja y otra reciente: entra entero a la lista
+     de bloqueo, pero solo una parte esta de verdad en mora. */
+  const mora = { clientes: [
+    cli('900111', 1000, 200, { 'hasta 30': 300, '31 a 60': 0, '61 a 90': 0, 'mas de 90': 700 }),
+    cli('900222', 500, 70, { 'hasta 30': 0, '31 a 60': 100, '61 a 90': 400, 'mas de 90': 0 }),
+  ] };
+  const b = bloqueables(mora, { dias: 60 });
+  const c1 = b.candidatas.find((x) => x.nit === '900111');
+  iguales(c1.saldo, 1000, 'el saldo completo sigue publicandose: es lo que se bloquea');
+  iguales(c1.saldo_en_mora, 700, 'y aparte, lo que de verdad pasa de 60 dias');
+  iguales(c1.saldo_no_vencido, 300, 'y lo que no esta vencido, dicho sin que haya que restar');
+  const c2 = b.candidatas.find((x) => x.nit === '900222');
+  iguales(c2.saldo_en_mora, 400, 'los 31-60 NO cuentan para un umbral de 60');
+  iguales(c2.saldo_no_vencido, 100, 'quedan como no vencido');
+  iguales(b.saldo_candidatas, 1500, 'el total de la lista es el saldo completo');
+  iguales(b.saldo_en_mora_candidatas, 1100, 'y el total en mora cuadra con los tramos');
+  cierto(b.saldo_candidatas - b.saldo_en_mora_candidatas === 400,
+    'la diferencia entre los dos totales es justo lo no vencido: el descuadre explicado');
+  cierto(/saldo_en_mora_candidatas/.test(b.por_que_no_cuadra_con_los_tramos),
+    'y el tablero explica por escrito por que las dos pantallas difieren');
+}
+
+console.log('\n-- si el umbral no cae en un borde de tramo, se dice --');
+{
+  const mora = { clientes: [{ nit: '9', nombre: 'E', saldo: 100, dias_de_mora: 80, vencido: 100,
+    facturas: 1, por_antiguedad: { 'hasta 30': 0, '31 a 60': 0, '61 a 90': 100, 'mas de 90': 0 } }] };
+  const b = bloqueables(mora, { dias: 75 });
+  cierto(/cota inferior/.test(b.por_que_no_cuadra_con_los_tramos),
+    'un umbral de 75 avisa de que la cifra se mide desde 60 y es una cota inferior');
+}
+
+console.log('\n-- la lista de bloqueo dice sobre que base cuenta cada fila --');
+{
+  const cli = (nit, saldo, dias, venc, sinVenc, tramos) => ({
+    nit, nombre: 'E' + nit, saldo, dias_de_mora: dias, vencido: saldo, facturas: 2,
+    dias_desde_el_vencimiento: venc, facturas_sin_vencimiento: sinVenc,
+    por_antiguedad: tramos, nunca_se_bloquea: false,
+  });
+  const T = { 'hasta 30': 0, '31 a 60': 0, '61 a 90': 0, 'mas de 90': 100 };
+  const b = bloqueables({ clientes: [
+    cli('900111', 100, 120, 90, 0, T),     // todas con vencimiento
+    cli('900222', 100, 120, 90, 1, T),     // mezcla
+    cli('900333', 100, 120, null, 2, T),   // ninguna lo trae
+  ] }, { dias: 60 });
+
+  const a = b.candidatas.find((x) => x.nit === '900111');
+  iguales(a.dias_de_mora_desde_el_vencimiento, 90, 'se publica la cifra desde el vencimiento');
+  iguales(a.dias_de_mora_desde_la_factura, 120, 'y la de la factura, al lado y sin mezclar');
+  iguales(a.base_del_conteo, 'vencimiento', 'y se dice sobre que base esta contada');
+
+  const m = b.candidatas.find((x) => x.nit === '900222');
+  cierto(/mezcladas/.test(m.base_del_conteo), 'si alguna factura no trae vencimiento, se advierte');
+  iguales(m.facturas_sin_vencimiento, 1, 'y cuantas son');
+
+  const s = b.candidatas.find((x) => x.nit === '900333');
+  iguales(s.dias_de_mora_desde_el_vencimiento, null, 'sin vencimiento no se inventa cifra');
+  cierto(/fecha de la factura/.test(s.base_del_conteo), 'y se dice que se cuenta desde la factura');
+
+  cierto(/payments\[\].due_date/.test(b.aviso_antiguedad),
+    'y el aviso ya no afirma que Siigo no de el vencimiento: dice donde viene');
+}
 
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

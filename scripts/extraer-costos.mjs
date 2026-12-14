@@ -24,9 +24,17 @@ if (faltan.length) {
   process.exit(2);
 }
 
+/* MESES COMPLETOS hacia atras, nunca el mes en curso.
+ *
+ * El costo se compara contra el ingreso del ultimo mes CERRADO, asi que una
+ * ventana que termine a mitad de diciembre mete medio mes de compras contra un
+ * mes entero de ingreso. Con --meses 2 un 14 de diciembre, la ventana es
+ * 2026-10-01 a 2026-11-30, que es de lo que se habla. */
 const hoy = new Date();
-const hasta = hoy.toISOString().slice(0, 10);
-const desde = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth() - MESES + 1, 1))
+const finDelUltimoCerrado = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), 0));
+const hasta = finDelUltimoCerrado.toISOString().slice(0, 10);
+const desde = new Date(Date.UTC(
+  finDelUltimoCerrado.getUTCFullYear(), finDelUltimoCerrado.getUTCMonth() - MESES + 1, 1))
   .toISOString().slice(0, 10);
 
 const cop = (x) => '$' + Math.round(Number(x) || 0).toLocaleString('es-CO');
@@ -46,7 +54,19 @@ try {
   console.error('  Si dice 401 o 403, es permiso del plan de Siigo sobre /v1/purchases.\n');
   process.exit(1);
 }
-console.log(`  ${compras.length} compras`);
+/* Lo que la API devolvio frente a lo que de verdad cae en el periodo. Siigo
+   ignora las fechas, asi que esta diferencia casi nunca es cero, y verla es
+   justo el control que faltaba cuando se publicaron cuatro anos como dos
+   meses. */
+const acotado = {
+  devueltos_por_la_api: compras.devueltos_por_la_api,
+  fuera_de_la_ventana: compras.fuera_de_la_ventana,
+  sin_fecha: compras.sin_fecha,
+  nota: 'Siigo acepta date_start y date_end en /v1/purchases y los ignora: devuelve el '
+      + 'historico. El tablero acota por la fecha propia de cada compra.',
+};
+console.log(`  ${compras.length} compras dentro del periodo`
+  + ` (la API devolvio ${compras.devueltos_por_la_api})`);
 
 let mapa = null;
 try { mapa = JSON.parse(await readFile(new URL('../data/costo-por-linea.json', import.meta.url), 'utf8')); }
@@ -58,6 +78,7 @@ const salida = {
   regla: costo.regla,
   generado_en: new Date().toISOString(),
   periodo: { desde, hasta },
+  acotado,
   compras_leidas: compras.length,
   total_comprado: compras.reduce((a, c) => a + (Number(c.total) || 0), 0),
   ...costo,

@@ -5,6 +5,8 @@ const iguales = (a, b, q) => {
   if (!bien) { console.log('    esperado: ' + JSON.stringify(b)); console.log('    obtenido: ' + JSON.stringify(a)); process.exitCode = 1; }
 };
 
+const cierto = (v, q) => iguales(!!v, true, q);
+
 console.log('\n-- cuando se puede congelar --');
 iguales(sePuedeCongelar('2026-10', '2026-11-01'), false, 'el dia 1 del mes siguiente todavia no (cache de 24h)');
 iguales(sePuedeCongelar('2026-10', '2026-11-02'), true,  'el dia 2 si');
@@ -134,4 +136,33 @@ iguales(d.filter((x) => x.periodo === '2026-10').map((x) => [x.campo, x.cerrado,
         'detecta las dos cifras que se movieron, con el signo correcto');
 iguales(deriva(registro, corte('2026-11-20', 1845, 36900000)).length, 0, 'sin cambios, sin deriva');
 iguales(deriva(registroVacio(), corte('2026-11-20', 1840, 36800000)).length, 0, 'registro vacio: nada que comparar');
+console.log('');
+
+/* ---------------------------------------------------------------------------
+ * La alerta de deriva, despues de que BPM leyera el numero equivocado.
+ * ------------------------------------------------------------------------- */
+console.log('-- cada cifra de la deriva dice de quien es --');
+{
+  const { generarAlertas } = await import('../scripts/alertas.mjs');
+  const lista = generarAlertas({
+    corte: '2026-12-14',
+    /* generarAlertas no arranca sin meses: es el corte, no un fragmento. */
+    meses: [{ id: '2026-11', cert: 1980, personas: 1913, cerrado: true },
+            { id: '2026-12', cert: 549, personas: 516 }],
+    deriva_meses_cerrados: { desde: '2026-12-14', cambios: [
+      { periodo: '2026-10', campo: 'cert', cerrado: 1848, ahora: 1843, diferencia: -5, cerrado_en: '2026-11-02' },
+    ] },
+  }) || [];
+  const todas = Array.isArray(lista) ? lista : (lista.lista || []);
+  const a = todas.find((x) => String(x.id) === 'mes-cerrado-deriva-2026-10-cert');
+  cierto(!!a, 'la alerta de deriva sale');
+  if (a) {
+    cierto(/el tablero publica/.test(a.titulo), 'el titulo dice cual es la cifra del tablero');
+    cierto(/la plataforma reporta/.test(a.titulo), 'y cual es la de la plataforma');
+    iguales(a.cifra_del_tablero, 1848, 'la cifra del tablero viaja aparte, sin leerla de una frase');
+    iguales(a.cifra_de_la_plataforma, 1843, 'y la de la plataforma tambien');
+    cierto(/LA CIFRA DEL TABLERO PARA 2026-10 ES/.test(a.detalle), 'y el detalle lo dice sin inferir');
+    cierto(a.cifra_del_tablero !== a.cifra_de_la_plataforma, 'son dos numeros y no se confunden');
+  }
+}
 console.log('');
