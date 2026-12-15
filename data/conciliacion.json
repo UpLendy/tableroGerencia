@@ -43,7 +43,7 @@
       "nombre_siigo": "DISLICORES",
       "unidades": 228,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 12,
       "certificado_mes_anterior": 162,
       "diferencia": 31,
       "valor_facturado": 3192000,
@@ -65,7 +65,7 @@
         "2026-09": 25,
         "2026-10": 149,
         "2026-11": 228,
-        "2026-12": 0
+        "2026-12": 12
       }
     },
     {
@@ -230,7 +230,7 @@
       "tarifa": [
         16500
       ],
-      "saldo": 561000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 16500,
@@ -302,7 +302,7 @@
         "2026-09": 22,
         "2026-10": 25,
         "2026-11": 0,
-        "2026-12": 22
+        "2026-12": 77
       }
     },
     {
@@ -573,7 +573,7 @@
         "2026-09": 10,
         "2026-10": 25,
         "2026-11": 0,
-        "2026-12": 11
+        "2026-12": 37
       }
     },
     {
@@ -933,7 +933,7 @@
       "tarifa": [
         15500
       ],
-      "saldo": 77500,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 15500,
@@ -1032,7 +1032,7 @@
       "tarifa": [
         15000
       ],
-      "saldo": 30000,
+      "saldo": 0,
       "estado": "difiere",
       "sin_facturar": 2,
       "tarifa_pactada": null,
@@ -1137,7 +1137,7 @@
         "2026-09": 4,
         "2026-10": 2,
         "2026-11": 0,
-        "2026-12": 3
+        "2026-12": 11
       }
     },
     {
@@ -1347,6 +1347,39 @@
       }
     },
     {
+      "codigo": "7f6fc3",
+      "nombre": "AMERICAN CHEESE CAKES",
+      "certificados": 1,
+      "nit": "860352254",
+      "nombre_siigo": "GALAN Y CIA S EN C AMERICAN CHEESE  CAKE",
+      "unidades": 1,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 3,
+      "diferencia": 0,
+      "valor_facturado": 15500,
+      "tarifa": [
+        15500
+      ],
+      "saldo": 15500,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 15500,
+      "tarifa_observada": 15500,
+      "tarifa_usada": 15500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 3,
+        "2026-07": 1,
+        "2026-08": 0,
+        "2026-09": 2,
+        "2026-10": 3,
+        "2026-11": 1,
+        "2026-12": 0
+      }
+    },
+    {
       "codigo": "dadd5b",
       "nombre": "SERVICIOS TEMPORALES DE COLOMBIA - TEMPOCOLBA",
       "certificados": 1,
@@ -1409,39 +1442,6 @@
         "2026-08": 0,
         "2026-09": 1,
         "2026-10": 5,
-        "2026-11": 1,
-        "2026-12": 0
-      }
-    },
-    {
-      "codigo": "7f6fc3",
-      "nombre": "AMERICAN CHEESE CAKES",
-      "certificados": 1,
-      "nit": "860352254",
-      "nombre_siigo": "GALAN Y CIA S EN C AMERICAN CHEESE  CAKE",
-      "unidades": 1,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 3,
-      "diferencia": 0,
-      "valor_facturado": 15500,
-      "tarifa": [
-        15500
-      ],
-      "saldo": 15500,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 15500,
-      "tarifa_observada": 15500,
-      "tarifa_usada": 15500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 3,
-        "2026-07": 1,
-        "2026-08": 0,
-        "2026-09": 2,
-        "2026-10": 3,
         "2026-11": 1,
         "2026-12": 0
       }
@@ -1560,7 +1560,7 @@
       "tarifa": [
         16500
       ],
-      "saldo": 16500,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 16500,
@@ -1577,6 +1577,21 @@
         "2026-11": 1,
         "2026-12": 0
       }
+    },
+    {
+      "codigo": "ae06f2",
+      "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
+      "certificados": 1,
+      "nit": "900236520",
+      "nombre_siigo": "CADENA COMERCIAL OXXO COLOMBIA S A S",
+      "unidades": 0,
+      "estado": "sin_factura_en_el_periodo",
+      "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": null,
+      "tarifa_usada": null,
+      "origen_tarifa": null,
+      "valor_sin_facturar": 0
     },
     {
       "codigo": "c4d643",
@@ -1643,21 +1658,6 @@
         "2026-11": 1,
         "2026-12": 0
       }
-    },
-    {
-      "codigo": "ae06f2",
-      "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
-      "certificados": 1,
-      "nit": "900236520",
-      "nombre_siigo": "CADENA COMERCIAL OXXO COLOMBIA S A S",
-      "unidades": 0,
-      "estado": "sin_factura_en_el_periodo",
-      "sin_facturar": 0,
-      "tarifa_pactada": null,
-      "tarifa_observada": null,
-      "tarifa_usada": null,
-      "origen_tarifa": null,
-      "valor_sin_facturar": 0
     }
   ],
   "particular": {
@@ -1710,14 +1710,14 @@
       "valor": 234000
     },
     {
-      "nit": "28548916",
-      "nombre": "EGNA MILENA OSTOS LINARES",
+      "nit": "10246343",
+      "nombre": "LUIS ALCIDES SALAZAR BUENO",
       "unidades": 2,
       "valor": 200000
     },
     {
-      "nit": "10246343",
-      "nombre": "LUIS ALCIDES SALAZAR BUENO",
+      "nit": "28548916",
+      "nombre": "EGNA MILENA OSTOS LINARES",
       "unidades": 2,
       "valor": 200000
     },
@@ -1758,12 +1758,6 @@
       "valor": 100000
     },
     {
-      "nit": "901147428",
-      "nombre": "ATRACCIONES MECANICAS S.A.S",
-      "unidades": 1,
-      "valor": 100000
-    },
-    {
       "nit": "901326580",
       "nombre": "VINCIATTI S.A.S",
       "unidades": 1,
@@ -1778,6 +1772,12 @@
     {
       "nit": "1094932526",
       "nombre": "JUAN RAMIREZ MARTINEZ",
+      "unidades": 1,
+      "valor": 100000
+    },
+    {
+      "nit": "901147428",
+      "nombre": "ATRACCIONES MECANICAS S.A.S",
       "unidades": 1,
       "valor": 100000
     },
@@ -2137,22 +2137,22 @@
         "nombre": "ASESORIAS Y/O CURSOS PRESENCIALES",
         "otros": [
           "CURSOS PRESENCIALES",
-          "CURSOS",
           "ASESORIAS BARRANQUILLA HES 1000853949 OC 5900055666-00010",
           "ASESORIAS MANIZALES HES 1000853968 OC 5900055668-00010",
           "ASESORIAS CALI HES 1000853944 OC 5900055676-00010",
           "ASESORIAS NQS HES 1000854833 OC 5900055783-00010",
           "ASESORIAS CARTAGENA HES 1000854836 OC 5900055780-00010",
-          "CURSOS PRESENCIALES (HORAS)",
+          "PAQUETES MANIPULADORES",
           "CURSOS DECRETO 1500 OC 3101581556",
           "CURSOS PRESENCIALES SIERRA OC 3101581555",
           "CURSOS PRESENCIALES SIERRA OC 3101581554",
           "CURSOS PRESENCIALES SIERRA OC 3101581553",
           "CURSOS PRESENCIALES SIERRA OC 3101581552",
           "CURSOS PRESENCIALES SIERRA OC 3101581551",
-          "PAQUETES MANIPULADORES",
+          "CURSOS",
           "ASESORIAS",
-          "TABLA NUTRICIONAL"
+          "TABLA NUTRICIONAL",
+          "CURSOS PRESENCIALES (HORAS)"
         ]
       },
       {
@@ -2167,10 +2167,10 @@
         "codigo": "210101",
         "nombre": "INVIMA",
         "otros": [
-          "INVIMA OC 3101581549",
-          "INVIMA OC 3101581548",
           "INVIMA OC 3101589037",
           "INVIMA OC 3101589036",
+          "INVIMA OC 3101581549",
+          "INVIMA OC 3101581548",
           "INVIMA OC 3101581558",
           "INVIMA OC 3101581557",
           "INVIMA OC 3101581550"
@@ -2182,14 +2182,14 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 67,
+  "facturas_del_siguiente": 80,
   "periodo": "2026-11",
-  "generado_en": "2026-12-14T02:31:18.577Z",
+  "generado_en": "2026-12-15T08:43:33.746Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-13",
-    "generado_en": "2026-12-14T01:19:54.974Z"
+    "corte": "2026-12-15",
+    "generado_en": "2026-12-15T07:01:54.024Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {

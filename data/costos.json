@@ -1,43 +1,35 @@
 {
   "regla": "costos-v1",
-  "generado_en": "2026-12-14T02:31:26.632Z",
+  "generado_en": "2026-12-15T08:43:50.649Z",
   "periodo": {
-    "desde": "2026-11-01",
-    "hasta": "2026-12-14"
+    "desde": "2026-10-01",
+    "hasta": "2026-11-30"
   },
-  "compras_leidas": 864,
-  "total_comprado": 320557112.88,
+  "acotado": {
+    "devueltos_por_la_api": 865,
+    "fuera_de_la_ventana": 815,
+    "sin_fecha": 0,
+    "nota": "Siigo acepta date_start y date_end en /v1/purchases y los ignora: devuelve el historico. El tablero acota por la fecha propia de cada compra."
+  },
+  "compras_leidas": 50,
+  "total_comprado": 19162814.299999997,
   "lineas": [],
-  "total_costo_de_ventas": 64822219.08,
+  "total_costo_de_ventas": 4038110,
   "repartido": 0,
   "cobertura": 0,
   "sin_clasificar": [
     {
-      "cuenta": "61559509",
-      "descripcion": "INSUMOS",
-      "valor": 30314478.139999997,
-      "propuesta": null,
-      "por_que": "La Gerencia todavia no dijo a que linea va."
-    },
-    {
       "cuenta": "61559503",
       "descripcion": "Servicios de laboratorio",
-      "valor": 23592920,
+      "valor": 3787210,
       "propuesta": "Aptos medicos y laboratorio",
       "por_que": "La Gerencia todavia no dijo a que linea va."
     },
     {
       "cuenta": "61559508",
       "descripcion": "Servicios Adquiridos en la nube - Costo",
-      "valor": 10276820.93,
+      "valor": 250900,
       "propuesta": "Capacitacion virtual",
-      "por_que": "La Gerencia todavia no dijo a que linea va."
-    },
-    {
-      "cuenta": "61559506",
-      "descripcion": "Costo prestacion de servicios personales",
-      "valor": 638000.01,
-      "propuesta": null,
       "por_que": "La Gerencia todavia no dijo a que linea va."
     }
   ],
@@ -45,35 +37,19 @@
   "lo_edita_la_gerencia": "El mapa de cuenta a linea esta en data/costo-por-linea.json y lo edita la Gerencia, sin tocar codigo.",
   "cuentas_de_costo": [
     {
-      "cuenta": "61559509",
-      "valor": 30314478.139999997,
-      "renglones": 26,
-      "descripciones": [
-        "INSUMOS"
-      ]
-    },
-    {
       "cuenta": "61559503",
-      "valor": 23592920,
-      "renglones": 12,
+      "valor": 3787210,
+      "renglones": 2,
       "descripciones": [
         "Servicios de laboratorio"
       ]
     },
     {
       "cuenta": "61559508",
-      "valor": 10276820.93,
-      "renglones": 16,
+      "valor": 250900,
+      "renglones": 1,
       "descripciones": [
         "Servicios Adquiridos en la nube - Costo"
-      ]
-    },
-    {
-      "cuenta": "61559506",
-      "valor": 638000.01,
-      "renglones": 2,
-      "descripciones": [
-        "Costo Prestación de servicios personales"
       ]
     }
   ]
