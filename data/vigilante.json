@@ -1,12 +1,12 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-14T05:47:42.639Z",
+  "revisado_en": "2026-12-15T12:06:47.386Z",
   "fuentes": [
     {
       "clave": "corte",
       "nombre": "Corte del tablero",
       "estado": "bien",
-      "horas": 4
+      "horas": 5
     },
     {
       "clave": "cartera",
@@ -36,6 +36,7 @@
   "caidas": [],
   "aviso": {
     "enviado": false,
+    "por_que": "no-hacia-falta",
     "motivo": "no hacia falta: nada caido"
   }
 }
