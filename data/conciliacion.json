@@ -9,7 +9,7 @@
       "nombre_siigo": "ARCOS DORADOS COLOMBIA S.A.S",
       "unidades": 329,
       "paquetes": 0,
-      "unidades_mes_siguiente": 319,
+      "unidades_mes_siguiente": 618,
       "certificado_mes_anterior": 352,
       "facturado_corresponde_al_mes_anterior": true,
       "diferencia": -14,
@@ -32,7 +32,7 @@
         "2026-09": 0,
         "2026-10": 207,
         "2026-11": 329,
-        "2026-12": 319
+        "2026-12": 618
       }
     },
     {
@@ -89,7 +89,7 @@
         "2026-09": 0,
         "2026-10": 186,
         "2026-11": 0,
-        "2026-12": 60
+        "2026-12": 206
       }
     },
     {
@@ -610,6 +610,39 @@
       }
     },
     {
+      "codigo": "a3eda9",
+      "nombre": "Sedial Group",
+      "certificados": 10,
+      "nit": "900217784",
+      "nombre_siigo": "SERVICIOS DE DISTRIBUCION ALMACENAMIENTO Y LOGISTICA S.A.S",
+      "unidades": 10,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 0,
+      "diferencia": 0,
+      "valor_facturado": 120000,
+      "tarifa": [
+        12000
+      ],
+      "saldo": 120000,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 12000,
+      "tarifa_usada": 12000,
+      "origen_tarifa": "observada en las facturas",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 10,
+        "2026-12": 0
+      }
+    },
+    {
       "codigo": "e1ba56",
       "nombre": "CARIBE THIEL S.A.S",
       "certificados": 10,
@@ -682,39 +715,6 @@
         "2026-10": 25,
         "2026-11": 0,
         "2026-12": 10
-      }
-    },
-    {
-      "codigo": "a3eda9",
-      "nombre": "Sedial Group",
-      "certificados": 10,
-      "nit": "900217784",
-      "nombre_siigo": "SERVICIOS DE DISTRIBUCION ALMACENAMIENTO Y LOGISTICA S.A.S",
-      "unidades": 10,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 0,
-      "diferencia": 0,
-      "valor_facturado": 120000,
-      "tarifa": [
-        12000
-      ],
-      "saldo": 120000,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": null,
-      "tarifa_observada": 12000,
-      "tarifa_usada": 12000,
-      "origen_tarifa": "observada en las facturas",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 0,
-        "2026-07": 0,
-        "2026-08": 0,
-        "2026-09": 0,
-        "2026-10": 0,
-        "2026-11": 10,
-        "2026-12": 0
       }
     },
     {
@@ -1347,6 +1347,39 @@
       }
     },
     {
+      "codigo": "1f2ad1",
+      "nombre": "Centro Aseo",
+      "certificados": 1,
+      "nit": "900073254",
+      "nombre_siigo": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
+      "unidades": 1,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 39,
+      "diferencia": 0,
+      "valor_facturado": 16500,
+      "tarifa": [
+        16500
+      ],
+      "saldo": 0,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 5,
+        "2026-07": 8,
+        "2026-08": 0,
+        "2026-09": 27,
+        "2026-10": 39,
+        "2026-11": 1,
+        "2026-12": 0
+      }
+    },
+    {
       "codigo": "7f6fc3",
       "nombre": "AMERICAN CHEESE CAKES",
       "certificados": 1,
@@ -1541,39 +1574,6 @@
         "2026-08": 3,
         "2026-09": 0,
         "2026-10": 18,
-        "2026-11": 1,
-        "2026-12": 0
-      }
-    },
-    {
-      "codigo": "1f2ad1",
-      "nombre": "Centro Aseo",
-      "certificados": 1,
-      "nit": "900073254",
-      "nombre_siigo": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
-      "unidades": 1,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 39,
-      "diferencia": 0,
-      "valor_facturado": 16500,
-      "tarifa": [
-        16500
-      ],
-      "saldo": 0,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 16500,
-      "tarifa_observada": 16500,
-      "tarifa_usada": 16500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 5,
-        "2026-07": 8,
-        "2026-08": 0,
-        "2026-09": 27,
-        "2026-10": 39,
         "2026-11": 1,
         "2026-12": 0
       }
@@ -2182,14 +2182,14 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 80,
+  "facturas_del_siguiente": 86,
   "periodo": "2026-11",
-  "generado_en": "2026-12-15T08:43:33.746Z",
+  "generado_en": "2026-12-16T05:04:54.206Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
     "corte": "2026-12-15",
-    "generado_en": "2026-12-15T07:01:54.024Z"
+    "generado_en": "2026-12-16T04:31:00.669Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
