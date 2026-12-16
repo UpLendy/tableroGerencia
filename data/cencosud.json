@@ -226,10 +226,10 @@
       ]
     },
     "2026-12": {
-      "certificaciones": 108,
-      "personas": 108,
-      "cumplen_permanencia": 93,
-      "permanencia_medida": 108,
+      "certificaciones": 115,
+      "personas": 115,
+      "cumplen_permanencia": 102,
+      "permanencia_medida": 115,
       "permanencia_sin_umbral": 0,
       "empresas": [
         "416279f7-0d75-454d-aca0-59470b7a6163"
@@ -238,17 +238,17 @@
         {
           "id": "396c29a7-0934-40ba-b883-f1b40d5f7730",
           "nombre": "MANIPULACIÓN DE ALIMENTOS CENCOSUD",
-          "certificaciones": 84,
-          "personas": 84,
-          "cumplen_permanencia": 71,
+          "certificaciones": 90,
+          "personas": 90,
+          "cumplen_permanencia": 79,
           "umbral_permanencia_seg": 21600
         },
         {
           "id": "02a000f5-a1d8-4d8a-a709-138c4bfb7c0e",
           "nombre": "MANIPULACIÓN DE ALIMENTOS CÁRNICOS CENCOSUD",
-          "certificaciones": 24,
-          "personas": 24,
-          "cumplen_permanencia": 22,
+          "certificaciones": 25,
+          "personas": 25,
+          "cumplen_permanencia": 23,
           "umbral_permanencia_seg": 21600
         }
       ]
@@ -551,8 +551,8 @@
     }
   },
   "total": {
-    "certificaciones": 6872,
-    "personas": 5041,
+    "certificaciones": 6879,
+    "personas": 5046,
     "meses": [
       "2025-06",
       "2025-07",
@@ -581,7 +581,7 @@
   },
   "copias_por_documento": 2,
   "avances_totales": 12473,
-  "avances_completados": 6872,
-  "generado_en": "2026-12-15T10:54:49.572Z",
+  "avances_completados": 6879,
+  "generado_en": "2026-12-16T06:41:26.720Z",
   "proyecto": "bpm-platform-cb92e"
 }
