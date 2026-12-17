@@ -164,7 +164,7 @@
       "tarifa": [
         11500
       ],
-      "saldo": 80500,
+      "saldo": 0,
       "estado": "difiere",
       "sin_facturar": 45,
       "tarifa_pactada": 11500,
@@ -263,7 +263,7 @@
       "tarifa": [
         17500
       ],
-      "saldo": 402500,
+      "saldo": 0,
       "estado": "difiere",
       "sin_facturar": 2,
       "tarifa_pactada": 17500,
@@ -320,7 +320,7 @@
       "tarifa": [
         15500
       ],
-      "saldo": 341000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 15500,
@@ -435,7 +435,7 @@
       "tarifa": [
         14500
       ],
-      "saldo": 725000,
+      "saldo": 0,
       "estado": "difiere",
       "sin_facturar": 0,
       "tarifa_pactada": 14500,
@@ -750,7 +750,7 @@
       "nombre_siigo": "FARMACIAS DE SIMILARES COLOMBIA SAS",
       "unidades": 25,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 34,
       "certificado_mes_anterior": 28,
       "facturado_corresponde_al_mes_anterior": true,
       "diferencia": 19,
@@ -773,7 +773,7 @@
         "2026-09": 11,
         "2026-10": 29,
         "2026-11": 25,
-        "2026-12": 0
+        "2026-12": 34
       }
     },
     {
@@ -966,7 +966,7 @@
       "tarifa": [
         16500
       ],
-      "saldo": 66000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 16500,
@@ -1461,7 +1461,7 @@
       "tarifa": [
         16000
       ],
-      "saldo": 16000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 16000,
@@ -1494,7 +1494,7 @@
       "tarifa": [
         14500
       ],
-      "saldo": 14500,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": null,
@@ -2182,9 +2182,9 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 86,
+  "facturas_del_siguiente": 98,
   "periodo": "2026-11",
-  "generado_en": "2026-12-16T20:22:37.619Z",
+  "generado_en": "2026-12-17T17:16:03.049Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
