@@ -610,39 +610,6 @@
       }
     },
     {
-      "codigo": "a3eda9",
-      "nombre": "Sedial Group",
-      "certificados": 10,
-      "nit": "900217784",
-      "nombre_siigo": "SERVICIOS DE DISTRIBUCION ALMACENAMIENTO Y LOGISTICA S.A.S",
-      "unidades": 10,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 0,
-      "diferencia": 0,
-      "valor_facturado": 120000,
-      "tarifa": [
-        12000
-      ],
-      "saldo": 120000,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": null,
-      "tarifa_observada": 12000,
-      "tarifa_usada": 12000,
-      "origen_tarifa": "observada en las facturas",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 0,
-        "2026-07": 0,
-        "2026-08": 0,
-        "2026-09": 0,
-        "2026-10": 0,
-        "2026-11": 10,
-        "2026-12": 0
-      }
-    },
-    {
       "codigo": "e1ba56",
       "nombre": "CARIBE THIEL S.A.S",
       "certificados": 10,
@@ -672,6 +639,39 @@
         "2026-09": 0,
         "2026-10": 1,
         "2026-11": 11,
+        "2026-12": 0
+      }
+    },
+    {
+      "codigo": "a3eda9",
+      "nombre": "Sedial Group",
+      "certificados": 10,
+      "nit": "900217784",
+      "nombre_siigo": "SERVICIOS DE DISTRIBUCION ALMACENAMIENTO Y LOGISTICA S.A.S",
+      "unidades": 10,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 0,
+      "diferencia": 0,
+      "valor_facturado": 120000,
+      "tarifa": [
+        12000
+      ],
+      "saldo": 120000,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": null,
+      "tarifa_observada": 12000,
+      "tarifa_usada": 12000,
+      "origen_tarifa": "observada en las facturas",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 0,
+        "2026-10": 0,
+        "2026-11": 10,
         "2026-12": 0
       }
     },
@@ -810,6 +810,39 @@
       }
     },
     {
+      "codigo": "e14b95",
+      "nombre": "COLOMBIA HELADOS SAS",
+      "certificados": 6,
+      "nit": "900529422",
+      "nombre_siigo": "COLOMBIA HELADOS S.A.S",
+      "unidades": 6,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 2,
+      "diferencia": 0,
+      "valor_facturado": 93000,
+      "tarifa": [
+        15500
+      ],
+      "saldo": 93000,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 15500,
+      "tarifa_observada": 15500,
+      "tarifa_usada": 15500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 0,
+        "2026-09": 3,
+        "2026-10": 2,
+        "2026-11": 6,
+        "2026-12": 0
+      }
+    },
+    {
       "codigo": "ba0a51",
       "nombre": "SANILAB IPS SAS",
       "certificados": 6,
@@ -881,39 +914,6 @@
         "2026-08": 2,
         "2026-09": 3,
         "2026-10": 0,
-        "2026-11": 6,
-        "2026-12": 0
-      }
-    },
-    {
-      "codigo": "e14b95",
-      "nombre": "COLOMBIA HELADOS SAS",
-      "certificados": 6,
-      "nit": "900529422",
-      "nombre_siigo": "COLOMBIA HELADOS S.A.S",
-      "unidades": 6,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 2,
-      "diferencia": 0,
-      "valor_facturado": 93000,
-      "tarifa": [
-        15500
-      ],
-      "saldo": 93000,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 15500,
-      "tarifa_observada": 15500,
-      "tarifa_usada": 15500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 0,
-        "2026-07": 0,
-        "2026-08": 0,
-        "2026-09": 3,
-        "2026-10": 2,
         "2026-11": 6,
         "2026-12": 0
       }
@@ -999,7 +999,7 @@
       "tarifa": [
         16000
       ],
-      "saldo": 64000,
+      "saldo": 0,
       "estado": "cuadra",
       "sin_facturar": 0,
       "tarifa_pactada": 16000,
@@ -2182,14 +2182,14 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 98,
+  "facturas_del_siguiente": 104,
   "periodo": "2026-11",
-  "generado_en": "2026-12-17T17:16:03.049Z",
+  "generado_en": "2026-12-18T16:49:49.168Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-16",
-    "generado_en": "2026-12-16T19:38:18.592Z"
+    "corte": "2026-12-18",
+    "generado_en": "2026-12-18T15:56:27.352Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
@@ -2232,6 +2232,38 @@
           },
           "2026-10": {
             "certificado": 4,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": 5
+      },
+      {
+        "codigo": "24e633",
+        "nombre": "OPERADORA HOTELERA DE LA SABANA S.A.S",
+        "nit": "9012706384",
+        "nit_siigo": "901270638",
+        "certificado": 45,
+        "facturado": 0,
+        "saldo": 45,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 45,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
           }
         },
@@ -2555,6 +2587,41 @@
             "facturado_al_mes_siguiente": 20
           }
         },
+        "meses_sin_facturar": 0.9
+      },
+      {
+        "codigo": "f3bad2",
+        "nombre": "ALMACENES GENERALES DE DEPOSITO DE CAFE S A ALMACAFE",
+        "nit": "8600109734",
+        "nit_siigo": "860010973",
+        "certificado": 16,
+        "facturado": 13,
+        "saldo": 3,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 3
+          },
+          "2026-09": {
+            "certificado": 10,
+            "facturado_al_mes_siguiente": 9
+          },
+          "2026-10": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
+          }
+        },
+        "agrupa": [
+          "ALMACAFÉ ARMENIA"
+        ],
         "meses_sin_facturar": 0.9
       },
       {
@@ -3682,38 +3749,6 @@
         "meses_sin_facturar": -2.2
       },
       {
-        "codigo": "701bc2",
-        "nombre": "ALMACAFÉ ARMENIA",
-        "nit": "860010973",
-        "nit_siigo": "860010973",
-        "certificado": 8,
-        "facturado": 13,
-        "saldo": -5,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 3
-          },
-          "2026-09": {
-            "certificado": 7,
-            "facturado_al_mes_siguiente": 9
-          },
-          "2026-10": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 1
-          }
-        },
-        "meses_sin_facturar": -3.1
-      },
-      {
         "codigo": "b459c8",
         "nombre": "EMBOTELLADORA CAPRI LTDA",
         "nit": "8000320712",
@@ -4287,22 +4322,22 @@
       "umbral_menudo": 5,
       "mayores": 5,
       "saldo_mayores": 499,
-      "pct_mayores": 76.3,
-      "menudas": 10,
-      "saldo_menudas": 17
+      "pct_mayores": 71.1,
+      "menudas": 11,
+      "saldo_menudas": 20
     },
     "resumen": {
-      "empresas": 64,
-      "con_saldo": 23,
+      "empresas": 65,
+      "con_saldo": 25,
       "fuera_via_consumidor_final": 2,
       "fuera_sin_nit": 0,
       "agrupadas": 2,
-      "certificado": 4448,
+      "certificado": 4501,
       "facturado": 4604,
-      "saldo": 654,
-      "sin_facturar": 654,
-      "facturado_de_mas": 810,
-      "neto": -156
+      "saldo": 702,
+      "sin_facturar": 702,
+      "facturado_de_mas": 805,
+      "neto": -103
     }
   }
 }

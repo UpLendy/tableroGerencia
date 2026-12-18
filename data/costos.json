@@ -1,6 +1,6 @@
 {
   "regla": "costos-v1",
-  "generado_en": "2026-12-17T17:16:08.458Z",
+  "generado_en": "2026-12-18T16:49:53.365Z",
   "periodo": {
     "desde": "2026-10-01",
     "hasta": "2026-11-30"
@@ -12,7 +12,7 @@
     "nota": "Siigo acepta date_start y date_end en /v1/purchases y los ignora: devuelve el historico. El tablero acota por la fecha propia de cada compra."
   },
   "compras_leidas": 50,
-  "total_comprado": 19162814.3,
+  "total_comprado": 18857014.3,
   "lineas": [],
   "total_costo_de_ventas": 4038110,
   "repartido": 0,
