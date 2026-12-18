@@ -1,12 +1,12 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-17T19:50:24.901Z",
+  "revisado_en": "2026-12-18T19:54:13.408Z",
   "fuentes": [
     {
       "clave": "corte",
       "nombre": "Corte del tablero",
       "estado": "bien",
-      "horas": 24
+      "horas": 4
     },
     {
       "clave": "cartera",
@@ -30,7 +30,7 @@
       "clave": "cencosud",
       "nombre": "Plataforma de Cencosud",
       "estado": "bien",
-      "horas": 1
+      "horas": 2
     }
   ],
   "caidas": [],
