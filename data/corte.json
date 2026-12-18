@@ -1,6 +1,6 @@
 {
-  "corte": "2026-12-16",
-  "generado_en": "2026-12-16T19:38:18.592Z",
+  "corte": "2026-12-18",
+  "generado_en": "2026-12-18T15:56:27.352Z",
   "regla": "virtual-metrics-v1",
   "fuente": "virtual.bpmsas.co · capa de métricas",
   "meses": [
@@ -96,33 +96,33 @@
       "id": "2026-12",
       "lbl": "Diciembre 2026",
       "corto": "diciembre",
-      "cert": 734,
-      "personas": 698,
-      "ingreso": 12395165.5,
+      "cert": 834,
+      "personas": 788,
+      "ingreso": 14095323,
       "porCurso": [
         {
           "course_id": "5e0a8954872f0000f4004647",
           "nombre": "Manipulación de alimentos",
           "precio": 20000,
-          "certificados": 569
+          "certificados": 643
         },
         {
           "course_id": "69cafe131c643a704603cec2",
           "nombre": "Manipulación de alimentos - Arcos Dorados",
           "precio": 10.5,
-          "certificados": 111
+          "certificados": 126
         },
         {
           "course_id": "640017b02a2ca9a7b2044c9a",
           "nombre": "Manipulación de alimentos con enfoque en bebidas alcohólicas",
           "precio": 20000,
-          "certificados": 24
+          "certificados": 34
         },
         {
           "course_id": "6a5ff9517487a19421020ca2",
           "nombre": "Manipulación de alimentos - COMLEMO",
           "precio": 20000,
-          "certificados": 14
+          "certificados": 15
         },
         {
           "course_id": "6aa8407f4d530241fb09ecd2",
@@ -145,11 +145,11 @@
       ],
       "ingresoBPM": null,
       "canal": {
-        "emp": 488,
-        "par": 246
+        "emp": 563,
+        "par": 271
       },
-      "activasCodigos": 49,
-      "activas": 48,
+      "activasCodigos": 52,
+      "activas": 51,
       "registradas": 207,
       "nuevas": 0,
       "retomadas": 1
@@ -165,7 +165,7 @@
       ],
       "unificada": true,
       "meses": {
-        "2026-12": 149,
+        "2026-12": 169,
         "2026-11": 343,
         "2026-10": 352
       },
@@ -179,7 +179,7 @@
       "codigo": "2b5b45",
       "nombre": "Cinépolis .",
       "meses": {
-        "2026-12": 78,
+        "2026-12": 90,
         "2026-11": 52,
         "2026-10": 9
       },
@@ -189,7 +189,7 @@
       "codigo": "603a8e",
       "nombre": "ROYAL FILMS S.A.S",
       "meses": {
-        "2026-12": 35,
+        "2026-12": 36,
         "2026-11": 124,
         "2026-10": 89
       },
@@ -199,7 +199,7 @@
       "codigo": "66accf",
       "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
       "meses": {
-        "2026-12": 34,
+        "2026-12": 35,
         "2026-11": 6,
         "2026-10": 28
       },
@@ -209,7 +209,7 @@
       "codigo": "4a1320",
       "nombre": "EMPRESA POWER SERVICES LTDA",
       "meses": {
-        "2026-12": 20,
+        "2026-12": 26,
         "2026-11": 25,
         "2026-10": 10
       },
@@ -219,11 +219,41 @@
       "codigo": "044787",
       "nombre": "COMPAÑIA LECHERA DE EL MORTIÑO S.A.S",
       "meses": {
-        "2026-12": 14,
+        "2026-12": 15,
         "2026-11": 8,
         "2026-10": 21
       },
       "nit": "8320084649"
+    },
+    {
+      "codigo": "24e633",
+      "nombre": "OPERADORA HOTELERA DE LA SABANA S.A.S",
+      "meses": {
+        "2026-12": 15,
+        "2026-11": 0,
+        "2026-10": 0
+      },
+      "nit": "9012706384"
+    },
+    {
+      "codigo": "23375f",
+      "nombre": "OSYA OCUPACIONAL IPS S.A.S",
+      "meses": {
+        "2026-12": 14,
+        "2026-11": 20,
+        "2026-10": 19
+      },
+      "nit": "9006411565"
+    },
+    {
+      "codigo": "b459c8",
+      "nombre": "EMBOTELLADORA CAPRI LTDA",
+      "meses": {
+        "2026-12": 14,
+        "2026-10": 4,
+        "2026-11": 0
+      },
+      "nit": "8000320712"
     },
     {
       "codigo": "dad4ef",
@@ -246,24 +276,14 @@
       "nit": "9001496931"
     },
     {
-      "codigo": "b459c8",
-      "nombre": "EMBOTELLADORA CAPRI LTDA",
-      "meses": {
-        "2026-12": 11,
-        "2026-10": 4,
-        "2026-11": 0
-      },
-      "nit": "8000320712"
-    },
-    {
-      "codigo": "23375f",
-      "nombre": "OSYA OCUPACIONAL IPS S.A.S",
+      "codigo": "1ba628",
+      "nombre": "RECISERVICIOS LA COSTA S.A.S",
       "meses": {
         "2026-12": 10,
-        "2026-11": 20,
-        "2026-10": 19
+        "2026-11": 22,
+        "2026-10": 14
       },
-      "nit": "9006411565"
+      "nit": "9011641451"
     },
     {
       "codigo": "d4d8c7",
@@ -274,16 +294,6 @@
         "2026-10": 23
       },
       "nit": "9005096555"
-    },
-    {
-      "codigo": "1ba628",
-      "nombre": "RECISERVICIOS LA COSTA S.A.S",
-      "meses": {
-        "2026-12": 9,
-        "2026-11": 22,
-        "2026-10": 14
-      },
-      "nit": "9011641451"
     },
     {
       "codigo": "99b3d6",
@@ -356,6 +366,16 @@
       "nit": "10053421298"
     },
     {
+      "codigo": "2ca4f9",
+      "nombre": "R & A FOOD SAS BRAZZEIRO",
+      "meses": {
+        "2026-12": 4,
+        "2026-11": 22,
+        "2026-10": 2
+      },
+      "nit": "901103672"
+    },
+    {
       "codigo": "dadd5b",
       "nombre": "SERVICIOS TEMPORALES DE COLOMBIA - TEMPOCOLBA",
       "meses": {
@@ -366,14 +386,24 @@
       "nit": "8020102166"
     },
     {
-      "codigo": "2ca4f9",
-      "nombre": "R & A FOOD SAS BRAZZEIRO",
+      "codigo": "564a3b",
+      "nombre": "PUNTO EMPLEO S.A.S.",
       "meses": {
-        "2026-12": 3,
-        "2026-11": 22,
+        "2026-12": 4,
+        "2026-11": 8,
+        "2026-10": 12
+      },
+      "nit": "8010027754"
+    },
+    {
+      "codigo": "e14b95",
+      "nombre": "COLOMBIA HELADOS SAS",
+      "meses": {
+        "2026-12": 4,
+        "2026-11": 6,
         "2026-10": 2
       },
-      "nit": "901103672"
+      "nit": "900529422"
     },
     {
       "codigo": "ba0a51",
@@ -386,14 +416,14 @@
       "nit": "9012165371"
     },
     {
-      "codigo": "564a3b",
-      "nombre": "PUNTO EMPLEO S.A.S.",
+      "codigo": "e1ba56",
+      "nombre": "CARIBE THIEL S.A.S",
       "meses": {
         "2026-12": 3,
-        "2026-11": 8,
-        "2026-10": 12
+        "2026-11": 10,
+        "2026-10": 0
       },
-      "nit": "8010027754"
+      "nit": "9020309724"
     },
     {
       "codigo": "721afa",
@@ -404,6 +434,16 @@
         "2026-10": 2
       },
       "nit": "901902595"
+    },
+    {
+      "codigo": "a3eda9",
+      "nombre": "Sedial Group",
+      "meses": {
+        "2026-12": 3,
+        "2026-11": 10,
+        "2026-10": 0
+      },
+      "nit": "9002177843"
     },
     {
       "codigo": "c7d780",
@@ -455,14 +495,14 @@
       "nit": "9006595836"
     },
     {
-      "codigo": "a3eda9",
-      "nombre": "Sedial Group",
+      "codigo": "f3bad2",
+      "nombre": "ALMACENES GENERALES DE DEPOSITO DE CAFE S A ALMACAFE",
       "meses": {
         "2026-12": 2,
-        "2026-11": 10,
+        "2026-11": 0,
         "2026-10": 0
       },
-      "nit": "9002177843"
+      "nit": "8600109734"
     },
     {
       "codigo": "af42d4",
@@ -555,16 +595,6 @@
       "nit": "811039091"
     },
     {
-      "codigo": "e1ba56",
-      "nombre": "CARIBE THIEL S.A.S",
-      "meses": {
-        "2026-12": 1,
-        "2026-11": 10,
-        "2026-10": 0
-      },
-      "nit": "9020309724"
-    },
-    {
       "codigo": "d85ce6",
       "nombre": "FASALACT SAS",
       "meses": {
@@ -645,14 +675,14 @@
       "nit": "901935596"
     },
     {
-      "codigo": "e14b95",
-      "nombre": "COLOMBIA HELADOS SAS",
+      "codigo": "9a107d",
+      "nombre": "MANEL FOODS S.A.S.",
       "meses": {
         "2026-12": 1,
-        "2026-11": 6,
-        "2026-10": 2
+        "2026-11": 4,
+        "2026-10": 6
       },
-      "nit": "900529422"
+      "nit": "901412787"
     },
     {
       "codigo": "d489a4",
@@ -693,16 +723,6 @@
         "2026-12": 0
       },
       "nit": "9004208881"
-    },
-    {
-      "codigo": "9a107d",
-      "nombre": "MANEL FOODS S.A.S.",
-      "meses": {
-        "2026-11": 4,
-        "2026-10": 6,
-        "2026-12": 0
-      },
-      "nit": "901412787"
     },
     {
       "codigo": "b92576",
@@ -904,14 +924,14 @@
     },
     {
       "periodo": "2025-02",
-      "certificados": 1622,
-      "personas": 1603,
+      "certificados": 1620,
+      "personas": 1601,
       "empresas_activas": 25
     },
     {
       "periodo": "2025-03",
-      "certificados": 1791,
-      "personas": 1770,
+      "certificados": 1790,
+      "personas": 1769,
       "empresas_activas": 33
     },
     {
@@ -928,14 +948,14 @@
     },
     {
       "periodo": "2025-06",
-      "certificados": 1375,
-      "personas": 1364,
+      "certificados": 1373,
+      "personas": 1362,
       "empresas_activas": 40
     },
     {
       "periodo": "2025-07",
-      "certificados": 1873,
-      "personas": 1865,
+      "certificados": 1872,
+      "personas": 1864,
       "empresas_activas": 47
     },
     {
@@ -952,26 +972,26 @@
     },
     {
       "periodo": "2025-10",
-      "certificados": 1503,
-      "personas": 1479,
+      "certificados": 1497,
+      "personas": 1473,
       "empresas_activas": 42
     },
     {
       "periodo": "2025-11",
-      "certificados": 1221,
-      "personas": 1196,
+      "certificados": 1215,
+      "personas": 1190,
       "empresas_activas": 38
     },
     {
       "periodo": "2025-12",
-      "certificados": 1149,
-      "personas": 1109,
+      "certificados": 1141,
+      "personas": 1101,
       "empresas_activas": 41
     },
     {
       "periodo": "2026-01",
-      "certificados": 1788,
-      "personas": 1768,
+      "certificados": 1786,
+      "personas": 1766,
       "empresas_activas": 47
     },
     {
@@ -988,9 +1008,9 @@
     },
     {
       "periodo": "2026-04",
-      "certificados": 1564,
-      "personas": 1507,
-      "empresas_activas": 42
+      "certificados": 1563,
+      "personas": 1506,
+      "empresas_activas": 41
     },
     {
       "periodo": "2026-05",
@@ -1006,8 +1026,8 @@
     },
     {
       "periodo": "2026-07",
-      "certificados": 1630,
-      "personas": 1546,
+      "certificados": 1629,
+      "personas": 1545,
       "empresas_activas": 45
     },
     {
@@ -1039,44 +1059,44 @@
     },
     {
       "periodo": "2026-12",
-      "certificados": 734,
-      "personas": 698,
-      "empresas_activas": 48
+      "certificados": 834,
+      "personas": 788,
+      "empresas_activas": 52
     }
   ],
   "serie_realineada": [
     {
       "periodo": "2026-12",
-      "serie": 691,
-      "resumen": 734
+      "serie": 804,
+      "resumen": 834
     }
   ],
   "yoy": {
     "acum": {
       "lbl": "Enero – diciembre",
-      "a2026": 19466,
-      "a2025": 18037
+      "a2026": 19562,
+      "a2025": 18011
     },
     "mes": {
       "lbl": "Diciembre",
-      "a2026": 734,
-      "a2025": 1149
+      "a2026": 834,
+      "a2025": 1141
     }
   },
   "venc": {
-    "corte": "2026-12-16",
+    "corte": "2026-12-18",
     "ventana_dias": 30,
-    "total": 1385,
-    "emp": 822,
-    "par": 563,
+    "total": 1392,
+    "emp": 844,
+    "par": 548,
     "por_semana": [
       {
         "semana": "2026-W51",
-        "vencen": 279
+        "vencen": 175
       },
       {
         "semana": "2026-W52",
-        "vencen": 251
+        "vencen": 249
       },
       {
         "semana": "2026-W53",
@@ -1084,28 +1104,28 @@
       },
       {
         "semana": "2027-W01",
-        "vencen": 336
+        "vencen": 335
       },
       {
         "semana": "2027-W02",
-        "vencen": 320
+        "vencen": 434
       }
     ],
     "por_empresa": [
       {
         "codigo": "8ac087",
         "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
-        "vencen": 261
+        "vencen": 306
       },
       {
         "codigo": "2b5b45",
         "nombre": "Cinépolis .",
-        "vencen": 124
+        "vencen": 125
       },
       {
         "codigo": "1ba628",
         "nombre": "RECISERVICIOS LA COSTA S.A.S",
-        "vencen": 65
+        "vencen": 64
       },
       {
         "codigo": "2c6b61",
@@ -1115,12 +1135,12 @@
       {
         "codigo": "603a8e",
         "nombre": "ROYAL FILMS S.A.S",
-        "vencen": 63
+        "vencen": 55
       },
       {
         "codigo": "d53a9f",
         "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
-        "vencen": 31
+        "vencen": 30
       },
       {
         "codigo": "c28e76",
@@ -1130,34 +1150,34 @@
       {
         "codigo": "d4d8c7",
         "nombre": "OSTI EST SAS",
-        "vencen": 22
+        "vencen": 19
       },
       {
-        "codigo": "9626c1",
-        "nombre": "CELEMA CENTRAL LECHERA DE MANIZALES",
-        "vencen": 20
+        "codigo": "d85ce6",
+        "nombre": "FASALACT SAS",
+        "vencen": 19
       },
       {
         "codigo": "23375f",
         "nombre": "OSYA OCUPACIONAL IPS S.A.S",
-        "vencen": 18
+        "vencen": 16
       }
     ],
     "por_empresa_todas": [
       {
         "codigo": "8ac087",
         "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
-        "vencen": 261
+        "vencen": 306
       },
       {
         "codigo": "2b5b45",
         "nombre": "Cinépolis .",
-        "vencen": 124
+        "vencen": 125
       },
       {
         "codigo": "1ba628",
         "nombre": "RECISERVICIOS LA COSTA S.A.S",
-        "vencen": 65
+        "vencen": 64
       },
       {
         "codigo": "2c6b61",
@@ -1167,12 +1187,12 @@
       {
         "codigo": "603a8e",
         "nombre": "ROYAL FILMS S.A.S",
-        "vencen": 63
+        "vencen": 55
       },
       {
         "codigo": "d53a9f",
         "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
-        "vencen": 31
+        "vencen": 30
       },
       {
         "codigo": "c28e76",
@@ -1182,22 +1202,17 @@
       {
         "codigo": "d4d8c7",
         "nombre": "OSTI EST SAS",
-        "vencen": 22
-      },
-      {
-        "codigo": "9626c1",
-        "nombre": "CELEMA CENTRAL LECHERA DE MANIZALES",
-        "vencen": 20
-      },
-      {
-        "codigo": "23375f",
-        "nombre": "OSYA OCUPACIONAL IPS S.A.S",
-        "vencen": 18
+        "vencen": 19
       },
       {
         "codigo": "d85ce6",
         "nombre": "FASALACT SAS",
-        "vencen": 18
+        "vencen": 19
+      },
+      {
+        "codigo": "23375f",
+        "nombre": "OSYA OCUPACIONAL IPS S.A.S",
+        "vencen": 16
       },
       {
         "codigo": "6ac898",
@@ -1205,19 +1220,19 @@
         "vencen": 13
       },
       {
-        "codigo": "e14b95",
-        "nombre": "COLOMBIA HELADOS SAS",
-        "vencen": 12
-      },
-      {
         "codigo": "1f2ad1",
         "nombre": "Centro Aseo",
         "vencen": 12
       },
       {
-        "codigo": "1689a7",
-        "nombre": "ECO VIDA INTEGRAL",
-        "vencen": 9
+        "codigo": "e14b95",
+        "nombre": "COLOMBIA HELADOS SAS",
+        "vencen": 11
+      },
+      {
+        "codigo": "9626c1",
+        "nombre": "CELEMA CENTRAL LECHERA DE MANIZALES",
+        "vencen": 10
       },
       {
         "codigo": "24e633",
@@ -1225,23 +1240,23 @@
         "vencen": 9
       },
       {
+        "codigo": "1689a7",
+        "nombre": "ECO VIDA INTEGRAL",
+        "vencen": 8
+      },
+      {
         "codigo": "4a1320",
         "nombre": "EMPRESA POWER SERVICES LTDA",
-        "vencen": 6
-      },
-      {
-        "codigo": "692cd9",
-        "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
-        "vencen": 5
-      },
-      {
-        "codigo": "cc43d6",
-        "nombre": "Integrativa Agropecuaria S.A.S.",
-        "vencen": 4
+        "vencen": 7
       },
       {
         "codigo": "f6044a",
         "nombre": "HOTEL TERMALES TIERRA VIVA",
+        "vencen": 4
+      },
+      {
+        "codigo": "692cd9",
+        "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
         "vencen": 4
       },
       {
@@ -1258,6 +1273,11 @@
         "codigo": "b5be3b",
         "nombre": "Hotel Carretero",
         "vencen": 4
+      },
+      {
+        "codigo": "cc43d6",
+        "nombre": "Integrativa Agropecuaria S.A.S.",
+        "vencen": 3
       },
       {
         "codigo": "ba0a51",
@@ -1280,14 +1300,24 @@
         "vencen": 2
       },
       {
+        "codigo": "e76e26",
+        "nombre": "ASTEMPRO LTDA",
+        "vencen": 2
+      },
+      {
         "codigo": "eb8357",
         "nombre": "LOGISTICA CIRCULAR S.A.S",
         "vencen": 2
       },
       {
-        "codigo": "66accf",
-        "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
-        "vencen": 1
+        "codigo": "cbee32",
+        "nombre": "INDUSTRIAS NORMANDY SA",
+        "vencen": 2
+      },
+      {
+        "codigo": "b459c8",
+        "nombre": "EMBOTELLADORA CAPRI LTDA",
+        "vencen": 2
       },
       {
         "codigo": "7f6fc3",
@@ -1300,23 +1330,23 @@
         "vencen": 1
       },
       {
-        "codigo": "8340e0",
-        "nombre": "ALADINO SALAS DE JUEGOS",
-        "vencen": 1
-      },
-      {
         "codigo": "2ca4f9",
         "nombre": "R & A FOOD SAS BRAZZEIRO",
         "vencen": 1
       },
       {
-        "codigo": "a849aa",
-        "nombre": "CAFE IGUANA .",
+        "codigo": "8340e0",
+        "nombre": "ALADINO SALAS DE JUEGOS",
         "vencen": 1
       },
       {
         "codigo": "c2779c",
         "nombre": "ÜMAN TEMPORAL SERVICES SAS",
+        "vencen": 1
+      },
+      {
+        "codigo": "a849aa",
+        "nombre": "CAFE IGUANA .",
         "vencen": 1
       },
       {
@@ -1333,33 +1363,23 @@
         "codigo": "3b0e79",
         "nombre": "EL GURU NUTRICIONAL SAS",
         "vencen": 1
-      },
-      {
-        "codigo": "e76e26",
-        "nombre": "ASTEMPRO LTDA",
-        "vencen": 1
-      },
-      {
-        "codigo": "cbee32",
-        "nombre": "INDUSTRIAS NORMANDY SA",
-        "vencen": 1
       }
     ]
   },
   "venc60": {
-    "corte": "2026-12-16",
+    "corte": "2026-12-18",
     "ventana_dias": 60,
-    "total": 3386,
-    "emp": 1998,
-    "par": 1388,
+    "total": 3390,
+    "emp": 2034,
+    "par": 1356,
     "por_semana": [
       {
         "semana": "2026-W51",
-        "vencen": 279
+        "vencen": 175
       },
       {
         "semana": "2026-W52",
-        "vencen": 251
+        "vencen": 249
       },
       {
         "semana": "2026-W53",
@@ -1367,11 +1387,11 @@
       },
       {
         "semana": "2027-W01",
-        "vencen": 336
+        "vencen": 335
       },
       {
         "semana": "2027-W02",
-        "vencen": 435
+        "vencen": 434
       },
       {
         "semana": "2027-W03",
@@ -1388,13 +1408,17 @@
       {
         "semana": "2027-W06",
         "vencen": 422
+      },
+      {
+        "semana": "2027-W07",
+        "vencen": 112
       }
     ],
     "por_empresa": [
       {
         "codigo": "8ac087",
         "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
-        "vencen": 680
+        "vencen": 683
       },
       {
         "codigo": "603a8e",
@@ -1404,17 +1428,17 @@
       {
         "codigo": "2b5b45",
         "nombre": "Cinépolis .",
-        "vencen": 204
+        "vencen": 208
       },
       {
         "codigo": "1ba628",
         "nombre": "RECISERVICIOS LA COSTA S.A.S",
-        "vencen": 135
+        "vencen": 147
       },
       {
         "codigo": "cc43d6",
         "nombre": "Integrativa Agropecuaria S.A.S.",
-        "vencen": 68
+        "vencen": 72
       },
       {
         "codigo": "2c6b61",
@@ -1424,7 +1448,7 @@
       {
         "codigo": "1f2ad1",
         "nombre": "Centro Aseo",
-        "vencen": 53
+        "vencen": 55
       },
       {
         "codigo": "a3eda9",
@@ -1432,21 +1456,21 @@
         "vencen": 51
       },
       {
-        "codigo": "d4d8c7",
-        "nombre": "OSTI EST SAS",
-        "vencen": 37
+        "codigo": "8ec1e0",
+        "nombre": "SOLUCIONES ENVIEXPRESS",
+        "vencen": 39
       },
       {
         "codigo": "d53a9f",
         "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
-        "vencen": 36
+        "vencen": 37
       }
     ],
     "por_empresa_todas": [
       {
         "codigo": "8ac087",
         "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
-        "vencen": 680
+        "vencen": 683
       },
       {
         "codigo": "603a8e",
@@ -1456,17 +1480,17 @@
       {
         "codigo": "2b5b45",
         "nombre": "Cinépolis .",
-        "vencen": 204
+        "vencen": 208
       },
       {
         "codigo": "1ba628",
         "nombre": "RECISERVICIOS LA COSTA S.A.S",
-        "vencen": 135
+        "vencen": 147
       },
       {
         "codigo": "cc43d6",
         "nombre": "Integrativa Agropecuaria S.A.S.",
-        "vencen": 68
+        "vencen": 72
       },
       {
         "codigo": "2c6b61",
@@ -1476,7 +1500,7 @@
       {
         "codigo": "1f2ad1",
         "nombre": "Centro Aseo",
-        "vencen": 53
+        "vencen": 55
       },
       {
         "codigo": "a3eda9",
@@ -1484,29 +1508,29 @@
         "vencen": 51
       },
       {
-        "codigo": "d4d8c7",
-        "nombre": "OSTI EST SAS",
-        "vencen": 37
+        "codigo": "8ec1e0",
+        "nombre": "SOLUCIONES ENVIEXPRESS",
+        "vencen": 39
       },
       {
         "codigo": "d53a9f",
         "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
-        "vencen": 36
+        "vencen": 37
+      },
+      {
+        "codigo": "d4d8c7",
+        "nombre": "OSTI EST SAS",
+        "vencen": 35
+      },
+      {
+        "codigo": "d85ce6",
+        "nombre": "FASALACT SAS",
+        "vencen": 28
       },
       {
         "codigo": "1689a7",
         "nombre": "ECO VIDA INTEGRAL",
-        "vencen": 29
-      },
-      {
-        "codigo": "9626c1",
-        "nombre": "CELEMA CENTRAL LECHERA DE MANIZALES",
         "vencen": 28
-      },
-      {
-        "codigo": "23375f",
-        "nombre": "OSYA OCUPACIONAL IPS S.A.S",
-        "vencen": 27
       },
       {
         "codigo": "c28e76",
@@ -1514,18 +1538,13 @@
         "vencen": 27
       },
       {
-        "codigo": "d85ce6",
-        "nombre": "FASALACT SAS",
-        "vencen": 26
-      },
-      {
-        "codigo": "8ec1e0",
-        "nombre": "SOLUCIONES ENVIEXPRESS",
-        "vencen": 26
-      },
-      {
         "codigo": "4a1320",
         "nombre": "EMPRESA POWER SERVICES LTDA",
+        "vencen": 25
+      },
+      {
+        "codigo": "23375f",
+        "nombre": "OSYA OCUPACIONAL IPS S.A.S",
         "vencen": 24
       },
       {
@@ -1534,13 +1553,23 @@
         "vencen": 22
       },
       {
+        "codigo": "9626c1",
+        "nombre": "CELEMA CENTRAL LECHERA DE MANIZALES",
+        "vencen": 19
+      },
+      {
+        "codigo": "b459c8",
+        "nombre": "EMBOTELLADORA CAPRI LTDA",
+        "vencen": 19
+      },
+      {
         "codigo": "8340e0",
         "nombre": "ALADINO SALAS DE JUEGOS",
         "vencen": 15
       },
       {
-        "codigo": "b459c8",
-        "nombre": "EMBOTELLADORA CAPRI LTDA",
+        "codigo": "9b149c",
+        "nombre": "Produempak EFC",
         "vencen": 15
       },
       {
@@ -1556,17 +1585,12 @@
       {
         "codigo": "e14b95",
         "nombre": "COLOMBIA HELADOS SAS",
-        "vencen": 13
-      },
-      {
-        "codigo": "9b149c",
-        "nombre": "Produempak EFC",
-        "vencen": 11
+        "vencen": 12
       },
       {
         "codigo": "c2779c",
         "nombre": "ÜMAN TEMPORAL SERVICES SAS",
-        "vencen": 10
+        "vencen": 11
       },
       {
         "codigo": "24e633",
@@ -1579,14 +1603,14 @@
         "vencen": 9
       },
       {
-        "codigo": "692cd9",
-        "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
-        "vencen": 8
-      },
-      {
         "codigo": "39a3fe",
         "nombre": "VICTORIA C SAS",
         "vencen": 8
+      },
+      {
+        "codigo": "692cd9",
+        "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
+        "vencen": 7
       },
       {
         "codigo": "c57e9b",
@@ -1604,19 +1628,19 @@
         "vencen": 7
       },
       {
+        "codigo": "cbee32",
+        "nombre": "INDUSTRIAS NORMANDY SA",
+        "vencen": 7
+      },
+      {
         "codigo": "af291e",
         "nombre": "ASEOS COLOMBIANOS ASEOCOLBA SA",
         "vencen": 6
       },
       {
-        "codigo": "cbee32",
-        "nombre": "INDUSTRIAS NORMANDY SA",
+        "codigo": "5a73a4",
+        "nombre": "Bioservicios S.A.S",
         "vencen": 6
-      },
-      {
-        "codigo": "66accf",
-        "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
-        "vencen": 5
       },
       {
         "codigo": "c7d780",
@@ -1629,11 +1653,6 @@
         "vencen": 5
       },
       {
-        "codigo": "5a73a4",
-        "nombre": "Bioservicios S.A.S",
-        "vencen": 5
-      },
-      {
         "codigo": "f6044a",
         "nombre": "HOTEL TERMALES TIERRA VIVA",
         "vencen": 4
@@ -1641,6 +1660,11 @@
       {
         "codigo": "ba0a51",
         "nombre": "SANILAB IPS SAS",
+        "vencen": 4
+      },
+      {
+        "codigo": "66accf",
+        "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
         "vencen": 4
       },
       {
@@ -1656,6 +1680,11 @@
       {
         "codigo": "7f6fc3",
         "nombre": "AMERICAN CHEESE CAKES",
+        "vencen": 2
+      },
+      {
+        "codigo": "a849aa",
+        "nombre": "CAFE IGUANA .",
         "vencen": 2
       },
       {
@@ -1704,11 +1733,6 @@
         "vencen": 1
       },
       {
-        "codigo": "a849aa",
-        "nombre": "CAFE IGUANA .",
-        "vencen": 1
-      },
-      {
         "codigo": "be428a",
         "nombre": "CAMARON PAISA",
         "vencen": 1
@@ -1729,13 +1753,13 @@
         "vencen": 1
       },
       {
-        "codigo": "c19b6a",
-        "nombre": "INDUSTRIAS LA CABAÑA S.A.S",
+        "codigo": "e7c194",
+        "nombre": "VIVE CAFÉ S.A. BIC",
         "vencen": 1
       },
       {
-        "codigo": "e7c194",
-        "nombre": "VIVE CAFÉ S.A. BIC",
+        "codigo": "c19b6a",
+        "nombre": "INDUSTRIAS LA CABAÑA S.A.S",
         "vencen": 1
       },
       {
@@ -1753,16 +1777,16 @@
   "recompra": {
     "periodo": "2026-12",
     "dias_gracia_tarde": 90,
-    "elegibles": 1146,
+    "elegibles": 1137,
     "renovaron_a_tiempo": 0,
-    "renovaron_tarde": 12,
-    "no_renovaron": 1134,
-    "tasa_recompra": 0.0105,
+    "renovaron_tarde": 14,
+    "no_renovaron": 1123,
+    "tasa_recompra": 0.0123,
     "dias_promedio_de_atraso": 5,
     "ventana_abierta": true,
     "ventana_cierra": "2027-03-31",
     "ventana_dias_totales": 120,
-    "ventana_dias_corridos": 15,
+    "ventana_dias_corridos": 17,
     "en_revision": null
   },
   "recompra_cerrada": {
@@ -1809,10 +1833,10 @@
   "atribucion": {
     "desde": "2026-12-01",
     "hasta": "2026-12-31",
-    "registros_periodo": 738,
+    "registros_periodo": 785,
     "con_atribucion": 3,
-    "sin_atribucion": 735,
-    "cobertura": 0.0041,
+    "sin_atribucion": 782,
+    "cobertura": 0.0038,
     "por_fuente": [
       {
         "fuente": "chatgpt.com",
@@ -1829,10 +1853,10 @@
   "cursos": {
     "ventana": "ultimos_12m",
     "periodo": null,
-    "desde": "2025-12-16",
-    "hasta": "2026-12-16",
+    "desde": "2025-12-18",
+    "hasta": "2026-12-18",
     "total_cursos": 23,
-    "certificados_en_la_ventana": 20112,
+    "certificados_en_la_ventana": 20104,
     "cursos_con_certificaciones_sin_precio": 1,
     "cursos": [
       {
@@ -1842,9 +1866,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 16735,
+        "certificados": 16713,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 16735
+        "certificados_ultimos_12m": 16713
       },
       {
         "course_id": "69cafe131c643a704603cec2",
@@ -1853,9 +1877,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 1849,
+        "certificados": 1864,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 1849
+        "certificados_ultimos_12m": 1864
       },
       {
         "course_id": "6aa8407f4d530241fb09ecd2",
@@ -1875,9 +1899,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 365,
+        "certificados": 373,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 365
+        "certificados_ultimos_12m": 373
       },
       {
         "course_id": "5f639daf5ca6f4512b166e22",
@@ -1897,9 +1921,9 @@
         "tipo": null,
         "privado": false,
         "activo": true,
-        "certificados": 138,
+        "certificados": 128,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 138
+        "certificados_ultimos_12m": 128
       },
       {
         "course_id": "5fabfbdab2b79336e906b002",
@@ -1913,22 +1937,22 @@
         "certificados_ultimos_12m": 118
       },
       {
-        "course_id": "69fe62a8f8daa4fa480f9644",
-        "nombre": "PLAN DE MANEJO INTEGRAL DE RESIDUOS",
-        "precio": 20000,
-        "tipo": null,
-        "privado": true,
-        "activo": true,
-        "certificados": 85,
-        "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 85
-      },
-      {
         "course_id": "6a5ff9517487a19421020ca2",
         "nombre": "Manipulación de alimentos - COMLEMO",
         "precio": 20000,
         "tipo": null,
         "privado": false,
+        "activo": true,
+        "certificados": 86,
+        "alerta_sin_precio": false,
+        "certificados_ultimos_12m": 86
+      },
+      {
+        "course_id": "69fe62a8f8daa4fa480f9644",
+        "nombre": "PLAN DE MANEJO INTEGRAL DE RESIDUOS",
+        "precio": 20000,
+        "tipo": null,
+        "privado": true,
         "activo": true,
         "certificados": 85,
         "alerta_sin_precio": false,
@@ -1968,17 +1992,6 @@
         "certificados_ultimos_12m": 19
       },
       {
-        "course_id": "67b87bab8998e8afd7dad40c",
-        "nombre": "Manipulación de Alimentos - BPM",
-        "precio": 20000,
-        "tipo": null,
-        "privado": true,
-        "activo": false,
-        "certificados": 2,
-        "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 2
-      },
-      {
         "course_id": "69a1f3e5c739d682f80b9032",
         "nombre": "Capacitación nueva",
         "precio": 20000,
@@ -2001,26 +2014,15 @@
         "certificados_ultimos_12m": 2
       },
       {
-        "course_id": "67c86753ca533f8673b7fc1a",
-        "nombre": "Manipulación de Alimentos - BPM - Enfoque en cárnicos",
+        "course_id": "67b87bab8998e8afd7dad40c",
+        "nombre": "Manipulación de Alimentos - BPM",
         "precio": 20000,
         "tipo": null,
         "privado": true,
         "activo": false,
-        "certificados": 1,
+        "certificados": 2,
         "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 1
-      },
-      {
-        "course_id": "67c868fdca533f8673b7fc1b",
-        "nombre": "Manipulación de Alimentos - BPM - Enfoque en medicamentos",
-        "precio": 20000,
-        "tipo": null,
-        "privado": true,
-        "activo": false,
-        "certificados": 1,
-        "alerta_sin_precio": false,
-        "certificados_ultimos_12m": 1
+        "certificados_ultimos_12m": 2
       },
       {
         "course_id": "692232887e30128b9104c6e6",
@@ -2045,8 +2047,30 @@
         "certificados_ultimos_12m": 1
       },
       {
-        "course_id": "661765a919a128a144afd51e",
-        "nombre": "Manipulación de alimentos - Puerto Barranquilla",
+        "course_id": "67c86753ca533f8673b7fc1a",
+        "nombre": "Manipulación de Alimentos - BPM - Enfoque en cárnicos",
+        "precio": 20000,
+        "tipo": null,
+        "privado": true,
+        "activo": false,
+        "certificados": 1,
+        "alerta_sin_precio": false,
+        "certificados_ultimos_12m": 1
+      },
+      {
+        "course_id": "67c868fdca533f8673b7fc1b",
+        "nombre": "Manipulación de Alimentos - BPM - Enfoque en medicamentos",
+        "precio": 20000,
+        "tipo": null,
+        "privado": true,
+        "activo": false,
+        "certificados": 1,
+        "alerta_sin_precio": false,
+        "certificados_ultimos_12m": 1
+      },
+      {
+        "course_id": "69fe6276f8daa4fa480f9643",
+        "nombre": "PLAN0",
         "precio": 20000,
         "tipo": null,
         "privado": false,
@@ -2078,8 +2102,8 @@
         "certificados_ultimos_12m": 0
       },
       {
-        "course_id": "69fe6276f8daa4fa480f9643",
-        "nombre": "PLAN0",
+        "course_id": "661765a919a128a144afd51e",
+        "nombre": "Manipulación de alimentos - Puerto Barranquilla",
         "precio": 20000,
         "tipo": null,
         "privado": false,
@@ -2101,7 +2125,7 @@
     {
       "n": "Registros de curso cuyo course_id no existe en courses",
       "d": "No tienen precio asociado, de modo que no entran en el ingreso estimado ni en el cruce contra Siigo.",
-      "r": "4.998 de 160.216 · 3.12 %",
+      "r": "4.997 de 160.312 · 3.12 %",
       "p": 7.5,
       "peso": "alta"
     },
@@ -2129,35 +2153,35 @@
     {
       "n": "Registros de curso cuyo user_id no existe en users",
       "d": "Se cuentan en el total pero no se pueden atribuir a una empresa ni a un canal. Descuadran el total contra la suma por empresa.",
-      "r": "10 de 160.216 · 0.01 %",
+      "r": "10 de 160.312 · 0.01 %",
       "p": 0.1,
       "peso": "critica"
     },
     {
       "n": "Certificaciones completas y pagadas sin cert_date",
       "d": "No caen en ningún periodo. Desaparecen del corte mensual, de la serie histórica y del cruce contable, sin aparecer como error en ninguna parte.",
-      "r": "0 de 118.003 · 0.00 %",
+      "r": "0 de 118.081 · 0.00 %",
       "p": 0,
       "peso": "critica"
     },
     {
       "n": "cert_date que no es una fecha Y-m-d válida",
       "d": "Los rangos de MongoDB respetan el tipo: un valor que no es texto con formato Y-m-d queda fuera de todas las consultas de periodo en silencio.",
-      "r": "0 de 118.003 · 0.00 %",
+      "r": "0 de 118.081 · 0.00 %",
       "p": 0,
       "peso": "critica"
     },
     {
       "n": "Usuarios sin created_at",
       "d": "No entran en el conteo de registros del periodo, de modo que la cobertura de atribución sale inflada.",
-      "r": "0 de 158.115 · 0.00 %",
+      "r": "0 de 158.152 · 0.00 %",
       "p": 0,
       "peso": "media"
     },
     {
       "n": "Usuarios con created_at guardado como texto",
       "d": "Los rangos de fecha no los alcanzan. La atribución de origen los ignora en silencio y puede devolver cero sin fallar.",
-      "r": "0 de 158.115 · 0.00 %",
+      "r": "0 de 158.152 · 0.00 %",
       "p": 0,
       "peso": "alta"
     },
@@ -2176,13 +2200,13 @@
     "como_se_calcula": "El puntaje parte de 100 y cada verificación lo multiplica por (1 - peso/100 × min(1, tasa / umbral)). Peso y umbral van explícitos en cada verificación para que el cálculo sea auditable y reproducible."
   },
   "universo": {
-    "user_course": 160216,
-    "users": 158115,
+    "user_course": 160312,
+    "users": 158152,
     "courses": 23
   },
   "tramites": {
     "regla": "tramites-metrics-v1",
-    "generado_en": "2026-12-16T19:38:17.666Z",
+    "generado_en": "2026-12-18T15:56:27.071Z",
     "periodo": "2026-12",
     "ingenieros": {
       "activos": 14,
@@ -2209,16 +2233,16 @@
           "solicitudes_abiertas": 18,
           "solicitudes_recibidas_periodo": 2,
           "solicitudes_cerradas_periodo": 1,
-          "citas_periodo": 3,
+          "citas_periodo": 5,
           "citas": {
-            "total": 3,
-            "completadas": 1,
+            "total": 5,
+            "completadas": 2,
             "canceladas": 0,
             "programadas": 1,
             "confirmadas": 0,
-            "en_progreso": 1,
-            "resueltas": 1,
-            "pendientes": 2,
+            "en_progreso": 2,
+            "resueltas": 2,
+            "pendientes": 3,
             "cumplimiento": 1
           },
           "avance_promedio": 28,
@@ -2356,16 +2380,16 @@
           "solicitudes_abiertas": 0,
           "solicitudes_recibidas_periodo": 0,
           "solicitudes_cerradas_periodo": 0,
-          "citas_periodo": 10,
+          "citas_periodo": 12,
           "citas": {
-            "total": 10,
-            "completadas": 10,
+            "total": 12,
+            "completadas": 11,
             "canceladas": 0,
             "programadas": 0,
             "confirmadas": 0,
-            "en_progreso": 0,
-            "resueltas": 10,
-            "pendientes": 0,
+            "en_progreso": 1,
+            "resueltas": 11,
+            "pendientes": 1,
             "cumplimiento": 1
           },
           "avance_promedio": null,
@@ -2377,16 +2401,16 @@
           "solicitudes_abiertas": 0,
           "solicitudes_recibidas_periodo": 0,
           "solicitudes_cerradas_periodo": 0,
-          "citas_periodo": 10,
+          "citas_periodo": 11,
           "citas": {
-            "total": 10,
-            "completadas": 5,
+            "total": 11,
+            "completadas": 7,
             "canceladas": 0,
-            "programadas": 1,
+            "programadas": 0,
             "confirmadas": 0,
             "en_progreso": 4,
-            "resueltas": 5,
-            "pendientes": 5,
+            "resueltas": 7,
+            "pendientes": 4,
             "cumplimiento": 1
           },
           "avance_promedio": null,
@@ -2500,16 +2524,16 @@
       ],
       "que_mide_la_carga": "Solicitudes INVIMA abiertas. No incluye visitas en sitio —asesorías, auditorías, seguimientos, capacitaciones—, que la plataforma registra como citas y no como carga.",
       "sin_carga_con_citas": 4,
-      "citas_periodo_total": 39,
+      "citas_periodo_total": 44,
       "citas": {
-        "total": 39,
-        "completadas": 26,
+        "total": 44,
+        "completadas": 30,
         "canceladas": 0,
-        "programadas": 3,
+        "programadas": 2,
         "confirmadas": 1,
-        "en_progreso": 9,
-        "resueltas": 26,
-        "pendientes": 13,
+        "en_progreso": 11,
+        "resueltas": 30,
+        "pendientes": 14,
         "cumplimiento": 1,
         "sin_ingeniero": 0,
         "como_se_mide": "El cumplimiento se mide sobre las citas RESUELTAS (completadas + canceladas). Las programadas, confirmadas y en progreso no han fallado todavía y van aparte: contarlas abajo haría que un mes en curso saliera peor solo por tener citas por delante. Sin citas resueltas sale sin dato, no en cero. Y cuidado con la lectura fácil: un cumplimiento del 100 % con citas por delante no dice que se atendieran todas, dice que de las resueltas no se canceló ninguna."
@@ -2543,7 +2567,7 @@
         {
           "proceso": "Pendiente por asignar-1780073348381-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 188,
+          "dias_abierta": 189.8,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2551,7 +2575,7 @@
         {
           "proceso": "Pendiente por asignar-1780073348381-C",
           "etapa": "ELABORACIÓN ANTICIPO",
-          "dias_abierta": 188,
+          "dias_abierta": 189.8,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2559,7 +2583,7 @@
         {
           "proceso": "Pendiente por asignar-1780073348381-C",
           "etapa": "ENVÍO INFORME RESOLUCIÓN",
-          "dias_abierta": 188,
+          "dias_abierta": 189.8,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2567,7 +2591,7 @@
         {
           "proceso": "Pendiente por asignar-1780606741235-C",
           "etapa": "TIEMPO DE RESPUESTA RESOLUCIÓN INVMAGIL",
-          "dias_abierta": 187.1,
+          "dias_abierta": 189,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2575,7 +2599,15 @@
         {
           "proceso": "Pendiente por asignar-1780606741235-C",
           "etapa": "ENVÍO INFORME RESOLUCIÓN",
-          "dias_abierta": 187.1,
+          "dias_abierta": 189,
+          "mediana_de_la_etapa": 0,
+          "sin_asignar": false,
+          "excede": true
+        },
+        {
+          "proceso": "Pendiente por asignar-1782241508525-C",
+          "etapa": "VERIFICACIÓN DOCUMENTAL",
+          "dias_abierta": 175,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2583,7 +2615,7 @@
         {
           "proceso": "Pendiente por asignar-1782242832311-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 173.1,
+          "dias_abierta": 174.9,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2591,7 +2623,7 @@
         {
           "proceso": "Pendiente por asignar-1782495656404-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 173.1,
+          "dias_abierta": 174.9,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2599,7 +2631,7 @@
         {
           "proceso": "Pendiente por asignar-1782495737392-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 173.1,
+          "dias_abierta": 174.9,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2607,7 +2639,7 @@
         {
           "proceso": "Pendiente por asignar-1782495670128-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 173.1,
+          "dias_abierta": 174.9,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2615,15 +2647,7 @@
         {
           "proceso": "Pendiente por asignar-1782495726560-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 173.1,
-          "mediana_de_la_etapa": 0,
-          "sin_asignar": false,
-          "excede": true
-        },
-        {
-          "proceso": "Pendiente por asignar-1782241508525-C",
-          "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 173.1,
+          "dias_abierta": 174.9,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2631,7 +2655,7 @@
         {
           "proceso": "Pendiente por asignar-1782505657176-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 173,
+          "dias_abierta": 174.8,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2639,7 +2663,7 @@
         {
           "proceso": "Pendiente por asignar-1782495635730-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 172.8,
+          "dias_abierta": 174.7,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2647,7 +2671,7 @@
         {
           "proceso": "Pendiente por asignar-1782833001399-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 169.2,
+          "dias_abierta": 171,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2655,7 +2679,7 @@
         {
           "proceso": "Pendiente por asignar-1782241508525-C",
           "etapa": "ELABORACIÓN ANTICIPO",
-          "dias_abierta": 168.9,
+          "dias_abierta": 170.8,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2663,7 +2687,7 @@
         {
           "proceso": "Pendiente por asignar-1782194950528-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 161.8,
+          "dias_abierta": 163.6,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2671,7 +2695,7 @@
         {
           "proceso": "Pendiente por asignar-1782194966641-C",
           "etapa": "VERIFICACIÓN DOCUMENTAL",
-          "dias_abierta": 154.9,
+          "dias_abierta": 156.7,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2679,7 +2703,7 @@
         {
           "proceso": "Pendiente por asignar-1787778838171-C",
           "etapa": "ELABORACIÓN ANTICIPO",
-          "dias_abierta": 111.9,
+          "dias_abierta": 113.8,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2687,7 +2711,7 @@
         {
           "proceso": "Pendiente por asignar-1787784015108-C",
           "etapa": "ELABORACIÓN ANTICIPO",
-          "dias_abierta": 111.9,
+          "dias_abierta": 113.7,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2695,7 +2719,7 @@
         {
           "proceso": "Pendiente por asignar-1787784015108-C",
           "etapa": "TIEMPO DE RESPUESTA RESOLUCIÓN INVMAGIL",
-          "dias_abierta": 111.8,
+          "dias_abierta": 113.7,
           "mediana_de_la_etapa": 0,
           "sin_asignar": false,
           "excede": true
@@ -2777,14 +2801,14 @@
   },
   "alimentia": {
     "regla": "alimentia-metrics-v2",
-    "generado_en": "2026-12-16T19:38:18.162Z",
+    "generado_en": "2026-12-18T15:56:27.260Z",
     "periodo": "2026-12",
-    "dias_del_periodo": 16,
+    "dias_del_periodo": 18,
     "empresas": 2,
     "con_obligacion": 2,
-    "esperados": 304,
+    "esperados": 342,
     "entregados": 9,
-    "cumplimiento": 0.0296,
+    "cumplimiento": 0.0263,
     "sin_un_solo_registro": 1,
     "detalle": [
       {
@@ -2796,8 +2820,8 @@
         "fecha_alta": "2026-11-03",
         "sedes": 1,
         "formatos_habilitados": 10,
-        "dias_contados": 16,
-        "esperados": 160,
+        "dias_contados": 18,
+        "esperados": 180,
         "entregados": 0,
         "cumplimiento": 0,
         "ultimo_diligenciamiento": null
@@ -2811,10 +2835,10 @@
         "fecha_alta": "2026-09-11",
         "sedes": 1,
         "formatos_habilitados": 9,
-        "dias_contados": 16,
-        "esperados": 144,
+        "dias_contados": 18,
+        "esperados": 162,
         "entregados": 9,
-        "cumplimiento": 0.0625,
+        "cumplimiento": 0.0556,
         "ultimo_diligenciamiento": "2026-12-04"
       }
     ],
@@ -2834,10 +2858,10 @@
         "company_id": "a5897837-e91f-49f7-b20e-8b1b4f143649",
         "nombre": "Café Kumanday sas",
         "nit": "901868260-2",
-        "cumplimiento": 0.0625,
+        "cumplimiento": 0.0556,
         "entregados": 9,
         "ultimo_diligenciamiento": "2026-12-04",
-        "dias_sin_diligenciar": 12,
+        "dias_sin_diligenciar": 14,
         "nunca_empezo": false
       }
     ],
@@ -2854,12 +2878,12 @@
       {
         "n": "Producción",
         "v": 100,
-        "d": "Diciembre 2026 contra el mismo mes del año anterior: 1.422 proyectadas contra 1.149, +23,8 %. Se mapea 0–20 % de crecimiento a 50–100 puntos. Diciembre 2026 lleva 16 de 31 días y va en 734 certificaciones observadas; el índice proyecta a 1.422 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
+        "d": "Diciembre 2026 contra el mismo mes del año anterior: 1.436 proyectadas contra 1.141, +25,9 %. Se mapea 0–20 % de crecimiento a 50–100 puntos. Diciembre 2026 lleva 18 de 31 días y va en 834 certificaciones observadas; el índice proyecta a 1.436 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
       },
       {
         "n": "Reposición",
-        "v": 51,
-        "d": "Certificaciones del mes sobre vencimientos de los próximos 30 días, medidos el 2026-12-16: 1.422 proyectadas / 1.385 = 1,03. Paridad (1,00) vale 50 puntos. Diciembre 2026 lleva 16 de 31 días y va en 734 certificaciones observadas; el índice proyecta a 1.422 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
+        "v": 52,
+        "d": "Certificaciones del mes sobre vencimientos de los próximos 30 días, medidos el 2026-12-18: 1.436 proyectadas / 1.392 = 1,03. Paridad (1,00) vale 50 puntos. Diciembre 2026 lleva 18 de 31 días y va en 834 certificaciones observadas; el índice proyecta a 1.436 al ritmo actual, porque comparar un mes a medias contra uno completo da un derrumbe falso. El comparativo anual de más abajo muestra lo observado sin proyectar: por eso las dos cifras difieren."
       },
       {
         "n": "Calidad del dato",
@@ -2868,19 +2892,19 @@
       },
       {
         "n": "Diversificación",
-        "v": 39,
-        "d": "Un solo cliente concentra el 30,5 % del canal empresa. Cada punto de concentración descuenta dos puntos del componente."
+        "v": 40,
+        "d": "Un solo cliente concentra el 30,0 % del canal empresa. Cada punto de concentración descuenta dos puntos del componente."
       }
     ]
   },
-  "precioMedioObservado": 16887,
+  "precioMedioObservado": 16901,
   "meses_cerrados": [
     "2026-09",
     "2026-10",
     "2026-11"
   ],
   "deriva_meses_cerrados": {
-    "desde": "2026-12-16",
+    "desde": "2026-12-18",
     "cambios": [
       {
         "periodo": "2026-11",
@@ -2925,7 +2949,7 @@
     ]
   },
   "meses_cerrados_que_cambiaron": {
-    "desde": "2026-12-16",
+    "desde": "2026-12-18",
     "cambios": [
       {
         "periodo": "2026-11",
@@ -2981,9 +3005,9 @@
       "para": "todos",
       "id": "ritmo-2026-12",
       "severidad": "critica",
-      "titulo": "El ritmo de diciembre va 30,5 % por debajo de noviembre",
-      "detalle": "45.9 certificaciones por día contra 66.0. Comparación por ritmo diario, no por total: diciembre lleva 16 de 31 días.",
-      "cifra": -30.5,
+      "titulo": "El ritmo de diciembre va 29,8 % por debajo de noviembre",
+      "detalle": "46.3 certificaciones por día contra 66.0. Comparación por ritmo diario, no por total: diciembre lleva 18 de 31 días.",
+      "cifra": -29.8,
       "seccion": "volumen",
       "accion": "Mirar qué empresas dejaron de certificar en la cartera."
     },
@@ -3069,19 +3093,19 @@
       "para": "todos",
       "id": "vencimientos-2026-12",
       "severidad": "atencion",
-      "titulo": "1.385 certificados vencen en los próximos 30 días",
-      "detalle": "822 vinculados a empresa, que se contactan en bloque, y 563 particulares, que son uno a uno.",
-      "cifra": 1385,
+      "titulo": "1.392 certificados vencen en los próximos 30 días",
+      "detalle": "844 vinculados a empresa, que se contactan en bloque, y 548 particulares, que son uno a uno.",
+      "cifra": 1392,
       "seccion": "vencimientos",
       "accion": "Lanzar el contacto del canal corporativo antes de que venzan."
     },
     {
       "para": "todos",
-      "id": "vencimientos-pico-2026-12-2027-W01",
+      "id": "vencimientos-pico-2026-12-2027-W02",
       "severidad": "atencion",
-      "titulo": "336 vencimientos concentrados en la semana 2027-W01",
-      "detalle": "Es el 24,3 % de toda la cola en una sola semana.",
-      "cifra": 336,
+      "titulo": "434 vencimientos concentrados en la semana 2027-W02",
+      "detalle": "Es el 31,2 % de toda la cola en una sola semana.",
+      "cifra": 434,
       "seccion": "vencimientos",
       "accion": "Preparar la capacidad de esa semana con anticipación."
     },
@@ -3099,9 +3123,9 @@
       "para": "todos",
       "id": "empresa-caida-2026-12-j-d-distribuciones-del-occidente",
       "severidad": "atencion",
-      "titulo": "J&D DISTRIBUCIONES DEL OCCIDENTE cayó 97,7 %",
+      "titulo": "J&D DISTRIBUCIONES DEL OCCIDENTE cayó 98,0 %",
       "detalle": "83 en noviembre contra 1 en diciembre, comparado por ritmo diario.",
-      "cifra": -97.7,
+      "cifra": -98,
       "seccion": "empresas",
       "accion": "Averiguar si es estacional o si se fueron."
     },
@@ -3109,9 +3133,9 @@
       "para": "todos",
       "id": "empresa-caida-2026-12-integrativa-agropecuaria-s-a-s-",
       "severidad": "atencion",
-      "titulo": "Integrativa Agropecuaria S.A.S. cayó 89,6 %",
+      "titulo": "Integrativa Agropecuaria S.A.S. cayó 90,7 %",
       "detalle": "36 en noviembre contra 2 en diciembre, comparado por ritmo diario.",
-      "cifra": -89.6,
+      "cifra": -90.7,
       "seccion": "empresas",
       "accion": "Averiguar si es estacional o si se fueron."
     },
@@ -3119,9 +3143,9 @@
       "para": "todos",
       "id": "empresa-caida-2026-12-distribuidora-de-vinos-y-licores-s-a-s-",
       "severidad": "atencion",
-      "titulo": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S. cayó 89,5 %",
+      "titulo": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S. cayó 90,7 %",
       "detalle": "197 en noviembre contra 11 en diciembre, comparado por ritmo diario.",
-      "cifra": -89.5,
+      "cifra": -90.7,
       "seccion": "empresas",
       "accion": "Averiguar si es estacional o si se fueron."
     },
@@ -3129,9 +3153,9 @@
       "para": "todos",
       "id": "concentracion-2026-12",
       "severidad": "atencion",
-      "titulo": "ARCOS DORADOS COLOMBIA S.A.S. concentra el 30,5 % del canal empresa",
+      "titulo": "ARCOS DORADOS COLOMBIA S.A.S. concentra el 30,0 % del canal empresa",
       "detalle": "Perder ese cliente se siente de inmediato en el mes.",
-      "cifra": 30.5,
+      "cifra": 30,
       "seccion": "empresas",
       "accion": "Revisar el plan de diversificación con la Dirección."
     },
@@ -3149,9 +3173,9 @@
       "para": "todos",
       "id": "alimentia-detenida-2026-12-a5897837-e91f-49f7-b20e-8b1b4f143649",
       "severidad": "atencion",
-      "titulo": "Café Kumanday sas lleva 12 días sin diligenciar",
+      "titulo": "Café Kumanday sas lleva 14 días sin diligenciar",
       "detalle": "Venía registrando y se detuvo: es señal temprana de abandono.",
-      "cifra": 12,
+      "cifra": 14,
       "seccion": "alimentia",
       "accion": "Llamar antes de que se vaya."
     },
@@ -3169,9 +3193,9 @@
       "para": "gerencia",
       "id": "vencimientos-valor-2026-12",
       "severidad": "aviso",
-      "titulo": "La recompra en juego vale $23.388.495",
-      "detalle": "A precio observado de $16.887 por certificación.",
-      "cifra": 23388495,
+      "titulo": "La recompra en juego vale $23.526.192",
+      "detalle": "A precio observado de $16.901 por certificación.",
+      "cifra": 23526192,
       "seccion": "vencimientos",
       "accion": "Decidir si se prioriza el canal corporativo o el particular."
     },
@@ -3179,34 +3203,34 @@
       "para": "todos",
       "id": "alimentia-cumplimiento-2026-12",
       "severidad": "aviso",
-      "titulo": "Cumplimiento de Alimentia en 3,0 %",
+      "titulo": "Cumplimiento de Alimentia en 2,6 %",
       "detalle": "Cuentan todos los días, domingos y festivos incluidos. Definido por la Dirección de BPM el 11 de noviembre de 2026. Una empresa que no opera a diario saldrá baja contra esta regla, así que conviene mirar quién dejó de diligenciar antes que el porcentaje general.",
-      "cifra": 3,
+      "cifra": 2.6,
       "seccion": "alimentia",
       "accion": "Revisar qué empresas llevan más días sin registro y contactarlas."
     }
   ],
   "cohortes_cerradas_registradas": 2,
   "tiempos_ms": {
-    "certificaciones": 6368,
-    "certificaciones_prev": 456,
-    "certificaciones_prev2": 811,
-    "empresas": 7266,
-    "empresas_prev": 818,
-    "recompra": 997,
-    "recompra_cerrada": 888,
-    "serie": 882,
-    "vencimientos": 5838,
-    "vencimientos_60": 7699,
-    "atribucion": 1013,
-    "cursos": 1359,
-    "calidad-dato": 3828,
-    "tr_carga": 355,
-    "tr_tiempos": 336,
-    "tr_retrabajo": 659,
-    "tr_duracion": 646,
-    "al_diligenciamiento": 846,
-    "al_caida": 839,
+    "certificaciones": 6908,
+    "certificaciones_prev": 590,
+    "certificaciones_prev2": 898,
+    "empresas": 7874,
+    "empresas_prev": 1023,
+    "recompra": 1208,
+    "recompra_cerrada": 898,
+    "serie": 1088,
+    "vencimientos": 5954,
+    "vencimientos_60": 8135,
+    "atribucion": 1231,
+    "cursos": 1364,
+    "calidad-dato": 4025,
+    "tr_carga": 307,
+    "tr_tiempos": 309,
+    "tr_retrabajo": 306,
+    "tr_duracion": 296,
+    "al_diligenciamiento": 493,
+    "al_caida": 492,
     "total": 8688
   },
   "meses_cerrados_registrados": 3
