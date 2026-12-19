@@ -1220,12 +1220,19 @@ export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENT
 
   const porTercero = new Map();
   let enCero = 0, sinFecha = 0, fuera = 0;
+  /* Los que ENTRAN a la ventana y aun asi no suman. Antes se descartaban en
+     silencio y el resultado salia en cero, indistinguible de «no entro ni un
+     peso». Es el mismo cero afirmado del punto 5.25, en la funcion de al lado:
+     con 29 recibos dentro de la ventana el tablero publicaba «no entro ningun
+     pago en ese plazo», que es una afirmacion y no un dato que falte. */
+  let enLaVentana = 0, sinRenglonDeClientes = 0, sinNit = 0;
 
   for (const r of recibos) {
     const nit = digitos((r.customer && r.customer.identification) || '');
     const t = Date.parse(String(r.date || '') + 'T12:00:00Z');
     if (!Number.isFinite(t)) { sinFecha++; continue; }
     if (t < desde || t > fin) { fuera++; continue; }
+    enLaVentana++;
     let valor = 0;
     for (const it of (r.items || [])) {
       const v = num(it.value ?? it.amount ?? 0);
@@ -1234,7 +1241,8 @@ export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENT
       if (!cuenta.startsWith(CUENTA_CLIENTES)) continue;
       valor += v;
     }
-    if (valor <= 0 || !nit) continue;
+    if (valor <= 0) { sinRenglonDeClientes++; continue; }
+    if (!nit) { sinNit++; continue; }
     const e = porTercero.get(nit) || { nit, nombre: null, valor: 0, recibos: 0, ultimo: null };
     e.valor += valor; e.recibos++;
     if (!e.ultimo || String(r.date) > e.ultimo) e.ultimo = String(r.date);
@@ -1260,19 +1268,44 @@ export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENT
     };
   }).sort((a, b) => b.valor - a.valor);
 
-  return {
+  const base = {
     cuenta: CUENTA_CLIENTES,
     ventana: { dias, hasta: hasta || new Date(fin).toISOString().slice(0, 10) },
     terceros: filas,
     total: Number(filas.reduce((a, f) => a + f.valor, 0).toFixed(2)),
     recibos: filas.reduce((a, f) => a + f.recibos, 0),
     fuera_de_la_ventana: fuera,
+    recibos_en_la_ventana: enLaVentana,
+    sin_renglon_de_clientes: sinRenglonDeClientes,
+    sin_nit: sinNit,
     renglones_en_cero: enCero,
     recibos_sin_fecha: sinFecha,
     nota: `Pagos recibidos en los últimos ${dias} días, leídos de los recibos de caja de `
       + `Siigo, solo los renglones de la cuenta ${CUENTA_CLIENTES}. El saldo que se muestra `
       + 'al lado es el del último corte de cartera y puede ser anterior al pago.',
   };
+
+  /* Cero medido y cero por no saber mirar no son el mismo cero. Si NINGUN
+     recibo entro a la ventana, el cero es un dato: no hubo pagos. Si entraron
+     recibos y ninguno dejo valor en la cuenta de clientes, el tablero NO puede
+     decir que no entro plata: lo que puede decir es que por esta via no la ve.
+     Esto es lo que BPM reporto como «errores de cartera de pagos». */
+  if (!filas.length && enLaVentana > 0) {
+    return {
+      ...base,
+      no_medible:
+        `Entraron ${enLaVentana} recibo(s) de caja en los últimos ${dias} días y ninguno dejó valor `
+        + `en la cuenta ${CUENTA_CLIENTES}`
+        + (sinRenglonDeClientes ? ` (${sinRenglonDeClientes} sin ningún renglón de esa cuenta)` : '')
+        + (sinNit ? ` y ${sinNit} sin NIT del tercero` : '')
+        + '. Por esta vía no se puede afirmar que no entró ningún pago: puede haber entrado por una '
+        + 'cuenta distinta, por un comprobante que no es recibo de caja, o sin el tercero identificado. '
+        + 'La cifra firme está en el balance por tercero de Siigo, que el tablero todavía no lee.',
+      donde_esta_la_cifra: `Balance por tercero de Siigo, cuenta ${CUENTA_CLIENTES}.`,
+    };
+  }
+
+  return base;
 }
 
 /** La cartera neta: lo que debe cada tercero menos su saldo a favor. */

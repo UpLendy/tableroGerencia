@@ -513,7 +513,15 @@ export function fichaDelCorte(c) {
     /* 7.1 · lo que acaba de entrar. Tambien se escribe cuando no hay nada:
        «nadie ha pagado esta semana» es una respuesta, y el silencio no. */
     const pg = k.pagos_recibidos;
-    if (pg && !pg.no_medible) {
+    /* El cero afirmado: antes, con recibos DENTRO de la ventana pero ninguno
+       con renglon de la cuenta de clientes, esto decia «no entro ningun pago
+       en ese plazo». Es una afirmacion que el tablero no puede sostener. */
+    if (pg && pg.no_medible) {
+      L.push(
+        `- PAGOS ENTRANTES: no se pueden medir por esta vía. ${pg.no_medible} ` +
+          `NO se dice que no entró ningún pago: se dice esto.`,
+      );
+    } else if (pg) {
       if ((pg.terceros || []).length) {
         L.push(
           `- PAGOS ENTRANTES: entraron ${cop(pg.total)} de ${nf(pg.terceros.length)} cliente(s) ` +
@@ -523,9 +531,11 @@ export function fichaDelCorte(c) {
             `El saldo que el tablero muestra por cliente es el del corte del ${k.corte} y puede ser anterior al pago.`,
         );
       } else {
+        /* Aqui el cero SI es un dato: no entro ni un recibo a la ventana. */
         L.push(
           `- PAGOS ENTRANTES: ninguno en los últimos ${nf(pg.ventana.dias)} días (hasta el ${pg.ventana.hasta}). ` +
-            `No es que falte el dato: no entró ningún pago en ese plazo.`,
+            `Esto sí es un dato y no una laguna: no entró ningún recibo de caja en ese plazo` +
+            (pg.fuera_de_la_ventana ? `, y los ${nf(pg.fuera_de_la_ventana)} que hay son anteriores` : '') + '.',
         );
       }
     }

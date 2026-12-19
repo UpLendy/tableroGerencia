@@ -1,6 +1,7 @@
 /* Pruebas de la conciliación. Sin red: los datos van escritos aquí, con la
    forma real que devuelve Siigo. Lo que se comprueba no es que el código
    corra, sino que NO afirme cosas que no puede saber. */
+import { fichaDelCorte } from '../api/chat.mjs';
 import { incoherencias, ESTADOS_DE_EMPRESA, ESTADOS_COMPARABLES, facturaDelRenglon } from '../scripts/conciliacion.mjs';
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
          unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, saldosAFavor, carteraNeta, pagosRecibidos } from '../scripts/conciliacion.mjs';
@@ -1099,6 +1100,69 @@ console.log('\n-- el vencimiento se lee donde esta y no se inventa donde no --')
     'y se dice que Siigo SI la da, pero no siempre');
 }
 
+
+console.log('\n  -- el cero afirmado de los pagos entrantes (lo que reporto BPM) --');
+
+/* Al 18 de diciembre de 2026 el tablero publicaba:
+
+     «PAGOS ENTRANTES: ninguno en los ultimos 7 dias. No es que falte el dato:
+      no entro ningun pago en ese plazo.»
+
+   Y la aritmetica del propio corte lo desmentia: de 1.833 recibos leidos,
+   1.804 quedaron fuera de la ventana y ninguno sin fecha. Entraron 29, y los
+   29 se cayeron en un `continue` sin contador. Cero recibos, cero pesos, y una
+   afirmacion que el tablero no podia sostener.
+
+   Es el mismo cero del punto 5.25 en la funcion de al lado: alli saldosAFavor
+   publicaba $0 donde iba «no medible», y pagosRecibidos no recibio el arreglo.
+
+   La regla que amarran estas pruebas: cero recibos EN la ventana es un dato;
+   recibos en la ventana que no dejan valor en la cuenta 1305 es una laguna. */
+{
+  const rec = (date, items, nit = '900123456') => ({
+    date, customer: { identification: nit, name: 'Cliente' }, items,
+  });
+  const de1305 = (v) => ({ value: v, account: { code: '13050501' } });
+  const deOtra = (v) => ({ value: v, account: { code: '11100501' } });
+
+  /* 1 · ningun recibo en la ventana: el cero ES el dato. */
+  const vacio = pagosRecibidos([rec('2026-11-01', [de1305(500000)])], { hasta: '2026-12-18', dias: 7 });
+  cierto(!vacio.no_medible, 'sin recibos en la ventana, no se declara laguna');
+  iguales(vacio.total, 0, 'el total es cero');
+  iguales(vacio.recibos_en_la_ventana, 0, 'y se dice que no entro ninguno');
+  iguales(vacio.fuera_de_la_ventana, 1, 'con el que quedo fuera contado aparte');
+
+  /* 2 · el caso real: entran recibos y ninguno toca la cuenta de clientes. */
+  const laguna = pagosRecibidos(
+    [rec('2026-12-15', [deOtra(300000)]), rec('2026-12-16', [deOtra(120000)])],
+    { hasta: '2026-12-18', dias: 7 });
+  cierto(!!laguna.no_medible, 'con recibos dentro y nada en 1305, se declara NO MEDIBLE');
+  iguales(laguna.recibos_en_la_ventana, 2, 'se dice cuantos entraron');
+  iguales(laguna.sin_renglon_de_clientes, 2, 'y cuantos no tenian renglon de clientes');
+  cierto(/no se puede afirmar que no entró ningún pago/.test(laguna.no_medible),
+         'y el motivo dice exactamente lo que el tablero NO puede afirmar');
+  cierto(/balance por tercero/i.test(laguna.no_medible), 'con el lugar donde si esta la cifra');
+
+  /* 3 · un recibo sin NIT tampoco desaparece en silencio. */
+  const sinNit = pagosRecibidos([rec('2026-12-16', [de1305(400000)], '')], { hasta: '2026-12-18', dias: 7 });
+  cierto(!!sinNit.no_medible, 'un pago sin tercero identificado no se publica como cero');
+  iguales(sinNit.sin_nit, 1, 'y queda contado');
+
+  /* 4 · cuando si hay pago, nada de esto estorba. */
+  const bien = pagosRecibidos([rec('2026-12-16', [de1305(400000), deOtra(50000)])],
+    { hasta: '2026-12-18', dias: 7 });
+  cierto(!bien.no_medible, 'con un pago de verdad no se declara laguna');
+  iguales(bien.total, 400000, 'y se suma solo el renglon de la cuenta de clientes');
+  iguales(bien.recibos, 1, 'con su recibo contado');
+
+  /* 5 · la pantalla deja de afirmar lo que no sabe. */
+  const ficha = fichaDelCorte({ corte: '2026-12-19', mes: '2026-12', regla: 'r', origen: 'publicado',
+    meses: [], cartera: { corte: '2026-12-18', total: 1000, terceros: 1, detalle: [],
+                          por_antiguedad: {}, pagos_recibidos: laguna } });
+  cierto(/no se pueden medir por esta vía/.test(ficha), 'la pantalla lo dice como laguna');
+  cierto(!/no entró ningún pago en ese plazo/.test(ficha),
+         'y ya NO afirma que no entro ningun pago');
+}
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
