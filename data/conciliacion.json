@@ -426,10 +426,8 @@
       "nombre_siigo": "DECAMERON CINCO HERRADURAS S.A.S.",
       "unidades": 65,
       "paquetes": 0,
-      "unidades_mes_siguiente": 15,
+      "unidades_mes_siguiente": 33,
       "certificado_mes_anterior": 16,
-      "posible_desfase": true,
-      "diferencia_si_mes_vencido": 0,
       "diferencia": 50,
       "valor_facturado": 942500,
       "tarifa": [
@@ -450,7 +448,7 @@
         "2026-09": 0,
         "2026-10": 0,
         "2026-11": 65,
-        "2026-12": 15
+        "2026-12": 33
       }
     },
     {
@@ -784,7 +782,7 @@
       "nombre_siigo": "SURTIALIADOS S.A.S",
       "unidades": 6,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 8,
       "certificado_mes_anterior": 12,
       "diferencia": 0,
       "valor_facturado": 81000,
@@ -806,7 +804,7 @@
         "2026-09": 20,
         "2026-10": 12,
         "2026-11": 6,
-        "2026-12": 0
+        "2026-12": 8
       }
     },
     {
@@ -838,6 +836,39 @@
         "2026-08": 0,
         "2026-09": 3,
         "2026-10": 2,
+        "2026-11": 6,
+        "2026-12": 0
+      }
+    },
+    {
+      "codigo": "c2779c",
+      "nombre": "ÜMAN TEMPORAL SERVICES SAS",
+      "certificados": 6,
+      "nit": "900670625",
+      "nombre_siigo": "ÜMAN TEMPORAL SERVICES S.A.S",
+      "unidades": 6,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 0,
+      "diferencia": 0,
+      "valor_facturado": 111000,
+      "tarifa": [
+        18500
+      ],
+      "saldo": 111000,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 18500,
+      "tarifa_observada": 18500,
+      "tarifa_usada": 18500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 0,
+        "2026-08": 2,
+        "2026-09": 3,
+        "2026-10": 0,
         "2026-11": 6,
         "2026-12": 0
       }
@@ -886,39 +917,6 @@
       }
     },
     {
-      "codigo": "c2779c",
-      "nombre": "ÜMAN TEMPORAL SERVICES SAS",
-      "certificados": 6,
-      "nit": "900670625",
-      "nombre_siigo": "ÜMAN TEMPORAL SERVICES S.A.S",
-      "unidades": 6,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 0,
-      "diferencia": 0,
-      "valor_facturado": 111000,
-      "tarifa": [
-        18500
-      ],
-      "saldo": 111000,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 18500,
-      "tarifa_observada": 18500,
-      "tarifa_usada": 18500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 0,
-        "2026-07": 0,
-        "2026-08": 2,
-        "2026-09": 3,
-        "2026-10": 0,
-        "2026-11": 6,
-        "2026-12": 0
-      }
-    },
-    {
       "codigo": "692cd9",
       "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
       "certificados": 5,
@@ -952,39 +950,6 @@
       }
     },
     {
-      "codigo": "e76e26",
-      "nombre": "ASTEMPRO LTDA",
-      "certificados": 4,
-      "nit": "900818593",
-      "nombre_siigo": "ASTEMPRO LTDA",
-      "unidades": 4,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 0,
-      "certificado_mes_anterior": 1,
-      "diferencia": 0,
-      "valor_facturado": 66000,
-      "tarifa": [
-        16500
-      ],
-      "saldo": 0,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 16500,
-      "tarifa_observada": 16500,
-      "tarifa_usada": 16500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 0,
-        "2026-07": 2,
-        "2026-08": 6,
-        "2026-09": 6,
-        "2026-10": 1,
-        "2026-11": 4,
-        "2026-12": 0
-      }
-    },
-    {
       "codigo": "9a107d",
       "nombre": "MANEL FOODS S.A.S.",
       "certificados": 4,
@@ -1013,6 +978,39 @@
         "2026-08": 0,
         "2026-09": 12,
         "2026-10": 6,
+        "2026-11": 4,
+        "2026-12": 0
+      }
+    },
+    {
+      "codigo": "e76e26",
+      "nombre": "ASTEMPRO LTDA",
+      "certificados": 4,
+      "nit": "900818593",
+      "nombre_siigo": "ASTEMPRO LTDA",
+      "unidades": 4,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 0,
+      "certificado_mes_anterior": 1,
+      "diferencia": 0,
+      "valor_facturado": 66000,
+      "tarifa": [
+        16500
+      ],
+      "saldo": 0,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 0,
+        "2026-07": 2,
+        "2026-08": 6,
+        "2026-09": 6,
+        "2026-10": 1,
         "2026-11": 4,
         "2026-12": 0
       }
@@ -1850,7 +1848,7 @@
     "nit_no_resuelto": 1,
     "via_consumidor_final": 2,
     "solo_en_siigo": 28,
-    "posible_desfase": 1,
+    "posible_desfase": 0,
     "sin_facturar": 69,
     "valor_sin_facturar": 821000,
     "espera_orden_compra": {
@@ -2182,14 +2180,14 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 104,
+  "facturas_del_siguiente": 111,
   "periodo": "2026-11",
-  "generado_en": "2026-12-18T16:49:49.168Z",
+  "generado_en": "2026-12-19T15:56:49.492Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-18",
-    "generado_en": "2026-12-18T15:56:27.352Z"
+    "corte": "2026-12-19",
+    "generado_en": "2026-12-19T15:10:35.493Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
