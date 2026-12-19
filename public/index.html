@@ -2353,8 +2353,17 @@ function renderLineas(){
   const hayL=L&&Array.isArray(L.lineas), hayV=V&&!V.no_medible;
   if(!hayL&&!hayV){ sec.hidden=true; return; }
   sec.hidden=false;
-  $('linNota').textContent=hayL&&L.periodo?('periodo '+L.periodo):(hayV?('periodo '+V.periodo):'');
-  $('linSub').textContent='Esto es INGRESO facturado, no margen. El margen por linea necesita el '+
+  /* 5.38 · El bloque financiero muestra el ULTIMO MES CERRADO, no el mes en
+     curso: es la regla que BPM aprobo el 28 de noviembre. La pantalla traia
+     solo el codigo del periodo («periodo 2026-11») y BPM lo leyo como que el
+     tablero se habia quedado congelado en noviembre. No era un defecto: era
+     que la pantalla no decia cual es la regla. */
+  var perL=hayL&&L.periodo?L.periodo:(hayV?V.periodo:'');
+  $('linNota').textContent=perL?(perL+' · ultimo mes cerrado'):'';
+  $('linSub').textContent=(perL?'Cifras de '+perL+', el ultimo mes CERRADO: el mes en curso no entra '+
+    'aqui hasta que cierra, por la regla que aprobo BPM el 28 de noviembre de 2026. Que no se vea '+
+    'diciembre no es que el bloque este detenido. ':'')+
+    'Esto es INGRESO facturado, no margen. El margen por linea necesita el '+
     'costo directo de cada linea, que BPM todavia no ha entregado.';
 
   if(hayL&&L.lineas.length){

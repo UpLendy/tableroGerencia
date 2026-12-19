@@ -257,6 +257,10 @@ export const METAS = [
     indicador: 'Tareas de Trello vencidas hace más de 7 días',
     meta: '0', semaforo_bpm: '0 / 1–10 / > 10',
     mejor: 'bajo', verde: 0, amarillo: 10, unidad: 'tarjetas',
+    /* > 7 y no >= 7: «mas de 7 dias» es como BPM aprobo el indicador el 28 de
+       noviembre, y el anexo manda. La ALERTA de alertas.mjs dispara a los 7 o
+       mas, que es otro criterio a proposito, y por eso puede dar una tarjeta
+       mas. Cada una dice en su frase cual usa; no son la misma cifra. */
     leer: (c) => (c.trello ? ((c.trello.vencidas || []).filter((x) => n(x.dias) > 7)).length : null) },
 ];
 
@@ -283,10 +287,54 @@ export const SOLO_ALERTA = [
          + '—y la lista de las seis grandes que quedan exentas— es una función aparte, todavía sin cotizar.' },
 ];
 
+/* ---------------------------------------------------------------------------
+ * Medidos, pero sin meta aprobada.
+ *
+ * El punto 5.37: el tablero seguia diciendo «falta un dato de la Gerencia» de
+ * las ventas por linea. BPM entrego el mapa de servicio a linea el 28 de
+ * noviembre, lineas.mjs lo aplica desde entonces y el reparto SALE: en
+ * 2026-11 reparte $103,5 M de los $112,9 M facturados, sin un peso sin
+ * clasificar. Decirle a la Gerencia que falta un dato que ya entrego es la
+ * manera mas rapida de que deje de creerle al tablero.
+ *
+ * Lo que de verdad falta es otra cosa, y el anexo lo dice: la META. «Por
+ * definir con el primer trimestre de datos» y «cuanto aporta cada linea a los
+ * $75 M». Sin meta no hay semaforo, pero la CIFRA existe y se publica.
+ *
+ * Por eso esto es una tercera categoria y no un caso de NO_MEDIBLES: alli el
+ * tablero no sabe el numero; aqui lo sabe y lo que no hay es contra que
+ * compararlo. Mezclarlas escondia una cifra que ya estaba lista.
+ * ------------------------------------------------------------------------- */
+export const MEDIDOS_SIN_META = [
+  {
+    clave: 'ventas_por_linea',
+    indicador: 'Ventas por línea de negocio (facturas de Siigo)',
+    meta: 'Por definir con el primer trimestre de datos',
+    falta: 'La meta por línea: cuánto de los $75 M debe aportar cada una. El dato del reparto '
+         + 'ya está; lo que no hay es contra qué compararlo, así que no lleva semáforo.',
+    leer: (c) => {
+      const L = (c && c.conciliacion && c.conciliacion.lineas) || null;
+      if (!L || !Array.isArray(L.lineas) || !L.lineas.length) return null;
+      return {
+        periodo: L.periodo || null,
+        regla: L.regla || null,
+        lineas: L.lineas.map((x) => ({
+          linea: x.linea,
+          valor: Number(x.valor) || 0,
+          bruto: x.bruto === undefined ? null : Number(x.bruto) || 0,
+          notas_credito: x.notas_credito === undefined ? null : Number(x.notas_credito) || 0,
+        })),
+        total_facturado: Number(L.total) || 0,
+        repartido: Number(L.repartido) || 0,
+        sin_clasificar: Number((L.sin_clasificar || {}).valor) || 0,
+        sin_nombre_del_servicio: Number((L.sin_nombre_del_servicio || {}).valor) || 0,
+      };
+    },
+  },
+];
+
 /* Metas aprobadas que hoy no se pueden medir, con el motivo. */
 export const NO_MEDIBLES = [
-  { indicador: 'Ventas por línea de negocio',
-    por_que: 'Falta un dato de la Gerencia: cuánto de los $75 M aporta cada línea. El ingreso por línea ya se puede repartir con el anexo del 28 de noviembre.' },
   { indicador: 'Margen bruto por línea',
     por_que: 'Hace falta el costo directo por línea.' },
   { indicador: 'Utilidad neta del mes / ventas del mes',
@@ -372,9 +420,18 @@ export function evaluar(corte) {
       sin_dato: cuenta('sin dato'),
       solo_alerta: SOLO_ALERTA.length,
       no_medibles: NO_MEDIBLES.length,
+      medidos_sin_meta: MEDIDOS_SIN_META.length,
     },
     solo_alerta: SOLO_ALERTA,
     no_medibles: NO_MEDIBLES,
+    /* Se evaluan igual que las metas, solo que sin semaforo: la cifra existe,
+       la meta no. Si el reparto todavia no sale, `valor` queda en null y se
+       dice; lo que no se hace es volver a culpar a la Gerencia por el dato. */
+    medidos_sin_meta: MEDIDOS_SIN_META.map((m) => {
+      let valor = null;
+      try { valor = m.leer(c); } catch { valor = null; }
+      return { clave: m.clave, indicador: m.indicador, meta: m.meta, falta: m.falta, valor };
+    }),
   };
 }
 

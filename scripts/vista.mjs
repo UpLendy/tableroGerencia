@@ -211,6 +211,15 @@ export function despojarParaEquipo(corte) {
         .filter((x) => !/margen|utilidad|rentabilidad|por l[íi]nea/i.test(x.indicador || ''));
       c.metas.resumen.no_medibles = c.metas.no_medibles.length;
     }
+    /* Los medidos sin meta son, hoy, las ventas por linea: pesos de Gerencia.
+       Al Equipo no le llega ni la cifra ni el nombre del indicador. Si manana
+       entra aqui uno que no sea de dinero, se filtra por el mismo criterio y
+       ese si pasa. */
+    if (Array.isArray(c.metas.medidos_sin_meta)) {
+      c.metas.medidos_sin_meta = c.metas.medidos_sin_meta
+        .filter((x) => !/ventas|margen|utilidad|rentabilidad|ingreso|por l[íi]nea/i.test(x.indicador || ''));
+      c.metas.resumen.medidos_sin_meta = c.metas.medidos_sin_meta.length;
+    }
     c.metas.nota_vista = 'Faltan las metas de dinero, que son de Gerencia.';
   }
 

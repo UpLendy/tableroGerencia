@@ -17,6 +17,7 @@
 import { resumirTablero, armarTrello, tramoPorVencer, VENTANA_AVISO } from '../scripts/trello.mjs';
 import { alertasDeTrello, UMBRALES } from '../scripts/alertas.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
+import { fichaDelCorte } from '../api/chat.mjs';
 
 let fallos = 0;
 const cierto = (v, q) => { console.log((v ? '  ok   ' : '  FALLA ') + q); if (!v) fallos++; };
@@ -190,6 +191,69 @@ console.log('\n-- el Equipo no ve nombres de persona --');
   cierto(!equipo.trello, 'el bloque de Trello entero no viaja a la vista de Equipo');
   cierto(!JSON.stringify(equipo).includes('Ana'),
          'y con él se va el nombre de la columna, que es el de una persona');
+}
+
+/* El dia del corte manda sobre el dia de la lectura.
+
+   El 19 de diciembre de 2026 el tablero publicaba, en un corte fechado ese
+   mismo dia, esto:
+
+     «8 tarjetas estan POR vencer. NINGUNA de estas esta vencida: son plazos
+      que todavia se pueden cumplir.»
+     «2026-12-18 (hoy) · 🚨 URGENTE - recurso de reposicion vence vie 18 dic»
+
+   El 18 era el dia ANTERIOR. Trello se habia leido el 18, «faltan» se
+   congelo en 0 ese dia, y el corte del 19 lo reimprimio como «hoy». Un
+   recurso de reposicion ante el INVIMA cuyo plazo ya habia pasado aparecia
+   como que todavia daba tiempo.
+
+   Lo que amarra esta prueba: lo relativo («hoy», «en 3 dias») se recalcula
+   contra la fecha del CORTE, y lo que se vencio entre la lectura y el corte
+   sale de «por vencer» y se nombra aparte. */
+{
+  const porVencer = (vence, faltanCongelado) => ({
+    tablero: 'Operación', tablero_id: 'B1', columna: 'Pendientes seguimiento invima',
+    nombre: 'recurso de reposición vence vie 18 dic', faltan: faltanCongelado,
+    tramo: tramoPorVencer(faltanCongelado), vence, url: null,
+  });
+  const corteCon = (corte, tarjetas) => fichaDelCorte({
+    corte, mes: '2026-12', regla: 'r', origen: 'publicado', meses: [],
+    trello: {
+      regla: 'trello-v1', generado_en: '2026-12-18T15:00:00.000Z', ventana_aviso: 7,
+      tableros: [{ nombre: 'Operación', vivas: 10, vencidas: 3,
+                   columnas: [{ nombre: 'Pendientes seguimiento invima', vivas: 10, vencidas: 3 }] }],
+      resumen: { tableros: 1, vivas: 10, vencidas: 3, por_vencer: tarjetas.length,
+                 por_vencer_pronto: tarjetas.length, sin_fecha: 0, excluidas: 0, columnas_paradas: 0 },
+      vencidas: [], columnas_paradas: [], tramos_por_vencer: [],
+      por_vencer: tarjetas,
+    },
+  });
+
+  /* Leido el 18 y publicado el 18: «hoy» es cierto. */
+  const mismoDia = corteCon('2026-12-18', [porVencer('2026-12-18', 0)]);
+  cierto(mismoDia.includes('2026-12-18 (hoy)'),
+         'leido y publicado el mismo dia, el plazo de ese dia se dice «hoy»');
+  cierto(!mismoDia.includes('YA SE VENCIERON'),
+         'y no se avisa de nada vencido, porque no lo esta');
+
+  /* Leido el 18 y publicado el 19: el plazo del 18 YA PASO. */
+  const alDiaSiguiente = corteCon('2026-12-19', [porVencer('2026-12-18', 0)]);
+  cierto(!alDiaSiguiente.includes('2026-12-18 (hoy)'),
+         'publicado el 19, el plazo del 18 ya NO se llama «hoy»');
+  cierto(alDiaSiguiente.includes('YA SE VENCIERON'),
+         'se nombra aparte lo que se vencio entre la lectura y el corte');
+  cierto(alDiaSiguiente.includes('recurso de reposición'),
+         'y se dice cual es la tarjeta, no solo cuantas');
+  cierto(!/NINGUNA de estas está vencida/.test(alDiaSiguiente)
+         || !/2026-12-18 \(hoy\)/.test(alDiaSiguiente),
+         'nunca convive «ninguna esta vencida» con un plazo que ya paso');
+
+  /* Y lo que de verdad falta se recuenta desde el corte, no desde la lectura. */
+  const tresDias = corteCon('2026-12-19', [porVencer('2026-12-21', 3)]);
+  cierto(tresDias.includes('2026-12-21 (en 2 días)'),
+         'del 19 al 21 faltan 2 dias, no los 3 que quedaron congelados el 18');
+  cierto(tresDias.includes('contado desde la fecha del corte (2026-12-19)'),
+         'y la pantalla dice contra que fecha esta contando');
 }
 
 console.log(fallos ? `\n${fallos} FALLA(S)\n` : '\nTodo bien.\n');

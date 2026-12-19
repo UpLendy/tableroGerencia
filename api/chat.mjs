@@ -861,6 +861,31 @@ export function fichaDelCorte(c) {
       L.push('\n### Metas aprobadas que no tienen semáforo, solo alerta');
       for (const x of m.solo_alerta) L.push(`- ${x.indicador}: ${x.regla}`);
     }
+    /* 5.37 · La cifra existe y la meta no. Va ANTES de las no medibles para
+       que no se lean como lo mismo: a BPM se le estuvo diciendo durante
+       semanas que faltaba un dato que ya habia entregado. */
+    if ((m.medidos_sin_meta || []).length) {
+      L.push('\n### Medidos, pero todavía sin meta aprobada');
+      L.push(
+        'La cifra SÍ existe y es la de abajo. Lo que falta es la meta, no el dato: por eso no llevan ' +
+          'semáforo. Si preguntan por una de estas, se da el número y se dice que la meta está por definir; ' +
+          'NO se dice que falta un dato de la Gerencia.',
+      );
+      for (const x of m.medidos_sin_meta) {
+        if (!x.valor) { L.push(`- ${x.indicador}: todavía sin reparto publicado. ${x.falta}`); continue; }
+        const v = x.valor;
+        L.push(
+          `- ${x.indicador} · periodo ${v.periodo || 'sin fecha'}: ` +
+            (v.lineas || []).map((y) => `${y.linea} ${cop(y.valor)}`).join(' · ') + '.',
+        );
+        L.push(
+          `  Reparte ${cop(v.repartido)} de ${cop(v.total_facturado)} facturados` +
+            (v.sin_clasificar ? ` · sin clasificar ${cop(v.sin_clasificar)}` : ' · nada sin clasificar') +
+            (v.sin_nombre_del_servicio ? ` · sin nombre del servicio ${cop(v.sin_nombre_del_servicio)}` : '') +
+            `. Las líneas con nota crédito van NETAS. Meta: ${x.meta}.`,
+        );
+      }
+    }
     if ((m.no_medibles || []).length) {
       L.push('\n### Metas aprobadas que hoy NO se pueden medir');
       L.push(
@@ -962,12 +987,36 @@ export function fichaDelCorte(c) {
        util: no hay nada a punto de incumplirse. Preguntado por «que vence
        esta semana», el chat tiene que poder contestar con la lista y no con
        las 118 que ya se vencieron, que es otra cosa. */
-    if ((t.por_vencer || []).length) {
+    /* «faltan» se congelo cuando se leyo Trello. Si el corte se publica un dia
+       despues, imprimirlo tal cual dice «hoy» de una fecha que ya paso, y mete
+       bajo «todavia se puede cumplir» una tarjeta cuyo plazo se vencio entre la
+       lectura y el corte. Se recalcula contra la fecha del corte y las que ya
+       pasaron se sacan de esa lista: es un incumplimiento consumado, no un aviso. */
+    const diaDelCorte = Date.parse(`${c.corte}T00:00:00Z`);
+    const faltanHoy = (v) =>
+      Number.isFinite(diaDelCorte) && v.vence
+        ? Math.round((Date.parse(`${v.vence}T00:00:00Z`) - diaDelCorte) / 864e5)
+        : Number(v.faltan);
+    const porVencerVivas = (t.por_vencer || []).filter((v) => faltanHoy(v) >= 0);
+    const vencidasDesdeLaLectura = (t.por_vencer || []).filter((v) => faltanHoy(v) < 0);
+
+    if (vencidasDesdeLaLectura.length) {
       L.push(
-        `- ${nf(r.por_vencer)} tarjetas están POR vencer dentro de los próximos ${nf(t.ventana_aviso || 7)} días. ` +
+        `- OJO: ${nf(vencidasDesdeLaLectura.length)} tarjeta(s) que al leer Trello (${String(t.generado_en || '').slice(0, 10)}) ` +
+          `todavía estaban a tiempo YA SE VENCIERON al día del corte (${c.corte}). No están contadas entre las ` +
+          `${nf(r.vencidas)} vencidas, porque esa cifra es de la lectura. Son: ` +
+          vencidasDesdeLaLectura
+            .map((v) => `«${String(v.nombre).slice(0, 60)}» (vencía ${v.vence}, ${v.columna})`)
+            .join('; ') + '.',
+      );
+    }
+
+    if (porVencerVivas.length) {
+      L.push(
+        `- ${nf(porVencerVivas.length)} tarjetas están POR vencer dentro de los próximos ${nf(t.ventana_aviso || 7)} días, ` +
+          `contado desde la fecha del corte (${c.corte}). ` +
           `NINGUNA de estas está vencida: son plazos que todavía se pueden cumplir. ` +
-          `De ellas, ${nf(r.por_vencer_pronto || 0)} vencen hoy o mañana. ` +
-          `Reparto: ` + (t.tramos_por_vencer || []).map((x) => `${x.tramo}: ${nf(x.tarjetas)}`).join(' · ') + '.',
+          `De ellas, ${nf(porVencerVivas.filter((v) => faltanHoy(v) <= 1).length)} vencen hoy o mañana.`,
       );
       L.push(
         `- NO CONFUNDIR dos cosas que se parecen: «vencidas» son las ${nf(r.vencidas)} que ya pasaron su fecha ` +
@@ -975,9 +1024,10 @@ export function fichaDelCorte(c) {
           `Si te preguntan qué vence esta semana, contesta con las por vencer, no con las vencidas.`,
       );
       L.push(`\n### Lo que vence primero`);
-      for (const v of (t.por_vencer || []).slice(0, 12)) {
+      for (const v of porVencerVivas.slice().sort((a, b) => faltanHoy(a) - faltanHoy(b)).slice(0, 12)) {
+        const f = faltanHoy(v);
         L.push(
-          `- ${v.vence} (${v.faltan === 0 ? 'hoy' : v.faltan === 1 ? 'mañana' : 'en ' + nf(v.faltan) + ' días'})` +
+          `- ${v.vence} (${f === 0 ? 'hoy' : f === 1 ? 'mañana' : 'en ' + nf(f) + ' días'})` +
             ` · ${v.columna} · ${String(v.nombre).slice(0, 80)}`,
         );
       }

@@ -17,7 +17,7 @@
    vencida es todo lo de más de 30 días y no solo lo de más de 90, y la
    reposición usa el mes cerrado y no el mes en curso. */
 import {
-  METAS, NO_MEDIBLES, SOLO_ALERTA, evaluar, semaforo, diasDelMes, mesTipico, mediana, cobertura39,
+  METAS, NO_MEDIBLES, MEDIDOS_SIN_META, SOLO_ALERTA, evaluar, semaforo, diasDelMes, mesTipico, mediana, cobertura39,
 } from '../scripts/metas.mjs';
 import { adjuntarMetas } from '../scripts/alertas.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
@@ -281,6 +281,65 @@ cierto(!cob.grupos.some((g) => 'el_tablero_mide_hoy' in g),
   'ningún grupo trae un recuento propio del tablero: repartirlos a ojo daba siete medidos en un grupo de cinco');
 
 cierto(!!cobertura39(null, null).no_medible, 'sin el archivo de los 39 se dice, no se inventa');
+
+console.log('\n5.37 · «falta un dato de la Gerencia» de un dato que ya entrego');
+
+/* BPM entrego el mapa de servicio a linea el 28 de noviembre y el tablero
+   siguio semanas declarando «Ventas por linea de negocio» como no medible
+   «porque falta un dato de la Gerencia». El reparto si salia: en 2026-11,
+   $103,5 M repartidos de $112,9 M facturados y nada sin clasificar.
+
+   Lo que amarran estas pruebas: la cifra se publica, el motivo deja de culpar
+   a la Gerencia, no lleva semaforo (la meta si esta por definir), y al Equipo
+   no le llega, porque son pesos. */
+{
+  cierto(!NO_MEDIBLES.some((x) => /ventas por l[íi]nea/i.test(x.indicador || '')),
+         'ventas por línea ya NO está entre las no medibles');
+  cierto(!JSON.stringify(MEDIDOS_SIN_META).includes('Falta un dato de la Gerencia'),
+         'y en ninguna parte se le vuelve a echar la culpa del dato a la Gerencia');
+  cierto(MEDIDOS_SIN_META.some((x) => /ventas por l[íi]nea/i.test(x.indicador || '')),
+         'está entre las medidas sin meta, que es otra cosa');
+
+  const conLineas = {
+    conciliacion: { lineas: {
+      regla: 'lineas-v1', periodo: '2026-11',
+      lineas: [
+        { linea: 'Capacitación virtual', valor: 33315800, bruto: 35799300, notas_credito: 2483500 },
+        { linea: 'Trámites INVIMA', valor: 6909360 },
+      ],
+      total: 112911183.54, repartido: 103482843.54,
+      sin_clasificar: { valor: 0, detalle: [] },
+      sin_nombre_del_servicio: { valor: 0, detalle: [] },
+    } },
+  };
+  const e = evaluar(conLineas);
+  const v = (e.medidos_sin_meta || [])[0];
+  cierto(!!v && !!v.valor, 'con el reparto publicado, evaluar() trae la cifra');
+  iguales(v.valor.periodo, '2026-11', 'y dice de qué periodo es');
+  iguales(v.valor.lineas[0].valor, 33315800, 'la línea con nota crédito viaja NETA');
+  iguales(v.valor.lineas[0].bruto, 35799300, 'y el bruto se conserva al lado');
+  cierto(!('semaforo' in v), 'no lleva semáforo: la meta sigue por definir');
+  iguales(e.resumen.medidos_sin_meta, MEDIDOS_SIN_META.length, 'el resumen la cuenta aparte');
+
+  /* Sin reparto no se inventa: se dice que falta el reparto, no el dato de BPM. */
+  const sinLineas = (evaluar({}).medidos_sin_meta || [])[0];
+  iguales(sinLineas.valor, null, 'sin reparto publicado, la cifra es null y no un cero');
+
+  const ficha = fichaDelCorte({ ...conLineas, corte: '2026-12-19', mes: '2026-12',
+    regla: 'r', origen: 'publicado', meses: [], metas: e });
+  cierto(ficha.includes('Medidos, pero todavía sin meta aprobada'),
+         'la pantalla tiene su propia sección, separada de las no medibles');
+  cierto(/Capacitación virtual \$33\.315\.800/.test(ficha), 'y sale la cifra por línea');
+  cierto(ficha.includes('NO se dice que falta un dato de la Gerencia'),
+         'con la instrucción explícita de no repetir el reproche');
+
+  /* Son pesos: al Equipo no llegan. Esto ya lo atrapo la suite una vez. */
+  const equipo = despojarParaEquipo(JSON.parse(JSON.stringify({ metas: e })));
+  iguales(equipo.metas.medidos_sin_meta, [], 'al Equipo no le llega ni un peso de esto');
+  iguales(equipo.metas.resumen.medidos_sin_meta, 0, 'y el recuento de su vista también queda en cero');
+  cierto(!JSON.stringify(equipo).includes('33315800'),
+         'la cifra no se cuela por ningún otro campo de la vista de Equipo');
+}
 
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

@@ -885,7 +885,7 @@ export function alertasDeTrello(trello, umbrales = {}, ahora = Date.now()) {
       id: `trello-vencidas-${String(trello.generado_en || '').slice(0, 7)}`,
       severidad: grave ? 'critica' : 'atencion',
       para: 'gerencia',
-      titulo: `${nf(tarde.length)} tarjeta${tarde.length === 1 ? '' : 's'} de Trello llevan más de ${nf(U.trelloVencidaDias)} días vencidas`,
+      titulo: `${nf(tarde.length)} tarjeta${tarde.length === 1 ? '' : 's'} de Trello llevan ${nf(U.trelloVencidaDias)} días o más vencidas`,
       /* El orden importa. Si media docena de columnas tienen una tarjeta
          tarde cada una, eso es el equipo yendo justo; si la mitad están en
          una sola columna, eso es otra cosa y es lo primero que hay que
