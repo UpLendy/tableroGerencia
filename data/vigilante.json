@@ -1,6 +1,6 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-19T19:11:40.436Z",
+  "revisado_en": "2026-12-20T19:25:52.760Z",
   "fuentes": [
     {
       "clave": "corte",
@@ -30,7 +30,7 @@
       "clave": "cencosud",
       "nombre": "Plataforma de Cencosud",
       "estado": "bien",
-      "horas": 1
+      "horas": 2
     }
   ],
   "caidas": [],
