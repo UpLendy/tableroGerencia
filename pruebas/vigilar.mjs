@@ -147,5 +147,78 @@ console.log('\n-- el vigilante distingue una averia de una ausencia --');
     'y sin fuentes caidas tampoco');
 }
 
+/* ------------------------------------------------------------------
+   EL DIA SALTADO · lo que paso el 17 de diciembre de 2026
+
+   El corte no corrio ese dia. El vigilante lo reviso a las 19:50, midio 24
+   horas de antiguedad, lo dio por «bien» —el umbral son 30— y no aviso. Al
+   dia siguiente el corte ya habia vuelto a correr, asi que el dia perdido no
+   salio en ninguna revision. BPM lo reporto como «el canal de alertas se
+   queda mudo cuando falla»; no era el canal: el vigilante no tenia nada que
+   avisar porque la regla de horas no podia ver una sola corrida perdida.
+   ------------------------------------------------------------------ */
+console.log('\n-- una corrida perdida no llega al umbral de horas --');
+{
+  const base = (cuando) => ({
+    cartera: { generado_en: cuando, corte: cuando.slice(0, 10) },
+    conciliacion: { generado_en: cuando },
+    trello: { generado_en: cuando },
+    cencosud: { generado_en: cuando },
+  });
+  const delCorte = (r) => r.find((x) => x.clave === 'corte');
+
+  /* El caso real, con las cifras que quedaron en data/vigilante.json. */
+  const ahora = Date.parse('2026-12-17T19:50:24.901Z');
+  const r = revisar({ ...base('2026-12-17T16:12:00.000Z'),
+    corte: { generado_en: '2026-12-16T19:50:00.000Z', corte: '2026-12-16' } }, ahora);
+  const c = delCorte(r);
+  iguales(c.horas, 24, 'el archivo tiene 24 horas, por debajo del umbral de 30');
+  iguales(c.estado, 'dia-saltado', 'y aun asi NO se da por bien: falto la corrida del dia');
+  iguales(c.dias_de_atraso, 1, 'el dato va un dia atras');
+  iguales(c.dia_del_dato_leido, '2026-12-16', 'y se dice de que dia es el dato');
+  iguales(caidos(r).length, 1, 'cuenta como caida, asi que se avisa');
+  const a = redactar(r, new Date(ahora));
+  cierto(/sin correr/.test(a.titulo), 'el titulo dice que hay un proceso sin correr');
+  cierto(/falt[o\u00f3] la corrida del d[i\u00ed]a/i.test(a.cuerpo), 'el cuerpo nombra la corrida que falto');
+  cierto(/2026-12-16/.test(a.cuerpo), 'y el dia del dato que trae');
+  cierto(/NO est.* viejo por horas/.test(a.cuerpo),
+    'y explica por que esto no se veia antes');
+  cierto(!/a tiempo/.test(a.cuerpo),
+    'sin decir que el archivo se escribio a tiempo, que era la frase que se contradecia');
+
+  /* De madrugada el dato de ayer es LO CORRECTO: la corrida de hoy no ha
+     pasado todavia. Si esto avisara, el vigilante gritaria todas las noches. */
+  const temprano = revisar({ ...base('2026-12-17T03:00:00.000Z'),
+    corte: { generado_en: '2026-12-16T19:50:00.000Z', corte: '2026-12-16' } },
+  Date.parse('2026-12-17T03:00:00.000Z'));
+  iguales(delCorte(temprano).estado, 'bien', 'a las 03:00 UTC el dato de ayer es normal');
+  iguales(caidos(temprano).length, 0, 'y no se avisa de madrugada');
+
+  /* Dos dias de atraso no esperan a ninguna hora. */
+  const dosDias = revisar({ ...base('2026-12-18T03:00:00.000Z'),
+    corte: { generado_en: '2026-12-16T19:50:00.000Z', corte: '2026-12-16' } },
+  Date.parse('2026-12-18T03:00:00.000Z'));
+  cierto(caidos(dosDias).length >= 1, 'dos dias de atraso se reportan a cualquier hora');
+
+  /* Un dia normal sigue estando bien: esto no puede volverse ruido. */
+  const normal = revisar({ ...base('2026-12-18T19:54:00.000Z'),
+    corte: { generado_en: '2026-12-18T15:26:00.000Z', corte: '2026-12-18' } },
+  Date.parse('2026-12-18T19:54:00.000Z'));
+  iguales(delCorte(normal).estado, 'bien', 'con el corte del dia, bien');
+  iguales(delCorte(normal).dias_de_atraso, 0, 'y sin atraso');
+  iguales(caidos(normal).length, 0, 'ninguna caida en un dia normal');
+
+  /* Una fuente que no declara dia propio no cambia de comportamiento. */
+  cierto(delCorte(normal).dia_del_dato === 'corte', 'el corte declara su dia propio');
+  const sinDia = normal.find((x) => x.clave === 'trello');
+  cierto(sinDia.dias_de_atraso === undefined,
+    'una fuente sin dia propio se sigue midiendo solo por horas');
+  /* Y las dos fuentes que si lo declaran, lo declaran con holgura. */
+  for (const f of FUENTES.filter((x) => x.dia_del_dato)) {
+    cierto(Number.isFinite(f.esperada_hasta_utc) && f.esperada_hasta_utc >= 12,
+      `«${f.nombre}» da holgura hasta las ${f.esperada_hasta_utc}:00 UTC por los retrasos de Actions`);
+  }
+}
+
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

@@ -58,6 +58,29 @@ async function dejarConstancia(avisoHecho) {
     fuentes: r.map((x) => ({ clave: x.clave, nombre: x.nombre, estado: x.estado, horas: x.horas })),
     caidas: malos.map((x) => x.nombre),
     aviso: avisoHecho,
+    /* EL CANAL, MIRADO TODOS LOS DIAS.
+     *
+     * Hasta el 21 de diciembre de 2026 la configuracion del aviso solo se
+     * comprobaba cuando ya habia algo caido, porque el camino de «nada
+     * caido» deja constancia y sale antes. Resultado: siete constancias
+     * seguidas diciendo «no hacia falta» sin que nadie supiera si el canal
+     * de escritura a Trello funcionaba. Se habria sabido el dia que hiciera
+     * falta, que es exactamente lo que BPM reporto como que el canal se
+     * queda mudo.
+     *
+     * Comprobar la configuracion no escribe nada en Trello ni cuesta una
+     * llamada: es mirar si estan las tres variables. Asi un secreto que
+     * falta se ve en un dia sano, y no se descubre en uno malo. */
+    canal_de_aviso: (() => {
+      const faltan = aviso.faltaConfiguracion();
+      return faltan.length
+        ? { configurado: false, faltan,
+            motivo: `No hay canal de aviso: faltan ${faltan.join(', ')}. `
+                  + 'Si algo se cae, quedara la constancia pero NO saldra la tarjeta a Trello.' }
+        : { configurado: true,
+            motivo: 'Las tres variables del canal estan puestas. Que la tarjeta llegue solo se '
+                  + 'comprueba el dia que haya algo que avisar.' };
+    })(),
   };
   try {
     await writeFile(new URL('../data/vigilante.json', import.meta.url),
@@ -69,6 +92,13 @@ async function dejarConstancia(avisoHecho) {
 
 if (!malos.length) {
   console.log('Todos los procesos corrieron.\n');
+  /* Y se dice en el log si el canal esta puesto, para que un secreto que
+     falta se vea tambien aqui y no solo dentro del JSON. */
+  const faltanHoy = aviso.faltaConfiguracion();
+  console.log(faltanHoy.length
+    ? `OJO: el canal de aviso NO esta configurado (faltan ${faltanHoy.join(', ')}). `
+      + 'Si manana se cae algo, no saldra la tarjeta a Trello.\n'
+    : 'El canal de aviso esta configurado.\n');
   await dejarConstancia({ enviado: false, por_que: 'no-hacia-falta', motivo: 'no hacia falta: nada caido' });
   process.exit(0);
 }
