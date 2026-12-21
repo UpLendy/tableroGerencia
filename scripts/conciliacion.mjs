@@ -271,9 +271,27 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
   const ref = Date.parse(hoy);
   const porNit = new Map();
 
+  /* UN PESO, no cero.
+   *
+   * El 18 de diciembre de 2026 BPM recaudo los $37.468.340 de MALL PLAZA
+   * SERVICIOS y Siigo dejo en la factura un residuo de VEINTE CENTAVOS. Con
+   * el filtro anterior (`saldo <= 0`) veinte centavos son un saldo positivo,
+   * asi que el cliente que acababan de recuperar siguio saliendo en la lista
+   * de quien debe, pintado como «$0 en 1 factura». La Gerencia lo leyo como
+   * que el tablero no se habia enterado del pago.
+   *
+   * En Colombia no se cobran centavos: por debajo de un peso no hay deuda,
+   * hay redondeo. La propia validacion de extraer-cartera.mjs ya decia que un
+   * tercero con saldo cero no puede estar en la lista; lo que estaba mal era
+   * escribir «cero» como `<= 0`. Lo que se descarta se cuenta y se publica,
+   * para que nadie tenga que adivinar si falto una factura. */
+  let residuosDeRedondeo = 0;
+  let valorDeLosResiduos = 0;
+
   for (const f of facturas) {
     const saldo = num(f.balance);
     if (saldo <= 0) continue;
+    if (saldo < 1) { residuosDeRedondeo++; valorDeLosResiduos += saldo; continue; }
     const nit = digitos(f?.customer?.identification);
     const e = porNit.get(nit)
       || { nit, nombre: mejorNombre(terceros.get(nit), nombresPlataforma.get(nit)), saldo: 0, facturas: [] };
@@ -374,6 +392,11 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
     corte: hoy,
     total: filas.reduce((a, x) => a + x.saldo, 0),
     terceros: filas.length,
+    /* Lo que se dejo fuera por ser redondeo y no deuda. Se publica aunque sea
+       cero: si un dia aparecen cien residuos, que se vea, porque entonces el
+       problema ya no es el redondeo sino como se esta aplicando el recaudo. */
+    residuos_de_redondeo: residuosDeRedondeo,
+    valor_de_los_residuos: valorDeLosResiduos,
     por_antiguedad: tramos,
     /* Los tramos de arriba siguen contandose desde la FECHA DE LA FACTURA, a
        proposito: son los que BPM lleva semanas reconciliando y cambiarles la

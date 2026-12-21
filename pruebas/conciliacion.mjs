@@ -119,6 +119,36 @@ console.log('\n-- la cartera --');
   iguales(c.mayores[0].mas_vieja_dias, 50, 'y se reporta la más vieja de cada tercero');
 }
 
+/* ------------------------------------------------------------------
+   Los veinte centavos de MALL PLAZA: un cliente que ya pagó no puede
+   seguir en la lista de quien debe (lo que reportó BPM el 21 de diciembre)
+   ------------------------------------------------------------------ */
+console.log('\n-- el residuo de redondeo no es deuda --');
+{
+  const f = [
+    /* Pagada del todo salvo veinte centavos, que es lo que paso de verdad. */
+    { name: 'FV-9-1', date: '2026-11-22', customer: { identification: '900155107' }, total: 37468340, balance: 0.2, items: [] },
+    /* Y un cliente que si debe, para que se vea que no se borra de mas. */
+    { name: 'FV-9-2', date: '2026-11-22', customer: { identification: '800244387' }, total: 500000, balance: 500000, items: [] },
+  ];
+  const c = cartera(f, terceros, '2026-12-21');
+  iguales(c.terceros, 1, 'el que dejó veinte centavos sale de la lista de deudores');
+  iguales(c.detalle.length, 1, 'y tampoco queda en el detalle por tercero');
+  iguales(c.detalle.some((d) => d.nit === '900155107'), false, 'por NIT: el que pagó no está');
+  iguales(c.total, 500000, 'el total no arrastra los centavos');
+  iguales(c.residuos_de_redondeo, 1, 'se cuenta el residuo descartado');
+  iguales(Math.round(c.valor_de_los_residuos * 100) / 100, 0.2, 'y se publica cuánto valía');
+  iguales(c.detalle.every((d) => d.saldo >= 1), true, 'ningún tercero publicado con saldo de centavos');
+  /* El que SI debe no se toca: un peso es el limite, no mil. */
+  const g = cartera([{ name: 'FV-9-3', date: '2026-11-22', customer: { identification: '800244387' }, total: 490, balance: 490, items: [] }],
+    terceros, '2026-12-21');
+  iguales(g.terceros, 1, 'cuatrocientos noventa pesos sí son deuda y se publican');
+  iguales(g.residuos_de_redondeo, 0, 'y no se cuentan como residuo');
+  /* La suma de los tramos tiene que seguir cuadrando con el total. */
+  const suma = Object.values(c.por_antiguedad).reduce((a, x) => a + x, 0);
+  iguales(Math.round(suma), Math.round(c.total), 'los tramos siguen cuadrando con el total');
+}
+
 console.log('');
 
 

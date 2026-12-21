@@ -117,7 +117,11 @@ if (Math.round(sumaTramos) !== Math.round(c.total)) {
   fallos.push(`el total dice ${c.total} y los tramos de antigüedad suman ${sumaTramos}`);
 }
 if (c.total < 0) fallos.push('la cartera da negativa');
-if (c.mayores.some((m) => m.saldo <= 0)) fallos.push('hay un tercero con saldo cero o negativo en la lista');
+if (c.mayores.some((m) => m.saldo < 1)) fallos.push('hay un tercero con saldo cero, negativo o de centavos en la lista');
+if (c.detalle && c.detalle.some((d) => d.saldo < 1)) {
+  const quienes = c.detalle.filter((d) => d.saldo < 1).map((d) => `${d.nombre} (${d.saldo})`).join(', ');
+  fallos.push(`hay terceros sin deuda real en el detalle: ${quienes}`);
+}
 if (c.terceros > 0 && !c.total) fallos.push('hay terceros con saldo pero el total es cero');
 
 /* El detalle por tercero dejó de ser informativo el día que la pantalla
