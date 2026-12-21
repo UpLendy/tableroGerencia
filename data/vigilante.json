@@ -1,36 +1,36 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-20T19:25:52.760Z",
+  "revisado_en": "2026-12-21T22:40:58.047Z",
   "fuentes": [
     {
       "clave": "corte",
       "nombre": "Corte del tablero",
       "estado": "bien",
-      "horas": 4
+      "horas": 3
     },
     {
       "clave": "cartera",
       "nombre": "Cartera (Siigo)",
       "estado": "bien",
-      "horas": 3
+      "horas": 1
     },
     {
       "clave": "conciliacion",
       "nombre": "Cruce contra lo facturado",
       "estado": "bien",
-      "horas": 3
+      "horas": 1
     },
     {
       "clave": "trello",
       "nombre": "Lectura de Trello",
       "estado": "bien",
-      "horas": 2
+      "horas": 0
     },
     {
       "clave": "cencosud",
       "nombre": "Plataforma de Cencosud",
       "estado": "bien",
-      "horas": 2
+      "horas": 1
     }
   ],
   "caidas": [],
@@ -38,5 +38,12 @@
     "enviado": false,
     "por_que": "no-hacia-falta",
     "motivo": "no hacia falta: nada caido"
+  },
+  "canal_de_aviso": {
+    "configurado": false,
+    "faltan": [
+      "TRELLO_LISTA_AVISOS"
+    ],
+    "motivo": "No hay canal de aviso: faltan TRELLO_LISTA_AVISOS. Si algo se cae, quedara la constancia pero NO saldra la tarjeta a Trello."
   }
 }
