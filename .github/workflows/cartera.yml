@@ -7,9 +7,27 @@ name: Cartera desde Siigo
 # Y va en su propio flujo porque no depende de la plataforma de formación:
 # la cartera sale entera de Siigo y tiene que poder correr aunque el corte
 # esté bloqueado, que es exactamente lo que pasa ahora.
+#
+# Por qué además corre durante el día: BPM hace cambios en Siigo a media
+# mañana y no los veía reflejados hasta el día siguiente. Con una sola corrida
+# diaria, un recaudo de las 10 a. m. se publicaba 20 horas después. Ahora
+# corre cada dos horas en horario de oficina, de lunes a sábado, así que lo
+# que se mueve en Siigo aparece en el tablero en menos de dos horas.
+#
+# No es tiempo real y no puede serlo: Siigo ignora sus propios parámetros de
+# fecha —está probado, un solo día devuelve el corpus entero—, de modo que
+# cada lectura barre las 4.007 facturas y tarda 64 segundos. Pedir eso en cada
+# visita sería un minuto de espera por pantalla y un barrido completo de la
+# API por cada persona que abre el tablero.
+#
+# Cada corrida son ~2 minutos de Actions (1,6 s de pruebas + 64 s de lectura).
+# Siete al día por 26 días son unos 364 minutos al mes.
 on:
   schedule:
+    # 6:17 a. m. Bogotá: la de siempre, la que deja el día empezado.
     - cron: "17 11 * * *"
+    # Y cada dos horas de 8 a. m. a 6 p. m. Bogotá, de lunes a sábado.
+    - cron: "17 13-23/2 * * 1-6"
   workflow_dispatch:
     inputs:
       meses:
