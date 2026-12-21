@@ -77,5 +77,37 @@ console.log('\n-- 5.33 · cada pantalla dice qué regla la gobierna --');
     'ninguna regla está escrita a mano en el HTML');
 }
 
+/* ------------------------------------------------------------------
+   H2 · la ventana de bloqueo tiene que mostrar las DOS cifras
+   (hallazgo de BPM del 14 de diciembre de 2026)
+
+   vistas-derivadas.mjs lleva semanas publicando por cada candidata lo que de
+   verdad pasa del umbral y los dias contados desde el vencimiento. La pantalla
+   pintaba solo el saldo total y los dias desde la factura, que es exactamente
+   la lectura por la que BPM dijo que la lista no cuadraba. Esto comprueba que
+   la pantalla GASTA esos campos, no solo que existan en el dato.
+   ------------------------------------------------------------------ */
+console.log('\n-- el bloqueo muestra lo vencido, no solo el saldo --');
+{
+  const tabla = guion.slice(guion.indexOf("$('tablaBlo')"), guion.indexOf("$('tablaBlo')") + 1600);
+  cierto(/saldo_en_mora/.test(tabla), 'la tabla de bloqueo pinta lo que esta en mora');
+  cierto(/saldo_no_vencido/.test(tabla), 'y lo que todavia no esta vencido');
+  cierto(/dias_de_mora_desde_el_vencimiento/.test(tabla), 'y los dias contados desde el vencimiento');
+  cierto(/dias_de_mora_desde_la_factura/.test(tabla), 'sin quitar los dias desde la factura, que son el umbral');
+
+  const dlg = guion.slice(guion.indexOf('async function abrirBloqueo'), guion.indexOf('async function abrirBloqueo') + 2000);
+  cierto(/saldo_en_mora/.test(dlg), 'la ventana de confirmacion dice cuanto esta vencido de verdad');
+  cierto(/dias_de_mora_desde_el_vencimiento/.test(dlg), 'y los dias desde el vencimiento');
+  cierto(/base_del_conteo/.test(dlg), 'y sobre que base esta contando');
+  cierto(/facturas_sin_vencimiento/.test(dlg), 'y cuantas facturas no traen vencimiento en Siigo');
+  /* Lo que no puede volver: una ventana que solo diga «debe X, N dias». */
+  cierto(!/\$\('dlgCifras'\)\.textContent\s*=\s*'Debe '/.test(guion),
+    'ya no queda la version que solo decia «Debe X en N facturas · N dias»');
+  cierto(/dlgCifras'\)\.innerHTML/.test(dlg), 'las cifras van en varias lineas, no en una sola');
+  /* Y que no se pinte HTML sin escapar en esa ventana. */
+  cierto(/filasDlg\.map\(function\(t\)\{return esc\(t\);\}\)/.test(dlg),
+    'y cada linea pasa por esc() antes de entrar como HTML');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

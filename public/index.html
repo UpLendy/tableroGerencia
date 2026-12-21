@@ -2180,12 +2180,27 @@ function renderBloqueo(){
     b.candidatas.length+' empresas cumplen el criterio, '+cop(b.saldo_candidatas)+' en total. '+
     'El boton no bloquea al primer clic: abre una ventana para confirmar.';
 
+  /* 7.2 · LAS DOS CIFRAS, no una.
+     BPM encontro el 14 de diciembre que esta lista no cuadraba con los tramos
+     de cartera. vistas-derivadas.mjs ya publicaba por cada candidata lo que de
+     verdad pasa del umbral (saldo_en_mora), lo que no esta vencido todavia y
+     los dias contados desde el VENCIMIENTO; esta tabla solo pintaba el saldo
+     total y los dias desde la factura, que es justo la lectura que BPM hizo.
+     Se bloquea por el saldo completo —se bloquea a la empresa, no a una
+     factura— y por eso las dos cifras tienen que estar a la vista de quien
+     aprieta el boton. */
   $('tablaBlo').innerHTML='<table><thead><tr>'+
-    '<th>Empresa</th><th>Dias</th><th>Saldo</th><th>Facturas</th><th></th>'+
+    '<th>Empresa</th><th>Dias factura</th><th>Dias vencim.</th>'+
+    '<th>Saldo</th><th>En mora</th><th>No vencido</th><th>Facturas</th><th></th>'+
     '</tr></thead><tbody>'+
     b.candidatas.map((c,i)=>'<tr><td>'+esc(c.nombre)+'</td>'+
       '<td><b>'+nf(c.dias_de_mora_desde_la_factura)+'</b></td>'+
+      '<td>'+(c.dias_de_mora_desde_el_vencimiento==null
+        ? '<span style="color:var(--ink3)" title="Siigo no da el vencimiento de ninguna de sus facturas">sin dato</span>'
+        : '<b>'+nf(c.dias_de_mora_desde_el_vencimiento)+'</b>')+'</td>'+
       '<td>'+cop(c.saldo)+'</td>'+
+      '<td>'+(c.saldo_en_mora==null?'<span style="color:var(--ink3)">sin dato</span>':'<b>'+cop(c.saldo_en_mora)+'</b>')+'</td>'+
+      '<td style="color:var(--ink3)">'+(c.saldo_no_vencido==null?'—':cop(c.saldo_no_vencido))+'</td>'+
       '<td style="color:var(--ink3)">'+nf(c.facturas)+'</td>'+
       '<td><button class="ghost" onclick="abrirBloqueo('+i+')">Bloquear&hellip;</button></td>'+
       '</tr>').join('')+
@@ -2207,8 +2222,24 @@ async function abrirBloqueo(i){
   if(!c) return;
   BLO_ACTUAL=c;
   $('dlgTitulo').textContent=c.aviso.titulo;
-  $('dlgCifras').textContent='Debe '+c.aviso.saldo_texto+' en '+nf(c.facturas)+
-    ' factura'+(c.facturas===1?'':'s')+' · '+nf(c.dias_de_mora_desde_la_factura)+' dias';
+  /* La ventana de confirmacion es lo ultimo que alguien lee antes de dejar a
+     una empresa sin sus certificados. Decir solo «debe X, 95 dias» cuando una
+     parte de X no esta vencida, y contando desde la factura y no desde el
+     vencimiento, es la cifra que BPM reclamo el 14 de diciembre. */
+  var filasDlg=['Debe '+c.aviso.saldo_texto+' en '+nf(c.facturas)+' factura'+(c.facturas===1?'':'s')];
+  if(c.saldo_en_mora!=null){
+    filasDlg.push('De ese saldo, '+cop(c.saldo_en_mora)+' lleva vencido mas del umbral'+
+      (c.saldo_no_vencido>0?' y '+cop(c.saldo_no_vencido)+' todavia NO esta vencido':'')+'.');
+  }
+  filasDlg.push(nf(c.dias_de_mora_desde_la_factura)+' dias desde la factura mas vieja'+
+    (c.dias_de_mora_desde_el_vencimiento!=null
+      ? ' · '+nf(c.dias_de_mora_desde_el_vencimiento)+' dias desde el vencimiento'
+      : '')+'.');
+  filasDlg.push('Base del conteo: '+(c.base_del_conteo||'fecha de la factura')+'.');
+  if(c.facturas_sin_vencimiento>0){
+    filasDlg.push(nf(c.facturas_sin_vencimiento)+' de sus facturas no traen vencimiento en Siigo.');
+  }
+  $('dlgCifras').innerHTML=filasDlg.map(function(t){return esc(t);}).join('<br>');
   $('dlgConsec').innerHTML=(b.aviso_comun.consecuencias||[]).map(t=>'<li>'+esc(t)+'</li>').join('');
   $('dlgReparos').innerHTML=(c.aviso.reparos||[]).map(t=>'<div class="dlgreparo">'+esc(t)+'</div>').join('');
   $('dlgReversible').textContent=b.aviso_comun.reversible||'';
