@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-21T21:19:49.000Z",
+  "generado_en": "2026-12-21T22:15:27.010Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -207,7 +207,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebastián (admin, metas, contabilidad y cumplimiento)",
       "nombre": "🚨 URGENTE: Recepción contratos firmados y documentos de oficina - Gestión Humana",
-      "dias": 44,
+      "dias": 45,
       "url": "https://trello.com/c/lYvwG8tw"
     },
     {
@@ -456,6 +456,6 @@
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 246
+    "total": 569
   }
 }
