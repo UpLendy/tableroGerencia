@@ -1606,11 +1606,50 @@ function renderKpis(){
   const pie=(txt)=>par?('Ritmo diario comparado, no el total: '+m.corto+' va por '+
       par.dias+' de '+par.total+' días.'):txt;
 
+  /* H5 · DE QUIEN ES CADA NUMERO.
+   *
+   * Octubre se cerro con 1.848 y la plataforma reporta hoy 1.843. El tablero
+   * calculaba esa deriva desde hace semanas (deriva_meses_cerrados), la
+   * validaba y hasta levantaba alerta por ella, pero esta pantalla no la
+   * pintaba en ninguna parte: mostraba una cifra a secas y quien la leia no
+   * podia saber cual de las dos estaba viendo. La auditoria de BPM del 14 de
+   * diciembre de 2026 leyo el 1.843 como la cifra del tablero y reporto que
+   * octubre «vario tres veces».
+   *
+   * La cifra de la tarjeta sigue siendo la CONGELADA, que es la que se
+   * informa. Lo que se agrega es de quien es cada numero, debajo y por
+   * escrito. La deriva de dinero solo llega a Gerencia porque vista.mjs la
+   * quita de la vista de Equipo, asi que aqui no hay que filtrar nada: si no
+   * esta en el dato, no se pinta. */
+  const derivaDe=(campo)=>{
+    const d=CORTE.deriva_meses_cerrados||CORTE.meses_cerrados_que_cambiaron;
+    if(!d||!Array.isArray(d.cambios)) return null;
+    return d.cambios.find(x=>x.periodo===m.id&&x.campo===campo)||null;
+  };
+  const rotuloDeriva=(campo,fmt)=>{
+    const x=derivaDe(campo);
+    if(!x) return '';
+    const antes=Number(x.cerrado!==undefined?x.cerrado:x.antes);
+    const ahora=Number(x.ahora!==undefined?x.ahora:x.despues);
+    if(!isFinite(antes)||!isFinite(ahora)||antes===ahora) return '';
+    const dif=ahora-antes;
+    const fecha=String(x.cerrado_en||'').replace(/^(\d{4})-(\d{2})-(\d{2})$/,
+      function(_,a,b,c){ return (+c)+' de '+MESESES[+b-1].toLowerCase()+' de '+a; });
+    return 'Esta cifra es la que el tablero publica: '+fmt(antes)+', congelada al cerrar el mes'+
+      (fecha?' el '+fecha:'')+'. La plataforma reporta hoy '+fmt(ahora)+', '+
+      (dif<0?'menos ':'mas ')+fmt(Math.abs(dif))+'. No es una cifra que haya cambiado: '+
+      'son dos numeros distintos, y el de arriba es el del mes.';
+  };
+  const pieCon=(campo,fmt,txt)=>{
+    const r=rotuloDeriva(campo,fmt), base=pie(txt);
+    return [base,r].filter(Boolean).join(' ');
+  };
+
   const filas=[
     {l:'Certificaciones del mes', v:nf(m.cert),
-     d:cmp('cert'), s:ant(x=>nf(x.cert)), pie:pie()},
+     d:cmp('cert'), s:ant(x=>nf(x.cert)), pie:pieCon('cert',nf)},
     {l:'Personas distintas certificadas', v:nf(m.personas),
-     d:cmp('personas'), s:ant(x=>nf(x.personas)), pie:pie()},
+     d:cmp('personas'), s:ant(x=>nf(x.personas)), pie:pieCon('personas',nf)},
     /* Esta tarjeta llevaba desde el primer dia diciendo "pendiente del cruce
        con Siigo". Ya no lo esta: lo facturado sale de las facturas de venta
        de Siigo, del mes que este seleccionado.
@@ -1653,7 +1692,7 @@ function renderKpis(){
        cruce, el campo se rotula por lo que de verdad es. */
     {l:'Valor a precio de lista de la plataforma', v:cop(m.ingreso), soloGerencia:true,
      d:cmp('ingreso'), s:ant(x=>cop(x.ingreso)),
-     pie:pie('Precio configurado en la plataforma de formación. No es facturación ni '+
+     pie:pieCon('ingreso',cop,'Precio configurado en la plataforma de formación. No es facturación ni '+
              'tarifa de convenio: la tarifa real es la del CUADRE 2026 y el cruce llega con la Entrega 2.')},
     {l:'Valor promedio por persona', v:cop(vpp(m)), soloGerencia:true,
      d:p&&vpp(m)/vpp(p)-1, s:ant(x=>cop(vpp(x))),

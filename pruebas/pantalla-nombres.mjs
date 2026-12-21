@@ -109,5 +109,39 @@ console.log('\n-- el bloqueo muestra lo vencido, no solo el saldo --');
     'y cada linea pasa por esc() antes de entrar como HTML');
 }
 
+/* ------------------------------------------------------------------
+   H5 · la pantalla dice de quien es cada numero
+   (octubre: el tablero publica 1.848, la plataforma reporta 1.843)
+
+   El dato existia hace semanas en deriva_meses_cerrados y la pantalla no lo
+   pintaba, asi que la cifra salia a secas y la auditoria de BPM del 14 de
+   diciembre leyo la de la plataforma como si fuera la del tablero.
+   ------------------------------------------------------------------ */
+console.log('\n-- la cifra del mes dice de quien es --');
+{
+  cierto(/deriva_meses_cerrados/.test(guion), 'la pantalla lee la deriva de meses cerrados');
+  cierto(/meses_cerrados_que_cambiaron/.test(guion), 'y tambien el nombre anterior del bloque');
+  const h5 = guion.slice(guion.indexOf('const derivaDe='), guion.indexOf('const derivaDe=') + 1800);
+  cierto(/congelada al cerrar el mes/.test(h5), 'dice que la cifra de arriba es la congelada');
+  cierto(/La plataforma reporta hoy/.test(h5), 'y nombra la otra como la de la plataforma');
+  cierto(/el de arriba es el del mes/.test(h5), 'y deja claro cual manda');
+  /* Las tres cifras que derivan tienen que estar rotuladas. */
+  cierto(/pieCon\('cert',nf\)/.test(guion), 'las certificaciones del mes van rotuladas');
+  cierto(/pieCon\('personas',nf\)/.test(guion), 'las personas distintas tambien');
+  cierto(/pieCon\('ingreso',cop/.test(guion), 'y el valor a precio de lista de la plataforma');
+  /* Y ninguna de las tres puede volver al pie pelado. */
+  cierto(!/d:cmp\('cert'\), s:ant\(x=>nf\(x\.cert\)\), pie:pie\(\)/.test(guion),
+    'ya no queda la version sin rotulo de las certificaciones');
+  cierto(!/d:cmp\('personas'\), s:ant\(x=>nf\(x\.personas\)\), pie:pie\(\)/.test(guion),
+    'ni la de personas');
+  /* El rotulo de dinero no se filtra aqui: lo quita vista.mjs antes de salir.
+     Si alguien lo filtrara DOS veces, Gerencia dejaria de verlo. */
+  cierto(!/soloGerencia[\s\S]{0,120}rotuloDeriva/.test(h5),
+    'el rotulo no vuelve a filtrar por vista: eso ya lo hizo el servidor');
+  /* Si el mes no derivo, no se inventa un rotulo. */
+  cierto(/if\(!x\) return '';/.test(h5), 'un mes sin deriva no lleva rotulo');
+  cierto(/antes===ahora\) return '';/.test(h5), 'y si las dos cifras son iguales, tampoco');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);
