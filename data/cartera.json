@@ -1,12 +1,12 @@
 {
   "regla": "conciliacion-v1",
   "corte": "2026-12-21",
-  "total": 78348418.87,
-  "terceros": 98,
+  "total": 77837418.87,
+  "terceros": 95,
   "residuos_de_redondeo": 1,
   "valor_de_los_residuos": 0.2,
   "por_antiguedad": {
-    "hasta 30": 41156005,
+    "hasta 30": 40645005,
     "31 a 60": 28718465.54,
     "61 a 90": 2713529.77,
     "mas de 90": 5760418.56,
@@ -14,10 +14,10 @@
   },
   "base_de_los_tramos": "fecha de la factura",
   "cobertura_vencimiento": {
-    "facturas": 187,
-    "con_vencimiento": 187,
+    "facturas": 184,
+    "con_vencimiento": 184,
     "sin_vencimiento": 0,
-    "saldo_con_vencimiento": 78348418.87,
+    "saldo_con_vencimiento": 77837418.87,
     "saldo_sin_vencimiento": 0,
     "cobertura": 1,
     "nota": "Siigo SI entrega la fecha de vencimiento, en payments[].due_date, pero no en todas las facturas. Donde falta, la antiguedad solo se puede contar desde la fecha de la factura, que no es lo mismo. Las dos cifras se publican por separado y no se mezclan."
@@ -582,24 +582,6 @@
       }
     },
     {
-      "nit": "901534226",
-      "nombre": "ARROZ PAISA EL ORIGINAL GROUP SAS",
-      "saldo": 300000,
-      "facturas": 1,
-      "mas_vieja_dias": 3,
-      "mas_vieja_vencida_dias": -12,
-      "facturas_con_vencimiento": 1,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 300000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "901776348",
       "nombre": "HACEMOS BUENOS MOMENTOS S.A.S.",
       "saldo": 267000,
@@ -1086,24 +1068,6 @@
       }
     },
     {
-      "nit": "900670625",
-      "nombre": "ÜMAN TEMPORAL SERVICES S.A.S",
-      "saldo": 111000,
-      "facturas": 1,
-      "mas_vieja_dias": 21,
-      "mas_vieja_vencida_dias": 6,
-      "facturas_con_vencimiento": 1,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 111000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "900269636",
       "nombre": "SURTIALIADOS S.A.S",
       "saldo": 108000,
@@ -1115,24 +1079,6 @@
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
         "hasta 30": 108000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "16078658",
-      "nombre": "ROCKEFELLER CARDONA CARMONA",
-      "saldo": 100000,
-      "facturas": 1,
-      "mas_vieja_dias": 5,
-      "mas_vieja_vencida_dias": -10,
-      "facturas_con_vencimiento": 1,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 100000,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -2060,7 +2006,7 @@
       }
     }
   ],
-  "generado_en": "2026-12-21T20:18:29.123Z",
+  "generado_en": "2026-12-21T21:43:20.343Z",
   "ventana": {
     "desde": "2024-12-01",
     "hasta": "2026-12-21",
@@ -2071,7 +2017,7 @@
   "facturado_por_mes": {
     "2026-12": {
       "facturado": 47963523.44,
-      "saldo": 28434321.83,
+      "saldo": 28034321.83,
       "facturas": 114,
       "por_codigo": {
         "20001": {
@@ -2079,8 +2025,8 @@
           "valor": 10579457,
           "nombres": {
             "ASESORIAS Y/O CURSOS PRESENCIALES": 28,
-            "ASESORIAS DICIEMBRE": 1,
-            "ASESORIAS NOVIEMBRE": 1
+            "ASESORIAS NOVIEMBRE": 1,
+            "ASESORIAS DICIEMBRE": 1
           }
         },
         "21002": {
@@ -2125,11 +2071,11 @@
           }
         }
       },
-      "cobrado": 19529201.61
+      "cobrado": 19929201.61
     },
     "2026-11": {
       "facturado": 112911183.53999999,
-      "saldo": 38002240.739999995,
+      "saldo": 37891240.739999995,
       "facturas": 173,
       "por_codigo": {
         "20001": {
@@ -2201,7 +2147,7 @@
           }
         }
       },
-      "cobrado": 74908942.8
+      "cobrado": 75019942.8
     },
     "2026-10": {
       "facturado": 76316367.97999999,
@@ -3177,8 +3123,8 @@
           "nombres": {
             "APP DE MANIPULACION DE ALIMENTOS": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 65,
-            "APP DE MANIPULACION DE ALIMENTOS - CHINCHINÁ": 1,
             "APP DE MANIPULACION DE ALIMENTOS - VICTORIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS - CHINCHINÁ": 1,
             "APP DE MANIPULACION DE ALIMENTOS - SAMANÁ": 1,
             "APP DE MANIPULACION DE ALIMENTOS -PENSILVANIA": 1,
             "APP DE MANIPULACION DE ALIMENTOS-NORCASIA": 1,
@@ -4060,7 +4006,7 @@
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 102185
+    "total": 67781
   },
   "vendedor_en_la_factura": {
     "hay": true,
@@ -4093,10 +4039,10 @@
       "desde": "2024-12-01",
       "hasta": "2026-12-21"
     },
-    "recibos": 1833,
-    "renglones": 3433,
+    "recibos": 1836,
+    "renglones": 3436,
     "renglones_en_cero": 0,
-    "renglones_de_otras_cuentas": 2120,
+    "renglones_de_otras_cuentas": 2123,
     "renglones_aplicados_a_factura": 1313,
     "renglones_sin_aplicar": 0,
     "donde_esta_la_cifra": "Balance por tercero de Siigo, cuenta 1305."
@@ -4114,13 +4060,13 @@
     "total": 0,
     "recibos": 0,
     "fuera_de_la_ventana": 1810,
-    "recibos_en_la_ventana": 23,
-    "sin_renglon_de_clientes": 23,
+    "recibos_en_la_ventana": 26,
+    "sin_renglon_de_clientes": 26,
     "sin_nit": 0,
     "renglones_en_cero": 0,
     "recibos_sin_fecha": 0,
     "nota": "Pagos recibidos en los últimos 7 días, leídos de los recibos de caja de Siigo, solo los renglones de la cuenta 1305. El saldo que se muestra al lado es el del último corte de cartera y puede ser anterior al pago.",
-    "no_medible": "Entraron 23 recibo(s) de caja en los últimos 7 días y ninguno dejó valor en la cuenta 1305 (23 sin ningún renglón de esa cuenta). Por esta vía no se puede afirmar que no entró ningún pago: puede haber entrado por una cuenta distinta, por un comprobante que no es recibo de caja, o sin el tercero identificado. La cifra firme está en el balance por tercero de Siigo, que el tablero todavía no lee.",
+    "no_medible": "Entraron 26 recibo(s) de caja en los últimos 7 días y ninguno dejó valor en la cuenta 1305 (26 sin ningún renglón de esa cuenta). Por esta vía no se puede afirmar que no entró ningún pago: puede haber entrado por una cuenta distinta, por un comprobante que no es recibo de caja, o sin el tercero identificado. La cifra firme está en el balance por tercero de Siigo, que el tablero todavía no lee.",
     "donde_esta_la_cifra": "Balance por tercero de Siigo, cuenta 1305."
   }
 }
