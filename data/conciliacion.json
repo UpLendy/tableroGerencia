@@ -89,7 +89,7 @@
         "2026-09": 0,
         "2026-10": 186,
         "2026-11": 0,
-        "2026-12": 206
+        "2026-12": 230
       }
     },
     {
@@ -100,7 +100,7 @@
       "nombre_siigo": "J & D DISTRIBUCIONES DE OCCIDENTE S.A.S",
       "unidades": 83,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 1,
       "certificado_mes_anterior": 0,
       "diferencia": 0,
       "valor_facturado": 1245000,
@@ -122,7 +122,7 @@
         "2026-09": 0,
         "2026-10": 0,
         "2026-11": 83,
-        "2026-12": 0
+        "2026-12": 1
       }
     },
     {
@@ -190,7 +190,7 @@
       "nombre_siigo": "INTEGRATIVA AGROPECUARIA S.A.S",
       "unidades": 47,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 2,
       "certificado_mes_anterior": 16,
       "diferencia": 11,
       "valor_facturado": 634500,
@@ -212,7 +212,7 @@
         "2026-09": 109,
         "2026-10": 13,
         "2026-11": 47,
-        "2026-12": 0
+        "2026-12": 2
       }
     },
     {
@@ -223,7 +223,7 @@
       "nombre_siigo": "U T ZZZ ZOE",
       "unidades": 34,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 3,
       "certificado_mes_anterior": 2,
       "diferencia": 0,
       "valor_facturado": 561000,
@@ -245,7 +245,7 @@
         "2026-09": 0,
         "2026-10": 2,
         "2026-11": 34,
-        "2026-12": 0
+        "2026-12": 3
       }
     },
     {
@@ -256,7 +256,7 @@
       "nombre_siigo": "EMPRESA POWER SERVICES LTDA",
       "unidades": 23,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 27,
       "certificado_mes_anterior": 10,
       "diferencia": -2,
       "valor_facturado": 402500,
@@ -278,7 +278,7 @@
         "2026-09": 19,
         "2026-10": 9,
         "2026-11": 23,
-        "2026-12": 0
+        "2026-12": 27
       }
     },
     {
@@ -313,7 +313,7 @@
       "nombre_siigo": "R & A FOOD SAS",
       "unidades": 22,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 5,
       "certificado_mes_anterior": 2,
       "diferencia": 0,
       "valor_facturado": 341000,
@@ -335,7 +335,7 @@
         "2026-09": 0,
         "2026-10": 2,
         "2026-11": 22,
-        "2026-12": 0
+        "2026-12": 5
       }
     },
     {
@@ -346,7 +346,7 @@
       "nombre_siigo": "No aplica",
       "unidades": 20,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 16,
       "certificado_mes_anterior": 19,
       "facturado_corresponde_al_mes_anterior": true,
       "diferencia": 0,
@@ -369,7 +369,7 @@
         "2026-09": 35,
         "2026-10": 18,
         "2026-11": 20,
-        "2026-12": 0
+        "2026-12": 16
       }
     },
     {
@@ -380,7 +380,7 @@
       "nombre_siigo": "C.I INTEGRAL DE SERVICIOS S.A.S.",
       "unidades": 31,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 2,
       "certificado_mes_anterior": 0,
       "diferencia": 11,
       "valor_facturado": 515500,
@@ -403,7 +403,7 @@
         "2026-09": 0,
         "2026-10": 0,
         "2026-11": 31,
-        "2026-12": 0
+        "2026-12": 2
       }
     },
     {
@@ -459,7 +459,7 @@
       "nombre_siigo": "No aplica",
       "unidades": 14,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 11,
       "certificado_mes_anterior": 23,
       "diferencia": 0,
       "valor_facturado": 189000,
@@ -481,7 +481,7 @@
         "2026-09": 13,
         "2026-10": 22,
         "2026-11": 14,
-        "2026-12": 0
+        "2026-12": 11
       }
     },
     {
@@ -492,7 +492,7 @@
       "nombre_siigo": "FASALACT SAS",
       "unidades": 12,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 1,
       "certificado_mes_anterior": 17,
       "diferencia": -1,
       "valor_facturado": 198000,
@@ -514,7 +514,7 @@
         "2026-09": 5,
         "2026-10": 16,
         "2026-11": 12,
-        "2026-12": 0
+        "2026-12": 1
       }
     },
     {
@@ -582,7 +582,7 @@
       "nombre_siigo": "INVERSIONES RCP S.A.S",
       "unidades": 10,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 2,
       "certificado_mes_anterior": 7,
       "diferencia": -1,
       "valor_facturado": 140000,
@@ -604,7 +604,7 @@
         "2026-09": 10,
         "2026-10": 7,
         "2026-11": 10,
-        "2026-12": 0
+        "2026-12": 2
       }
     },
     {
@@ -615,7 +615,7 @@
       "nombre_siigo": "CARIBE THIEL S.A.S",
       "unidades": 11,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 3,
       "certificado_mes_anterior": 0,
       "diferencia": 1,
       "valor_facturado": 198000,
@@ -637,7 +637,7 @@
         "2026-09": 0,
         "2026-10": 1,
         "2026-11": 11,
-        "2026-12": 0
+        "2026-12": 3
       }
     },
     {
@@ -648,7 +648,7 @@
       "nombre_siigo": "SERVICIOS DE DISTRIBUCION ALMACENAMIENTO Y LOGISTICA S.A.S",
       "unidades": 10,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 3,
       "certificado_mes_anterior": 0,
       "diferencia": 0,
       "valor_facturado": 120000,
@@ -670,7 +670,7 @@
         "2026-09": 0,
         "2026-10": 0,
         "2026-11": 10,
-        "2026-12": 0
+        "2026-12": 3
       }
     },
     {
@@ -782,7 +782,7 @@
       "nombre_siigo": "COLOMBIA HELADOS S.A.S",
       "unidades": 6,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 23,
       "certificado_mes_anterior": 2,
       "diferencia": 0,
       "valor_facturado": 93000,
@@ -804,7 +804,7 @@
         "2026-09": 3,
         "2026-10": 2,
         "2026-11": 6,
-        "2026-12": 0
+        "2026-12": 23
       }
     },
     {
@@ -848,7 +848,7 @@
       "nombre_siigo": "ÜMAN TEMPORAL SERVICES S.A.S",
       "unidades": 6,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 5,
       "certificado_mes_anterior": 0,
       "diferencia": 0,
       "valor_facturado": 111000,
@@ -870,7 +870,7 @@
         "2026-09": 3,
         "2026-10": 0,
         "2026-11": 6,
-        "2026-12": 0
+        "2026-12": 5
       }
     },
     {
@@ -881,7 +881,7 @@
       "nombre_siigo": "No aplica",
       "unidades": 14,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 18,
       "certificado_mes_anterior": 4,
       "diferencia": 6,
       "valor_facturado": 234000,
@@ -913,7 +913,7 @@
         "2026-09": 28,
         "2026-10": 27,
         "2026-11": 14,
-        "2026-12": 0
+        "2026-12": 18
       }
     },
     {
@@ -957,7 +957,7 @@
       "nombre_siigo": "MANEL FOODS S.A.S.",
       "unidades": 4,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 2,
       "certificado_mes_anterior": 6,
       "diferencia": 0,
       "valor_facturado": 64000,
@@ -979,7 +979,7 @@
         "2026-09": 12,
         "2026-10": 6,
         "2026-11": 4,
-        "2026-12": 0
+        "2026-12": 2
       }
     },
     {
@@ -990,7 +990,7 @@
       "nombre_siigo": "ASTEMPRO LTDA",
       "unidades": 4,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 1,
       "certificado_mes_anterior": 1,
       "diferencia": 0,
       "valor_facturado": 66000,
@@ -1012,7 +1012,7 @@
         "2026-09": 6,
         "2026-10": 1,
         "2026-11": 4,
-        "2026-12": 0
+        "2026-12": 1
       }
     },
     {
@@ -1352,7 +1352,7 @@
       "nombre_siigo": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
       "unidades": 1,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 8,
       "certificado_mes_anterior": 39,
       "diferencia": 0,
       "valor_facturado": 16500,
@@ -1374,7 +1374,7 @@
         "2026-09": 27,
         "2026-10": 39,
         "2026-11": 1,
-        "2026-12": 0
+        "2026-12": 8
       }
     },
     {
@@ -1385,7 +1385,7 @@
       "nombre_siigo": "GALAN Y CIA S EN C AMERICAN CHEESE  CAKE",
       "unidades": 1,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 7,
       "certificado_mes_anterior": 3,
       "diferencia": 0,
       "valor_facturado": 15500,
@@ -1407,7 +1407,7 @@
         "2026-09": 2,
         "2026-10": 3,
         "2026-11": 1,
-        "2026-12": 0
+        "2026-12": 7
       }
     },
     {
@@ -1418,7 +1418,7 @@
       "nombre_siigo": "SERVICIOS TEMPORALES DE COLOMBIA TEMPOCOLBA SOCIEDAD POR ACCIONES SIMPLIFICADA",
       "unidades": 2,
       "paquetes": 0,
-      "unidades_mes_siguiente": 3,
+      "unidades_mes_siguiente": 7,
       "certificado_mes_anterior": 2,
       "facturado_corresponde_al_mes_anterior": true,
       "diferencia": 1,
@@ -1441,7 +1441,7 @@
         "2026-09": 2,
         "2026-10": 2,
         "2026-11": 2,
-        "2026-12": 3
+        "2026-12": 7
       }
     },
     {
@@ -1452,7 +1452,7 @@
       "nombre_siigo": "HARISSA FOOD SAS",
       "unidades": 1,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 2,
       "certificado_mes_anterior": 5,
       "diferencia": 0,
       "valor_facturado": 16000,
@@ -1474,7 +1474,7 @@
         "2026-09": 1,
         "2026-10": 5,
         "2026-11": 1,
-        "2026-12": 0
+        "2026-12": 2
       }
     },
     {
@@ -1485,7 +1485,7 @@
       "nombre_siigo": "PRODUEMPAK S.A.S",
       "unidades": 1,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 1,
       "certificado_mes_anterior": 6,
       "diferencia": 0,
       "valor_facturado": 14500,
@@ -1507,7 +1507,7 @@
         "2026-09": 11,
         "2026-10": 16,
         "2026-11": 1,
-        "2026-12": 0
+        "2026-12": 1
       }
     },
     {
@@ -1518,7 +1518,7 @@
       "nombre_siigo": "EL GURU NUTRICIONAL S.A.S",
       "unidades": 1,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 1,
       "certificado_mes_anterior": 0,
       "diferencia": 0,
       "valor_facturado": 14500,
@@ -1540,7 +1540,7 @@
         "2026-09": 2,
         "2026-10": 1,
         "2026-11": 1,
-        "2026-12": 0
+        "2026-12": 1
       }
     },
     {
@@ -1551,7 +1551,7 @@
       "nombre_siigo": "VIVE CAFÉ S.A. BIC",
       "unidades": 1,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 1,
       "certificado_mes_anterior": 18,
       "diferencia": 0,
       "valor_facturado": 17500,
@@ -1573,7 +1573,7 @@
         "2026-09": 0,
         "2026-10": 18,
         "2026-11": 1,
-        "2026-12": 0
+        "2026-12": 1
       }
     },
     {
@@ -1599,7 +1599,7 @@
       "nombre_siigo": "AXDA COLOMBIA SAS",
       "unidades": 1,
       "paquetes": 0,
-      "unidades_mes_siguiente": 0,
+      "unidades_mes_siguiente": 1,
       "certificado_mes_anterior": 10,
       "diferencia": 0,
       "valor_facturado": 16000,
@@ -1621,7 +1621,7 @@
         "2026-09": 0,
         "2026-10": 10,
         "2026-11": 1,
-        "2026-12": 0
+        "2026-12": 1
       }
     },
     {
@@ -2180,9 +2180,9 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 114,
+  "facturas_del_siguiente": 154,
   "periodo": "2026-11",
-  "generado_en": "2026-12-21T21:44:11.070Z",
+  "generado_en": "2026-12-22T03:58:17.448Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
