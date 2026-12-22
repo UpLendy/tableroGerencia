@@ -189,6 +189,39 @@ export const esViaConsumidorFinal = (emp) => {
   return VIA_CONSUMIDOR_FINAL.nombres.some((x) => n.includes(x));
 };
 
+/**
+ * CUALES DE LOS NOMBRES DE LA REGLA EXISTEN DE VERDAD EN LA PLATAFORMA.
+ *
+ * BPM pidio el 22 de diciembre de 2026 (punto 5.19 / P51) incluir a Normandy
+ * en Consumidor Final junto a Punto Empleo y GESA, y reporto que «sigue sin
+ * aparecer». Normandy SI esta en la regla desde antes. Lo que pasa es que en
+ * la plataforma no hay ninguna empresa que se llame asi: estan GESA y Punto
+ * Empleo, y Normandy no.
+ *
+ * Un nombre de la regla que no casa con nada no es lo mismo que una empresa
+ * mal clasificada, y callarlo deja al que revisa pensando que el tablero la
+ * ignora. Se publica el reparto: que nombres casaron y cuales no.
+ */
+export function coberturaViaConsumidorFinal(empresas) {
+  const L = Array.isArray(empresas) ? empresas : [];
+  const casan = VIA_CONSUMIDOR_FINAL.nombres.map((clave) => ({
+    nombre_en_la_regla: clave,
+    empresas: L.filter((e) => String(e.nombre || '').toLowerCase().includes(clave))
+      .map((e) => ({ codigo: e.codigo, nombre: e.nombre })),
+  }));
+  const sin = casan.filter((x) => !x.empresas.length).map((x) => x.nombre_en_la_regla);
+  return {
+    nombres_de_la_regla: VIA_CONSUMIDOR_FINAL.nombres,
+    con_empresa: casan.filter((x) => x.empresas.length),
+    sin_empresa: sin,
+    nota: sin.length
+      ? `Estos nombres estan en la regla de Consumidor Final y NO existe ninguna empresa con `
+        + `ese nombre en la plataforma: ${sin.join(', ')}. No es que el tablero los ignore: no `
+        + 'hay a quien clasificar. Si BPM los conoce por otro nombre, hace falta el codigo o el NIT.'
+      : 'Todos los nombres de la regla casan con al menos una empresa de la plataforma.',
+  };
+}
+
 export const digitos = (s) => String(s ?? '').replace(/\D/g, '');
 const num = (x) => Number(x) || 0;
 

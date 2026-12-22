@@ -4,7 +4,7 @@
 import { fichaDelCorte } from '../api/chat.mjs';
 import { incoherencias, ESTADOS_DE_EMPRESA, ESTADOS_COMPARABLES, facturaDelRenglon } from '../scripts/conciliacion.mjs';
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
-         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, saldosAFavor, carteraNeta, pagosRecibidos } from '../scripts/conciliacion.mjs';
+         unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, coberturaViaConsumidorFinal, saldosAFavor, carteraNeta, pagosRecibidos } from '../scripts/conciliacion.mjs';
 
 import { alertasDeCartera } from '../scripts/alertas.mjs';
 
@@ -1249,6 +1249,34 @@ console.log('\n-- el recaudo se lee por la cuenta O por la factura aplicada --')
   const vacio = pagosRecibidos([], { hasta: '2026-12-22', dias: 7 });
   iguales(vacio.no_medible, undefined, 'sin recibos en la ventana, el cero es un dato y no una laguna');
   iguales(vacio.total, 0, 'y vale cero');
+}
+
+/* ------------------------------------------------------------------
+   P51 · un nombre de la regla que no casa con nada se DICE
+
+   BPM pidio incluir a Normandy en Consumidor Final y reporto que «sigue sin
+   aparecer». Normandy estaba en la regla desde antes: lo que no hay es
+   ninguna empresa con ese nombre en la plataforma. Callarlo deja al que
+   revisa pensando que el tablero la ignora.
+   ------------------------------------------------------------------ */
+console.log('\n-- la regla de consumidor final dice que nombres no casan --');
+{
+  const empresas = [
+    { codigo: '14f27a', nombre: 'GESA GESTIONES ADMINISTRATIVAS & TALENTO HUMANO SAS' },
+    { codigo: '564a3b', nombre: 'PUNTO EMPLEO S.A.S.' },
+    { codigo: 'zzz', nombre: 'UNA EMPRESA CUALQUIERA SAS' },
+  ];
+  const v = coberturaViaConsumidorFinal(empresas);
+  iguales(v.sin_empresa, ['normandy'], 'normandy esta en la regla y no casa con ninguna empresa');
+  iguales(v.con_empresa.map((x) => x.nombre_en_la_regla).sort(), ['gesa', 'punto empleo'],
+    'gesa y punto empleo si casan');
+  cierto(/normandy/.test(v.nota), 'la nota nombra el que falta');
+  cierto(/hace falta el codigo o el NIT/.test(v.nota),
+    'y dice que hace falta para arreglarlo, en vez de dejarlo en el aire');
+  /* Con todos presentes, no se inventa un problema. */
+  const todos = coberturaViaConsumidorFinal([...empresas, { codigo: 'n1', nombre: 'NORMANDY SAS' }]);
+  iguales(todos.sin_empresa, [], 'si estan todos, no sobra ninguno');
+  cierto(/Todos los nombres de la regla casan/.test(todos.nota), 'y se dice asi');
 }
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');

@@ -272,6 +272,36 @@ export function nuncaSeBloquea(lista, nombre, anexos = null) {
   }) || null;
 }
 
+/**
+ * ¿ESTA EMPRESA ESTA RETIRADA?
+ *
+ * Retirado no es lo mismo que «no se bloquea». Una empresa que no se bloquea
+ * sigue siendo cliente y sigue saliendo en la alerta de mora, que es lo que
+ * pidio la Gerencia. Una RETIRADA ya no es cliente: sacarla de las alertas y
+ * de los cruces no es esconderla, es dejar de hacer perder el tiempo a quien
+ * revisa una lista para llamar.
+ *
+ * BPM las nombro el 28 de noviembre de 2026 (puntos 5.4 y 6.5) y el 22 de
+ * diciembre reporto que Grupo Exito seguia apareciendo. Hoy no sale en
+ * ninguna alerta, pero no habia NADA que lo impidiera: si el mes que viene
+ * tuviera movimiento, volveria. Esto es lo que lo impide.
+ *
+ * Se empareja igual que las exentas, por el lado estrecho, de modo que
+ * «Mallplaza cc» no arrastre a «MALL PLAZA SERVICIOS S A S», que si es
+ * cliente.
+ */
+export function estaRetirada(lista, nombre, anexos = null) {
+  const filas = (lista && lista.retirados && lista.retirados.empresas) || [];
+  if (!filas.length || !norm(nombre)) return null;
+  const casa = (clave) => !!clave && mismaEmpresa(clave, nombre);
+  return filas.find((f) => {
+    if (casa(f.nombre)) return true;
+    if (!anexos) return false;
+    const eq = razonSocialDe(anexos, f.nombre);
+    return !!(eq && eq.es_un_nombre && casa(eq.en_siigo));
+  }) || null;
+}
+
 /** Las de la lista que no casaron con ninguna empresa de la cartera. */
 export function exentasSinEmparejar(lista, cartera, anexos = null) {
   const filas = (lista && lista.nunca_se_bloquean) || [];

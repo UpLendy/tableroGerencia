@@ -1,42 +1,61 @@
 {
-  "version": 1,
-  "nota": "Las empresas que NUNCA se bloquean por mora. Las nombró la Gerencia de BPM el 26 de noviembre de 2026. Esta lista la edita la Gerencia: se cambia aquí, no en el código. Entrar en esta lista no quita la alerta: solo impide el bloqueo.",
-  "fuente": "Documento «Tablero 360° y plataformas», punto 7.1, 26 nov 2026",
-  "nunca_se_bloquean": [
-    {
-      "nombre": "Arcos Dorados",
-      "motivo": "Cliente grande · solo alerta"
-    },
-    {
-      "nombre": "Cinépolis",
-      "motivo": "Cliente grande · solo alerta"
-    },
-    {
-      "nombre": "Cencosud",
-      "motivo": "Cliente grande · solo alerta"
-    },
-    {
-      "nombre": "Royal Films",
-      "motivo": "Cliente grande · solo alerta"
-    },
-    {
-      "nombre": "Dislicores",
-      "motivo": "Cliente grande · solo alerta"
-    },
-    {
-      "nombre": "Alkosto",
-      "motivo": "Cliente grande · solo alerta"
-    },
-    {
-      "nombre": "Mall Plaza",
-      "motivo": "No se bloquea, pero SÍ entra en la alerta de mora (lo pidió así la Gerencia)"
-    }
-  ],
-  "responsable_del_cobro": "Sebastián",
-  "bloqueo": {
-    "dias": 60,
-    "estado": "hecho",
-    "nota": "El boton de bloqueo a los 60 dias quedo hecho el 12 de diciembre de 2026 e incluido en la entrega, sin costo adicional. Solo Gerencia puede apretarlo, abre una ventana de confirmacion con lo que la empresa debe y lo que el bloqueo le hace a sus empleados, y se deshace con el mismo boton. Esta lista gobierna a quien NO se puede bloquear: entrar aqui no quita la alerta, solo impide el bloqueo.",
-    "alcance": "Alcanza a los clientes de la plataforma de formacion. Medido el 12 de diciembre: de las 46 empresas que cumplen el criterio, 17 tienen cuenta alli y 28 no, porque deben por tramites, laboratorio o capacitacion presencial, que no se prestan por esa plataforma."
+ "version": 1,
+ "nota": "Las empresas que NUNCA se bloquean por mora. Las nombró la Gerencia de BPM el 26 de noviembre de 2026. Esta lista la edita la Gerencia: se cambia aquí, no en el código. Entrar en esta lista no quita la alerta: solo impide el bloqueo.",
+ "fuente": "Documento «Tablero 360° y plataformas», punto 7.1, 26 nov 2026",
+ "nunca_se_bloquean": [
+  {
+   "nombre": "Arcos Dorados",
+   "motivo": "Cliente grande · solo alerta"
+  },
+  {
+   "nombre": "Cinépolis",
+   "motivo": "Cliente grande · solo alerta"
+  },
+  {
+   "nombre": "Cencosud",
+   "motivo": "Cliente grande · solo alerta"
+  },
+  {
+   "nombre": "Royal Films",
+   "motivo": "Cliente grande · solo alerta"
+  },
+  {
+   "nombre": "Dislicores",
+   "motivo": "Cliente grande · solo alerta"
+  },
+  {
+   "nombre": "Alkosto",
+   "motivo": "Cliente grande · solo alerta"
+  },
+  {
+   "nombre": "Mall Plaza",
+   "motivo": "No se bloquea, pero SÍ entra en la alerta de mora (lo pidió así la Gerencia)"
   }
+ ],
+ "responsable_del_cobro": "Sebastián",
+ "bloqueo": {
+  "dias": 60,
+  "estado": "hecho",
+  "nota": "El boton de bloqueo a los 60 dias quedo hecho el 12 de diciembre de 2026 e incluido en la entrega, sin costo adicional. Solo Gerencia puede apretarlo, abre una ventana de confirmacion con lo que la empresa debe y lo que el bloqueo le hace a sus empleados, y se deshace con el mismo boton. Esta lista gobierna a quien NO se puede bloquear: entrar aqui no quita la alerta, solo impide el bloqueo.",
+  "alcance": "Alcanza a los clientes de la plataforma de formacion. Medido el 12 de diciembre: de las 46 empresas que cumplen el criterio, 17 tienen cuenta alli y 28 no, porque deben por tramites, laboratorio o capacitacion presencial, que no se prestan por esa plataforma."
+ },
+ "retirados": {
+  "nota": "Clientes que BPM dio por RETIRADOS. No es lo mismo que «no se bloquea»: un retirado no debe salir en alertas ni en los cruces, porque ya no es cliente y aparecer ahi hace perder el tiempo a quien revisa. BPM los nombro el 28 de noviembre de 2026 (puntos 5.4 y 6.5). Esta lista la edita la Gerencia: se cambia aqui, no en el codigo.",
+  "desde": "2026-11-28",
+  "empresas": [
+   {
+    "nombre": "Grupo Éxito",
+    "nit": "890900608",
+    "motivo": "Retirado por BPM el 28 de noviembre de 2026"
+   },
+   {
+    "nombre": "Mallplaza cc",
+    "motivo": "Retirado por BPM el 28 de noviembre de 2026. OJO: no confundir con MALL PLAZA SERVICIOS S A S (NIT 901120943), que SI es cliente y esta en la lista de no bloquear."
+   },
+   {
+    "nombre": "OXXO",
+    "motivo": "Retirado por BPM el 28 de noviembre de 2026"
+   }
+  ]
+ }
 }

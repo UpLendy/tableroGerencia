@@ -128,5 +128,51 @@ cierto(/Ni una/.test(al[0].detalle), 'y nombra a las críticas');
 
 cierto(REGLA === 'inactivas-v1', 'el módulo declara su regla');
 
+/* ------------------------------------------------------------------
+   P53 · las empresas RETIRADAS no entran en la lista para llamar
+
+   BPM dio por retirados a Grupo Exito, Mallplaza cc y OXXO el 28 de noviembre
+   de 2026 y el 22 de diciembre reporto que seguian apareciendo. El riesgo al
+   arreglarlo es el emparejamiento: «Mallplaza cc» no puede arrastrar a «MALL
+   PLAZA SERVICIOS S A S», que SI es cliente, debe $37 M y esta en la lista de
+   empresas que no se bloquean.
+   ------------------------------------------------------------------ */
+console.log('\n-- las retiradas no entran, y no arrastran a quien se les parece --');
+{
+  const retirados = {
+    retirados: { empresas: [
+      { nombre: 'Grupo Éxito', motivo: 'Retirado por BPM el 28 nov' },
+      { nombre: 'Mallplaza cc', motivo: 'Retirado por BPM el 28 nov' },
+      { nombre: 'OXXO', motivo: 'Retirado por BPM el 28 nov' },
+    ] },
+  };
+  const corte = {
+    meses: [{ id: '2026-10', cerrado: true }, { id: '2026-11', cerrado: true }],
+    meses_cerrados: ['2026-11'],
+    empresas: [
+      { codigo: 'a1', nombre: 'Grupo Éxito', meses: { '2026-10': 5, '2026-11': 0 } },
+      { codigo: 'a2', nombre: 'MALL PLAZA  SERVICIOS  S A S', meses: { '2026-10': 3, '2026-11': 0 } },
+      { codigo: 'a3', nombre: 'UNA EMPRESA CUALQUIERA SAS', meses: { '2026-10': 7, '2026-11': 2 } },
+    ],
+  };
+  const r = clasificar(corte, { retirados });
+  const nombres = r.filas.map((f) => f.nombre);
+  cierto(!nombres.includes('Grupo Éxito'), 'Grupo Éxito no entra en la clasificación');
+  cierto(nombres.includes('MALL PLAZA  SERVICIOS  S A S'),
+    'pero MALL PLAZA SERVICIOS sí entra: «Mallplaza cc» no lo arrastra');
+  cierto(nombres.includes('UNA EMPRESA CUALQUIERA SAS'), 'y el resto sigue igual');
+  iguales(r.fuera_por_retiro.map((x) => x.nombre), ['Grupo Éxito'],
+    'las que quedan fuera se publican con su nombre, no se pierden');
+  cierto(/Grupo Éxito/.test(r.nota_retirados), 'y la nota las menciona');
+
+  /* Sin lista, todo sigue como antes: esto no puede cambiar el comportamiento
+     de quien no use la lista. */
+  const sin = clasificar(corte);
+  iguales(sin.filas.length, 3, 'sin lista de retirados entran las tres');
+  iguales(sin.fuera_por_retiro, [], 'y no queda ninguna fuera');
+  cierto(/Ninguna empresa quedó fuera/.test(sin.nota_retirados),
+    'la nota lo dice aunque este vacia, para distinguir «ninguna» de «no se aplico»');
+}
+
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

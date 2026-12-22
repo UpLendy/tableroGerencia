@@ -17,6 +17,7 @@
  * ------------------------------------------------------------------------- */
 
 import { mesCerrado } from './mes-cerrado.mjs';
+import { estaRetirada } from './vistas-derivadas.mjs';
 
 export const REGLA = 'inactivas-v1';
 
@@ -54,7 +55,7 @@ const tramoDe = (meses) => TRAMOS.find((t) => meses <= t.hasta) || TRAMOS[TRAMOS
  * La clasificación de todas las empresas del corte.
  * @param corte  data/corte.json
  */
-export function clasificar(corte) {
+export function clasificar(corte, { retirados = null, anexos = null } = {}) {
   const c = corte || {};
   /* Se mide contra el último mes CERRADO, no contra el mes en curso: una
      empresa que no ha certificado en los cuatro primeros días de diciembre no
@@ -69,7 +70,20 @@ export function clasificar(corte) {
 
   const ventana = Object.keys((c.empresas[0] || {}).meses || {}).length;
   const filas = [];
+  /* LAS RETIRADAS NO ENTRAN.
+   *
+   * BPM dio por retirados a Grupo Exito, Mallplaza cc y OXXO el 28 de
+   * noviembre de 2026, y el 22 de diciembre reporto que seguian apareciendo.
+   * Una empresa retirada en una lista para llamar no es un dato: es trabajo
+   * perdido para quien la lee. Se sacan aqui, en el origen, y se publican
+   * aparte para que se vea que no se perdieron. */
+  const fueraPorRetiro = [];
   for (const e of c.empresas) {
+    const ret = retirados ? estaRetirada(retirados, e.nombre, anexos) : null;
+    if (ret) {
+      fueraPorRetiro.push({ codigo: e.codigo, nombre: e.nombre, motivo: ret.motivo || 'Retirada por BPM' });
+      continue;
+    }
     const ultimo = ultimoMesConCompra(e);
     /* Sin ninguna compra en la ventana publicada no se puede decir cuántos
        meses lleva parada: solo que lleva al menos los de la ventana. */
@@ -115,6 +129,14 @@ export function clasificar(corte) {
       criticas: cuenta('critica'),
     },
     tramos: TRAMOS,
+    /* Las que no entran por estar retiradas, nombradas. Se publica aunque
+       este vacia: una lista que solo aparece cuando hay algo no distingue
+       «ninguna retirada» de «nadie aplico el filtro». */
+    fuera_por_retiro: fueraPorRetiro,
+    nota_retirados: fueraPorRetiro.length
+      ? `${fueraPorRetiro.length} empresa(s) no entran por estar retiradas: `
+        + fueraPorRetiro.map((x) => x.nombre).join(', ') + '.'
+      : 'Ninguna empresa quedó fuera por retiro en este corte.',
     nota_precision: 'El corte publica las certificaciones por mes, no por fecha, '
       + 'así que la antigüedad se mide en meses completos y no en días. '
       + 'La equivalencia con los 30, 60 y 90 días del pliego va en cada tramo.',

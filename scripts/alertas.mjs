@@ -1145,7 +1145,7 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
      alertas: es el canal que no comparte credencial con las fuentes. */
   const mudo = alertaDeVigilanteMudo(vigilante);
   if (mudo) corte.alertas = [mudo, ...(Array.isArray(corte.alertas) ? corte.alertas : [])];
-  corte.inactivas = clasificar(corte);
+  corte.inactivas = clasificar(corte, { retirados: noSeBloquean, anexos });
   corte.cabecera = cabecera(corte);
   corte.recompra_en_juego = recompraEnJuego(corte, anexos);
   corte.ventas_por_canal = ventasPorCanal(corte);
