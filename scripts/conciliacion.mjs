@@ -1249,6 +1249,8 @@ export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENT
      con 29 recibos dentro de la ventana el tablero publicaba «no entro ningun
      pago en ese plazo», que es una afirmacion y no un dato que falte. */
   let enLaVentana = 0, sinRenglonDeClientes = 0, sinNit = 0;
+  /* POR QUE SE CUENTA CADA PESO: por la cuenta contable o por la factura. */
+  let porCuenta1305 = 0, porFacturaAplicada = 0;
 
   for (const r of recibos) {
     const nit = digitos((r.customer && r.customer.identification) || '');
@@ -1257,17 +1259,44 @@ export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENT
     if (t < desde || t > fin) { fuera++; continue; }
     enLaVentana++;
     let valor = 0;
+    const facturas = [];
     for (const it of (r.items || [])) {
       const v = num(it.value ?? it.amount ?? 0);
       if (v === 0) { enCero++; continue; }
+
+      /* DOS FORMAS DE SABER QUE UN RENGLON ES EL PAGO DE UN CLIENTE.
+       *
+       * La primera es la cuenta contable 1305, que es como se registraban los
+       * recibos hasta mediados de 2026. La segunda es `due`, que nombra la
+       * factura que ese renglon paga —prefijo, consecutivo y vencimiento—.
+       *
+       * Hasta el 22 de diciembre de 2026 esto solo miraba la cuenta, y por eso
+       * publicaba cero. Entre agosto y septiembre de 2026 los recibos de BPM
+       * pasaron a registrarse aplicados DIRECTAMENTE contra cada factura, que
+       * es la forma correcta de registrar el pago de un cliente en Siigo, y
+       * esos documentos no traen renglon de cuenta: traen `due`. Medido sobre
+       * dos anios de recibos, los renglones con cuenta caen de 121 de 164 en
+       * julio a 0 de 130 en noviembre. El filtro no estaba afinando nada:
+       * estaba descartando todos los recibos recientes.
+       *
+       * `due` es ademas mejor prueba que un codigo de cuenta, porque dice QUE
+       * factura se pago. Se guarda, y viaja con el dato. */
       const cuenta = String((it.account && (it.account.code ?? it.account)) ?? '');
-      if (!cuenta.startsWith(CUENTA_CLIENTES)) continue;
+      const esDeClientes = cuenta.startsWith(CUENTA_CLIENTES);
+      const due = it.due && (it.due.prefix || it.due.consecutive) ? it.due : null;
+      if (!esDeClientes && !due) continue;
+
       valor += v;
+      if (esDeClientes) porCuenta1305 += v; else porFacturaAplicada += v;
+      if (due) {
+        facturas.push([due.prefix, due.consecutive].filter((x) => x !== undefined && x !== null).join('-'));
+      }
     }
     if (valor <= 0) { sinRenglonDeClientes++; continue; }
     if (!nit) { sinNit++; continue; }
-    const e = porTercero.get(nit) || { nit, nombre: null, valor: 0, recibos: 0, ultimo: null };
+    const e = porTercero.get(nit) || { nit, nombre: null, valor: 0, recibos: 0, ultimo: null, facturas: [] };
     e.valor += valor; e.recibos++;
+    for (const f of facturas) if (f && !e.facturas.includes(f)) e.facturas.push(f);
     if (!e.ultimo || String(r.date) > e.ultimo) e.ultimo = String(r.date);
     const nom = (r.customer && r.customer.name);
     const texto = Array.isArray(nom) ? nom.filter(Boolean).join(' ') : (nom || '');
@@ -1303,9 +1332,14 @@ export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENT
     sin_nit: sinNit,
     renglones_en_cero: enCero,
     recibos_sin_fecha: sinFecha,
-    nota: `Pagos recibidos en los últimos ${dias} días, leídos de los recibos de caja de `
-      + `Siigo, solo los renglones de la cuenta ${CUENTA_CLIENTES}. El saldo que se muestra `
-      + 'al lado es el del último corte de cartera y puede ser anterior al pago.',
+    /* De donde sale cada peso, para que nadie tenga que suponerlo. */
+    por_cuenta_1305: Number(porCuenta1305.toFixed(2)),
+    por_factura_aplicada: Number(porFacturaAplicada.toFixed(2)),
+    nota: `Pagos recibidos en los últimos ${dias} días, leídos de los recibos de caja de Siigo. `
+      + 'Un renglón cuenta como pago de cliente por una de dos vías: porque está en la cuenta '
+      + `${CUENTA_CLIENTES}, o porque va aplicado a una factura concreta, que es como BPM los `
+      + 'registra desde agosto-septiembre de 2026. El saldo que se muestra al lado es el del '
+      + 'último corte de cartera y puede ser anterior al pago.',
   };
 
   /* Cero medido y cero por no saber mirar no son el mismo cero. Si NINGUN
@@ -1317,8 +1351,8 @@ export function pagosRecibidos(recibos, { hasta = null, dias = DIAS_PAGO_RECIENT
     return {
       ...base,
       no_medible:
-        `Entraron ${enLaVentana} recibo(s) de caja en los últimos ${dias} días y ninguno dejó valor `
-        + `en la cuenta ${CUENTA_CLIENTES}`
+        `Entraron ${enLaVentana} recibo(s) de caja en los últimos ${dias} días y ninguno quedó `
+        + `atribuible a un cliente: ni por la cuenta ${CUENTA_CLIENTES} ni por una factura aplicada`
         + (sinRenglonDeClientes ? ` (${sinRenglonDeClientes} sin ningún renglón de esa cuenta)` : '')
         + (sinNit ? ` y ${sinNit} sin NIT del tercero` : '')
         + '. Por esta vía no se puede afirmar que no entró ningún pago: puede haber entrado por una '

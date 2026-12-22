@@ -1194,5 +1194,62 @@ console.log('\n  -- el cero afirmado de los pagos entrantes (lo que reporto BPM)
          'y ya NO afirma que no entro ningun pago');
 }
 
+/* ------------------------------------------------------------------
+   EL RECAUDO DE LA SEMANA · el filtro que descartaba todos los recibos
+
+   El tablero publicaba cero pagos entrantes teniendo 23 recibos por
+   $41.400.745 en la ventana, con los $37.468.340 de MALL PLAZA dentro. La
+   causa no era que faltara el dato: era que pagosRecibidos() solo reconocia
+   un renglon como pago de cliente si estaba en la cuenta 1305, y desde
+   agosto-septiembre de 2026 los recibos de BPM se registran APLICADOS a cada
+   factura, sin renglon de cuenta. Medido sobre dos anios: los renglones con
+   cuenta caen de 121 de 164 en julio a 0 de 130 en noviembre.
+
+   Que se registren asi no es un error de BPM: es la forma correcta de
+   registrar el pago de un cliente en Siigo, y `due` dice ademas QUE factura
+   se pago, que es mejor prueba que un codigo de cuenta.
+   ------------------------------------------------------------------ */
+console.log('\n-- el recaudo se lee por la cuenta O por la factura aplicada --');
+{
+  /* La forma real que devuelve Siigo hoy, tomada del recibo RC-1-3135. */
+  const recientes = [
+    { name: 'RC-1-3143', date: '2026-12-17', customer: { identification: '901120943', name: 'MALL PLAZA' },
+      items: [{ due: { prefix: 'FV-3', consecutive: 7228, date: '2026-12-31' }, value: 8199100 }] },
+    { name: 'RC-1-900', date: '2026-12-16', customer: { identification: '900155107', name: 'CENCOSUD' },
+      items: [{ account: { code: '130505' }, value: 952000 }] },
+  ];
+  const r = pagosRecibidos(recientes, { hasta: '2026-12-22', dias: 7 });
+  iguales(r.no_medible, undefined, 'con recibos aplicados a factura YA no se declara no medible');
+  iguales(r.total, 9151100, 'suma las dos vias');
+  iguales(r.recibos, 2, 'y cuenta los dos recibos');
+  iguales(r.por_cuenta_1305, 952000, 'dice cuanto vino por la cuenta contable');
+  iguales(r.por_factura_aplicada, 8199100, 'y cuanto por factura aplicada');
+  const mp = r.terceros.find((t) => t.nit === '901120943');
+  iguales(mp.valor, 8199100, 'MALL PLAZA aparece con su pago');
+  iguales(mp.facturas, ['FV-3-7228'], 'y se guarda QUE factura pago, que el codigo de cuenta no dice');
+
+  /* El recibo viejo, con cuenta y sin due, sigue funcionando igual. */
+  const viejo = pagosRecibidos(
+    [{ name: 'RC-1-1', date: '2026-12-16', customer: { identification: '900155107' },
+       items: [{ account: { code: '130505' }, value: 500000 }] }],
+    { hasta: '2026-12-22', dias: 7 });
+  iguales(viejo.total, 500000, 'un recibo con cuenta 1305 y sin factura se sigue contando');
+  iguales(viejo.por_factura_aplicada, 0, 'y no se le atribuye a la via nueva');
+
+  /* Lo que NO puede pasar: contar un renglon que no es ni lo uno ni lo otro. */
+  const ajeno = pagosRecibidos(
+    [{ name: 'RC-1-2', date: '2026-12-16', customer: { identification: '900155107' },
+       items: [{ account: { code: '110505' }, value: 700000 }] }],
+    { hasta: '2026-12-22', dias: 7 });
+  iguales(ajeno.total, 0, 'un renglon de otra cuenta y sin factura no se cuenta');
+  cierto(/ni por la cuenta 1305 ni por una factura aplicada/.test(ajeno.no_medible || ''),
+    'y se dice que no se pudo atribuir, nombrando las dos vias');
+
+  /* Y el cero de verdad sigue siendo un dato, no una laguna. */
+  const vacio = pagosRecibidos([], { hasta: '2026-12-22', dias: 7 });
+  iguales(vacio.no_medible, undefined, 'sin recibos en la ventana, el cero es un dato y no una laguna');
+  iguales(vacio.total, 0, 'y vale cero');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
