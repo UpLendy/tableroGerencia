@@ -1158,6 +1158,26 @@ export function adjuntarReferencias(corte, anexos, campos = null, derivaHistoria
         + 'clientes: hacerlo inventaría ingreso.',
     };
   }
+  /* P44 · EL SERVICIO PRESTADO QUE ESPERA LA ORDEN DE COMPRA DEL CLIENTE.
+   *
+   * BPM entregó esta lista el 28 de noviembre y el tablero la recibía, la
+   * cruzaba contra el mes del cruce y la dejaba en cero: las entradas son de
+   * julio, septiembre y octubre, y el cruce mira noviembre, así que nunca
+   * casaban. Entregaron un dato y el tablero lo enseñaba como si no existiera.
+   *
+   * Va como sección propia y no colgada del mes del cruce, porque es
+   * justamente servicio viejo que sigue sin facturarse. */
+  const esperaOC = Array.isArray(anexos.espera_orden_compra) ? anexos.espera_orden_compra : [];
+  if (esperaOC.length) {
+    corte.espera_orden_compra = {
+      filas: esperaOC,
+      personas: esperaOC.reduce((a, x) => a + Number(x.personas || 0), 0),
+      valor_sin_iva: esperaOC.reduce((a, x) => a + Number(x.valor_sin_iva || 0), 0),
+      clientes: [...new Set(esperaOC.map((x) => x.cliente))].length,
+      fecha_del_anexo: anexos.fecha_del_anexo || null,
+    };
+  }
+
   return corte;
 }
 

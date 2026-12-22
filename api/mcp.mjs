@@ -143,14 +143,21 @@ export const HERRAMIENTAS = {
       'medida buena del atraso; el mes suelto confunde cadencia con facturación no hecha. ' +
       'Incluye el ingreso por línea de negocio, el reparto de las ventas del mes por canal ' +
       '(empresa y particular) y de dónde sale cada cifra de dinero del tablero. Usar para ' +
-      'cualquier pregunta por ingreso, margen, línea de negocio o reparto de ventas.',
+      'cualquier pregunta por ingreso, margen, línea de negocio o reparto de ventas. Trae ' +
+      'también el servicio ya prestado que espera la orden de compra del cliente, que NO es ' +
+      'facturación pendiente de BPM y va aparte.',
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
       ['Certificado contra facturado', 'Saldo acumulado',
        /* Las tres llegaron aquí el 2026-12-22 porque no las servía nadie. Son
           las secciones de dinero, y es donde las busca quien pregunta por
           ingreso, margen o reparto de ventas. */
-       'Ingreso por línea', 'Ventas del mes por canal', 'De dónde sale cada cifra']) ||
+       'Ingreso por línea', 'Ventas del mes por canal', 'De dónde sale cada cifra',
+       /* P44 · el servicio prestado que espera la OC del cliente. Va con el
+          cruce porque la pregunta que lo trae es siempre la misma —«¿qué falta
+          por facturar?»— y la respuesta tiene que separar lo que depende de
+          BPM de lo que depende del cliente. */
+       'Servicio prestado en espera de orden de compra']) ||
       'El cruce contra Siigo no está disponible en este corte.',
   },
   trello: {

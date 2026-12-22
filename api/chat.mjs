@@ -1309,6 +1309,35 @@ export function fichaDelCorte(c) {
     for (const x of (a.por_campana || [])) L.push(`- Campaña ${x.campana}: ${nf(x.registros)}`);
   }
 
+  /* P44 · SERVICIO PRESTADO QUE ESPERA LA ORDEN DE COMPRA DEL CLIENTE.
+   *
+   * La distinción que hay que sostener aquí: esto NO es facturación que BPM
+   * no haya hecho. Es servicio prestado que no se puede facturar porque el
+   * cliente no ha emitido su orden de compra. Mezclarlo con «sin facturar»
+   * culparía a BPM de una demora que no es suya. */
+  const oc = c.espera_orden_compra;
+  if (oc && Array.isArray(oc.filas) && oc.filas.length) {
+    L.push(`\n## Servicio prestado en espera de orden de compra (P44)`);
+    L.push(`- ${nf(oc.filas.length)} servicios de ${nf(oc.clientes)} clientes: `
+      + `${nf(oc.personas)} personas por ${cop(oc.valor_sin_iva)} sin IVA.`);
+    L.push('- Esto NO es facturación pendiente de BPM: es servicio ya prestado que no se puede '
+      + 'facturar hasta que el cliente emita su orden de compra. Si te preguntan por lo que falta '
+      + 'facturar, esta cifra va APARTE y hay que decir de quién depende.');
+    if (oc.fecha_del_anexo) {
+      const dias = Math.round((Date.parse(c.corte + 'T00:00:00Z') - Date.parse(oc.fecha_del_anexo + 'T00:00:00Z')) / 864e5);
+      L.push(`- OJO CON LA FECHA: la lista la entregó BPM el ${oc.fecha_del_anexo}`
+        + (Number.isFinite(dias) && dias > 0 ? `, hace ${nf(dias)} días` : '')
+        + '. El tablero NO la verifica contra Siigo: si alguna OC ya llegó, aquí seguiría saliendo. '
+        + 'Hay que pedirle a BPM la lista al día antes de usarla para decidir.');
+    }
+    L.push(`\n### Uno por uno, con su estado`);
+    for (const f of oc.filas) {
+      L.push(`- ${f.cliente} · ${f.mes_servicio}: ${nf(f.personas)} personas`
+        + (f.valor_sin_iva ? ` · ${cop(f.valor_sin_iva)} sin IVA` : '')
+        + (f.estado ? ` · ${f.estado}` : ''));
+    }
+  }
+
   /* P39 · LOS CERTIFICADOS QUE SE MUEVEN DE MES, CON LA SERIE QUE LO PRUEBA.
    *
    * BPM pidió «la lista y la causa de los 10 certificados perdidos de octubre

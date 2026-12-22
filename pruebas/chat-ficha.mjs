@@ -609,5 +609,51 @@ console.log('\n-- el cruce se publica mes a mes --');
     'y por que el acumulado sigue mandando sobre el mes suelto');
 }
 
+/* ------------------------------------------------------------------
+   P44 · el servicio que espera la orden de compra del cliente
+
+   BPM entrego esta lista el 28 de noviembre. El tablero la recibia, la cruzaba
+   contra el mes del cruce y la dejaba en CERO: las entradas son de julio,
+   septiembre y octubre, y el cruce mira noviembre, asi que nunca casaban.
+   Entregaron un dato y se lo enseñabamos como si no existiera.
+
+   Lo que se prueba, ademas de que salga: que se sostenga la distincion que
+   hace util la cifra —esto no es facturacion que BPM no haya hecho— y que la
+   lista avise de su propia edad, porque una OC pudo llegar ayer y aqui
+   seguiria saliendo.
+   ------------------------------------------------------------------ */
+console.log('\n-- el servicio en espera de OC sale, con fecha y con su matiz --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    espera_orden_compra: {
+      filas: [
+        { cliente: 'Arcos Dorados', mes_servicio: 'Octubre 2026', personas: 312,
+          valor_sin_iva: 3276000, estado: 'Espera OC. El 27 nov el cliente dijo que la emitía ese día' },
+        { cliente: 'Mall Plaza', mes_servicio: 'Dic 2025 a ago 2026', valor_sin_iva: 7282800,
+          estado: 'Espera OC (pedida el 6 y el 17 nov)' },
+      ],
+      personas: 312, valor_sin_iva: 10558800, clientes: 2, fecha_del_anexo: '2026-11-28',
+    },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/2 servicios de 2 clientes/.test(f), 'sale el total de servicios y clientes');
+  cierto(/\$10\.558\.800 sin IVA/.test(f), 'con el valor sumado');
+  cierto(/NO es facturación pendiente de BPM/.test(f),
+    'y se sostiene la distincion: no es demora de BPM, es del cliente');
+  cierto(/va APARTE/.test(f), 'y se dice que no se mezcla con lo sin facturar');
+  cierto(/hace 24 días/.test(f), 'se avisa de la edad de la lista, calculada contra el corte');
+  cierto(/si alguna OC ya llegó, aquí seguiría saliendo/.test(f),
+    'y de que el tablero no la verifica, que es lo que impide usarla a ciegas');
+  cierto(/El 27 nov el cliente dijo que la emitía ese día/.test(f),
+    'cada fila lleva su estado con las fechas, que es lo que pidio BPM');
+  cierto(/sin dato personas/.test(f),
+    'y una fila sin personas lo dice en vez de poner un cero que pareceria medido');
+
+  /* Sin lista no se inventa la seccion. */
+  cierto(!/## Servicio prestado en espera/.test(fichaDelCorte({ corte: '2026-12-22', meses: [] })),
+    'y si no hay lista, no hay seccion');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);
