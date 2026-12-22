@@ -15,10 +15,10 @@
  * IP, tope de tokens, tope de conversación y verificación de origen.
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
-import { armarCorte } from '../scripts/mapeo.mjs';
+import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39 } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
@@ -1196,7 +1196,11 @@ export default async function handler(req, res) {
 
   try {
     const { muestras, fallaron } = await traerTodasLasFuentes(periodo);
-    const completo = armarCorte(muestras, {}, fallaron);
+    /* Con los meses cerrados aplicados. Sin esto, este camino publicaba la
+       cifra viva de un mes ya informado —fue lo que BPM leyo el 22 de
+       diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
+       la alerta de la diferencia ni el rotulo que la explica. */
+    const { corte: completo } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
     /* Sin esto la ficha no lleva cartera ni cruce y el chat no puede contestar
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */

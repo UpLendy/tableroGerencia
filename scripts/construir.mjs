@@ -22,6 +22,52 @@ export const registroDeCohortesVacio = cohortes.registroVacio;
 export const ARCHIVO_COHORTES = cohortes.ARCHIVO;
 
 /**
+ * EL CORTE CON LOS MESES CERRADOS YA APLICADOS.
+ *
+ * Esta función existe porque la cabecera de este archivo prometía algo que no
+ * se estaba cumpliendo. Decía que la lógica del congelado vive aquí una sola
+ * vez y que los extremos solo hacen entrada y salida. Era cierto para el
+ * flujo que publica data/corte.json, y falso para los otros tres: la
+ * pantalla (api/corte.mjs), el chat (api/chat.mjs) y el conector
+ * (api/mcp.mjs) llamaban a armarCorte() SIN el registro, así que en esos tres
+ * caminos un mes cerrado seguía moviéndose.
+ *
+ * Lo encontró BPM el 22 de diciembre de 2026, leyendo por el conector:
+ * «noviembre [mes cerrado]: 1.976 certificaciones», cuando noviembre cerró en
+ * 1.980 y así sale en data/corte.json. Octubre igual: 1.843 servido contra
+ * 1.848 cerrado. Y sin registro no hay deriva, así que tampoco salía la
+ * alerta que avisa de la diferencia, ni el rótulo de la pantalla que la lee.
+ *
+ * Se arma dos veces por la misma razón que abajo: la primera para poder
+ * comparar contra lo cerrado, la segunda ya con la deriva dentro, porque las
+ * alertas se calculan en armarCorte y tienen que verla. Armar es cálculo
+ * sobre datos ya traídos; no cuesta una llamada más a nadie.
+ *
+ * @param muestras   lo que devolvió traerTodasLasFuentes
+ * @param registro   data/meses-cerrados.json, o el registro vacío
+ * @returns { corte, deriva }
+ */
+export function armarConCerrados({ muestras, narrativa = {}, fallaron = {}, registro }) {
+  const reg = registro && registro.meses ? registro : congelado.registroVacio();
+  const preliminar = armarCorte(muestras, narrativa, fallaron);
+  const deriva = congelado.deriva(reg, preliminar);
+  const corte = armarCorte(muestras, narrativa, fallaron, {
+    cerrados: reg,
+    ...(deriva.length ? {
+      deriva_meses_cerrados: { desde: preliminar.corte, cambios: deriva },
+      meses_cerrados_que_cambiaron: {
+        desde: preliminar.corte,
+        cambios: deriva.map((x) => ({
+          periodo: x.periodo, campo: x.campo,
+          antes: x.cerrado, despues: x.ahora, diferencia: x.diferencia,
+        })),
+      },
+    } : {}),
+  });
+  return { corte, deriva };
+}
+
+/**
  * @param muestras   lo que devolvió traerTodasLasFuentes
  * @param tiempos    milisegundos por fuente
  * @param fallaron   { fuente: motivo } de las que no respondieron
@@ -38,27 +84,11 @@ export function construir({ muestras, tiempos = {}, fallaron = {},
   const regCoh = cohortesCerradas && cohortesCerradas.cohortes
     ? cohortesCerradas : cohortes.registroVacio();
 
-  /* Se arma dos veces a propósito: la primera para poder comparar contra lo
-     cerrado, la segunda ya con la deriva dentro, porque las alertas se
-     calculan en armarCorte y tienen que verla. Armar es cálculo sobre datos
-     ya traídos; no cuesta una llamada más a nadie. */
-  const preliminar = armarCorte(muestras, narrativa, fallaron);
-  const deriva = congelado.deriva(reg, preliminar);
-
-  const corte = armarCorte(muestras, narrativa, fallaron, {
-    cerrados: reg,
-    ...(deriva.length ? {
-      deriva_meses_cerrados: { desde: preliminar.corte, cambios: deriva },
-      /* Se conserva el nombre anterior para no romper a quien ya lo lee. */
-      meses_cerrados_que_cambiaron: {
-        desde: preliminar.corte,
-        cambios: deriva.map((x) => ({
-          periodo: x.periodo, campo: x.campo,
-          antes: x.cerrado, despues: x.ahora, diferencia: x.diferencia,
-        })),
-      },
-    } : {}),
-  });
+  /* La misma funcion que usan la pantalla, el chat y el conector. Vivia aqui
+     en linea y por eso los otros tres caminos podian quedarse sin ella sin
+     que nada lo notara; ahora hay una sola implementacion y este flujo es un
+     usuario mas de ella. */
+  const { corte, deriva } = armarConCerrados({ muestras, narrativa, fallaron, registro: reg });
 
   /* La cohorte de renovacion cerrada, con el mismo trato que un mes cerrado:
      se muestra como se cerro y, si la plataforma reporta otra cosa, se dice.

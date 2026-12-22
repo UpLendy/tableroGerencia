@@ -9,10 +9,10 @@
  * solo sitio, compartido con el proceso programado.
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
-import { armarCorte } from '../scripts/mapeo.mjs';
+import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39 } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 120 };
@@ -50,7 +50,11 @@ export default async function handler(req, res) {
   try {
     const { muestras, tiempos, fallaron } = await traerTodasLasFuentes(periodo);
 
-    const corte = armarCorte(muestras, {}, fallaron);
+    /* Con los meses cerrados aplicados. Sin esto, este camino publicaba la
+       cifra viva de un mes ya informado —fue lo que BPM leyo el 22 de
+       diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
+       la alerta de la diferencia ni el rotulo que la explica. */
+    const { corte } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
     /* La cartera no se recalcula en vivo: la deja su propio proceso y aquí
        se adjunta tal cual, para que el corte en vivo y el publicado tengan
        la misma forma y el tablero no tenga que distinguirlos. */

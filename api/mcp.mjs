@@ -19,8 +19,8 @@
  * su manera y afirmaría con soltura justo lo que llevamos meses impidiendo.
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
-import { armarCorte } from '../scripts/mapeo.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39 } from '../scripts/datos.mjs';
+import { armarConCerrados } from '../scripts/construir.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
@@ -262,7 +262,11 @@ export default async function handler(req, res) {
   try {
     const periodo = new Date().toISOString().slice(0, 7);
     const { muestras, fallaron } = await traerTodasLasFuentes(periodo);
-    const corte = armarCorte(muestras, {}, fallaron);
+    /* Con los meses cerrados aplicados. Sin esto, este camino publicaba la
+       cifra viva de un mes ya informado —fue lo que BPM leyo el 22 de
+       diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
+       la alerta de la diferencia ni el rotulo que la explica. */
+    const { corte } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
     const [cartera, conciliacion, trello, cencosud, anexos, noSeBloquean, lista39, vigilante] = await Promise.all([
       leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
     ]);

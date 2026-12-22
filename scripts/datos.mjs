@@ -103,6 +103,23 @@ export async function leerDirectorio() {
   catch { return null; }
 }
 
+/**
+ * El registro de meses cerrados. Es lo que hace que un mes informado deje de
+ * moverse, y hasta el 22 de diciembre de 2026 SOLO lo leía el flujo de
+ * GitHub Actions: la pantalla, el chat y el conector armaban el corte sin él
+ * y publicaban la cifra viva como si fuera la del cierre. BPM leyó por el
+ * conector «noviembre [mes cerrado]: 1.976» cuando el mes cerró en 1.980.
+ *
+ * Devuelve el registro vacío si el archivo no está, y no lanza: sin él el
+ * corte sale igual que siempre, que es como salía antes de que esto se leyera.
+ */
+export async function leerMesesCerrados() {
+  try {
+    const r = await leerDato('meses-cerrados.json');
+    return (r && r.meses) ? r : { version: 1, meses: {} };
+  } catch { return { version: 1, meses: {} }; }
+}
+
 export async function leerIndicadores39() {
   try { return await leerDato('indicadores-39.json'); }
   catch { return null; }

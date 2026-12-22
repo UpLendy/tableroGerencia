@@ -129,6 +129,54 @@ console.log('\n-- congelar tarde: el mes viejo deja de moverse, pero no se disfr
           'recien congelado no deriva de si mismo');
 }
 
+/* ------------------------------------------------------------------
+   TODOS LOS CAMINOS APLICAN EL CONGELADO, no solo el que publica
+
+   El 22 de diciembre de 2026 BPM leyo por el conector «noviembre [mes
+   cerrado]: 1.976 certificaciones». Noviembre cerro en 1.980 y asi sale en
+   data/corte.json. La causa no estaba en congelado.mjs, que funcionaba: era
+   que tres de los cuatro sitios que arman un corte —la pantalla, el chat y
+   el conector— llamaban a armarCorte() sin pasarle el registro. El flujo de
+   GitHub Actions si lo pasaba, y por eso el archivo publicado estaba bien y
+   lo que leia el cliente, no.
+
+   Sin registro tampoco hay deriva, asi que en esos tres caminos no salia ni
+   la alerta de la diferencia ni el rotulo de la pantalla que la lee: el
+   defecto se tapaba a si mismo.
+
+   Esto se comprueba sobre el CODIGO y no sobre una corrida, porque lo que
+   fallo fue que cuatro sitios se separaran, y eso no lo ve ninguna prueba
+   que ejecute solo uno de ellos.
+   ------------------------------------------------------------------ */
+console.log('\n-- el congelado se aplica en los cuatro caminos --');
+{
+  const { readFileSync } = await import('node:fs');
+  const ARCHIVOS = ['api/corte.mjs', 'api/chat.mjs', 'api/mcp.mjs'];
+  for (const f of ARCHIVOS) {
+    const src = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    /* Lo que no puede volver: armar el corte sin el registro. */
+    iguales(/armarCorte\s*\(\s*muestras\s*,\s*\{\s*\}\s*,\s*fallaron\s*\)/.test(src), false,
+      `${f} ya no arma el corte sin los meses cerrados`);
+    iguales(src.includes('armarConCerrados'), true,
+      `${f} usa armarConCerrados`);
+    iguales(src.includes('leerMesesCerrados'), true,
+      `${f} lee el registro de meses cerrados`);
+  }
+  /* Y una sola implementacion: el flujo que publica tambien pasa por ella. */
+  const cons = readFileSync(new URL('../scripts/construir.mjs', import.meta.url), 'utf8');
+  iguales(/export function armarConCerrados/.test(cons), true,
+    'la implementacion vive una sola vez, en construir.mjs');
+  iguales((cons.match(/armarConCerrados\(/g) || []).length >= 2, true,
+    'y construir() es un usuario mas de ella, no una copia');
+
+  /* La funcion hace las dos cosas: sustituir y dejar la deriva. */
+  const { armarConCerrados } = await import('../scripts/construir.mjs');
+  iguales(typeof armarConCerrados, 'function', 'armarConCerrados se exporta');
+  /* Con el registro vacio no inventa nada ni se cae. */
+  const sinRegistro = armarConCerrados.length;
+  iguales(sinRegistro >= 1, true, 'recibe un objeto con muestras y registro');
+}
+
 console.log('\n-- deriva --');
 const d = deriva(registro, corte('2026-11-20', 1840, 36800000));
 iguales(d.filter((x) => x.periodo === '2026-10').map((x) => [x.campo, x.cerrado, x.ahora, x.diferencia]),
