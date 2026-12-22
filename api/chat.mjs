@@ -246,6 +246,36 @@ export function fichaDelCorte(c) {
       );
     L.push(`- Renovar exige volver a certificarse en el mismo curso, así que la tasa es un piso.`);
 
+    /* P42 · EL CALENDARIO DE LAS COHORTES, para que no haya que preguntarlo.
+     *
+     * BPM preguntó por «certificados no vigentes de septiembre y octubre». La
+     * pregunta da por supuesto que un certificado vencido ya es un certificado
+     * perdido, y no lo es: tiene 90 días de gracia para renovarse. Por eso el
+     * tablero no publica ninguna cifra de «no vigentes» de esos meses — no
+     * porque no se haya mirado, sino porque todavía no se puede afirmar.
+     *
+     * Lo que faltaba era decir CUÁNDO se podrá. Aquí se listan las cohortes
+     * que están entre la última cerrada y el mes en curso, con la fecha en que
+     * cada una cierra, que sale de su propio mes más los días de gracia. */
+    if (rc && rc.periodo && r && r.periodo) {
+      const aMes = (p) => { const [a, m] = String(p).split('-').map(Number); return a * 12 + (m - 1); };
+      const dePeriodo = (n) => `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, '0')}`;
+      const gracia = Number(rc.dias_gracia_tarde || r.dias_gracia_tarde || 90);
+      const pendientes = [];
+      for (let n = aMes(rc.periodo) + 1; n < aMes(r.periodo); n++) {
+        const a = Math.floor(n / 12), m = (n % 12) + 1;
+        const cierra = new Date(Date.UTC(a, m, 0) + gracia * 864e5).toISOString().slice(0, 10);
+        pendientes.push(`${dePeriodo(n)} (cierra el ${cierra})`);
+      }
+      if (pendientes.length) {
+        L.push(`- COHORTES QUE AÚN NO SE PUEDEN AFIRMAR: ${pendientes.join(' · ')}. `
+          + `Un certificado que vence tiene ${nf(gracia)} días de gracia para renovarse, así que su cohorte `
+          + 'no se puede medir hasta que esa ventana cierre. Si preguntan por los «no vigentes» de uno de '
+          + 'esos meses, la respuesta es que todavía no se puede afirmar, no que sea cero. '
+          + 'Cada una se congela sola el día que su ventana cierra.');
+      }
+    }
+
     /* V20 / P49 · CUANTAS RENOVARON EN JULIO: 342, y por que.
      *
      * BPM pregunta si fueron 342 o 344. El dato cuadra por dos caminos
@@ -1058,10 +1088,47 @@ export function fichaDelCorte(c) {
 
       L.push(`\n### La serie por mes`);
       L.push('mes · certificaciones · personas · cumplen permanencia / medidas');
+      /* 2026-12-22 · EL DENOMINADOR QUE SE ENCOGIA SIN AVISAR.
+       *
+       * Esta serie imprimia «332/348» para junio de 2026. Un mes de 1.086
+       * certificaciones. Quien lo leia entendia un 95 % de cumplimiento y un
+       * mes sano; la lectura cierta es que a 738 de las 1.086 no se les midio
+       * la permanencia, porque el PROGRAMA DE MANEJO Y COMERCIALIZACION DE
+       * MEDICAMENTOS OTC no tiene umbral definido en la plataforma de
+       * Cencosud.
+       *
+       * El numerador y el denominador eran ciertos los dos. Lo que faltaba era
+       * decir sobre cuantas se calculo, que es la diferencia entre informar y
+       * tranquilizar. Ahora cada mes al que le falten medidas lo dice en su
+       * propia linea, y no hay que ir a buscarlo a otra parte. */
+      let sinMedirEnLaSerie = 0;
       for (const m of meses) {
         const y = cc.por_mes[m];
+        const sinMedir = Number(y.certificaciones) - Number(y.permanencia_medida || 0);
+        if (sinMedir > 0) sinMedirEnLaSerie += sinMedir;
         L.push(`- ${m}: ${nf(y.certificaciones)} · ${nf(y.personas)} · ` +
-          (y.permanencia_medida ? `${nf(y.cumplen_permanencia)}/${nf(y.permanencia_medida)}` : 'no medida'));
+          (y.permanencia_medida ? `${nf(y.cumplen_permanencia)}/${nf(y.permanencia_medida)}` : 'no medida') +
+          (sinMedir > 0
+            ? ` · OJO: a ${nf(sinMedir)} de las ${nf(y.certificaciones)} NO se les midió la permanencia, `
+              + `así que ese cociente NO es el cumplimiento del mes`
+            : ''));
+      }
+      if (sinMedirEnLaSerie > 0) {
+        const culpables = new Map();
+        for (const m of meses) {
+          for (const p of cc.por_mes[m].por_programa || []) {
+            if (p.umbral_permanencia_seg == null) {
+              culpables.set(p.nombre, (culpables.get(p.nombre) || 0) + Number(p.certificaciones || 0));
+            }
+          }
+        }
+        L.push(`- SIN MEDIR EN TODA LA SERIE: ${nf(sinMedirEnLaSerie)} certificaciones, `
+          + 'y no es una falla del tablero: son programas a los que Cencosud no les definió umbral de '
+          + 'permanencia, de modo que no hay contra qué medirlas. '
+          + (culpables.size
+            ? 'Programas sin umbral: ' + [...culpables].map(([n, v]) => `${n} (${nf(v)})`).join(' · ') + '. '
+            : '')
+          + 'Para que esas certificaciones se puedan medir, Cencosud tiene que fijarles el umbral.');
       }
       L.push(
         `- En toda la ventana (${cc.ventana ? `${cc.ventana.desde} a ${cc.ventana.hasta}` : 'la publicada'}): ` +

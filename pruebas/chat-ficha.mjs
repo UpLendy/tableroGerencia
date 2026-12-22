@@ -416,5 +416,88 @@ console.log('\n-- el vendedor de la factura: medido, no supuesto --');
     'y si no lo trajera, tambien se diria');
 }
 
+/* ------------------------------------------------------------------
+   P50 · el denominador de la permanencia no se encoge callado
+
+   La serie de Cencosud imprimia «332/348» para un junio de 1.086
+   certificaciones: a 738 no se les midio la permanencia porque su programa no
+   tiene umbral en la plataforma de Cencosud. Numerador y denominador eran
+   ciertos los dos; lo que faltaba era decir sobre cuantas se calculo. Un 95 %
+   que en realidad cubre un tercio del mes es la clase de cifra por la que nos
+   llaman la atencion, y con razon.
+   ------------------------------------------------------------------ */
+console.log('\n-- la permanencia dice sobre cuantas se midio --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    cencosud: {
+      corte: '2026-12-22', ventana: { desde: '2026-06', hasta: '2026-07' },
+      total: { certificaciones: 1495, personas: 1440, meses: ['2026-06', '2026-07'] },
+      por_mes: {
+        '2026-06': { certificaciones: 1086, personas: 1039, cumplen_permanencia: 332,
+          permanencia_medida: 348, permanencia_sin_umbral: 738,
+          por_programa: [
+            { nombre: 'OTC', certificaciones: 738, umbral_permanencia_seg: null, cumplen_permanencia: null },
+            { nombre: 'ALIMENTOS', certificaciones: 348, umbral_permanencia_seg: 21600, cumplen_permanencia: 332 },
+          ] },
+        '2026-07': { certificaciones: 409, personas: 401, cumplen_permanencia: 353,
+          permanencia_medida: 409, permanencia_sin_umbral: 0,
+          por_programa: [
+            { nombre: 'ALIMENTOS', certificaciones: 409, umbral_permanencia_seg: 21600, cumplen_permanencia: 353 },
+          ] },
+      },
+    },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/a 738 de las 1\.086 NO se les midió la permanencia/.test(f),
+    'el mes al que le faltan medidas lo dice en su propia linea');
+  cierto(/ese cociente NO es el cumplimiento del mes/.test(f),
+    'y avisa que el cociente no es el cumplimiento');
+  cierto(/SIN MEDIR EN TODA LA SERIE: 738/.test(f), 'y se totaliza la serie entera');
+  cierto(/OTC \(738\)/.test(f), 'nombrando el programa que no tiene umbral');
+  cierto(/Cencosud tiene que fijarles el umbral/.test(f),
+    'y de quien es la decision, que no es nuestra');
+
+  /* Un mes medido entero NO debe llevar la advertencia: si se le cuelga a
+     todos, deja de significar algo. */
+  const julio = f.split('\n').find((l) => l.startsWith('- 2026-07:'));
+  cierto(julio && !/NO se les midió/.test(julio),
+    'y el mes medido entero no lleva la advertencia');
+}
+
+/* ------------------------------------------------------------------
+   P42 · las cohortes que todavia no se pueden afirmar
+
+   BPM pregunto por «certificados no vigentes de septiembre y octubre». La
+   pregunta supone que un certificado vencido ya esta perdido, y no lo es:
+   tiene 90 dias de gracia. El tablero no publicaba cifra de esos meses, y no
+   decia por que, de modo que parecia que no se habia mirado. Ahora dice cuando
+   se podra afirmar cada una.
+   ------------------------------------------------------------------ */
+console.log('\n-- se dice que cohortes no se pueden afirmar todavia, y hasta cuando --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    recompra_cerrada: { periodo: '2026-08', elegibles: 1146, renovaron_a_tiempo: 1,
+      renovaron_tarde: 83, no_renovaron: 1062, tasa_recompra: 0.0733, dias_gracia_tarde: 90 },
+    recompra: { periodo: '2026-12', elegibles: 1114, renovaron_a_tiempo: 0, renovaron_tarde: 16,
+      no_renovaron: 1098, ventana_abierta: true, ventana_cierra: '2027-03-31',
+      ventana_dias_totales: 120, ventana_dias_corridos: 21, dias_gracia_tarde: 90 },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/2026-09 \(cierra el 2026-12-29\)/.test(f), 'septiembre cierra el 29 de diciembre');
+  cierto(/2026-10 \(cierra el 2027-01-29\)/.test(f), 'octubre el 29 de enero');
+  cierto(/2026-11 \(cierra el 2027-02-28\)/.test(f), 'noviembre el 28 de febrero');
+  cierto(/no que sea cero/.test(f),
+    'y se distingue «todavia no se puede afirmar» de «es cero», que es la confusion del punto');
+  cierto(/se congela sola el día que su ventana cierra/.test(f),
+    'y se dice que no hay que acordarse de hacerlo a mano');
+
+  /* Si no hubiera meses en medio, la linea no debe salir inventada. */
+  const seguidas = { ...c, recompra: { ...c.recompra, periodo: '2026-09' } };
+  cierto(!/COHORTES QUE AÚN NO/.test(fichaDelCorte(seguidas)),
+    'y si no hay cohortes en medio, no se dice nada');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);
