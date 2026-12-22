@@ -36,10 +36,39 @@ const BASE = process.env.SIIGO_API_BASE || 'https://api.siigo.com';
  *  certificaciones sino ventas agregadas. */
 export const CONSUMIDOR_FINAL = '222222222';
 
-/** Reintentos ante cupo agotado, con la espera doblándose cada vez. */
-const REINTENTOS = 4;
+/** Reintentos ante cupo agotado o Siigo caído, con la espera doblándose.
+ *
+ *  2026-12-22: el Action de la cartera murió con «HTTP 500» en /v1/invoices
+ *  después de 64 segundos de barrido, y se perdió la extracción entera.
+ *
+ *  La causa no fue que faltara el reintento: ya existía. Fue que la ventana
+ *  era de TREINTA SEGUNDOS (2+4+8+16) en un proceso que corre cada DOS HORAS.
+ *  Un parpadeo de medio minuto del lado de Siigo bastaba para tumbar el
+ *  barrido completo y dejar la cartera de ayer sin que nadie lo pidiera.
+ *
+ *  Aquí el que espera no es una persona mirando una pantalla: es un proceso
+ *  de fondo al que no le cuesta nada esperar cuatro minutos. Con 7 reintentos
+ *  la ventana pasa a 2+4+8+16+32+64+128 = 254 s, algo más de cuatro minutos,
+ *  que cubre el parpadeo típico y sigue muy por debajo del hueco de dos horas
+ *  hasta la siguiente corrida.
+ *
+ *  Lo que NO se hace, a propósito: publicar una cartera a medias. Si faltan
+ *  páginas de facturas los saldos salen mal, y una cartera equivocada es
+ *  exactamente de lo que se quejó la Gerencia. Más vale morir con ruido y
+ *  conservar la de ayer, que es lo que hace `process.exit(1)` aguas arriba.
+ *  El vigilante ya marca «día saltado» cuando el dato no se renueva. */
+const REINTENTOS = 7;
 const ESPERA_BASE_MS = 2000;
 const TIEMPO_MAX_MS = 130000;
+
+/** La ventana total de espera, en milisegundos. Existe para que una prueba
+ *  pueda fijarla: si alguien vuelve a bajar los reintentos, la prueba cae en
+ *  vez de que nos enteremos por un Action muerto seis semanas después. */
+export function ventanaDeReintentosMs() {
+  let t = 0;
+  for (let i = 0; i < REINTENTOS; i++) t += ESPERA_BASE_MS * 2 ** i;
+  return t;
+}
 
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 

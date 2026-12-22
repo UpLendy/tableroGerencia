@@ -6,7 +6,7 @@
  * ignora. Nada comprobaba que lo devuelto cayera dentro de lo pedido.
  *
  * Lo que se prueba aqui es justo esa comprobacion. */
-import { acotarPorFecha } from '../scripts/siigo.mjs';
+import { acotarPorFecha, ventanaDeReintentosMs } from '../scripts/siigo.mjs';
 
 let fallos = 0;
 const iguales = (a, b, q) => {
@@ -73,6 +73,26 @@ iguales(acotarPorFecha(null, '2026-11-01', '2026-11-30').length, 0, 'null no rev
 iguales(acotarPorFecha(undefined, '2026-11-01', '2026-11-30').length, 0, 'undefined tampoco');
 cierto(acotarPorFecha([doc('2026-11-10')], '2026-11-01', '2026-11-30').fuera_de_la_ventana === 0,
   'si no se descarta nada, el contador es cero y no undefined');
+
+/* ------------------------------------------------------------------
+   La ventana de reintentos, fijada
+
+   El 22 de diciembre de 2026 el Action de la cartera murio con HTTP 500 en
+   /v1/invoices tras 64 segundos de barrido. El reintento existia; lo que no
+   alcanzaba era la ventana: 30 segundos en un proceso que corre cada dos
+   horas. Aqui a nadie le urge — es un proceso de fondo — y rendirse en medio
+   minuto solo sirve para perder el barrido entero.
+
+   Esta prueba fija el piso. Si alguien vuelve a bajar los reintentos, cae
+   aqui y no en un Action muerto que nadie mira hasta semanas despues. */
+console.log('\n-- la ventana de reintentos aguanta un parpadeo de Siigo --');
+{
+  const ms = ventanaDeReintentosMs();
+  cierto(ms >= 240000,
+    `la ventana es de ${Math.round(ms / 1000)} s, al menos cuatro minutos`);
+  cierto(ms < 15 * 60 * 1000,
+    'y no tanta como para comerse el hueco hasta la siguiente corrida');
+}
 
 console.log(fallos ? `\n${fallos} FALLAN\n` : '\ntodo en verde\n');
 process.exit(fallos ? 1 : 0);
