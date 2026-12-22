@@ -558,5 +558,56 @@ console.log('\n-- la deriva de los meses cerrados se explica con su serie --');
     'ni se repite el maximo cuando el maximo es hoy mismo');
 }
 
+/* ------------------------------------------------------------------
+   P40 · el cruce mes a mes
+
+   BPM pidio «los cruces de septiembre y noviembre». Septiembre estaba
+   calculado desde siempre dentro de saldo.empresas[].por_mes y no salia por
+   ningun lado: se publicaba el detalle de UN mes y un agregado de todos los
+   meses juntos, de modo que para ver un mes concreto no habia por donde.
+
+   Se prueba tambien la explicacion del signo, porque sin ella un mes en
+   negativo se lee como un cobro de mas, y casi siempre es el mes anterior
+   llegando tarde.
+   ------------------------------------------------------------------ */
+console.log('\n-- el cruce se publica mes a mes --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    conciliacion: {
+      periodo: '2026-11',
+      resumen: { total: 2, comparables: 2, cuadran: 1, difieren: 1, no_comparables: 0,
+        sin_factura_en_el_periodo: 0, facturado_a_un_tercero: 0, sin_nit: 0,
+        nit_no_resuelto: 0, via_consumidor_final: 0, solo_en_siigo: 0 },
+      empresas: [],
+      saldo: {
+        meses: ['2026-09', '2026-10'],
+        resumen: { empresas: 2, con_saldo: 1, certificado: 2086, facturado: 2167,
+          saldo: 10, sin_facturar: 10, facturado_de_mas: 91, neto: -81,
+          fuera_via_consumidor_final: 0, fuera_sin_nit: 0, agrupadas: 0 },
+        empresas: [
+          { codigo: 'a', nombre: 'UNA S.A.S.', saldo: 10, certificado: 1049, facturado: 1082,
+            meses_sin_facturar: 1,
+            por_mes: {
+              '2026-09': { certificado: 1049, facturado_al_mes_siguiente: 1082 },
+              '2026-10': { certificado: 1037, facturado_al_mes_siguiente: 1085 },
+            } },
+        ],
+        fuera: { via_consumidor_final: [], sin_nit: [], en_grupo: [] },
+      },
+    },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/### El cruce mes a mes/.test(f), 'hay una seccion de cruce mes a mes');
+  cierto(/2026-09: 1\.049 certificadas · 1\.082 facturadas/.test(f),
+    'septiembre sale con sus dos cifras, que es lo que pidio BPM');
+  cierto(/2026-10: 1\.037 certificadas · 1\.085 facturadas/.test(f), 'y octubre tambien');
+  cierto(/-33/.test(f) && /-48/.test(f), 'con su diferencia cada uno');
+  cierto(/NEGATIVO es que se facturó más de lo certificado/.test(f),
+    'y se explica el signo: un mes negativo no es un cobro de mas');
+  cierto(/el mes suelto engaña y el acumulado no/.test(f),
+    'y por que el acumulado sigue mandando sobre el mes suelto');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

@@ -699,6 +699,41 @@ export function fichaDelCorte(c) {
           `el mes suelto la muestra descuadrada un mes y cuadrada al siguiente, mientras el saldo acumulado la deja en cero sola. ` +
           `Lo que se queda arriba varios meses es facturación que no se hizo.`,
       );
+      /* P40 · EL CRUCE MES A MES, QUE YA ESTABA CALCULADO Y NO SE PUBLICABA.
+       *
+       * BPM pidió «los cruces de septiembre y noviembre, y octubre contra el
+       * panel», y lo que había era el detalle de UN mes —el último cerrado— y
+       * un agregado de todos. Septiembre existía desde siempre dentro de
+       * saldo.empresas[].por_mes y no salía por ninguna parte.
+       *
+       * Se publica el mes a mes, que es lo que permite ver si una empresa se
+       * factura tarde (sube y baja) o si no se le factura (se queda arriba).
+       * El signo importa: negativo es que se facturó MÁS de lo certificado ese
+       * mes, que casi siempre es el mes anterior llegando tarde, no un cobro
+       * de más. */
+      const porMes = (s.meses || []).map((m) => {
+        let cert = 0, fact = 0, conSaldo = 0;
+        for (const e of (s.empresas || [])) {
+          const x = (e.por_mes || {})[m];
+          if (!x) continue;
+          const cv = Number(x.certificado || 0), fv = Number(x.facturado_al_mes_siguiente || 0);
+          cert += cv; fact += fv;
+          if (cv > fv) conSaldo++;
+        }
+        return { m, cert, fact, dif: cert - fact, conSaldo };
+      });
+      if (porMes.length) {
+        L.push(`\n### El cruce mes a mes (P40)`);
+        L.push('mes · certificado · facturado al mes siguiente · diferencia · empresas con saldo');
+        for (const x of porMes) {
+          L.push(`- ${x.m}: ${nf(x.cert)} certificadas · ${nf(x.fact)} facturadas · `
+            + `${x.dif > 0 ? '+' : ''}${nf(x.dif)} · ${nf(x.conSaldo)} empresas con saldo`);
+        }
+        L.push('- Cómo se lee el signo: positivo es que falta facturar ese mes; NEGATIVO es que se '
+          + 'facturó más de lo certificado, que casi siempre es el mes anterior llegando tarde y '
+          + 'no un cobro de más. Por eso el mes suelto engaña y el acumulado no.');
+      }
+
       const con = (s.empresas || []).filter((e) => Number(e.saldo) > 0);
       if (con.length) {
         L.push(`\n### Empresas con saldo sin facturar (${nf(con.length)}), por los meses que llevan`);
