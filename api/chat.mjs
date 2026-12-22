@@ -245,6 +245,21 @@ export function fichaDelCorte(c) {
           `Ese porcentaje parcial NO es una tasa de renovación y no debe presentarse como tal.`,
       );
     L.push(`- Renovar exige volver a certificarse en el mismo curso, así que la tasa es un piso.`);
+
+    /* V20 / P49 · CUANTAS RENOVARON EN JULIO: 342, y por que.
+     *
+     * BPM pregunta si fueron 342 o 344. El dato cuadra por dos caminos
+     * independientes y da 342 las dos veces. Se publica el desglose entero en
+     * vez de la cifra sola, que es lo que permite que el que pregunte lo
+     * compruebe sin pedirnos nada. */
+    if (rc && Number.isFinite(Number(rc.elegibles))) {
+      const suma = (Number(rc.renovaron_a_tiempo) || 0) + (Number(rc.renovaron_tarde) || 0);
+      const resta = (Number(rc.elegibles) || 0) - (Number(rc.no_renovaron) || 0);
+      L.push(`- CUANTAS RENOVARON en ${rc.periodo}: ${nf(suma)}. Se comprueba por dos caminos: `
+        + `${nf(rc.renovaron_a_tiempo)} a tiempo + ${nf(rc.renovaron_tarde)} tarde = ${nf(suma)}; `
+        + `y ${nf(rc.elegibles)} elegibles − ${nf(rc.no_renovaron)} que no renovaron = ${nf(resta)}.`
+        + (suma === resta ? ' Las dos dan lo mismo.' : ' OJO: las dos NO dan lo mismo.'));
+    }
   }
 
   if (c.yoy) {
@@ -817,6 +832,19 @@ export function fichaDelCorte(c) {
     L.push(`Total ${cop(v.total)}. ` + v.canales.map((x) => `${x.canal} ${cop(x.valor)} (${x.porcentaje} %)`).join(' · ') + '.');
     L.push(v.nota);
     L.push('Por vendedor NO se puede: ' + v.por_vendedor.por_que_no);
+    /* V21 · Y LA MEDIDA DE POR QUE NO, que es lo que pidio BPM: si la factura
+       de Siigo trae el vendedor. Lo trae, y casi nunca esta puesto. */
+    const vd = c.cartera && c.cartera.vendedor_en_la_factura;
+    if (vd && vd.hay) {
+      const pcCob = vd.facturas_miradas
+        ? Math.round((vd.facturas_con_vendedor / vd.facturas_miradas) * 1000) / 10 : 0;
+      L.push(`- MEDIDO: la factura de Siigo SI trae el vendedor, en el campo «${vd.campo}». `
+        + `Lo traen ${nf(vd.facturas_con_vendedor)} de ${nf(vd.facturas_miradas)} facturas (${pcCob} %). `
+        + `${vd.nota} Con esa cobertura, un reparto por vendedor no representaría las ventas: `
+        + 'el problema no es de lectura, es que el campo no se diligencia.');
+    } else if (vd) {
+      L.push('- MEDIDO: la factura de Siigo no trae el vendedor en lo que el tablero lee.');
+    }
   }
 
   if (c.recompra_en_juego && !c.recompra_en_juego.no_medible) {

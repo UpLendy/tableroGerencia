@@ -366,5 +366,55 @@ console.log('\n-- las dos cifras de empresas activas se explican solas --');
     'sin la cifra de la plataforma no se menciona ninguna discrepancia');
 }
 
+/* ------------------------------------------------------------------
+   V20 y V21 · dos preguntas de BPM que el dato ya podia contestar
+
+   V20: «julio, 342 o 344 renovaciones». El dato cuadra por dos caminos y da
+   342 las dos veces; lo que faltaba era publicar el desglose en vez de la
+   cifra sola, para que quien pregunte lo compruebe sin pedir nada.
+
+   V21: «revisar si la factura de Siigo trae el vendedor». Lo trae, en el
+   campo `seller`, y lo traen 9 de 4.057 facturas. La medida estaba en
+   cartera.json desde hacia semanas y no salia por ninguna parte.
+   ------------------------------------------------------------------ */
+console.log('\n-- las renovaciones se comprueban por dos caminos --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    recompra_cerrada: { periodo: '2026-07', elegibles: 1878, renovaron_a_tiempo: 107,
+      renovaron_tarde: 235, no_renovaron: 1536, tasa_recompra: 0.1821, dias_gracia_tarde: 90 },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/CUANTAS RENOVARON en 2026-07: 342/.test(f), 'dice cuantas renovaron: 342');
+  cierto(/107 a tiempo \+ 235 tarde = 342/.test(f), 'y lo comprueba sumando');
+  cierto(/1\.878 elegibles − 1\.536 que no renovaron = 342/.test(f), 'y restando');
+  cierto(/Las dos dan lo mismo/.test(f), 'y dice que los dos caminos coinciden');
+
+  /* Si algun dia NO cuadraran, el tablero tiene que gritarlo, no taparlo. */
+  const roto = { ...c, recompra_cerrada: { ...c.recompra_cerrada, no_renovaron: 1500 } };
+  cierto(/OJO: las dos NO dan lo mismo/.test(fichaDelCorte(roto)),
+    'y si no cuadraran, lo dice en vez de publicar una sola cifra');
+}
+
+console.log('\n-- el vendedor de la factura: medido, no supuesto --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    ventas_por_canal: { periodo: '2026-11', total: 100, canales: [],
+      nota: 'x', por_vendedor: { por_que_no: 'porque no' } },
+    cartera: { vendedor_en_la_factura: { hay: true, campo: 'seller', facturas_miradas: 4057,
+      facturas_con_vendedor: 9, nota: 'Siigo entrega un identificador, no un nombre.' } },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/SI trae el vendedor, en el campo «seller»/.test(f), 'se dice que Siigo SI lo trae, y en que campo');
+  cierto(/9 de 4\.057 facturas \(0\.2 %\)/.test(f), 'con la cobertura medida, no estimada');
+  cierto(/el campo no se diligencia/.test(f),
+    'y se nombra la causa real: no es un problema de lectura');
+
+  const sinDato = { ...c, cartera: { vendedor_en_la_factura: { hay: false } } };
+  cierto(/no trae el vendedor en lo que el tablero lee/.test(fichaDelCorte(sinDato)),
+    'y si no lo trajera, tambien se diria');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);
