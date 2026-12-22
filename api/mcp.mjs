@@ -20,7 +20,7 @@
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
@@ -61,7 +61,11 @@ export const HERRAMIENTAS = {
       'se pueden medir todavía y por qué. Usar para «cómo vamos», «cumplimos la meta» o ' +
       'cualquier pregunta por un indicador y su objetivo. Incluye cómo comparar un mes en ' +
       'curso contra uno cerrado, que no se hace con los totales en bruto. Trae también los ' +
-      'cursos con movimiento del catálogo y de dónde vienen los registros (UTM).',
+      'cursos con movimiento del catálogo y de dónde vienen los registros (UTM). Trae además, ' +
+      'con la serie día a día que lo demuestra, por qué la cifra de un mes YA CERRADO cambia de ' +
+      'un día para otro: no se pierde ninguna certificación, se le cambia la fecha a algunas al ' +
+      'renovar. Usar cuando pregunten por certificaciones perdidas o por qué un mes ya no dice ' +
+      'lo mismo que antes.',
     inputSchema: { type: 'object', additionalProperties: false },
     /* «Metas» va aquí y no en una herramienta nueva a propósito: añadir una
        obliga a quitar y volver a poner el conector en el Claude de Gerencia,
@@ -74,6 +78,11 @@ export const HERRAMIENTAS = {
          herramienta, de modo que para quien revisa por el conector no
          existian. Ver la prueba pruebas/mcp-sin-huerfanas.mjs. */
       'Cursos con movimiento', 'Origen de los registros',
+      /* P39 · por qué una cifra de un mes cerrado cambia de un día para otro.
+         Va aquí porque es de los meses del corte, que es lo que sirve esta
+         herramienta, y porque es la respuesta a la pregunta que más veces nos
+         han hecho: «¿por qué ya no dice lo mismo?». */
+      'Certificaciones que se mueven',
     ]),
   },
   cencosud: {
@@ -310,14 +319,14 @@ export default async function handler(req, res) {
        diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
        la alerta de la diferencia ni el rotulo que la explica. */
     const { corte } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
-    const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, noSeBloquean, lista39, vigilante] = await Promise.all([
-      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
+    const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante] = await Promise.all([
+      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
     ]);
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
     /* Al final: las metas se evaluan sobre el corte ya completo. */
-    adjuntarReferencias(corte, anexos, camposBpm);
+    adjuntarReferencias(corte, anexos, camposBpm, derivaHistoria);
     adjuntarVistas(corte, null, anexos, noSeBloquean, vigilante);
     adjuntarMetas(corte, lista39);
     const texto = HERRAMIENTAS[d.ejecutar.nombre].correr(corte, d.ejecutar.argumentos);

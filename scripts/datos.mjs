@@ -77,6 +77,14 @@ export async function leerCamposQueBpmPide() {
   catch { return null; }
 }
 
+/** La deriva de los meses ya cerrados, dia a dia, reconstruida desde git por
+ *  scripts/historia-deriva.mjs. Es la prueba de P39: sin la serie, la causa
+ *  solo se puede afirmar; con ella se demuestra. */
+export async function leerDerivaHistoria() {
+  try { return await leerDato('deriva-historia.json'); }
+  catch { return null; }
+}
+
 /** La lista de empresas que nunca se bloquean por mora. La edita la Gerencia. */
 export async function leerNoSeBloquean() {
   try { return await leerDato('no-se-bloquean.json'); }

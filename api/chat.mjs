@@ -18,7 +18,7 @@ import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
@@ -1274,6 +1274,57 @@ export function fichaDelCorte(c) {
     for (const x of (a.por_campana || [])) L.push(`- Campaña ${x.campana}: ${nf(x.registros)}`);
   }
 
+  /* P39 · LOS CERTIFICADOS QUE SE MUEVEN DE MES, CON LA SERIE QUE LO PRUEBA.
+   *
+   * BPM pidió «la lista y la causa de los 10 certificados perdidos de octubre
+   * y noviembre». La causa se sabía; lo que faltaba era poder demostrarla, y
+   * la prueba llevaba meses guardada sin que nadie la mirara: el Action
+   * publica data/corte.json en cada corte, así que el repositorio tiene la
+   * deriva de todos los días. scripts/historia-deriva.mjs la reconstruye.
+   *
+   * Con la serie delante el punto se contesta solo, y de paso se le da la
+   * razón a BPM en su cifra: el 11 de diciembre llegó a -10 y así estuvo una
+   * semana, que es cuando ellos contaron. Hoy son 9.
+   *
+   * Y el 19 de diciembre noviembre RECUPERÓ una. Eso es lo que prueba la
+   * causa, porque lo que se borra no vuelve. */
+  const dh = c.deriva_historia;
+  if (dh && Array.isArray(dh.dias) && dh.dias.length) {
+    const ult = dh.dias[dh.dias.length - 1];
+    const peor = dh.peor;
+    L.push(`\n## Certificaciones que se mueven de un mes ya cerrado (P39)`);
+    L.push('Esto NO son certificaciones perdidas ni borradas: son certificaciones a las que se '
+      + 'les cambió la fecha, de modo que salieron del mes en que ocurrieron. Si te preguntan '
+      + '«cuántas se perdieron», la respuesta correcta es que no se perdió ninguna, se movieron.');
+    L.push(`- Hoy el desfase es de ${nf(Math.abs(ult.total))} certificaciones`
+      + ` (${Object.entries(ult.por_mes).map(([m, v]) => `${m}: ${v}`).join(', ')}).`);
+    if (peor && peor.total < ult.total) {
+      L.push(`- El máximo fue ${nf(Math.abs(peor.total))} el ${peor.fecha}.`
+        + ' Si BPM cita una cifra distinta de la de hoy, probablemente contó ese día y tenía razón:'
+        + ' esta cifra cambia sola de un día para otro.');
+    }
+    if ((dh.recuperaciones || []).length) {
+      const r = dh.recuperaciones[dh.recuperaciones.length - 1];
+      L.push(`- LA PRUEBA DE QUE NO SE BORRAN: el ${r.fecha}, ${r.periodo} pasó de ${r.de} a ${r.a},`
+        + ' o sea que RECUPERÓ una certificación. Lo que se borra no vuelve. Lo que pasa es que'
+        + ' renovar un curso reutiliza el registro anterior en vez de crear uno nuevo, y al'
+        + ' reutilizarlo le sobrescribe la fecha.');
+    }
+    L.push('- POR ESO NO TIENE SENTIDO UNA «LISTA DE LOS N»: sería la foto de un día. Mañana son '
+      + 'otros registros. Lo que sí se puede afirmar es la serie de abajo y la causa.');
+    L.push(`- La serie sale de ${nf(dh.cortes_revisados)} cortes publicados desde ${dh.desde}, `
+      + `reconstruida del repositorio con scripts/historia-deriva.mjs el ${String(dh.generado_en).slice(0, 10)}.`);
+    L.push(`\n### La serie, día a día`);
+    L.push('fecha · ' + dh.meses.join(' · ') + ' · total');
+    let previo = null;
+    for (const d of dh.dias) {
+      const linea = `- ${d.fecha}: ` + dh.meses.map((m) => `${m} ${d.por_mes[m] ?? 0}`).join(' · ')
+        + ` · total ${d.total}`;
+      L.push(linea + (previo !== null && d.total > previo ? '  <-- recuperó' : ''));
+      previo = d.total;
+    }
+  }
+
   /* P43 y V21 · LO QUE BPM PIDE Y HOY NO SE PUEDE INFORMAR.
    *
    * Estos dos puntos venían en su lista como «sin entregar» y «falta el
@@ -1411,14 +1462,14 @@ export default async function handler(req, res) {
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */
     try {
-      const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, noSeBloquean, lista39, vigilante] = await Promise.all([
-        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
+      const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante] = await Promise.all([
+        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
       ]);
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
-      adjuntarReferencias(completo, anexos, camposBpm);
+      adjuntarReferencias(completo, anexos, camposBpm, derivaHistoria);
     adjuntarVistas(completo, null, anexos, noSeBloquean, vigilante);
     adjuntarMetas(completo, lista39);
     } catch (e) {

@@ -499,5 +499,64 @@ console.log('\n-- se dice que cohortes no se pueden afirmar todavia, y hasta cua
     'y si no hay cohortes en medio, no se dice nada');
 }
 
+/* ------------------------------------------------------------------
+   P39 · las certificaciones que se mueven de un mes cerrado
+
+   BPM pidio «la lista y la causa de los 10 certificados perdidos de octubre y
+   noviembre». Dos cosas habia que arreglar, y ninguna era de calculo:
+
+   1. La palabra. No se pierde ninguna: se le cambia la fecha a algunas al
+      renovar, porque renovar reutiliza el registro anterior. Decir «perdidas»
+      invita a buscar un borrado que no existe.
+   2. La prueba. La causa se podia afirmar y no demostrar, hasta que se
+      reconstruyo la serie desde los cortes publicados en git. Ahi se ve que
+      el 19 de diciembre noviembre RECUPERO una: lo que se borra no vuelve.
+
+   Se prueba tambien que el maximo historico salga nombrado, porque es lo que
+   le da la razon a BPM en su cifra en vez de discutirsela.
+   ------------------------------------------------------------------ */
+console.log('\n-- la deriva de los meses cerrados se explica con su serie --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    deriva_historia: {
+      desde: '2026-11-01', cortes_revisados: 42, generado_en: '2026-12-22T20:00:00.000Z',
+      meses: ['2026-10', '2026-11'],
+      dias: [
+        { fecha: '2026-11-02', por_mes: {}, total: 0 },
+        { fecha: '2026-12-11', por_mes: { '2026-10': -5, '2026-11': -5 }, total: -10 },
+        { fecha: '2026-12-19', por_mes: { '2026-10': -5, '2026-11': -4 }, total: -9 },
+      ],
+      peor: { fecha: '2026-12-11', total: -10 },
+      recuperaciones: [{ periodo: '2026-11', fecha: '2026-12-19', de: -5, a: -4 }],
+    },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/no se perdió ninguna, se movieron/.test(f),
+    'se corrige la palabra: no son perdidas, son movidas');
+  cierto(/Hoy el desfase es de 9 certificaciones/.test(f), 'se da la cifra de hoy');
+  cierto(/El máximo fue 10 el 2026-12-11/.test(f),
+    'y el maximo historico, que es la cifra que cito BPM');
+  cierto(/probablemente contó ese día y tenía razón/.test(f),
+    'dandoles la razon en vez de discutirsela');
+  cierto(/RECUPERÓ una certificación/.test(f), 'se nombra la recuperacion');
+  cierto(/Lo que se borra no vuelve/.test(f),
+    'que es el argumento entero: prueba que no hay borrado');
+  cierto(/NO TIENE SENTIDO UNA «LISTA DE LOS N»/.test(f),
+    'y se explica por que una lista no es entregable: seria la foto de un dia');
+  cierto(/42 cortes publicados/.test(f), 'con el tamano de la evidencia');
+
+  /* Sin recuperaciones no se debe afirmar lo que no se vio. */
+  const sinRec = { ...c, deriva_historia: { ...c.deriva_historia, recuperaciones: [] } };
+  cierto(!/Lo que se borra no vuelve/.test(fichaDelCorte(sinRec)),
+    'y si no hubiera habido ninguna recuperacion, no se afirma que la hubo');
+
+  /* Y si hoy fuera el peor dia, no se dice «el maximo fue otro». */
+  const hoyPeor = { ...c, deriva_historia: { ...c.deriva_historia,
+    dias: c.deriva_historia.dias.slice(0, 2), peor: { fecha: '2026-12-11', total: -10 } } };
+  cierto(!/El máximo fue/.test(fichaDelCorte(hoyPeor)),
+    'ni se repite el maximo cuando el maximo es hoy mismo');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "generado_en": "2026-12-22T20:47:54.765Z",
+ "desde": "2026-11-01",
+ "cortes_revisados": 42,
+ "meses": [
+  "2026-10",
+  "2026-11"
+ ],
+ "dias": [
+  {
+   "fecha": "2026-11-02",
+   "por_mes": {},
+   "total": 0
+  },
+  {
+   "fecha": "2026-11-05",
+   "por_mes": {},
+   "total": 0
+  },
+  {
+   "fecha": "2026-11-10",
+   "por_mes": {},
+   "total": 0
+  },
+  {
+   "fecha": "2026-11-11",
+   "por_mes": {},
+   "total": 0
+  },
+  {
+   "fecha": "2026-11-12",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-13",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-14",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-15",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-16",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-18",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-19",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-20",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-21",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-22",
+   "por_mes": {
+    "2026-10": -1
+   },
+   "total": -1
+  },
+  {
+   "fecha": "2026-11-23",
+   "por_mes": {
+    "2026-10": -2
+   },
+   "total": -2
+  },
+  {
+   "fecha": "2026-12-02",
+   "por_mes": {
+    "2026-10": -2
+   },
+   "total": -2
+  },
+  {
+   "fecha": "2026-12-03",
+   "por_mes": {
+    "2026-11": -1,
+    "2026-10": -3
+   },
+   "total": -4
+  },
+  {
+   "fecha": "2026-12-04",
+   "por_mes": {
+    "2026-11": -1,
+    "2026-10": -3
+   },
+   "total": -4
+  },
+  {
+   "fecha": "2026-12-05",
+   "por_mes": {
+    "2026-11": -1,
+    "2026-10": -3
+   },
+   "total": -4
+  },
+  {
+   "fecha": "2026-12-06",
+   "por_mes": {
+    "2026-11": -1,
+    "2026-10": -3
+   },
+   "total": -4
+  },
+  {
+   "fecha": "2026-12-07",
+   "por_mes": {
+    "2026-11": -3,
+    "2026-10": -3
+   },
+   "total": -6
+  },
+  {
+   "fecha": "2026-12-08",
+   "por_mes": {
+    "2026-11": -3,
+    "2026-10": -3
+   },
+   "total": -6
+  },
+  {
+   "fecha": "2026-12-10",
+   "por_mes": {
+    "2026-11": -3,
+    "2026-10": -3
+   },
+   "total": -6
+  },
+  {
+   "fecha": "2026-12-11",
+   "por_mes": {
+    "2026-11": -5,
+    "2026-10": -5
+   },
+   "total": -10
+  },
+  {
+   "fecha": "2026-12-12",
+   "por_mes": {
+    "2026-11": -5,
+    "2026-10": -5
+   },
+   "total": -10
+  },
+  {
+   "fecha": "2026-12-13",
+   "por_mes": {
+    "2026-11": -5,
+    "2026-10": -5
+   },
+   "total": -10
+  },
+  {
+   "fecha": "2026-12-14",
+   "por_mes": {
+    "2026-11": -5,
+    "2026-10": -5
+   },
+   "total": -10
+  },
+  {
+   "fecha": "2026-12-15",
+   "por_mes": {
+    "2026-11": -5,
+    "2026-10": -5
+   },
+   "total": -10
+  },
+  {
+   "fecha": "2026-12-16",
+   "por_mes": {
+    "2026-11": -5,
+    "2026-10": -5
+   },
+   "total": -10
+  },
+  {
+   "fecha": "2026-12-18",
+   "por_mes": {
+    "2026-11": -5,
+    "2026-10": -5
+   },
+   "total": -10
+  },
+  {
+   "fecha": "2026-12-19",
+   "por_mes": {
+    "2026-11": -4,
+    "2026-10": -5
+   },
+   "total": -9
+  },
+  {
+   "fecha": "2026-12-20",
+   "por_mes": {
+    "2026-11": -4,
+    "2026-10": -5
+   },
+   "total": -9
+  },
+  {
+   "fecha": "2026-12-21",
+   "por_mes": {
+    "2026-11": -4,
+    "2026-10": -5
+   },
+   "total": -9
+  },
+  {
+   "fecha": "2026-12-22",
+   "por_mes": {
+    "2026-11": -4,
+    "2026-10": -5
+   },
+   "total": -9
+  }
+ ],
+ "peor": {
+  "fecha": "2026-12-11",
+  "por_mes": {
+   "2026-11": -5,
+   "2026-10": -5
+  },
+  "total": -10
+ },
+ "recuperaciones": [
+  {
+   "periodo": "2026-11",
+   "fecha": "2026-12-19",
+   "de": -5,
+   "a": -4
+  }
+ ],
+ "que_prueba_esto": "La deriva no es un error de un dia ni una perdida definitiva: es un movimiento continuo. Si los registros se borraran, la cuenta solo podria crecer. Que un mes RECUPERE certificaciones demuestra que no se borran: al renovar un curso se reutiliza el registro anterior y se le sobrescribe la fecha, asi que la certificacion sale del mes en que ocurrio y puede volver a entrar. Por eso una «lista de los N» es la foto de un dia y no un hecho: manana son otros."
+}

@@ -1136,11 +1136,16 @@ export function alertasDeMetas(corte) {
    consulta: lo que BPM le cobra a Cencosud por cada tramite. No generan
    alerta ni semaforo; estan para poder contestar «cuanto cobramos por una
    renovacion» sin que nadie tenga que abrir el contrato. */
-export function adjuntarReferencias(corte, anexos, campos = null) {
+export function adjuntarReferencias(corte, anexos, campos = null, derivaHistoria = null) {
   /* P43 y V21 · lo que BPM pide y no se puede informar. Se cuelga del corte
      para que la ficha lo escriba una sola vez y los tres caminos lo lleven. */
   if (campos && Array.isArray(campos.campos) && campos.campos.length) {
     corte.campos_que_bpm_pide = campos;
+  }
+  /* P39 · la serie de la deriva. Va por el mismo sitio para no anadir una
+     septima llamada que haya que acordarse de poner en los tres caminos. */
+  if (derivaHistoria && Array.isArray(derivaHistoria.dias) && derivaHistoria.dias.length) {
+    corte.deriva_historia = derivaHistoria;
   }
   if (!corte || !anexos) return corte;
   const tarifas = tarifasDeTramites(anexos);

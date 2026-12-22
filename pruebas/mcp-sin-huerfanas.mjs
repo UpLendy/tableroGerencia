@@ -54,7 +54,7 @@ const con = (fn, ...archivos) => {
 con('adjuntarCartera', 'cartera.json', 'conciliacion.json');
 con('adjuntarCencosud', 'cencosud.json');
 con('adjuntarTrello', 'trello.json');
-con('adjuntarReferencias', 'anexos-bpm.json', 'campos-que-bpm-pide.json');
+con('adjuntarReferencias', 'anexos-bpm.json', 'campos-que-bpm-pide.json', 'deriva-historia.json');
 try {
   alertas.adjuntarVistas(corte, null, leer('anexos-bpm.json'),
     leer('no-se-bloquean.json'), leer('vigilante.json'));
