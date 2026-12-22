@@ -282,30 +282,6 @@
       }
     },
     {
-      "codigo": "1ba628",
-      "nombre": "RECISERVICIOS LA COSTA S.A.S",
-      "certificados": 22,
-      "nit": "901164145",
-      "nombre_siigo": "RECISERVICIOS LA COSTA S.A.S",
-      "unidades": 0,
-      "estado": "sin_factura_en_el_periodo",
-      "sin_facturar": 0,
-      "tarifa_pactada": 14000,
-      "tarifa_observada": null,
-      "tarifa_usada": 14000,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 39,
-        "2026-07": 40,
-        "2026-08": 0,
-        "2026-09": 22,
-        "2026-10": 25,
-        "2026-11": 0,
-        "2026-12": 77
-      }
-    },
-    {
       "codigo": "2ca4f9",
       "nombre": "R & A FOOD SAS BRAZZEIRO",
       "certificados": 22,
@@ -336,6 +312,30 @@
         "2026-10": 2,
         "2026-11": 22,
         "2026-12": 5
+      }
+    },
+    {
+      "codigo": "1ba628",
+      "nombre": "RECISERVICIOS LA COSTA S.A.S",
+      "certificados": 22,
+      "nit": "901164145",
+      "nombre_siigo": "RECISERVICIOS LA COSTA S.A.S",
+      "unidades": 0,
+      "estado": "sin_factura_en_el_periodo",
+      "sin_facturar": 0,
+      "tarifa_pactada": 14000,
+      "tarifa_observada": null,
+      "tarifa_usada": 14000,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 39,
+        "2026-07": 40,
+        "2026-08": 0,
+        "2026-09": 22,
+        "2026-10": 25,
+        "2026-11": 0,
+        "2026-12": 77
       }
     },
     {
@@ -1890,7 +1890,7 @@
     "lineas": [
       {
         "linea": "Capacitación presencial y servicios de ingenieros",
-        "valor": 62671683.53999999,
+        "valor": 69616523.53999999,
         "codigos": [
           {
             "codigo": "20001",
@@ -1902,13 +1902,11 @@
             "nombre": "VIATICOS",
             "valor": 100000
           }
-        ],
-        "bruto": 69616523.53999999,
-        "notas_credito": 6944840
+        ]
       },
       {
         "linea": "Capacitación virtual",
-        "valor": 33315800,
+        "valor": 35799300,
         "codigos": [
           {
             "codigo": "21002",
@@ -1920,9 +1918,7 @@
             "nombre": "APP  PAQUETE MANIPULADOR",
             "valor": 2000000
           }
-        ],
-        "bruto": 35799300,
-        "notas_credito": 2483500
+        ]
       },
       {
         "linea": "Trámites INVIMA",
@@ -1948,178 +1944,11 @@
       }
     ],
     "total": 112911183.53999999,
-    "repartido": 103482843.53999999,
+    "repartido": 112911183.53999999,
     "notas_credito": {
-      "por_linea": {
-        "Capacitación virtual": 2483500,
-        "Capacitación presencial y servicios de ingenieros": 6944840
-      },
-      "total": 26838040,
-      "imputado": 9428340,
-      "imputadas": [
-        {
-          "nota": "NC-1-549",
-          "valor": 217500,
-          "factura": "FV-3-7045",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 217500
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-548",
-          "valor": 100000,
-          "factura": "FV-3-7019",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 100000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-547",
-          "valor": 507500,
-          "factura": "FV-3-6933",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 507500
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-546",
-          "valor": 100000,
-          "factura": "FV-3-7017",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 100000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-545",
-          "valor": 13000,
-          "factura": "FV-3-5215",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 13000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-544",
-          "valor": 618800,
-          "factura": "FV-3-6765",
-          "reparto": [
-            {
-              "linea": "Capacitación presencial y servicios de ingenieros",
-              "valor": 618800
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-543",
-          "valor": 1454180,
-          "factura": "FV-3-6764",
-          "reparto": [
-            {
-              "linea": "Capacitación presencial y servicios de ingenieros",
-              "valor": 1454180
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-542",
-          "valor": 1423240,
-          "factura": "FV-3-6763",
-          "reparto": [
-            {
-              "linea": "Capacitación presencial y servicios de ingenieros",
-              "valor": 1423240
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-541",
-          "valor": 2258620,
-          "factura": "FV-3-6761",
-          "reparto": [
-            {
-              "linea": "Capacitación presencial y servicios de ingenieros",
-              "valor": 2258620
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-540",
-          "valor": 1190000,
-          "factura": "FV-3-6980",
-          "reparto": [
-            {
-              "linea": "Capacitación presencial y servicios de ingenieros",
-              "valor": 1190000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-539",
-          "valor": 1050000,
-          "factura": "FV-3-6770",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 1050000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-538",
-          "valor": 320000,
-          "factura": "FV-3-6884",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 320000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-536",
-          "valor": 175500,
-          "factura": "FV-3-6940",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 175500
-            }
-          ]
-        }
-      ],
-      "no_imputadas": [
-        {
-          "nota": "NC-1-550",
-          "valor": 392700,
-          "factura": "FV-3-7055",
-          "motivo": "no se pudo clasificar ninguna línea de esa factura"
-        },
-        {
-          "nota": "NC-1-537",
-          "valor": 17017000,
-          "factura": "FV-3-5647",
-          "motivo": "no se pudo clasificar ninguna línea de esa factura"
-        }
-      ],
-      "nota": "Cada nota crédito resta de la línea de la factura que anula, como pidió BPM el 28 de noviembre. Si la factura mezcla líneas, la nota se reparte a prorrata de esa factura. Las que no se pudieron imputar se listan con el motivo y NO se restan de ninguna línea.",
-      "renglones_nc": {
-        "valor": 0,
-        "detalle": []
-      }
+      "valor": 0,
+      "detalle": [],
+      "por_que_no": "No se leyeron las notas crédito del periodo, así que las líneas de arriba son BRUTAS: no tienen restado lo anulado."
     },
     "sin_clasificar": {
       "valor": 0,
@@ -2182,12 +2011,12 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 154,
   "periodo": "2026-11",
-  "generado_en": "2026-12-22T03:58:17.448Z",
+  "generado_en": "2026-12-22T18:03:37.453Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-21",
-    "generado_en": "2026-12-21T19:25:39.296Z"
+    "corte": "2026-12-22",
+    "generado_en": "2026-12-22T17:13:26.091Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
@@ -4227,6 +4056,38 @@
         "meses_sin_facturar": null
       },
       {
+        "codigo": "493318",
+        "nombre": "NOOR FOODS S.A.A",
+        "nit": "902080910",
+        "nit_siigo": "902080910",
+        "certificado": 0,
+        "facturado": 17,
+        "saldo": -17,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 17
+          }
+        },
+        "meses_sin_facturar": null
+      },
+      {
         "codigo": "ea6e74",
         "nombre": "C.I. INTEGRAL DE SERVICIOS S.A.S B.I.C.",
         "nit": "9002330266",
@@ -4325,17 +4186,17 @@
       "saldo_menudas": 20
     },
     "resumen": {
-      "empresas": 65,
+      "empresas": 66,
       "con_saldo": 25,
       "fuera_via_consumidor_final": 2,
       "fuera_sin_nit": 0,
       "agrupadas": 2,
       "certificado": 4501,
-      "facturado": 4604,
+      "facturado": 4621,
       "saldo": 702,
       "sin_facturar": 702,
-      "facturado_de_mas": 805,
-      "neto": -103
+      "facturado_de_mas": 822,
+      "neto": -120
     }
   }
 }

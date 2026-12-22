@@ -1,12 +1,12 @@
 {
   "regla": "conciliacion-v1",
   "corte": "2026-12-22",
-  "total": 81230418.87,
-  "terceros": 111,
+  "total": 80903168.87,
+  "terceros": 110,
   "residuos_de_redondeo": 1,
   "valor_de_los_residuos": 0.2,
   "por_antiguedad": {
-    "hasta 30": 42283707,
+    "hasta 30": 41956457,
     "31 a 60": 30353763.54,
     "61 a 90": 2832529.77,
     "mas de 90": 5760418.56,
@@ -14,10 +14,10 @@
   },
   "base_de_los_tramos": "fecha de la factura",
   "cobertura_vencimiento": {
-    "facturas": 222,
-    "con_vencimiento": 222,
+    "facturas": 221,
+    "con_vencimiento": 221,
     "sin_vencimiento": 0,
-    "saldo_con_vencimiento": 81230418.87,
+    "saldo_con_vencimiento": 80903168.87,
     "saldo_sin_vencimiento": 0,
     "cobertura": 1,
     "nota": "Siigo SI entrega la fecha de vencimiento, en payments[].due_date, pero no en todas las facturas. Donde falta, la antiguedad solo se puede contar desde la fecha de la factura, que no es lo mismo. Las dos cifras se publican por separado y no se mezclan."
@@ -575,24 +575,6 @@
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
         "hasta 30": 330000,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "901060024",
-      "nombre": "TICCHICAFFE S.A.S.",
-      "saldo": 327250,
-      "facturas": 1,
-      "mas_vieja_dias": 6,
-      "mas_vieja_vencida_dias": -9,
-      "facturas_con_vencimiento": 1,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 327250,
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
@@ -2294,7 +2276,7 @@
       }
     }
   ],
-  "generado_en": "2026-12-22T03:58:06.263Z",
+  "generado_en": "2026-12-22T18:00:22.251Z",
   "ventana": {
     "desde": "2024-12-01",
     "hasta": "2026-12-22",
@@ -2305,7 +2287,7 @@
   "facturado_por_mes": {
     "2026-12": {
       "facturado": 51921523.44,
-      "saldo": 31427321.83,
+      "saldo": 31100071.83,
       "facturas": 154,
       "por_codigo": {
         "20001": {
@@ -2359,7 +2341,7 @@
           }
         }
       },
-      "cobrado": 20494201.61
+      "cobrado": 20821451.61
     },
     "2026-11": {
       "facturado": 112911183.53999999,
@@ -3980,8 +3962,8 @@
           "valor": 53422000,
           "nombres": {
             "APP  PAQUETE MANIPULADOR": 4,
-            "APP  PAQUETE MANIPULADOR (MANIPULADORAS)": 2,
-            "APP  PAQUETE MANIPULADOR (TRANSPORTADORES)": 2
+            "APP  PAQUETE MANIPULADOR (TRANSPORTADORES)": 2,
+            "APP  PAQUETE MANIPULADOR (MANIPULADORAS)": 2
           }
         }
       },
@@ -4294,7 +4276,7 @@
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 41113
+    "total": 74878
   },
   "vendedor_en_la_factura": {
     "hay": true,
@@ -4321,40 +4303,12 @@
     "valor_ese_dia": 3958000
   },
   "saldos_a_favor": {
-    "no_medible": "Por los recibos de caja no se puede medir: los 1313 renglones de la cuenta 1305 estan todos aplicados a una factura, asi que no queda ninguno suelto que sea un saldo a favor. Eso NO significa que no haya saldos a favor: un saldo anterior a la ventana, o que no venga de un recibo, no se ve por esta via. La cifra firme esta en el balance por tercero de Siigo, que el tablero todavia no lee. Mientras tanto la cartera que se publica es BRUTA.",
-    "cuenta": "1305",
-    "ventana": {
-      "desde": "2024-12-01",
-      "hasta": "2026-12-22"
-    },
-    "recibos": 1836,
-    "renglones": 3436,
-    "renglones_en_cero": 0,
-    "renglones_de_otras_cuentas": 2123,
-    "renglones_aplicados_a_factura": 1313,
-    "renglones_sin_aplicar": 0,
-    "donde_esta_la_cifra": "Balance por tercero de Siigo, cuenta 1305."
+    "no_medible": "Siigo /v1/vouchers: HTTP 500 · {\"Status\":500,\"Errors\":[{\"Code\":\"unhandled_error\",\"Message\":\"Unhandled error\",\"Params\":[],\"Detail\":\"Check the API documentation: https://developer.siigo.com/introduction/codigos-de-error/unhandled_error\"}]}"
   },
   "cartera_neta": {
-    "no_medible": "Sin los saldos a favor no se puede calcular la neta. Por los recibos de caja no se puede medir: los 1313 renglones de la cuenta 1305 estan todos aplicados a una factura, asi que no queda ninguno suelto que sea un saldo a favor. Eso NO significa que no haya saldos a favor: un saldo anterior a la ventana, o que no venga de un recibo, no se ve por esta via. La cifra firme esta en el balance por tercero de Siigo, que el tablero todavia no lee. Mientras tanto la cartera que se publica es BRUTA."
+    "no_medible": "Sin los saldos a favor no se puede calcular la neta. Siigo /v1/vouchers: HTTP 500 · {\"Status\":500,\"Errors\":[{\"Code\":\"unhandled_error\",\"Message\":\"Unhandled error\",\"Params\":[],\"Detail\":\"Check the API documentation: https://developer.siigo.com/introduction/codigos-de-error/unhandled_error\"}]}"
   },
   "pagos_recibidos": {
-    "cuenta": "1305",
-    "ventana": {
-      "dias": 7,
-      "hasta": "2026-12-22"
-    },
-    "terceros": [],
-    "total": 0,
-    "recibos": 0,
-    "fuera_de_la_ventana": 1818,
-    "recibos_en_la_ventana": 18,
-    "sin_renglon_de_clientes": 18,
-    "sin_nit": 0,
-    "renglones_en_cero": 0,
-    "recibos_sin_fecha": 0,
-    "nota": "Pagos recibidos en los últimos 7 días, leídos de los recibos de caja de Siigo, solo los renglones de la cuenta 1305. El saldo que se muestra al lado es el del último corte de cartera y puede ser anterior al pago.",
-    "no_medible": "Entraron 18 recibo(s) de caja en los últimos 7 días y ninguno dejó valor en la cuenta 1305 (18 sin ningún renglón de esa cuenta). Por esta vía no se puede afirmar que no entró ningún pago: puede haber entrado por una cuenta distinta, por un comprobante que no es recibo de caja, o sin el tercero identificado. La cifra firme está en el balance por tercero de Siigo, que el tablero todavía no lee.",
-    "donde_esta_la_cifra": "Balance por tercero de Siigo, cuenta 1305."
+    "no_medible": "Siigo /v1/vouchers: HTTP 500 · {\"Status\":500,\"Errors\":[{\"Code\":\"unhandled_error\",\"Message\":\"Unhandled error\",\"Params\":[],\"Detail\":\"Check the API documentation: https://developer.siigo.com/introduction/codigos-de-error/unhandled_error\"}]}"
   }
 }
