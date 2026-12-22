@@ -69,6 +69,14 @@ export async function leerAnexos() {
   catch { return null; }
 }
 
+/** Los campos que BPM pide como indicador y que hoy no se pueden informar:
+ *  unos porque la plataforma no los expone y otros porque no se diligencian.
+ *  Va aquí, escrito y fechado, en vez de publicarse como un cero. */
+export async function leerCamposQueBpmPide() {
+  try { return await leerDato('campos-que-bpm-pide.json'); }
+  catch { return null; }
+}
+
 /** La lista de empresas que nunca se bloquean por mora. La edita la Gerencia. */
 export async function leerNoSeBloquean() {
   try { return await leerDato('no-se-bloquean.json'); }

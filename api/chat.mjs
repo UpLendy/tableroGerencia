@@ -18,7 +18,7 @@ import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
@@ -1274,6 +1274,45 @@ export function fichaDelCorte(c) {
     for (const x of (a.por_campana || [])) L.push(`- Campaña ${x.campana}: ${nf(x.registros)}`);
   }
 
+  /* P43 y V21 · LO QUE BPM PIDE Y HOY NO SE PUEDE INFORMAR.
+   *
+   * Estos dos puntos venían en su lista como «sin entregar» y «falta el
+   * resultado», y la respuesta a los dos es la misma: el campo existe y la
+   * cifra no se puede dar. Lo que cambia es el motivo, y el motivo importa
+   * porque cada uno se arregla en un sitio distinto:
+   *
+   *   - la sede llega a la base pero NO la expone ningún endpoint de los
+   *     nueve que lee el tablero, y además está vacía en el 97 % de los
+   *     usuarios;
+   *   - el vendedor sí llega y sí se lee, y viene puesto en 9 de 4.057
+   *     facturas.
+   *
+   * Publicarlo como un cero sería mentir, y callarlo deja la impresión de
+   * que no se miró. Se escribe con su medida, su fecha y de quién es la
+   * decisión de arreglarlo. */
+  const cq = c.campos_que_bpm_pide;
+  if (cq && Array.isArray(cq.campos) && cq.campos.length) {
+    L.push(`\n## Campos que BPM pidió y que hoy NO se pueden informar`);
+    L.push('Ninguno de estos se arregla desde el tablero. Si preguntan por uno, la respuesta '
+      + 'NO es cero ni «no se midió»: es que el dato no está, y aquí dice por qué y qué haría falta.');
+    for (const x of cq.campos) {
+      const cob = x.cobertura || {};
+      const pc = cob.de ? Math.round((Number(cob.con_dato) / Number(cob.de)) * 1000) / 10 : null;
+      L.push(`\n### ${x.id}${x.punto_bpm ? ` · punto ${x.punto_bpm}` : ''}`);
+      L.push(`- Lo que se pidió: ${x.lo_que_pidio_bpm}`);
+      L.push(`- ¿Existe el campo? ${x.existe_en_la_plataforma ? 'SÍ' : 'NO'}. ${x.donde_vive}`);
+      if (cob.de) {
+        L.push(`- Diligenciado en ${nf(cob.con_dato)} de ${nf(cob.de)}`
+          + (pc === null ? '' : ` (${String(pc).replace('.', ',')} %)`) + '.'
+          + (cob.nota_empresas ? ` ${cob.nota_empresas}` : ''));
+      }
+      L.push(`- Por qué el tablero no lo informa: ${x.por_que_el_tablero_no_lo_informa}`);
+      if (x.la_cifra_que_pidio_bpm_no_cuadra) L.push(`- OJO: ${x.la_cifra_que_pidio_bpm_no_cuadra}`);
+      L.push(`- Qué haría falta: ${x.que_haria_falta}`);
+      L.push(`- De dónde sale esto: ${x.fuente}`);
+    }
+  }
+
   if (c.universo)
     L.push(`\n## Universo: ${nf(c.universo.user_course)} inscripciones, ${nf(c.universo.users)} usuarios, ${nf(c.universo.courses)} cursos.`);
 
@@ -1372,14 +1411,14 @@ export default async function handler(req, res) {
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */
     try {
-      const [cartera, conciliacion, trello, cencosud, anexos, noSeBloquean, lista39, vigilante] = await Promise.all([
-        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
+      const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, noSeBloquean, lista39, vigilante] = await Promise.all([
+        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
       ]);
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
-      adjuntarReferencias(completo, anexos);
+      adjuntarReferencias(completo, anexos, camposBpm);
     adjuntarVistas(completo, null, anexos, noSeBloquean, vigilante);
     adjuntarMetas(completo, lista39);
     } catch (e) {

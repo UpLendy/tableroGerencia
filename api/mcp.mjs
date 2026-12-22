@@ -20,7 +20,7 @@
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
@@ -179,12 +179,20 @@ export const HERRAMIENTAS = {
     description:
       'La plataforma de trámites INVIMA (carga de ingenieros, duración, etapas), el uso de ' +
       'Alimentia por empresa, y la calidad del dato del tablero con lo que la descuenta. ' +
-      'Incluye las tarifas de los trámites.',
+      'Incluye las tarifas de los trámites y los campos que BPM ha pedido como indicador y que ' +
+      'hoy no se pueden informar, con el motivo de cada uno: la sede (existe en la base pero no ' +
+      'la expone ningún endpoint, y está vacía en el 97 %) y el vendedor de la factura (sí se ' +
+      'lee, y viene puesto en 9 de 4.057). Usar cuando pregunten por sede, sucursal, punto, ' +
+      'vendedor o ventas por vendedor: la respuesta NO es cero.',
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
       ['Plataforma de trámites', 'Alimentia', 'Calidad del dato', 'Universo',
        /* Añadida el 2026-12-22. Estaba en la ficha y no la servía nadie. */
-       'Tarifas de los trámites']),
+       'Tarifas de los trámites',
+       /* P43 y V21: lo que BPM pide y no se puede informar. Va con calidad del
+          dato porque es de la misma familia: no es una cifra, es el estado de
+          un dato que falta y de quién depende llenarlo. */
+       'Campos que BPM pidió']),
   },
   alertas: {
     name: 'alertas',
@@ -302,14 +310,14 @@ export default async function handler(req, res) {
        diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
        la alerta de la diferencia ni el rotulo que la explica. */
     const { corte } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
-    const [cartera, conciliacion, trello, cencosud, anexos, noSeBloquean, lista39, vigilante] = await Promise.all([
-      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
+    const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, noSeBloquean, lista39, vigilante] = await Promise.all([
+      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
     ]);
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
     /* Al final: las metas se evaluan sobre el corte ya completo. */
-    adjuntarReferencias(corte, anexos);
+    adjuntarReferencias(corte, anexos, camposBpm);
     adjuntarVistas(corte, null, anexos, noSeBloquean, vigilante);
     adjuntarMetas(corte, lista39);
     const texto = HERRAMIENTAS[d.ejecutar.nombre].correr(corte, d.ejecutar.argumentos);
