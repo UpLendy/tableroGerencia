@@ -1,42 +1,68 @@
 {
-  "version": 1,
-  "nota": "Campos que BPM ha pedido como indicador y que hoy NO se pueden informar. Se distingue el motivo porque cada uno se arregla en un sitio distinto y por una persona distinta: 'no_expuesto' es un endpoint que la plataforma no ofrece, y 'no_diligenciado' es un campo que sí llega y que casi nadie llena. Ninguno de los dos se arregla desde el tablero, y por eso quedan aquí escritos en vez de publicarse como un cero.",
-  "campos": [
-    {
-      "id": "sede",
-      "punto_bpm": "P43",
-      "lo_que_pidio_bpm": "471 usuarios sin sede, por empresa",
-      "existe_en_la_plataforma": true,
-      "donde_vive": "users.user_store_id (referencia a la colección stores: st_name, st_location, st_status, st_enterprise_id). En user_course NO hay sede: se llega a ella a través del usuario.",
-      "motivo": "no_expuesto",
-      "por_que_el_tablero_no_lo_informa": "El tablero lee nueve endpoints fijos de la plataforma de formación (certificaciones, empresas, recompra, serie, vencimientos, atribucion, cursos, calidad-dato). Ninguno expone la sede, así que no es que no se haya mirado: no llega.",
-      "cobertura": {
-        "con_dato": 4356,
-        "de": 158278,
-        "sin_dato": 153922,
-        "nota_empresas": "De los 61.336 usuarios con código de empresa, 56.986 (93 %) no tienen sede asignada."
-      },
-      "la_cifra_que_pidio_bpm_no_cuadra": "BPM pide «471 usuarios sin sede». Los usuarios sin sede son 153.922, no 471. Antes de construir nada hay que saber de dónde sale ese 471, porque no corresponde a ninguna medida de la plataforma.",
-      "consultado_el": "2026-12-22",
-      "fuente": "Consulta directa a la base de la plataforma de formación, hecha el 2026-12-22 a petición de UpLendy. Las cifras son de esa consulta, NO del tablero: el tablero no puede comprobarlas mientras la sede no se exponga.",
-      "que_haria_falta": "Dos cosas, y las dos son de BPM. Primera, exponer la sede en un endpoint para que el tablero pueda leerla. Segunda, y más importante: diligenciarla. Con el 93 % vacío, un reporte por sede dejaría invisible a nueve de cada diez personas, de modo que exponerla sin llenarla no sirve de nada."
-    },
-    {
-      "id": "vendedor",
-      "punto_bpm": "V21",
-      "lo_que_pidio_bpm": "Ventas por vendedor (7.15): revisar si la factura de Siigo trae el vendedor",
-      "existe_en_la_plataforma": true,
-      "donde_vive": "El campo `seller` de la factura de Siigo.",
-      "motivo": "no_diligenciado",
-      "por_que_el_tablero_no_lo_informa": "Aquí sí llega y sí se lee: el tablero lo mide en cada corte y lo publica en cartera.json (vendedor_en_la_factura). Lo que pasa es que casi nunca viene puesto.",
-      "cobertura": {
-        "con_dato": 9,
-        "de": 4057,
-        "nota_empresas": "Además Siigo entrega un identificador de usuario (1077, 318), no un nombre, así que ni siquiera esos 9 se pueden atribuir a una persona sin que BPM diga quién es cada identificador."
-      },
-      "consultado_el": "2026-12-22",
-      "fuente": "Medido por el tablero contra Siigo en el corte del 2026-12-22. Esta cifra se recalcula sola en cada corte.",
-      "que_haria_falta": "Que se diligencie el vendedor al emitir la factura, y que BPM entregue la equivalencia entre identificador y persona. Con 9 de 4.057 un reparto por vendedor no representaría las ventas."
-    }
-  ]
+ "version": 1,
+ "nota": "Campos que BPM ha pedido como indicador y que hoy NO se publican en el tablero. Se distingue el motivo porque cada uno se resuelve de una forma distinta y por una persona distinta: 'no_expuesto' es un dato que existe en la base y que ningun endpoint entrega; 'no_diligenciado' es un campo que si llega y que casi nadie llena; y 'habeas_data' es un dato que se puede sacar y que NO debe ir en el tablero, que es una decision y no una limitacion.",
+ "campos": [
+  {
+   "id": "sede",
+   "punto_bpm": "P43",
+   "lo_que_pidio_bpm": "471 usuarios sin sede, por empresa",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "users.user_store_id (referencia a la colección stores: st_name, st_location, st_status, st_enterprise_id). En user_course NO hay sede: se llega a ella a través del usuario.",
+   "motivo": "no_expuesto",
+   "por_que_el_tablero_no_lo_informa": "El tablero lee nueve endpoints fijos de la plataforma de formación (certificaciones, empresas, recompra, serie, vencimientos, atribucion, cursos, calidad-dato). Ninguno expone la sede, así que no es que no se haya mirado: no llega.",
+   "cobertura": {
+    "con_dato": 4356,
+    "de": 158278,
+    "sin_dato": 153922,
+    "nota_empresas": "De los 61.336 usuarios con código de empresa, 56.986 (93 %) no tienen sede asignada."
+   },
+   "la_cifra_que_pidio_bpm_no_cuadra": "BPM pide «471 usuarios sin sede». Los usuarios sin sede son 153.922, no 471. Antes de construir nada hay que saber de dónde sale ese 471, porque no corresponde a ninguna medida de la plataforma.",
+   "consultado_el": "2026-12-22",
+   "fuente": "Consulta directa a la base de la plataforma de formación, hecha el 2026-12-22 a petición de UpLendy. Las cifras son de esa consulta, NO del tablero: el tablero no puede comprobarlas mientras la sede no se exponga.",
+   "que_haria_falta": "Dos cosas, y las dos son de BPM. Primera, exponer la sede en un endpoint para que el tablero pueda leerla. Segunda, y más importante: diligenciarla. Con el 93 % vacío, un reporte por sede dejaría invisible a nueve de cada diez personas, de modo que exponerla sin llenarla no sirve de nada."
+  },
+  {
+   "id": "vendedor",
+   "punto_bpm": "V21",
+   "lo_que_pidio_bpm": "Ventas por vendedor (7.15): revisar si la factura de Siigo trae el vendedor",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "El campo `seller` de la factura de Siigo.",
+   "motivo": "no_diligenciado",
+   "por_que_el_tablero_no_lo_informa": "Aquí sí llega y sí se lee: el tablero lo mide en cada corte y lo publica en cartera.json (vendedor_en_la_factura). Lo que pasa es que casi nunca viene puesto.",
+   "cobertura": {
+    "con_dato": 9,
+    "de": 4057,
+    "nota_empresas": "Además Siigo entrega un identificador de usuario (1077, 318), no un nombre, así que ni siquiera esos 9 se pueden atribuir a una persona sin que BPM diga quién es cada identificador."
+   },
+   "consultado_el": "2026-12-22",
+   "fuente": "Medido por el tablero contra Siigo en el corte del 2026-12-22. Esta cifra se recalcula sola en cada corte.",
+   "que_haria_falta": "Que se diligencie el vendedor al emitir la factura, y que BPM entregue la equivalencia entre identificador y persona. Con 9 de 4.057 un reparto por vendedor no representaría las ventas."
+  },
+  {
+   "id": "detalle_nominal_de_las_renovaciones",
+   "punto_bpm": "P49",
+   "lo_que_pidio_bpm": "Tasa de renovacion: el detalle de las 107 renovaciones anticipadas de julio",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "En los registros de inscripcion a curso de la base de la plataforma, persona por persona.",
+   "motivo": "habeas_data",
+   "por_que_el_tablero_no_lo_informa": "El tablero publica agregados. Una lista de 107 personas identificadas es dato personal, y este tablero no es un archivo cerrado: lo consulta un conector de IA y su contenido se copia a chats, documentos y carpetas compartidas. Publicar nombres ahi seria ponerlos a circular sin finalidad declarada, sin responsable del tratamiento y sin control de quien los copia. Por eso el detalle nominal NO va en el tablero, y no es que no se pueda sacar.",
+   "lo_que_si_se_puede_hacer": "UpLendy puede extraerlo de la base con un par de scripts y entregarlo por un canal controlado, a una persona concreta de BPM que quede como responsable, diciendo para que se va a usar. Eso cubre la duda real de BPM, que es legitima: julio trae 107 renovaciones anticipadas y agosto una sola, con cohortes parecidas, y hay que poder comprobar que son renovaciones y no reemisiones del mismo certificado a los pocos dias.",
+   "consultado_el": "2026-12-22",
+   "fuente": "Decision de UpLendy, no una limitacion tecnica. La duda que la motiva se mide en el tablero: la cohorte de julio y la de agosto estan publicadas con sus cifras.",
+   "que_haria_falta": "Que BPM pida la extraccion por el canal adecuado y nombre al responsable del tratamiento. El tablero seguira publicando la tasa, las cohortes y la comprobacion por dos caminos; el listado nominal se entrega aparte o no se entrega."
+  },
+  {
+   "id": "renovaciones_aprobadas_sin_pagar",
+   "punto_bpm": "P108",
+   "lo_que_pidio_bpm": "135 renovaciones aprobadas y sin pagar, por empresa y canal",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "La plataforma distingue las certificaciones completas Y PAGADAS: su propio control de calidad reporta 118.205 sobre un universo de 160.471 registros de inscripcion. El estado de pago existe; lo que no llega es el desglose.",
+   "motivo": "no_expuesto",
+   "por_que_el_tablero_no_lo_informa": "Ninguno de los nueve endpoints que lee el tablero entrega las renovaciones aprobadas y sin pagar repartidas por empresa y canal. El tablero recibe el agregado, no el desglose, asi que no puede confirmar ni desmentir la cifra de 135.",
+   "lo_que_si_se_puede_hacer": "Esta pedida POR EMPRESA Y CANAL, es decir agregada, asi que no lleva un solo dato personal y se puede entregar sin ningun reparo. Sale de la base con una consulta.",
+   "consultado_el": "2026-12-22",
+   "fuente": "Medido contra el corte del 2026-12-22: la cifra 135 no aparece en ninguna parte de lo que publica el tablero.",
+   "que_haria_falta": "Sacar el desglose de la base y, si BPM quiere verlo en el tablero de forma permanente, exponerlo en un endpoint para que entre en cada corte en vez de ser una foto suelta."
+  }
+ ]
 }

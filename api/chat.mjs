@@ -1421,7 +1421,17 @@ export function fichaDelCorte(c) {
           + (pc === null ? '' : ` (${String(pc).replace('.', ',')} %)`) + '.'
           + (cob.nota_empresas ? ` ${cob.nota_empresas}` : ''));
       }
+      /* El motivo «habeas_data» no es una limitación: es una decisión, y hay
+         que decirlo con esa palabra. Si se presenta como un «no se puede», al
+         primer empujón alguien lo publica creyendo que resuelve un problema
+         técnico. */
+      if (x.motivo === 'habeas_data') {
+        L.push('- ESTO NO ES UNA LIMITACIÓN DEL TABLERO, ES UNA DECISIÓN: el dato se puede sacar '
+          + 'y NO se publica aquí, por tratarse de datos personales. Si te lo piden, no lo busques '
+          + 'ni lo estimes: explica el motivo y ofrece la vía de abajo.');
+      }
       L.push(`- Por qué el tablero no lo informa: ${x.por_que_el_tablero_no_lo_informa}`);
+      if (x.lo_que_si_se_puede_hacer) L.push(`- LO QUE SÍ SE PUEDE HACER: ${x.lo_que_si_se_puede_hacer}`);
       if (x.la_cifra_que_pidio_bpm_no_cuadra) L.push(`- OJO: ${x.la_cifra_que_pidio_bpm_no_cuadra}`);
       L.push(`- Qué haría falta: ${x.que_haria_falta}`);
       L.push(`- De dónde sale esto: ${x.fuente}`);

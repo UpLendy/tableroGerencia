@@ -655,5 +655,53 @@ console.log('\n-- el servicio en espera de OC sale, con fecha y con su matiz --'
     'y si no hay lista, no hay seccion');
 }
 
+/* ------------------------------------------------------------------
+   P49 · el detalle nominal NO va en el tablero, y eso es una decision
+
+   Hay que sostener la diferencia entre «no se puede» y «no se hace». Si el
+   motivo se presenta como una limitacion tecnica, al primer empujon alguien
+   lo publica creyendo que resuelve un problema; si se presenta como lo que
+   es, una decision sobre datos personales, se discute donde se tiene que
+   discutir.
+
+   El tablero lo consulta un conector de IA y su contenido se copia a chats,
+   documentos y carpetas compartidas. Publicar 107 nombres ahi es ponerlos a
+   circular sin control de quien los copia. Por eso no van.
+   ------------------------------------------------------------------ */
+console.log('\n-- un dato personal se niega como decision, no como limitacion --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    campos_que_bpm_pide: { campos: [
+      { id: 'detalle_nominal', punto_bpm: 'P49',
+        lo_que_pidio_bpm: 'el detalle de las 107 de julio',
+        existe_en_la_plataforma: true, donde_vive: 'persona por persona en la base',
+        motivo: 'habeas_data',
+        por_que_el_tablero_no_lo_informa: 'Es dato personal y el tablero publica agregados.',
+        lo_que_si_se_puede_hacer: 'Extraerlo de la base y entregarlo por un canal controlado.',
+        que_haria_falta: 'Que BPM nombre al responsable del tratamiento.',
+        fuente: 'Decision de UpLendy.' },
+      { id: 'otro', punto_bpm: 'P108', lo_que_pidio_bpm: 'x', existe_en_la_plataforma: true,
+        donde_vive: 'y', motivo: 'no_expuesto',
+        por_que_el_tablero_no_lo_informa: 'Ningun endpoint lo entrega.',
+        que_haria_falta: 'z', fuente: 'w' },
+    ] },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/NO ES UNA LIMITACIÓN DEL TABLERO, ES UNA DECISIÓN/.test(f),
+    'se dice con todas las letras que es una decision');
+  cierto(/no lo busques ni lo estimes/.test(f),
+    'y se le prohibe al conector rellenarlo por su cuenta, que es el riesgo real');
+  cierto(/LO QUE SÍ SE PUEDE HACER/.test(f),
+    'se ofrece la via alterna, para que no quede como una negativa seca');
+  cierto(/canal controlado/.test(f), 'nombrandola');
+
+  /* Y el que NO es de datos personales no debe llevar esa advertencia: si se
+     le cuelga a todos, deja de significar nada. */
+  const trozo = f.slice(f.indexOf('### otro'));
+  cierto(!/ES UNA DECISIÓN/.test(trozo),
+    'y un campo que falta por otro motivo no lleva la advertencia de datos personales');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);
