@@ -20,6 +20,7 @@
  * ------------------------------------------------------------------------- */
 
 import { evaluar as evaluarMetas, cobertura39 } from './metas.mjs';
+import { evaluar39 } from './indicadores39.mjs';
 import { clasificar, alertasDeInactivas } from './inactivas.mjs';
 import { cabecera, listasDeCartera, flujoDeCartera, moraA45, bloqueables, recompraEnJuego,
          ventasPorCanal, mesOnce, sinFacturarDesdeHace } from './vistas-derivadas.mjs';
@@ -1171,7 +1172,14 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
 export function adjuntarMetas(corte, lista39 = null) {
   if (!corte) return corte;
   corte.metas = evaluarMetas(corte);
-  if (lista39) corte.indicadores_39 = cobertura39(lista39, corte.metas);
+  if (lista39) {
+    corte.indicadores_39 = cobertura39(lista39, corte.metas);
+    /* Y los 39 UNO POR UNO, con su cifra o con el motivo y el dueño del dato.
+       cobertura39() da los conteos por grupo, que es lo único que había y es
+       lo que llevó a BPM a reportar que 25 indicadores «no se ven»: no se
+       veían porque el dato no los nombraba. */
+    corte.indicadores_39_detalle = evaluar39(corte, lista39);
+  }
   const nuevas = alertasDeMetas(corte);
   if (nuevas.length) {
     const orden = { critica: 0, atencion: 1, aviso: 2 };

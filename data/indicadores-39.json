@@ -1,7 +1,7 @@
 {
   "version": 1,
   "origen": "Revisión interna de BPM del 25 de octubre de 2026, tal como la recoge la COT-2026-TABLERO-01, sección 03",
-  "nota": "Los siete grupos y sus recuentos son los de la cotización, copiados sin cambiarlos. La cotización los resume por grupo pero NO los enumera uno por uno, de modo que el tablero no puede decir cuál de los 39 es cada uno de los suyos. Lo que sí puede decir, y dice, es cuántos indicadores publica hoy con número y semáforo. Para la correspondencia uno a uno hace falta que BPM comparta la lista nombrada de los 39 de la revisión del 25 de octubre.",
+  "nota": "Los 39 indicadores del punto 7.22, uno por uno. Hasta el 22 de diciembre de 2026 este archivo solo guardaba CONTEOS por grupo, asi que ninguno podia mostrarse individualmente y BPM reportaba que 25 «no se ven». Ahora cada indicador esta nombrado, con su grupo, su estado y —cuando no se puede medir— el motivo y quien debe el dato. La cifra, cuando existe, la calcula scripts/indicadores39.mjs leyendo el corte; aqui no se guarda ninguna cifra, para que no se quede vieja.",
   "estados": {
     "cubierto": "Dentro del alcance de la propuesta, en las fases de la sección 09",
     "ya_existe": "Se produce hoy dentro de BPM; el tablero solo lo muestra, no lo recalcula",
@@ -77,5 +77,306 @@
   "el_39": {
     "nombre": "Calidad del dato",
     "nota": "La propia cotización lo llama «el indicador que protege a todos los demás». Está construido y entró sin costo. Evalúa once condiciones sobre la fuente y cada una declara qué cifra rompe cuando falla. Hoy marca 68 de 100, en rojo contra la meta de 90."
-  }
+  },
+  "lista": [
+    {
+      "n": 1,
+      "grupo": "Ventas y meta",
+      "indicador": "Ventas pagadas contra la meta del mes, con proyección al cierre",
+      "clave": "ventas_meta",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · las ventas PAGADAS las produce BPM; el tablero solo ve lo facturado en Siigo"
+    },
+    {
+      "n": 2,
+      "grupo": "Ventas y meta",
+      "indicador": "Ventas por línea de negocio",
+      "clave": "ventas_por_linea",
+      "estado": "cubierto"
+    },
+    {
+      "n": 3,
+      "grupo": "Ventas y meta",
+      "indicador": "Embudo comercial: prospectos, cotizaciones, ganadas y pagadas",
+      "clave": "embudo",
+      "estado": "sin_fuente",
+      "quien_debe_el_dato": "No existe el dato: no hay CRM ni registro de prospectos en ninguna plataforma"
+    },
+    {
+      "n": 4,
+      "grupo": "Ventas y meta",
+      "indicador": "Valor promedio por certificado, particular y empresa",
+      "clave": "valor_promedio",
+      "estado": "cubierto"
+    },
+    {
+      "n": 5,
+      "grupo": "Ventas y meta",
+      "indicador": "Alerta de cotizaciones con más de 8 días sin gestión",
+      "clave": "cotizaciones_sin_gestion",
+      "estado": "sin_fuente",
+      "quien_debe_el_dato": "No existe el dato: las cotizaciones no se registran en ninguna plataforma"
+    },
+    {
+      "n": 6,
+      "grupo": "Ventas y meta",
+      "indicador": "Vencimientos a 60 días y porcentaje que renueva",
+      "clave": "venc_60",
+      "estado": "cubierto"
+    },
+    {
+      "n": 7,
+      "grupo": "Cartera y caja",
+      "indicador": "Cartera por edades y días promedio de cobro",
+      "clave": "cartera_edades",
+      "estado": "cubierto"
+    },
+    {
+      "n": 8,
+      "grupo": "Cartera y caja",
+      "indicador": "Recaudo de la semana contra la meta",
+      "clave": "recaudo_semana",
+      "estado": "cubierto"
+    },
+    {
+      "n": 9,
+      "grupo": "Cartera y caja",
+      "indicador": "Cartera de Cencosud: prefacturas sin pago y antigüedad",
+      "clave": "cartera_cencosud",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · las prefacturas de Cencosud no están en Siigo ni en la plataforma"
+    },
+    {
+      "n": 10,
+      "grupo": "Cartera y caja",
+      "indicador": "Caja disponible y flujo proyectado a 4 semanas",
+      "clave": "caja",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · el saldo en bancos no está en ninguna fuente que el tablero lea"
+    },
+    {
+      "n": 11,
+      "grupo": "Cartera y caja",
+      "indicador": "Pendiente por facturar, con alerta",
+      "clave": "pendiente_facturar",
+      "estado": "cubierto"
+    },
+    {
+      "n": 12,
+      "grupo": "Cartera y caja",
+      "indicador": "Cruce de certificados pagados contra aprobados",
+      "clave": "pagados_vs_aprobados",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · requiere el balance por tercero de Siigo, que el tablero todavía no lee"
+    },
+    {
+      "n": 13,
+      "grupo": "Cartera y caja",
+      "indicador": "Margen y rentabilidad por línea",
+      "clave": "margen_linea",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · falta el costo directo por línea; BPM clasificó las 4 cuentas del grupo 61 el 22 de diciembre"
+    },
+    {
+      "n": 14,
+      "grupo": "Operación de ingenieros",
+      "indicador": "Personas capacitadas por ingeniero contra la meta",
+      "clave": "personas_por_ingeniero",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · la meta por ingeniero no está definida en el anexo del 28 de noviembre"
+    },
+    {
+      "n": 15,
+      "grupo": "Operación de ingenieros",
+      "indicador": "Cursos por ingeniero y ciudad, con soportes completos",
+      "clave": "cursos_por_ingeniero",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · la ciudad y los soportes se llevan fuera de la plataforma"
+    },
+    {
+      "n": 16,
+      "grupo": "Operación de ingenieros",
+      "indicador": "Alerta si el efectivo de las ingenieras no cuadra",
+      "clave": "efectivo_ingenieras",
+      "estado": "sin_fuente",
+      "quien_debe_el_dato": "No existe el dato: el efectivo de campo no se registra en ninguna plataforma"
+    },
+    {
+      "n": 17,
+      "grupo": "Operación de ingenieros",
+      "indicador": "Aptos médicos solicitados contra enviados a tiempo",
+      "clave": "aptos_medicos",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · los aptos médicos se llevan fuera de las plataformas del tablero"
+    },
+    {
+      "n": 18,
+      "grupo": "Operación de ingenieros",
+      "indicador": "Pendientes del Trello de ingenieros en 0 los días 1 y 18",
+      "clave": "trello_ingenieros",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · el tablero lee «Tablero oficina 2» y «Cencosud 2026»; el de ingenieros no está conectado"
+    },
+    {
+      "n": 19,
+      "grupo": "Operación de ingenieros",
+      "indicador": "Trámites de Cencosud ante INVIMA: estado, vencidos y acta semanal",
+      "clave": "tramites_cencosud",
+      "estado": "cubierto"
+    },
+    {
+      "n": 20,
+      "grupo": "Plataforma y empresas",
+      "indicador": "Certificados por día y semana, particulares y empresas",
+      "clave": "cert_dia_semana",
+      "estado": "cubierto"
+    },
+    {
+      "n": 21,
+      "grupo": "Plataforma y empresas",
+      "indicador": "Empresas activas, nuevas y sin movimiento en 30 días",
+      "clave": "empresas_actividad",
+      "estado": "cubierto"
+    },
+    {
+      "n": 22,
+      "grupo": "Plataforma y empresas",
+      "indicador": "Cumplimiento de la regla de empresa nueva",
+      "clave": "regla_empresa_nueva",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · la regla de empresa nueva no está escrita en ningún anexo aprobado"
+    },
+    {
+      "n": 23,
+      "grupo": "Plataforma y empresas",
+      "indicador": "Certificados de este año contra el año pasado",
+      "clave": "anio_contra_anio",
+      "estado": "cubierto"
+    },
+    {
+      "n": 24,
+      "grupo": "Plataforma y empresas",
+      "indicador": "Errores y reprocesos de certificados por semana",
+      "clave": "reprocesos",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · los reprocesos no se marcan en la plataforma; haría falta un campo que hoy no existe"
+    },
+    {
+      "n": 25,
+      "grupo": "Equipo",
+      "indicador": "Cumplimiento de funciones por persona, en semáforo",
+      "clave": "funciones_persona",
+      "estado": "cubierto"
+    },
+    {
+      "n": 26,
+      "grupo": "Equipo",
+      "indicador": "Gestiones diarias por persona",
+      "clave": "gestiones_persona",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · en estos tableros de Trello el responsable es la COLUMNA, no un miembro asignado"
+    },
+    {
+      "n": 27,
+      "grupo": "Equipo",
+      "indicador": "Incumplimientos abiertos y arrastrados",
+      "clave": "incumplimientos",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · no hay una lista de incumplimientos en ninguna fuente que el tablero lea"
+    },
+    {
+      "n": 28,
+      "grupo": "Equipo",
+      "indicador": "Rutinas fijas del mes en semáforo",
+      "clave": "rutinas_mes",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · las rutinas fijas no están definidas como tarjetas ni como lista"
+    },
+    {
+      "n": 29,
+      "grupo": "Equipo",
+      "indicador": "Dos vistas separadas: Gerencia y Equipo",
+      "clave": "dos_vistas",
+      "estado": "cubierto"
+    },
+    {
+      "n": 30,
+      "grupo": "Marketing, SEO y pauta",
+      "indicador": "Contactos del formulario web y atendidos el mismo día",
+      "clave": "formulario_web",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · el formulario web no envía a ninguna hoja que el tablero lea (punto 3.2, vencido el 6 nov)"
+    },
+    {
+      "n": 31,
+      "grupo": "Marketing, SEO y pauta",
+      "indicador": "Google Ads: inversión y costo por certificado",
+      "clave": "google_ads",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · requiere acceso a la cuenta de Google Ads, no entregado"
+    },
+    {
+      "n": 32,
+      "grupo": "Marketing, SEO y pauta",
+      "indicador": "Visitas y posición de la página en Google",
+      "clave": "seo_posicion",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · requiere acceso a Search Console y Analytics como fuente del tablero"
+    },
+    {
+      "n": 33,
+      "grupo": "Marketing, SEO y pauta",
+      "indicador": "Reseñas de Google: cantidad, promedio y respondidas",
+      "clave": "resenas",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · requiere acceso al perfil de Google Maps"
+    },
+    {
+      "n": 34,
+      "grupo": "Marketing, SEO y pauta",
+      "indicador": "Publicaciones por semana contra el plan",
+      "clave": "publicaciones",
+      "estado": "sin_fuente",
+      "quien_debe_el_dato": "No existe el dato: no hay plan de publicaciones registrado en ninguna parte"
+    },
+    {
+      "n": 35,
+      "grupo": "Calidad y riesgo",
+      "indicador": "Satisfacción después de cada curso",
+      "clave": "satisfaccion",
+      "estado": "sin_fuente",
+      "quien_debe_el_dato": "No existe el dato: la plataforma no hace encuesta al terminar el curso"
+    },
+    {
+      "n": 36,
+      "grupo": "Calidad y riesgo",
+      "indicador": "Quejas, reclamos y reprocesos por mes",
+      "clave": "quejas",
+      "estado": "sin_fuente",
+      "quien_debe_el_dato": "No existe el dato: no hay registro de PQR en ninguna plataforma"
+    },
+    {
+      "n": 37,
+      "grupo": "Calidad y riesgo",
+      "indicador": "Riesgos legales y contractuales abiertos",
+      "clave": "riesgos_legales",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · es un registro de Gerencia; el tablero puede mostrarlo si se lleva en una hoja o en Trello"
+    },
+    {
+      "n": 38,
+      "grupo": "Calidad y riesgo",
+      "indicador": "Calendario de impuestos y cumplimiento",
+      "clave": "impuestos",
+      "estado": "depende_de_bpm",
+      "quien_debe_el_dato": "BPM · lo lleva la contabilidad; el tablero no tiene acceso a ese calendario"
+    },
+    {
+      "n": 39,
+      "grupo": "Calidad y riesgo",
+      "indicador": "Calidad del dato",
+      "clave": "calidad_dato",
+      "estado": "cubierto"
+    }
+  ]
 }

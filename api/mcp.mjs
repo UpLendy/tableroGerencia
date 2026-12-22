@@ -68,6 +68,7 @@ export const HERRAMIENTAS = {
        ese trastorno. */
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)), [
       'Meses del corte', 'CÓMO COMPARAR', 'Metas', 'Índice de salud', 'Comparativo', 'Serie mensual',
+      'Los 39 indicadores de Dirección',
     ]),
   },
   cencosud: {

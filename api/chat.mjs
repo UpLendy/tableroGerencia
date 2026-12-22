@@ -894,6 +894,30 @@ export function fichaDelCorte(c) {
      escucha la da por cumplida. La segunda, que el semaforo lo fijo BPM y no
      el tablero, de modo que si a Gerencia no le cuadra un color, lo que hay
      que revisar es el anexo del 28 de noviembre, no este programa. */
+  /* LOS 39 INDICADORES, UNO POR UNO (punto 7.22 / P107).
+   *
+   * BPM pidió el 25 de octubre que los 39 se vieran «cada uno con su estado».
+   * El tablero publicaba solo conteos por grupo, así que ninguno aparecía por
+   * su nombre, y su revisión del 22 de diciembre contó 25 que «no se ven».
+   * Aquí salen los 39 enteros: con la cifra cuando el tablero la tiene, y con
+   * el motivo y el dueño del dato cuando no. Un indicador sin cifra no es un
+   * hueco si dice por qué; lo que no puede pasar es que falte de la lista. */
+  if (c.indicadores_39_detalle && !c.indicadores_39_detalle.no_medible) {
+    const d = c.indicadores_39_detalle;
+    L.push(`\n## Los ${nf(d.total)} indicadores de Dirección, uno por uno (7.22)`);
+    L.push(`${nf(d.se_ven)} traen cifra hoy y ${nf(d.sin_cifra)} no. Los ${nf(d.sin_cifra)} que no la traen `
+      + 'dicen por qué y quién debe el dato: ninguno se omite.');
+    L.push('Por grupo: ' + d.por_grupo.map((g) => `${g.grupo} ${g.se_ven}/${g.total}`).join(' · ') + '.');
+    let grupo = null;
+    for (const x of d.indicadores) {
+      if (x.grupo !== grupo) { grupo = x.grupo; L.push(`### ${grupo}`); }
+      L.push(x.estado_hoy === 'se_ve'
+        ? `- ${x.n}. ${x.indicador}: ${x.cifra}`
+        : `- ${x.n}. ${x.indicador}: SIN CIFRA. ${x.falta}`);
+    }
+    L.push(d.nota);
+  }
+
   if (c.metas && Array.isArray(c.metas.filas) && c.metas.filas.length) {
     const m = c.metas, R = m.resumen || {};
     L.push('\n## Metas · cada indicador contra lo que aprobó BPM');
