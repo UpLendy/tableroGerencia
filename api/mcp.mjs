@@ -60,7 +60,8 @@ export const HERRAMIENTAS = {
       'la meta que aprobó BPM el 28 de noviembre, con su semáforo, y cuáles de esas metas no ' +
       'se pueden medir todavía y por qué. Usar para «cómo vamos», «cumplimos la meta» o ' +
       'cualquier pregunta por un indicador y su objetivo. Incluye cómo comparar un mes en ' +
-      'curso contra uno cerrado, que no se hace con los totales en bruto.',
+      'curso contra uno cerrado, que no se hace con los totales en bruto. Trae también los ' +
+      'cursos con movimiento del catálogo y de dónde vienen los registros (UTM).',
     inputSchema: { type: 'object', additionalProperties: false },
     /* «Metas» va aquí y no en una herramienta nueva a propósito: añadir una
        obliga a quitar y volver a poner el conector en el Claude de Gerencia,
@@ -69,6 +70,10 @@ export const HERRAMIENTAS = {
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)), [
       'Meses del corte', 'CÓMO COMPARAR', 'Metas', 'Índice de salud', 'Comparativo', 'Serie mensual',
       'Los 39 indicadores de Dirección',
+      /* 2026-12-22: estas dos salian en la ficha y no las servia NINGUNA
+         herramienta, de modo que para quien revisa por el conector no
+         existian. Ver la prueba pruebas/mcp-sin-huerfanas.mjs. */
+      'Cursos con movimiento', 'Origen de los registros',
     ]),
   },
   cencosud: {
@@ -96,6 +101,9 @@ export const HERRAMIENTAS = {
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)), [
       'Lista COMPLETA', 'Empresas que aparecen', 'Empresas sin una sola',
+      /* Añadida el 2026-12-22: estaba en la ficha y no llegaba al conector,
+         y es de empresas, que es lo que sirve esta herramienta. */
+      'Empresas que dejaron de certificar',
     ]),
   },
   cuentas_por_cobrar: {
@@ -123,10 +131,17 @@ export const HERRAMIENTAS = {
     description:
       'Qué se certificó y qué se facturó, del mes cerrado y acumulado en seis meses, con las ' +
       'empresas a las que falta facturarles y cuántos meses llevan. El saldo acumulado es la ' +
-      'medida buena del atraso; el mes suelto confunde cadencia con facturación no hecha.',
+      'medida buena del atraso; el mes suelto confunde cadencia con facturación no hecha. ' +
+      'Incluye el ingreso por línea de negocio, el reparto de las ventas del mes por canal ' +
+      '(empresa y particular) y de dónde sale cada cifra de dinero del tablero. Usar para ' +
+      'cualquier pregunta por ingreso, margen, línea de negocio o reparto de ventas.',
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
-      ['Certificado contra facturado', 'Saldo acumulado']) ||
+      ['Certificado contra facturado', 'Saldo acumulado',
+       /* Las tres llegaron aquí el 2026-12-22 porque no las servía nadie. Son
+          las secciones de dinero, y es donde las busca quien pregunta por
+          ingreso, margen o reparto de ventas. */
+       'Ingreso por línea', 'Ventas del mes por canal', 'De dónde sale cada cifra']) ||
       'El cruce contra Siigo no está disponible en este corte.',
   },
   trello: {
@@ -146,19 +161,30 @@ export const HERRAMIENTAS = {
     description:
       'Cuántos certificados vencen en los próximos treinta días, de qué empresas, y la tasa ' +
       'de renovación que se puede afirmar. La tasa de una cohorte cuya ventana sigue abierta ' +
-      'no es una tasa y no debe presentarse como tal.',
+      'no es una tasa y no debe presentarse como tal. Trae además cuánto dinero está en juego ' +
+      'en esas renovaciones, los certificados en su mes 11 de vigencia y el reparto entre ' +
+      'clientes nuevos y recompra.',
     inputSchema: { type: 'object', additionalProperties: false },
-    correr: (corte) => tomar(secciones(fichaDelCorte(corte)), ['Vencimientos', 'Renovación']),
+    correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
+      ['Vencimientos', 'Renovación',
+       /* Añadidas el 2026-12-22: las tres hablan de lo mismo que esta
+          herramienta y ninguna llegaba al conector. «Lo que está en juego»
+          es la cifra de dinero de la renovación, que es justo lo que se
+          pregunta después de ver cuántos vencen. */
+       'Lo que está en juego', 'Certificados en su mes 11', 'Clientes nuevos y recompra']),
   },
   operacion: {
     name: 'operacion',
     title: 'Trámites, Alimentia y calidad del dato',
     description:
       'La plataforma de trámites INVIMA (carga de ingenieros, duración, etapas), el uso de ' +
-      'Alimentia por empresa, y la calidad del dato del tablero con lo que la descuenta.',
+      'Alimentia por empresa, y la calidad del dato del tablero con lo que la descuenta. ' +
+      'Incluye las tarifas de los trámites.',
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
-      ['Plataforma de trámites', 'Alimentia', 'Calidad del dato', 'Universo']),
+      ['Plataforma de trámites', 'Alimentia', 'Calidad del dato', 'Universo',
+       /* Añadida el 2026-12-22. Estaba en la ficha y no la servía nadie. */
+       'Tarifas de los trámites']),
   },
   alertas: {
     name: 'alertas',
