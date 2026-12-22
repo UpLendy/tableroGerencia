@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-21T22:15:27.010Z",
+  "generado_en": "2026-12-22T03:32:21.633Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -10,7 +10,7 @@
       "url": "https://trello.com/b/gvFNfzLH/tablero-oficina-2",
       "vivas": 46,
       "vencidas": 4,
-      "por_vencer": 16,
+      "por_vencer": 15,
       "sin_fecha": 22,
       "columnas": [
         {
@@ -20,15 +20,15 @@
           "vencidas": 2,
           "por_vencer": 1,
           "sin_fecha": 8,
-          "quietas": 2,
-          "dias_mas_quieta": 26
+          "quietas": 1,
+          "dias_mas_quieta": 27
         },
         {
           "id": "6b16a59fa8aeb434a2d92283",
           "nombre": "Alejandra (soporte, plataforma, cuadre y llamadas)",
           "vivas": 10,
           "vencidas": 0,
-          "por_vencer": 6,
+          "por_vencer": 5,
           "sin_fecha": 4,
           "quietas": 0,
           "dias_mas_quieta": 6
@@ -41,7 +41,7 @@
           "por_vencer": 7,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 6
+          "dias_mas_quieta": 1
         },
         {
           "id": "6782af374826adc1ed4808e9",
@@ -117,16 +117,16 @@
       "nombre": "Cencosud 2026",
       "url": "https://trello.com/b/oqP8z4jK/cencosud-2026",
       "vivas": 13,
-      "vencidas": 0,
-      "por_vencer": 2,
+      "vencidas": 1,
+      "por_vencer": 1,
       "sin_fecha": 9,
       "columnas": [
         {
           "id": "6accd8e4b63fb6a3db48b8c6",
           "nombre": "📌 RUTINAS – Reporte diario y acta del miércoles",
           "vivas": 3,
-          "vencidas": 0,
-          "por_vencer": 2,
+          "vencidas": 1,
+          "por_vencer": 1,
           "sin_fecha": 1,
           "quietas": 1,
           "dias_mas_quieta": 33
@@ -233,26 +233,24 @@
       "nombre": "🎯 ANA – semana 14 al 20 dic – meta 20 independientes",
       "dias": 0,
       "url": "https://trello.com/c/JMqFPsy4"
-    }
-  ],
-  "por_vencer": [
+    },
     {
       "tablero": "Cencosud 2026",
       "tablero_id": "oqP8z4jK",
       "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
       "nombre": "🗓️ Reporte diario + Excel (lunes a viernes, antes de 6:00 p.m.)",
-      "faltan": 0,
-      "tramo": "hoy",
-      "vence": "2026-12-21",
+      "dias": 0,
       "url": "https://trello.com/c/NPnlrm1o"
-    },
+    }
+  ],
+  "por_vencer": [
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (soporte, plataforma, cuadre y llamadas)",
       "nombre": "Lunes 21 de diciembre — Llamadas P1 AM, CUADRE 2026, validar QR y soporte",
-      "faltan": 1,
-      "tramo": "1 a 2 días",
+      "faltan": 0,
+      "tramo": "hoy",
       "vence": "2026-12-22",
       "url": "https://trello.com/c/ouULcfLw"
     },
@@ -261,8 +259,8 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (comercial: empresas, soporte y cotizaciones)",
       "nombre": "Lunes 21 de diciembre — Cotizaciones grandes, enfriamiento y soporte urgente",
-      "faltan": 1,
-      "tramo": "1 a 2 días",
+      "faltan": 0,
+      "tramo": "hoy",
       "vence": "2026-12-22",
       "url": "https://trello.com/c/yec2TjjE"
     },
@@ -271,47 +269,47 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (operaciones: ingenieras, Cencosud, aptos y actas)",
       "nombre": "Martes 22 de diciembre – Mall Plaza, Victoria, asistencias y bebidas alcohólicas",
-      "faltan": 1,
-      "tramo": "1 a 2 días",
+      "faltan": 0,
+      "tramo": "hoy",
       "vence": "2026-12-22",
-      "url": "https://trello.com/c/MNKrTxk0"
+      "url": "https://trello.com/c/SA55JVBg"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (soporte, plataforma, cuadre y llamadas)",
       "nombre": "Martes 22 de diciembre — Llamadas P1 AM, CUADRE 2026, soporte y LinkedIn",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-23",
-      "url": "https://trello.com/c/jZYuD95w"
+      "url": "https://trello.com/c/g3tLxPwq"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (comercial: empresas, soporte y cotizaciones)",
       "nombre": "Martes 22 de diciembre — Caída de actividad, grupos vencidos y cotizaciones medianas",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-23",
-      "url": "https://trello.com/c/G7LnfnWt"
+      "url": "https://trello.com/c/BG7Uq1MM"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (operaciones: ingenieras, Cencosud, aptos y actas)",
       "nombre": "Miércoles 23 de diciembre – Aptos, cierre Cencosud 2026 y bebidas alcohólicas",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-23",
-      "url": "https://trello.com/c/AJv5LqFM"
+      "url": "https://trello.com/c/qHiGjySM"
     },
     {
       "tablero": "Cencosud 2026",
       "tablero_id": "oqP8z4jK",
       "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
       "nombre": "📝 Acta semanal – todos los miércoles (Yanis)",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-23",
       "url": "https://trello.com/c/pWIdfBbm"
@@ -321,8 +319,8 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Sebastián (admin, metas, contabilidad y cumplimiento)",
       "nombre": "📧 Resolver reclamo DIAN (evento 031) de la FVE7199 – Sociedad Portuaria Regional de Barranquilla (21 dic)",
-      "faltan": 3,
-      "tramo": "3 a 7 días",
+      "faltan": 2,
+      "tramo": "1 a 2 días",
       "vence": "2026-12-24",
       "url": "https://trello.com/c/2lc1rlUg"
     },
@@ -331,8 +329,8 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (comercial: empresas, soporte y cotizaciones)",
       "nombre": "📧 Diligenciar la encuesta de satisfacción del proveedor – Reciservicios Logística Circular (21 dic)",
-      "faltan": 3,
-      "tramo": "3 a 7 días",
+      "faltan": 2,
+      "tramo": "1 a 2 días",
       "vence": "2026-12-24",
       "url": "https://trello.com/c/mCi6uX9X"
     },
@@ -340,48 +338,38 @@
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (soporte, plataforma, cuadre y llamadas)",
-      "nombre": "📧 Contactar e inscribir en el curso de manipulación – Kelly Dahiana Gallego, independiente (21 dic)",
-      "faltan": 3,
-      "tramo": "3 a 7 días",
-      "vence": "2026-12-24",
-      "url": "https://trello.com/c/ikqefkOr"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Alejandra (soporte, plataforma, cuadre y llamadas)",
       "nombre": "Miércoles 23 de diciembre — Llamadas P1 AM, turno mediodía, validar QR y cartera plataforma",
-      "faltan": 3,
-      "tramo": "3 a 7 días",
+      "faltan": 2,
+      "tramo": "1 a 2 días",
       "vence": "2026-12-24",
-      "url": "https://trello.com/c/GgpZMAgM"
+      "url": "https://trello.com/c/eci2GZik"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (comercial: empresas, soporte y cotizaciones)",
       "nombre": "Miércoles 23 de diciembre — Vencimientos grandes, históricas buenas y cotizaciones VENTAS",
-      "faltan": 3,
-      "tramo": "3 a 7 días",
+      "faltan": 2,
+      "tramo": "1 a 2 días",
       "vence": "2026-12-24",
-      "url": "https://trello.com/c/95MqtExp"
+      "url": "https://trello.com/c/iUXBJjbi"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (soporte, plataforma, cuadre y llamadas)",
-      "nombre": "Jueves 24 de diciembre — CUADRE 2026, llamadas P1, validar QR y turno línea/aseo (8:00 a. m. – 2:00 p. m.)",
-      "faltan": 4,
+      "nombre": "Jueves 24 de diciembre — NO TRABAJA (repone sáb 26 dic y sáb 2 ene)",
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-25",
-      "url": "https://trello.com/c/rbG0ad94"
+      "url": "https://trello.com/c/vWHT9mAq"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (comercial: empresas, soporte y cotizaciones)",
       "nombre": "Jueves 24 de diciembre — Cierre pre-festivo, cotizaciones y enfriamiento (8:00 a. m. – 2:00 p. m.)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-25",
       "url": "https://trello.com/c/EGXnLbsA"
@@ -391,7 +379,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (comercial: empresas, soporte y cotizaciones)",
       "nombre": "🗓️ Sábados de trabajo – diciembre 2026 (8:00 a. m. – 12:00 m.) – 12 y 26 dic (cambio 7 dic)",
-      "faltan": 5,
+      "faltan": 4,
       "tramo": "3 a 7 días",
       "vence": "2026-12-26",
       "url": "https://trello.com/c/83ZLmARW"
@@ -401,34 +389,34 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (soporte, plataforma, cuadre y llamadas)",
       "nombre": "Sábado 26 de diciembre — Cuadre 24–25 dic, barrido llamadas y cierre semanal",
-      "faltan": 6,
+      "faltan": 5,
       "tramo": "3 a 7 días",
       "vence": "2026-12-27",
-      "url": "https://trello.com/c/YhDnMm3k"
+      "url": "https://trello.com/c/nVS8dzLZ"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (comercial: empresas, soporte y cotizaciones)",
       "nombre": "Sábado 26 de diciembre — Cuadre 24–25 dic, barrido y seguimiento de cotizaciones",
-      "faltan": 6,
+      "faltan": 5,
       "tramo": "3 a 7 días",
       "vence": "2026-12-27",
-      "url": "https://trello.com/c/xsKXZOGi"
+      "url": "https://trello.com/c/OKTGhl2X"
     }
   ],
   "tramos_por_vencer": [
     {
       "tramo": "hoy",
-      "tarjetas": 1
+      "tarjetas": 3
     },
     {
       "tramo": "1 a 2 días",
-      "tarjetas": 7
+      "tarjetas": 8
     },
     {
       "tramo": "3 a 7 días",
-      "tarjetas": 10
+      "tarjetas": 5
     }
   ],
   "columnas_paradas": [
@@ -448,14 +436,14 @@
   "resumen": {
     "tableros": 2,
     "vivas": 59,
-    "vencidas": 4,
-    "por_vencer": 18,
-    "por_vencer_pronto": 4,
+    "vencidas": 5,
+    "por_vencer": 16,
+    "por_vencer_pronto": 7,
     "sin_fecha": 31,
     "columnas_paradas": 2,
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 569
+    "total": 430
   }
 }
