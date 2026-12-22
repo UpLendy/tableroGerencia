@@ -161,6 +161,11 @@ export const UMBRALES = {
   carteraConcentracionGrave: 45,
   certSinFacturar: 30,            // certificaciones del mes cerrado sin factura
   certSinFacturarGrave: 150,
+  /* P46 · A las empresas se les factura a mes vencido, así que el mes cerrado
+     se factura durante el siguiente. Pasado el día 10 de ese mes siguiente ya
+     no es cadencia: es facturación que no se hizo. BPM pidió que el tablero lo
+     dijera solo en vez de que haya que ir a mirarlo. */
+  diaLimiteMesVencido: 10,
   empresasSinNit: 5,              // empresas que el cruce no puede resolver
   /* La lectura de Siigo corre una vez al día. Treinta horas es una corrida
      perdida contando el margen de que se retrase; cincuenta y cuatro son
@@ -704,7 +709,7 @@ export function alertasDeCartera(cartera, umbrales = {}) {
  * dicen cómo va el mes, dicen qué pasó en uno que ya terminó y cuya
  * facturación ya tuvo tiempo de salir.
  * --------------------------------------------------------------------- */
-export function alertasDeConciliacion(conc, umbrales = {}) {
+export function alertasDeConciliacion(conc, umbrales = {}, ahora = Date.now()) {
   const U = { ...UMBRALES, ...umbrales };
   const A = [];
   if (!conc || !conc.resumen || !Array.isArray(conc.empresas)) return A;
@@ -742,6 +747,49 @@ export function alertasDeConciliacion(conc, umbrales = {}) {
       seccion: 'cruce',
       accion: 'Revisar con Siigo si falta facturar o si se facturó en otro mes.',
     });
+  }
+
+  /* P46 · PASADO EL DIA 10, EL MES VENCIDO YA NO EXCUSA NADA.
+   *
+   * A las empresas se les factura a mes vencido: lo que se certifica en
+   * noviembre se factura durante diciembre. Por eso un saldo a principios de
+   * mes es cadencia normal y no hay nada que avisar.
+   *
+   * Pasado el día 10 deja de serlo. BPM pidió exactamente esto: que el tablero
+   * avise solo cuando se pasa la fecha, en vez de tener que entrar a mirar si
+   * el saldo que se ve es normal o es facturación que se quedó sin hacer.
+   *
+   * La alerta es la misma plata que la de arriba, mirada desde el calendario,
+   * y por eso lleva su propio id: la de arriba dice CUANTO, esta dice que YA
+   * SE PASO LA FECHA. Quien la lee no tiene que saber la regla de negocio para
+   * entender que hay que llamar hoy. */
+  const siguiente = conc.periodo_siguiente;
+  if (total > 0 && siguiente) {
+    const d = new Date(ahora);
+    const hoyPeriodo = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    const dia = d.getUTCDate();
+    const limite = Number(U.diaLimiteMesVencido) || 10;
+    /* Solo mientras se está DENTRO del mes en que tocaba facturar. Si ya pasó
+       entero, el que manda es el saldo acumulado, que mide el atraso de
+       verdad y tiene su propia alerta. */
+    if (hoyPeriodo === siguiente && dia >= limite) {
+      A.push({
+        id: `mes-vencido-pasado-el-dia-${limite}-${periodo}`,
+        severidad: 'critica',
+        para: 'gerencia',
+        titulo: `Se pasó el día ${limite} de ${siguiente} y ${nf(total)} certificaciones de `
+          + `${periodo} siguen sin facturar` + (valor ? ` · ${cop(valor)}` : ''),
+        detalle: `A las empresas se les factura a mes vencido, así que lo de ${periodo} tocaba `
+          + `facturarlo durante ${siguiente}. Hoy es ${dia} y todavía falta. `
+          + `Esto ya NO es cadencia: a principios de mes un saldo es normal, pasado el día `
+          + `${limite} es facturación que no se ha hecho. `
+          + `Son ${nf(faltantes.length)} empresa(s); las mayores: `
+          + faltantes.slice(0, 4).map((e) => `${e.nombre || e.codigo} ${nf(e.sin_facturar)}`).join('; ') + '.',
+        cifra: total,
+        seccion: 'cruce',
+        accion: `Facturar lo de ${periodo} antes de que cierre ${siguiente}, o anotar por qué no va.`,
+      });
+    }
   }
 
   /* Lo que el cruce no puede resolver. No es una diferencia de negocio: es

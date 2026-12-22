@@ -465,5 +465,56 @@ const sinDetalle = { ...carteraMora, detalle: [] };
 cierto(Array.isArray(alertasDeCartera(sinDetalle)),
   'sin detalle por tercero la alerta sigue saliendo, cayendo a mayores');
 
+/* ------------------------------------------------------------------
+   P46 · la alerta de mes vencido pasado el dia 10
+
+   A las empresas se les factura a mes vencido: lo de noviembre se factura
+   durante diciembre. Por eso un saldo a principios de mes es cadencia y no
+   hay nada que avisar, y pasado el dia 10 deja de serlo. BPM pidio que el
+   tablero lo dijera solo, en vez de tener que entrar a mirar si el saldo que
+   se ve es normal o es facturacion que se quedo sin hacer.
+
+   Lo que se prueba es justo el borde: que salte despues y NO salte antes. Una
+   alerta que suena siempre no es una alerta.
+   ------------------------------------------------------------------ */
+console.log('\n-- mes vencido: la alerta mira el calendario --');
+{
+  const conc = {
+    periodo: '2026-11', periodo_siguiente: '2026-12',
+    resumen: { total: 2, comparables: 2, cuadran: 0, difieren: 2 },
+    empresas: [
+      { codigo: 'a', nombre: 'UNA S.A.S.', sin_facturar: 45, valor_sin_facturar: 540000 },
+      { codigo: 'b', nombre: 'OTRA LTDA', sin_facturar: 24, valor_sin_facturar: 281000 },
+    ],
+  };
+  const hay = (ms) => alertasDeConciliacion(conc, {}, ms)
+    .some((a) => a.id.startsWith('mes-vencido-pasado'));
+
+  cierto(!hay(Date.parse('2026-12-05T12:00:00Z')),
+    'el dia 5 NO salta: facturar lo del mes pasado todavia va en plazo');
+  cierto(!hay(Date.parse('2026-12-09T23:00:00Z')), 'el dia 9 tampoco');
+  cierto(hay(Date.parse('2026-12-10T00:30:00Z')), 'el dia 10 si, que es el limite que pidio BPM');
+  cierto(hay(Date.parse('2026-12-22T12:00:00Z')), 'y mas adelante en el mes tambien');
+
+  /* Pasado el mes entero manda el saldo acumulado, que mide el atraso de
+     verdad y tiene su propia alerta: repetir esta seria ruido. */
+  cierto(!hay(Date.parse('2027-01-15T12:00:00Z')),
+    'pasado el mes de facturacion ya no, porque entonces manda el saldo acumulado');
+
+  const a = alertasDeConciliacion(conc, {}, Date.parse('2026-12-22T12:00:00Z'))
+    .find((x) => x.id.startsWith('mes-vencido-pasado'));
+  cierto(a && a.severidad === 'critica', 'sale como critica, no como aviso suave');
+  cierto(a && /69 certificaciones de 2026-11/.test(a.titulo), 'con la cifra y el mes al que pertenece');
+  cierto(a && /ya NO es cadencia/.test(a.detalle),
+    'y explica por que importa, que es lo que no se puede deducir del numero');
+  cierto(a && /UNA S\.A\.S\./.test(a.detalle), 'nombrando a quien hay que llamar');
+
+  /* Sin saldo no hay alerta, por tarde que sea. */
+  const limpio = { ...conc, empresas: [{ codigo: 'a', nombre: 'UNA', sin_facturar: 0 }] };
+  cierto(!alertasDeConciliacion(limpio, {}, Date.parse('2026-12-28T12:00:00Z'))
+    .some((x) => x.id.startsWith('mes-vencido-pasado')),
+    'y si no falta nada por facturar, no suena aunque sea fin de mes');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
