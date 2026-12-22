@@ -102,10 +102,18 @@ export const HERRAMIENTAS = {
     title: 'Lo que deben los clientes',
     description:
       'La cartera leída de Siigo: cuánto hay por cobrar, repartido por antigüedad, y la lista ' +
-      'completa de clientes con saldo. Es cartera BRUTA, sin descontar anticipos ni saldos a ' +
-      'favor, así que no es la cartera neta de contabilidad.',
+      'completa de clientes con saldo. Trae además quién lleva más de 45 días de mora y a quién ' +
+      'alcanza el bloqueo a los 60, con DOS cifras por cliente —lo que debe y lo que de verdad ' +
+      'está vencido— y los días contados desde la factura y desde el vencimiento. Es cartera ' +
+      'BRUTA, sin descontar anticipos ni saldos a favor, así que no es la cartera neta de ' +
+      'contabilidad.',
     inputSchema: { type: 'object', additionalProperties: false },
-    correr: (corte) => tomar(secciones(fichaDelCorte(corte)), ['Cuentas por cobrar']) ||
+    /* Hasta el 22 de diciembre de 2026 esta herramienta devolvía solo la sección
+       «Cuentas por cobrar». La mora y el bloqueo se calculaban en cada corte y
+       no salían por ninguna herramienta del conector, así que para quien revisa
+       por la conexión —como hace BPM— sencillamente no existían. */
+    correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
+      ['Cuentas por cobrar', 'Mora ·', 'Bloqueo por mora', 'Cartera · las dos listas']) ||
       'La lectura de Siigo no está disponible en este corte.',
   },
   sin_facturar: {

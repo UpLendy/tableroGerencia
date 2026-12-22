@@ -232,5 +232,87 @@ console.log('\n-- 7.11 · el origen de los registros, y su cobertura --');
     'sin el bloque de atribucion la ficha no inventa una seccion vacia');
 }
 
+/* ------------------------------------------------------------------
+   H2 / P63 · la mora y el bloqueo, con las DOS cifras y las DOS bases
+
+   BPM encontró el 14 de diciembre de 2026 que la lista de bloqueo no cuadraba
+   con los tramos de cartera, y el 22 insistió en que seguía contando desde la
+   factura. Las dos cosas eran ciertas leyendo la ficha: cada cliente salía con
+   una sola cifra («N días, $saldo») y una sola base.
+
+   El dato llevaba semanas publicado en moraA45() y bloqueables(). Lo que
+   faltaba era que la ficha lo gastara y que el conector lo devolviera: BPM
+   revisa por la conexión, no por la pantalla, y ahí la mora y el bloqueo no
+   salían en ninguna herramienta.
+   ------------------------------------------------------------------ */
+console.log('\n-- la mora dice lo que se debe y lo que esta vencido --');
+{
+  const base = {
+    corte: '2026-12-22', meses: [],
+    mora_45: {
+      dias_aviso: 45, total: 1000000, responsable_del_cobro: 'Sebastián',
+      aviso_antiguedad: 'El umbral se aplica sobre los dias desde la FECHA DE LA FACTURA.',
+      clientes: [
+        { nombre: 'CON VENCIMIENTO SAS', dias_de_mora: 95, saldo: 1000000, vencido: 600000,
+          dias_desde_el_vencimiento: 65, facturas: 4, facturas_sin_vencimiento: 1 },
+        { nombre: 'SIN VENCIMIENTO SAS', dias_de_mora: 80, saldo: 500000, vencido: 500000,
+          dias_desde_el_vencimiento: null, facturas: 2, facturas_sin_vencimiento: 2 },
+      ],
+    },
+  };
+  const f = fichaDelCorte(base);
+
+  cierto(/debe \$1\.000\.000, de los cuales \$600\.000 está vencido/.test(f),
+    'por cada cliente salen las dos cifras: lo que debe y lo vencido');
+  cierto(/95 d desde la factura · 65 d desde el vencimiento/.test(f),
+    'y los dos conteos, cada uno con su nombre');
+  cierto(/1 de sus 4 facturas no traen vencimiento/.test(f),
+    'y cuantas facturas suyas no traen vencimiento en Siigo');
+  cierto(/Siigo no da el vencimiento de ninguna de sus facturas/.test(f),
+    'cuando no hay vencimiento se dice, en vez de dar un numero sin base');
+  cierto(!/SIN VENCIMIENTO SAS[^\n]*d desde el vencimiento/.test(f),
+    'y a ese cliente NO se le inventa un conteo desde el vencimiento');
+  /* Lo que no puede volver: una sola cifra y una sola base. */
+  cierto(!/- CON VENCIMIENTO SAS: 95 días, /.test(f),
+    'ya no queda la version de una cifra por cliente');
+}
+
+console.log('\n-- el bloqueo sale en la ficha, y por el conector --');
+{
+  const base = {
+    corte: '2026-12-22', meses: [],
+    bloqueables_60: {
+      dias_bloqueo: 60, saldo_candidatas: 2000000, saldo_en_mora_candidatas: 1200000,
+      por_que_no_cuadra_con_los_tramos: 'Esta lista suma el saldo COMPLETO de cada empresa.',
+      aviso_antiguedad: 'EL UMBRAL SE APLICA SOBRE LOS DIAS DESDE LA FECHA DE LA FACTURA.',
+      candidatas: [
+        { nombre: 'UNA SAS', saldo: 2000000, saldo_en_mora: 1200000, saldo_no_vencido: 800000,
+          dias_de_mora_desde_la_factura: 95, dias_de_mora_desde_el_vencimiento: 65,
+          base_del_conteo: 'vencimiento' },
+      ],
+      exentas_en_umbral: [{ nombre: 'EXENTA SAS' }],
+      aviso_comun: { que_hace_el_bloqueo: 'El bloqueo impide iniciar sesion.' },
+    },
+  };
+  const f = fichaDelCorte(base);
+  cierto(/## Bloqueo por mora · a quién alcanza el botón/.test(f),
+    'la ficha trae la seccion de bloqueo, que antes no existia');
+  cierto(/\$1\.200\.000 pasa del umbral y \$800\.000 NO está vencido/.test(f),
+    'con las dos cifras por empresa');
+  cierto(/Base del conteo: vencimiento/.test(f), 'y sobre que base se cuenta');
+  cierto(/Esta lista suma el saldo COMPLETO/.test(f),
+    'y la explicacion de por que no cuadra con los tramos de cartera');
+  cierto(/EXENTA SAS/.test(f), 'y las que la Gerencia dejo fuera');
+  cierto(/El bloqueo impide iniciar sesion/.test(f), 'y que hace el bloqueo');
+
+  /* Y que el conector devuelva esas secciones, que es por donde revisa BPM. */
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../api/mcp.mjs', import.meta.url), 'utf8');
+  const bloque = src.slice(src.indexOf('cuentas_por_cobrar:'), src.indexOf('sin_facturar:'));
+  cierto(/'Mora ·'/.test(bloque), 'cuentas_por_cobrar devuelve la seccion de mora');
+  cierto(/'Bloqueo por mora'/.test(bloque), 'y la del bloqueo');
+  cierto(/'Cuentas por cobrar'/.test(bloque), 'sin perder la de cartera');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

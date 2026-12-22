@@ -725,13 +725,59 @@ export function fichaDelCorte(c) {
     L.push(`\n## Mora · quien lleva mas de ${m.dias_aviso} dias`);
     L.push(`${m.clientes.length} clientes, ${cop(m.total)} en total.`
       + (m.responsable_del_cobro ? ` Responsable del cobro: ${m.responsable_del_cobro}.` : ''));
+    /* LAS DOS CIFRAS Y LAS DOS BASES, por cliente.
+     *
+     * Hasta el 22 de diciembre de 2026 cada fila decía solo «N días, $saldo»:
+     * una cifra y una base. BPM lo reportó el 14 de diciembre —la lista de
+     * bloqueo no cuadraba con los tramos de cartera— y el 22 insistió en que
+     * seguía contando desde la factura. Las dos cosas eran ciertas leyendo
+     * esto, y el dato para contestarlas llevaba semanas publicado en
+     * moraA45(): lo que el cliente DEBE y lo que de verdad tiene VENCIDO, y
+     * los días contados desde la factura y desde el vencimiento. */
     for (const x of m.clientes.slice(0, 20)) {
-      L.push(`- ${x.nombre}: ${nf(x.dias_de_mora)} días, ${cop(x.saldo)}`
+      const dias = `${nf(x.dias_de_mora)} d desde la factura`
+        + (x.dias_desde_el_vencimiento == null
+          ? ' (Siigo no da el vencimiento de ninguna de sus facturas)'
+          : ` · ${nf(x.dias_desde_el_vencimiento)} d desde el vencimiento`);
+      L.push(`- ${x.nombre}: debe ${cop(x.saldo)}, de los cuales ${cop(x.vencido)} está vencido. ${dias}.`
+        + (Number(x.facturas_sin_vencimiento) > 0
+          ? ` ${nf(x.facturas_sin_vencimiento)} de sus ${nf(x.facturas)} facturas no traen vencimiento.`
+          : '')
         + (x.nunca_se_bloquea ? ' · nunca se bloquea por decisión de la Gerencia' : ''));
     }
     if (m.clientes.length > 20) L.push(`- …y ${m.clientes.length - 20} clientes más.`);
     L.push(m.aviso_antiguedad);
     if (m.bloqueo) L.push(`El bloqueo a los ${m.bloqueo.dias} días: ${m.bloqueo.estado}. ${m.bloqueo.nota || ''}`);
+  }
+
+  /* EL BLOQUEO, que no estaba en la ficha en absoluto.
+   *
+   * bloqueables_60 se calcula en cada corte desde hace semanas y no lo leía
+   * nadie: ni el chat ni el conector. La pantalla sí lo pinta, pero BPM revisa
+   * por la conexión —lo dicen en su anexo del 22 de diciembre— así que para
+   * ellos esta lista no existía. Es la que dice a quién alcanza el botón. */
+  if (c.bloqueables_60 && !c.bloqueables_60.no_medible) {
+    const b = c.bloqueables_60;
+    L.push(`\n## Bloqueo por mora · a quién alcanza el botón (umbral ${nf(b.dias_bloqueo)} días)`);
+    L.push(`${(b.candidatas || []).length} empresas cumplen el criterio. Deben ${cop(b.saldo_candidatas)} `
+      + `en total, de los cuales ${cop(b.saldo_en_mora_candidatas)} pasa del umbral.`);
+    L.push(b.por_que_no_cuadra_con_los_tramos);
+    for (const x of (b.candidatas || []).slice(0, 20)) {
+      const dias = `${nf(x.dias_de_mora_desde_la_factura)} d desde la factura`
+        + (x.dias_de_mora_desde_el_vencimiento == null ? ''
+          : ` · ${nf(x.dias_de_mora_desde_el_vencimiento)} d desde el vencimiento`);
+      L.push(`- ${x.nombre}: debe ${cop(x.saldo)}`
+        + (x.saldo_en_mora == null ? ''
+          : `, de los cuales ${cop(x.saldo_en_mora)} pasa del umbral y ${cop(x.saldo_no_vencido)} NO está vencido`)
+        + `. ${dias}. Base del conteo: ${x.base_del_conteo}.`);
+    }
+    if ((b.candidatas || []).length > 20) L.push(`- …y ${b.candidatas.length - 20} empresas más.`);
+    L.push(b.aviso_antiguedad);
+    if (b.exentas_en_umbral && b.exentas_en_umbral.length) {
+      L.push('Cumplen el criterio pero la Gerencia las dejó fuera: '
+        + b.exentas_en_umbral.map((e) => e.nombre).join(', ') + '.');
+    }
+    if (b.aviso_comun && b.aviso_comun.que_hace_el_bloqueo) L.push(b.aviso_comun.que_hace_el_bloqueo);
   }
 
   if (c.inactivas && !c.inactivas.no_medible && c.inactivas.resumen) {
