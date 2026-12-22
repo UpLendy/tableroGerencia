@@ -346,6 +346,35 @@ export function armarCorte(m, narrativa = {}, fallaron = {}, extras = {}) {
   // Empresas distintas por mes, ya unificadas.
   for (const mes of meses) {
     mes.activas = empresas.filter((e) => Number(e.meses[mes.id] || 0) > 0).length;
+
+    /* LAS DOS CIFRAS DE «EMPRESAS ACTIVAS», cada una con su nombre.
+     *
+     * BPM reporto el 14 de diciembre de 2026 que noviembre salia con 55 y con
+     * 57 (punto 5.14 / P47). Las dos son ciertas y miden cosas distintas:
+     *
+     *   · activas            — las que cuenta ESTE tablero, sobre la lista de
+     *                          empresas ya unificada: se quitan los registros
+     *                          que no son una empresa y se juntan los codigos
+     *                          duplicados de una misma.
+     *   · activas_plataforma — lo que responde la plataforma de formacion,
+     *                          sin unificar ni depurar.
+     *
+     * La diferencia no es un error: es la depuracion. Publicar una sola y
+     * dejar la otra a la vista en la serie es lo que hizo que BPM encontrara
+     * dos numeros para el mismo mes sin nada que los explicara. */
+    const enLaSerie = (m.serie?.datos?.meses || []).find((x) => x.periodo === mes.id);
+    if (enLaSerie && Number.isFinite(Number(enLaSerie.empresas_activas))) {
+      mes.activas_plataforma = Number(enLaSerie.empresas_activas);
+      mes.diferencia_de_activas = mes.activas_plataforma - mes.activas;
+      mes.por_que_dos_cifras_de_activas =
+        `${mes.activas} es lo que cuenta el tablero sobre la lista ya unificada; `
+        + `${mes.activas_plataforma} es lo que responde la plataforma sin unificar. `
+        + (mes.diferencia_de_activas
+          ? `La diferencia de ${Math.abs(mes.diferencia_de_activas)} son registros que el tablero `
+            + 'junta o descarta: codigos duplicados de una misma empresa y registros que no son '
+            + 'una empresa. La cifra del tablero es la depurada.'
+          : 'Este mes coinciden.');
+    }
   }
 
   /* Cuántas empresas hay registradas en total. La API no lo expone como tal,

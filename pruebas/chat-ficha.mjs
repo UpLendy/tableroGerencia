@@ -314,5 +314,57 @@ console.log('\n-- el bloqueo sale en la ficha, y por el conector --');
   cierto(/'Cuentas por cobrar'/.test(bloque), 'sin perder la de cartera');
 }
 
+/* ------------------------------------------------------------------
+   P47 · las DOS cifras de empresas activas, cada una con su nombre
+
+   BPM reporto el 14 de diciembre de 2026 que noviembre salia con 55 y con 57.
+   Las dos son ciertas: 55 es lo que cuenta el tablero sobre la lista ya
+   unificada —sin los registros que no son empresa y juntando los codigos
+   duplicados— y 57 es lo que responde la plataforma en crudo. La diferencia
+   es la depuracion, no un error. Publicar una sola y dejar la otra a la vista
+   en la serie es lo que produjo el reclamo.
+   ------------------------------------------------------------------ */
+console.log('\n-- las dos cifras de empresas activas se explican solas --');
+{
+  const c = {
+    corte: '2026-12-22',
+    meses: [{
+      id: '2026-11', lbl: 'Noviembre 2026', corto: 'noviembre', cert: 1980, personas: 1913,
+      ingreso: 33560551, ingresoBPM: null, canal: { emp: 1283, par: 697 },
+      activas: 55, registradas: 208,
+      activas_plataforma: 57, diferencia_de_activas: 2,
+      por_que_dos_cifras_de_activas:
+        '55 es lo que cuenta el tablero sobre la lista ya unificada; 57 es lo que responde la '
+        + 'plataforma sin unificar. La diferencia de 2 son registros que el tablero junta o '
+        + 'descarta: codigos duplicados de una misma empresa y registros que no son una empresa. '
+        + 'La cifra del tablero es la depurada.',
+    }],
+  };
+  const f = fichaDelCorte(c);
+  cierto(/55 empresas con actividad/.test(f), 'sigue saliendo la cifra del tablero');
+  cierto(/DOS cifras de empresas activas y las dos son ciertas/.test(f),
+    'y se avisa de que hay dos, antes de que alguien encuentre la otra por su cuenta');
+  cierto(/57 es lo que responde la plataforma/.test(f), 'se nombra la otra cifra y de donde sale');
+  cierto(/codigos duplicados|códigos duplicados/.test(f), 'y se explica la diferencia');
+
+  /* Si coinciden, no se fabrica una advertencia que no hace falta. */
+  const igual = {
+    corte: '2026-12-22',
+    meses: [{ id: '2026-12', lbl: 'Diciembre 2026', corto: 'diciembre', cert: 988, personas: 925,
+              ingreso: 16475586, ingresoBPM: null, canal: { emp: 672, par: 316 },
+              activas: 52, registradas: 208, activas_plataforma: 52, diferencia_de_activas: 0,
+              por_que_dos_cifras_de_activas: '52 y 52. Este mes coinciden.' }],
+  };
+  cierto(/Este mes coinciden/.test(fichaDelCorte(igual)),
+    'cuando coinciden, se dice que coinciden en vez de inventar una diferencia');
+
+  /* Y un mes sin la segunda cifra no rompe nada. */
+  const sin = { corte: '2026-12-22', meses: [{ id: '2026-11', lbl: 'Noviembre', corto: 'noviembre',
+    cert: 10, personas: 10, ingreso: 0, ingresoBPM: null, canal: { emp: 1, par: 9 },
+    activas: 5, registradas: 10 }] };
+  cierto(!/DOS cifras/.test(fichaDelCorte(sin)),
+    'sin la cifra de la plataforma no se menciona ninguna discrepancia');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

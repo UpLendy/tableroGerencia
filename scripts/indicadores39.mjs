@@ -43,6 +43,10 @@ export const LECTORES = {
       ? ` · canal empresa ${nf(m.canal.emp)} certificados, particular ${nf(m.canal.par)}`
       : '';
     return `${cop(medio)} por certificado en ${m.id}${canal}. `
+      + 'DEFINICION del precio medio observado: el valor a precio de lista del mes dividido '
+      + 'entre los certificados del mes. No es la tarifa pactada ni lo facturado en Siigo: es '
+      + 'lo que resulta de los precios configurados en la plataforma, y se mueve con la mezcla '
+      + 'de cursos. '
       + 'El precio medio por canal por separado necesita el valor de cada certificado, '
       + 'que la plataforma no guarda por registro.';
   },

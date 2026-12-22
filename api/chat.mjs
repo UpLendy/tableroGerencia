@@ -176,7 +176,9 @@ export function fichaDelCorte(c) {
     `${nf(m.cert)} certificaciones · ${nf(m.personas)} personas distintas · ` +
     `canal empresa ${nf(m.canal.emp)} y particular ${nf(m.canal.par)} · ` +
     `valor del servicio ${cop(m.ingreso)} · ventas pagadas ${m.ingresoBPM === null ? 'ausente, la produce BPM' : cop(m.ingresoBPM)} · ` +
-    `${nf(m.activas)} empresas con actividad de ${nf(m.registradas)} registradas`;
+    `${nf(m.activas)} empresas con actividad de ${nf(m.registradas)} registradas`
+    + (m.por_que_dos_cifras_de_activas ? ` · OJO, hay DOS cifras de empresas activas y las dos `
+      + `son ciertas: ${m.por_que_dos_cifras_de_activas}` : '');
 
   L.push(`# Corte del tablero gerencial de BPM Consulting`);
   L.push(`Fecha del corte: ${c.corte}. Origen: ${c.origen === 'vivo' ? 'lectura en vivo' : 'corte publicado'}. Regla de formación: ${c.regla}.`);
