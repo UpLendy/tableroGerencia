@@ -39,6 +39,68 @@ const cartera = {
 console.log('\n6.3 · la lista de más de 90 sin el mayor');
 
 const l = listasDeCartera(cartera);
+
+/* ------------------------------------------------------------------
+   P68 y P97 · el nombre, cuando Siigo no lo tiene
+
+   BPM lleva semanas diciendo «5 clientes salen solo con NIT». Es cierto que
+   Siigo no les tiene razon social, pero la lista de empresas conciliada SI los
+   conoce: el tablero tenia el nombre a mano y publicaba el numero pelado.
+
+   Lo que se prueba, mas que el rescate, es el LIMITE del rescate. Se probo a
+   caer de vuelta en la lista de empresas del corte y hubo que quitarlo: el NIT
+   901120943 aparece alli como «Mallplaza cc», y el anexo del 28 de noviembre
+   dice que ese NIT es MALL PLAZA SERVICIOS S A S —que si es cliente— y avisa
+   de no confundirla con Mallplaza cc, que esta RETIRADA. Publicar el nombre de
+   una empresa retirada como deudora es peor que publicar el NIT: el NIT no
+   afirma nada y el nombre equivocado si.
+   ------------------------------------------------------------------ */
+console.log('\n-- el nombre se rescata solo de la lista conciliada --');
+{
+  const sinNombre = {
+    total: 1000000,
+    detalle: [
+      { nit: '900641156', nombre: null, saldo: 600000, facturas: 2,
+        por_antiguedad: { 'mas de 90': 600000 } },
+      { nit: '999999999', nombre: 'No aplica', saldo: 400000, facturas: 1,
+        por_antiguedad: { 'mas de 90': 400000 } },
+    ],
+  };
+  const empresas = [{ nit: '9006411565', nombre: 'OSYA OCUPACIONAL IPS S.A.S' }];
+
+  const sin = listasDeCartera(sinNombre, 'nada', null);
+  const t0 = sin.mas_60.clientes.map((x) => x.nombre).join(' | ');
+  cierto(/Sin razón social en Siigo · NIT 900641156/.test(t0),
+    'sin la lista de empresas, se publica el NIT y se dice que falta la razon social');
+
+  const con = listasDeCartera(sinNombre, 'nada', empresas);
+  const t1 = con.mas_60.clientes.map((x) => x.nombre).join(' | ');
+  cierto(/OSYA OCUPACIONAL IPS S\.A\.S/.test(t1),
+    'con la lista, se rescata el nombre cruzando por NIT');
+  cierto(/NIT 900641156/.test(t1), 'y se deja el NIT al lado, que es con lo que se busca en Siigo');
+  cierto(con.mas_60.nombre_rescatado_de_la_plataforma === 1,
+    'se cuenta cuantos nombres hubo que rescatar');
+  cierto(con.mas_60.sin_razon_social === 2,
+    'y siguen contando como sin razon social: en Siigo el dato sigue mal');
+
+  const rescatado = con.mas_60.clientes.find((x) => /OSYA/.test(x.nombre));
+  cierto(/NO de Siigo/.test(rescatado.nota || ''),
+    'y la fila dice que el nombre no viene de Siigo, para que nadie lo de por corregido');
+
+  /* El que no esta en la lista conciliada NO se inventa. */
+  cierto(/Sin razón social en Siigo · NIT 999999999/.test(t1),
+    'y al que no esta en la lista conciliada no se le inventa un nombre');
+
+  /* El digito de verificacion no puede impedir el cruce: la cartera trae
+     nueve digitos y la plataforma diez. */
+  const alReves = listasDeCartera(
+    { total: 1000, detalle: [{ nit: '9006411565', nombre: null, saldo: 1000, facturas: 1,
+      por_antiguedad: { 'mas de 90': 1000 } }] },
+    'nada', [{ nit: '900641156', nombre: 'OSYA OCUPACIONAL IPS S.A.S' }]);
+  cierto(/OSYA/.test(alReves.mas_60.clientes[0].nombre),
+    'y el cruce funciona en los dos sentidos del digito de verificacion');
+}
+
 const m90 = l.mas_90_sin_el_mayor;
 
 iguales(m90.apartado.nombre, 'MALL PLAZA', 'se aparta al de mayor saldo');

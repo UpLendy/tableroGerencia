@@ -36,7 +36,7 @@ const enTramos = (fila, tramos) =>
  * @param excluir  nombre del cliente que tapa el resto. Si no se da, se toma
  *                 el mayor, que es lo que BPM quería ver apartado.
  */
-export function listasDeCartera(cartera, excluir = null) {
+export function listasDeCartera(cartera, excluir = null, empresas = null) {
   const c = cartera || {};
   const detalle = Array.isArray(c.detalle) ? c.detalle : [];
   if (!detalle.length) {
@@ -60,9 +60,44 @@ export function listasDeCartera(cartera, excluir = null) {
      lista de cobro parece un error del informe cuando en realidad es un dato
      que hay que corregir en Siigo. Se dice lo que pasa y se da el NIT, que es
      con lo que se puede buscar. */
+  /* P68 y P97 · ANTES DE RENDIRSE, BUSCAR EL NOMBRE EN LA PLATAFORMA.
+   *
+   * BPM lleva semanas señalando que «5 clientes salen solo con NIT». Es cierto
+   * que Siigo no les tiene razón social —viene vacía o dice «No aplica»—, pero
+   * la plataforma SÍ los conoce: los cuatro que salían hoy estaban, con su
+   * nombre, en la lista de empresas del cruce.
+   *
+   * Es decir, el tablero tenía el nombre a mano y publicaba el NIT pelado. Una
+   * lista de cobro con un número en vez de un cliente obliga a quien la lee a
+   * ir a buscarlo a otra parte, que es justo lo que un informe debe ahorrar.
+   *
+   * Se cruza por NIT con mismoNit(), que ya resuelve el dígito de verificación:
+   * la cartera trae el NIT de nueve dígitos y la plataforma el de diez.
+   *
+   * Si se encuentra, se publica el nombre Y se deja dicho de dónde salió, para
+   * que nadie crea que Siigo ya está corregido: el dato de Siigo sigue mal y
+   * hay que arreglarlo allí. */
+  const dePlataforma = (nit) => {
+    if (!nit || !Array.isArray(empresas)) return null;
+    const e = empresas.find((x) => mismoNit(x.nit, nit) || mismoNit(x.nit_siigo, nit));
+    const nom = e && String(e.nombre || '').trim();
+    return nom && !/^(no aplica|n\/?a\.?)$/i.test(nom) ? nom : null;
+  };
+
   const nombrar = (f) => {
     const n0 = String(f.nombre || '').trim();
     if (n0 && !/^(no aplica|n\/?a\.?)$/i.test(n0)) return { nombre: n0, sin_razon_social: false };
+
+    const rescatado = dePlataforma(f.nit);
+    if (rescatado) {
+      return {
+        nombre: `${rescatado} · NIT ${f.nit}`,
+        sin_razon_social: true,
+        nombre_de_la_plataforma: true,
+        nota: 'El nombre sale de la plataforma, NO de Siigo: en Siigo este NIT sigue sin razón '
+          + 'social y hay que corregirlo allí.',
+      };
+    }
     return {
       nombre: f.nit ? `Sin razón social en Siigo · NIT ${f.nit}` : 'Sin razón social ni NIT en Siigo',
       sin_razon_social: true,
@@ -87,6 +122,7 @@ export function listasDeCartera(cartera, excluir = null) {
       clientes: de90,
       total: de90.reduce((a, f) => a + f.saldo, 0),
       sin_razon_social: de90.filter((f) => f.sin_razon_social).length,
+      nombre_rescatado_de_la_plataforma: de90.filter((f) => f.nombre_de_la_plataforma).length,
       nota: mayor
         ? `Sin ${mayor.nombre}, que solo es el ${pct(mayor.saldo, total)} % de la cartera y `
           + 'tapa al resto en cualquier lista ordenada por saldo. Su cifra va arriba, apartada, no borrada.'
@@ -96,6 +132,7 @@ export function listasDeCartera(cartera, excluir = null) {
       clientes: de60,
       total: de60.reduce((a, f) => a + f.saldo, 0),
       sin_razon_social: de60.filter((f) => f.sin_razon_social).length,
+      nombre_rescatado_de_la_plataforma: de60.filter((f) => f.nombre_de_la_plataforma).length,
       nota: 'Incluye los tramos de 61 a 90 días y de más de 90. Es la antigüedad desde '
         + 'la fecha de la factura, no desde su vencimiento.',
     },

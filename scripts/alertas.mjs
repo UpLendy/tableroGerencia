@@ -1230,7 +1230,12 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
   corte.procedencia = procedencia(corte);
   corte.mes_11 = mesOnce(corte.venc, corte.venc60);
   if (corte.cartera) {
-    corte.cartera_listas = listasDeCartera(corte.cartera);
+    /* El tercer argumento es la lista de empresas del cruce: es de donde se
+       rescata el nombre de los terceros que en Siigo no tienen razon social.
+       adjuntarCartera corre antes que esto en los tres caminos, asi que ya
+       esta puesta. */
+    corte.cartera_listas = listasDeCartera(corte.cartera, null,
+      (corte.conciliacion && corte.conciliacion.empresas) || null);
     corte.mora_45 = moraA45(corte.cartera, noSeBloquean, anexos);
     /* A quién le tocaría el bloqueo a los 60. Se calcula, no se ejecuta: el
        botón escribe en la plataforma de formación y eso va aparte. */
