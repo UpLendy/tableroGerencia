@@ -59,6 +59,37 @@ segundo no caduca solo. Por eso: **releer, no recordar.** Y al terminar un
 bloque grande, mejor empezar sesión nueva: una sesión nueva con este archivo
 delante arranca leyendo.
 
+### 1.2 La evidencia se saca en el momento, no después
+
+**Un punto no se cierra cuando el código funciona: se cierra cuando existe la
+prueba.** Y la prueba se saca en el mismo momento en que se termina el trabajo,
+con la verificación por el conector todavía en pantalla.
+
+La regla de BPM es suya y es explícita: *lo que no esté en su Drive o en Trello
+con captura fechada no cuenta como entregado*. Da igual que lleve meses
+funcionando. Si no hay prueba, para ellos no está hecho, y tienen razón en
+exigirla.
+
+Qué es una evidencia válida aquí:
+
+- la **salida literal** de la herramienta del conector que sirve ese dato,
+- con la **fecha y hora de generación** que la propia salida trae,
+- y una línea diciendo **qué punto cierra** y qué pedían.
+
+No vale una captura de la pantalla, ni «ya está en el código», ni una prueba en
+verde. Ellos no miran nada de eso.
+
+Por qué en el momento y no al final: dejarlo para después obliga a volver a
+deducir qué se tocó, a reconstruir qué salida lo demuestra y a comprobar otra
+vez que sigue ahí. Es trabajo hecho dos veces, y es cuando se cuelan los puntos
+que se dan por entregados sin estarlo. Ya pasó: hay trabajo terminado hace
+meses que BPM tiene anotado como no entregado —P45 «sin captura», P63 «sigue
+contando desde la factura», P44 mostrándose en cero— porque nadie sacó la
+prueba el día que se hizo.
+
+**El código va por delante de la evidencia, y esa brecha es la que retrasa el
+cierre.** Programar un punto más no acerca el cierre; demostrar quince sí.
+
 ---
 
 ## 2. Toda sección de la ficha tiene que servirla alguna herramienta
