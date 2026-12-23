@@ -261,25 +261,46 @@
    "por_que_el_tablero_no_lo_informa": "Con el costo que el tablero puede leer hoy, el margen bruto saldria en 96,1 %, y la meta que aprobo BPM el 28 de noviembre dice «presencial e ingenieros ≥ 40 %». Nadie pone una meta del 40 % a algo que da 96: lo que falta no es el calculo, es casi todo el costo. Publicarlo asi se leeria como un error del tablero, y una cifra que circula no se recoge.",
    "medido": {
     "fecha": "2026-12-23",
-    "criterio": "Ingreso por linea del cruce de 2026-11 contra el costo de ventas leido de las compras de Siigo (grupo 61 del PUC) de octubre y noviembre",
-    "total": 4038110,
+    "criterio": "Ventas por linea de los ultimos 12 meses contra TODAS las cuentas del PUC que aparecen en las compras de Siigo entre 2025-12-01 y 2026-11-30",
+    "total": 109046984,
     "hallazgos": [
-     "Ingreso por linea de noviembre: Capacitacion presencial y servicios de ingenieros $62.671.684 · Capacitacion virtual $33.315.800 · Tramites INVIMA $6.909.360 · Aptos medicos y laboratorio $586.000. Total $103.482.844.",
-     "Costo de ventas que el tablero lee, de octubre y noviembre juntos: $3.787.210 en «Servicios de laboratorio» (cuenta 61559503) y $250.900 en «Servicios adquiridos en la nube» (cuenta 61559508). Total $4.038.110.",
-     "Margen que saldria con eso: 96,1 %. Solo entra el grupo 61 del PUC; los gastos de administracion son costo indirecto y repartirlos entre lineas es una decision que el propio documento de BPM dejo pendiente."
+     "FALTA LA NOMINA, y es lo primero. En las 45 cuentas que traen las compras no estan los sueldos, ni las prestaciones, ni los aportes. Si estan dotacion, bienestar, examenes medicos y los honorarios del contador. El motivo no es que falte clasificarla: en Siigo la nomina no se registra como factura de compra, y el tablero lee /v1/purchases. Por esa via no se puede ver nunca.",
+     "Con lo que hay: ventas de 12 meses $1.028.919.333 contra $108.983.384 de costo de ventas y gastos, el 10,6 %. Quedaria un 89,4 % de «utilidad», que no es una utilidad: es lo que sale cuando falta el costo mas grande de un negocio de servicios.",
+     "El costo de ventas de 12 meses son $33.480.601 en cuatro cuentas, y el 70,5 % de eso es «Servicios de laboratorio» ($23.592.920).",
+     "CORRECCION de una cifra que UpLendy dio antes el 23 de diciembre: se dijo que el costo de laboratorio era «seis veces» el ingreso de su linea. Esa comparacion mezclaba dos meses de costo con un mes de ingreso. Medido bien, a doce meses los dos: $23.592.920 de costo contra $57.306.550 de ingreso, o sea 41,2 % de costo y 58,8 % de margen, que cumple de sobra su meta del 25 %. No hay anomalia en esa linea."
     ]
    },
-   "la_cifra_que_pidio_bpm_no_cuadra": "Y hay un choque que hay que resolver antes de calcular nada. BPM definio el 22 de diciembre que lo de LABORATORIO —ingreso y costo— va a la linea de INGENIEROS. Pero el tablero tiene una linea propia llamada «Aptos medicos y laboratorio», con $586.000 de ingreso en noviembre, y el costo de laboratorio son $3.787.210. Si el costo se mueve a ingenieros y el ingreso se queda donde esta, las DOS lineas quedan mal: una con ingreso y sin su costo, y la otra cargando un costo que no le corresponde del todo. Ademas el costo de laboratorio es SEIS VECES el ingreso de la linea que lleva su nombre, y eso por si solo merece una explicacion.",
+   "la_cifra_que_pidio_bpm_no_cuadra": "Sigue en pie el choque del laboratorio, aunque la alarma de las «seis veces» quedo descartada. BPM definio el 22 de diciembre que lo de laboratorio, ingreso y costo, va a la linea de ingenieros. El tablero tiene una linea «Aptos medicos y laboratorio» con ingreso propio que a doce meses factura $57.306.550 y cumple su meta. Si el costo se mueve a ingenieros y el ingreso se queda, las DOS lineas quedan mal.",
    "lo_que_falta_confirmar": [
-    "¿El INGRESO de laboratorio tambien se mueve a la linea de ingenieros, o solo el costo? Si es solo el costo, por que.",
-    "¿Que pasa entonces con la linea «Aptos medicos y laboratorio»? ¿Se queda solo con aptos medicos y se renombra?",
-    "¿Por que el costo de laboratorio ($3.787.210 en dos meses) es seis veces el ingreso de esa linea ($586.000 en noviembre)? O el ingreso esta en otra linea, o hay servicio prestado sin facturar, o el costo es de otra cosa.",
-    "¿Se publica el margen contando solo el grupo 61, diciendo que es un margen SIN costos indirectos y que por eso da 96 %? ¿O se espera a que BPM reparta la administracion entre lineas?"
+    "De donde sale la NOMINA. Es lo que falta para que cualquier margen signifique algo, y no se puede leer por la via de las compras.",
+    "¿El ingreso de laboratorio tambien se mueve a la linea de ingenieros, o solo el costo? Si es solo el costo, por que.",
+    "¿A que linea va cada una de las cuatro cuentas del grupo 61?",
+    "Tres cuentas del grupo 51 que podrian ser costo directo y no gasto: procesamiento electronico de datos ($11,4 M), cumplimiento ($5,8 M) y examenes medicos ($1,18 M).",
+    "Que hace la cuenta 41350107 «Examenes de laboratorio» ($63.600) dentro de las compras: el grupo 41 es de ingresos."
    ],
    "lo_que_si_se_puede_hacer": "El ingreso por linea ya se publica, neto de notas credito y con la resta a la vista (P56). Y la meta de cada linea ya se reparte como pidio BPM, con la participacion de los ultimos doce meses (P58). Lo unico que falta para el margen es el costo: en cuanto se sepa que cuentas entran y a que linea va cada una, el calculo es inmediato.",
    "consultado_el": "2026-12-23",
    "fuente": "Corte del 2026-12-23: ingreso por linea del cruce de noviembre y costos leidos de las compras de Siigo.",
    "que_haria_falta": "Que BPM conteste las cuatro preguntas de arriba. La tercera —lo del laboratorio— conviene mirarla aunque no se construya el margen, porque apunta a algo que puede estar mal clasificado."
+  },
+  {
+   "id": "rentabilidad_por_cliente",
+   "punto_bpm": "P55",
+   "lo_que_pidio_bpm": "Rentabilidad por cliente y utilidad. BPM dio la regla el 28 de noviembre: los gastos del mes en Siigo se reparten entre los clientes segun sus ventas del mes.",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "Las compras de Siigo traen 45 cuentas del PUC en los ultimos 12 meses, por $109.046.984. La regla se puede aplicar en cuanto se sepa cuales de esas cuentas son «gastos».",
+   "motivo": "medido_fuera_del_tablero",
+   "por_que_el_tablero_no_lo_informa": "Falta decidir que cuentas entran, y falta la nomina, que no esta en las compras. Repartir solo lo que hoy se lee daria a todos los clientes una rentabilidad altisima y ningun cliente saldria nunca negativo, de modo que la meta —«ningun cliente grande con margen negativo»— estaria siempre en verde sin medir nada.",
+   "lo_que_si_se_puede_hacer": "UpLendy entrego el 23 de diciembre la lista completa de las 45 cuentas con su valor, agrupadas por grupo contable y con una propuesta de lectura, para que BPM solo tenga que marcar cuales entran y adonde van. Es mas facil contestar sobre una lista que en abstracto.",
+   "lo_que_falta_confirmar": [
+    "Que cuentas del PUC cuentan como «gastos del mes» para el reparto.",
+    "Si «segun sus ventas del mes» se refiere a las ventas de Siigo del mes cerrado.",
+    "Que es un «cliente grande», que la meta nombra y no esta definido.",
+    "De donde sale la nomina, por el mismo motivo que en P54."
+   ],
+   "consultado_el": "2026-12-23",
+   "fuente": "Lectura de solo lectura de las compras de Siigo entre 2025-12-01 y 2026-11-30, hecha por UpLendy para preparar esta clasificacion.",
+   "que_haria_falta": "Que BPM marque la lista entregada. Con eso el reparto se aplica de inmediato."
   }
  ]
 }
