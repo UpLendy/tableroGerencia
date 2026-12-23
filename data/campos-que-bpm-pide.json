@@ -126,6 +126,34 @@
    "consultado_el": "2026-12-22",
    "fuente": "Rastreo sobre los 42 cortes publicados en el repositorio desde el 2026-10-01, el mismo historial con el que se contesto P39.",
    "que_haria_falta": "Que BPM diga de donde salen sus dos cifras y de que dia. Si las dos venian de pantalla en fechas distintas, no es doble conteo sino lo de P39: un mes cerrado cuya cifra se movio, y eso ya esta publicado con su serie."
+  },
+  {
+   "id": "conciliacion_de_cartera_12_al_18_de_noviembre",
+   "punto_bpm": "P67",
+   "lo_que_pidio_bpm": "Las diferencias de $9,0 millones y $2,3 millones de la conciliacion de cartera del 12 al 18 de noviembre",
+   "existe_en_la_plataforma": false,
+   "donde_vive": "En ninguna parte del tablero para esas fechas: data/cartera.json y data/conciliacion.json se publicaron por primera vez el 18 de noviembre de 2026. Entre el 12 y el 17 el tablero no publicaba cartera, de modo que una conciliacion de esa ventana no pudo salir de aqui.",
+   "motivo": "medido_fuera_del_tablero",
+   "por_que_el_tablero_no_lo_informa": "No se puede explicar una diferencia sin saber entre que dos cifras se calculo. Se rastrearon las dos contra el repositorio, que guarda la cartera publicada de todos los dias desde el 18 de noviembre, y ninguna corresponde a nada que el tablero publicara.",
+   "medido": {
+    "fecha": "2026-12-23",
+    "criterio": "Rastreo de los saldos publicados en data/cartera.json entre el 10 y el 20 de noviembre de 2026, y busqueda de terceros con saldo cercano a 9,0 y a 2,3 millones",
+    "total": 0,
+    "hallazgos": [
+     "El tablero no publico cartera antes del 18 de noviembre de 2026: ese dia nacieron data/cartera.json y data/conciliacion.json. Para el 12 al 17 no hay nada nuestro contra lo que conciliar.",
+     "El 18 de noviembre la cartera bruta del tablero era $80.671.602,33, repartida en $42.895.713 hasta 30 dias, $7.862.709 de 31 a 60, $1.348.760 de 61 a 90 y $28.564.419 a mas de 90.",
+     "Ningun tercero tenia ese dia un saldo cercano a 9,0 millones. Los unicos cercanos a 2,3 millones eran INTEGRATIVA AGROPECUARIA ($2.188.000) y DISLICORES ($2.086.000), y ninguno de los dos es una diferencia: son saldos.",
+     "El unico movimiento de ese orden en la ventana fue el del 19 de noviembre, cuando la cartera bajo $2.495.300 de un dia para otro."
+    ]
+   },
+   "la_cifra_que_pidio_bpm_no_cuadra": "Las dos cifras son DIFERENCIAS, no saldos, y no se puede reconstruir una diferencia sin saber que dos numeros se restaron.",
+   "lo_que_si_se_puede_hacer": "Si BPM dice contra que se comparo y de que dia, se rastrea igual que se rastreo el 1.805 de P41: el repositorio guarda el corte y la cartera de todos los dias desde el 18 de noviembre, y se puede decir exactamente que publicaba el tablero esa fecha y que significaba cada campo. Para fechas anteriores al 18 no hay nada nuestro que rastrear, y eso tambien es una respuesta.",
+   "lo_que_falta_confirmar": [
+    "Entre que dos cifras se calcularon los $9,0 millones y los $2,3 millones, y de que dia es cada una. Sin eso no hay diferencia que explicar."
+   ],
+   "consultado_el": "2026-12-23",
+   "fuente": "Rastreo sobre las versiones de data/cartera.json publicadas entre el 10 y el 20 de noviembre de 2026, el mismo historial con el que se contestaron P39 y P41.",
+   "que_haria_falta": "Que BPM entregue la conciliacion del 12 al 18 de noviembre con sus dos columnas, o al menos diga de donde salio cada lado de la resta."
   }
  ]
 }
