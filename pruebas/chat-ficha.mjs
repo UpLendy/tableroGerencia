@@ -703,5 +703,79 @@ console.log('\n-- un dato personal se niega como decision, no como limitacion --
     'y un campo que falta por otro motivo no lleva la advertencia de datos personales');
 }
 
+/* ------------------------------------------------------------------
+   P108 · una cifra medida FUERA del tablero se publica como tal
+
+   El tablero no recibe el desglose de aprobados y sin pagar, asi que para
+   contestar el punto hubo que medirlo contra la base. Eso es legitimo y hay
+   que escribirlo con tres cosas pegadas: el criterio, la fecha, y que NO es
+   una cifra del tablero. Sin ellas, en dos semanas nadie sabe con que regla
+   salio ni si se puede recalcular, y acaba citandose como si el tablero la
+   sostuviera.
+
+   Se prueba ademas que lo que falta por confirmar salga COMO tal. El 0 de
+   renovaciones sobre 5.578 es sospechoso: puede que el campo que lo mide no
+   se llene nunca en estos registros, y publicarlo como un hecho seria
+   justamente el error que llevamos toda la semana corrigiendo.
+   ------------------------------------------------------------------ */
+console.log('\n-- lo medido fuera del tablero lleva criterio, fecha y aviso --');
+{
+  const c = {
+    corte: '2026-12-22', meses: [],
+    campos_que_bpm_pide: { campos: [{
+      id: 'aprobados_sin_pagar', punto_bpm: 'P108',
+      lo_que_pidio_bpm: '135 renovaciones aprobadas y sin pagar',
+      existe_en_la_plataforma: true, donde_vive: 'cert_pay y percentage',
+      motivo: 'medido_fuera_del_tablero',
+      por_que_el_tablero_no_lo_informa: 'Ningun endpoint entrega el desglose.',
+      medido: {
+        fecha: '2026-12-22', criterio: 'percentage de 0,75 a 0,99 y cert_pay = false',
+        total: 5578, por_canal: { empresa: 300, particular: 5278 },
+        renovaciones: 267, primeras_certificaciones: 5311,
+        como_se_distingue_una_renovacion: 'Por re-inscripcion. No por previous_attempts, que da 0.',
+        por_empresa_mayores: [
+          { empresa: 'Grupo Éxito', n: 258, ojo: 'RETIRADO por BPM el 28 de noviembre de 2026' },
+          { empresa: 'Cinépolis', n: 4 },
+        ],
+      },
+      la_cifra_que_pidio_bpm_no_cuadra: 'Ninguna de las dos cifras es 135.',
+      lo_que_si_se_puede_hacer: 'Es agregado, no lleva dato personal.',
+      lo_que_falta_confirmar: ['El criterio excluye el 100 %.', 'El 0 de renovaciones es sospechoso.'],
+      que_haria_falta: 'Que BPM diga de donde sale su 135.', fuente: 'Consulta de solo lectura.',
+    }] },
+  };
+  const f = fichaDelCorte(c);
+  cierto(/MEDIDO FUERA DEL TABLERO el 2026-12-22/.test(f), 'se dice que se midio fuera, y cuando');
+  cierto(/percentage de 0,75 a 0,99 y cert_pay = false/.test(f),
+    'con el criterio exacto, que es lo que permite recalcularla');
+  cierto(/5\.578 en total · empresa 300 · particular 5\.278/.test(f), 'el resultado repartido por canal');
+  cierto(/Grupo Éxito: 258 — OJO: RETIRADO/.test(f),
+    'y la mayor sale con la advertencia que la vacia de sentido');
+  cierto(/Cinépolis: 4\b/.test(f) && !/Cinépolis: 4 —/.test(f),
+    'mientras una sin advertencia no lleva una inventada');
+  cierto((f.match(/TODAVÍA SIN CONFIRMAR/g) || []).length === 2,
+    'las dos dudas salen marcadas como pendientes, no como hallazgos');
+  cierto(/Ninguna de las dos cifras es 135/.test(f),
+    'y se dice que la cifra que ellos citan no cuadra con lo medido');
+  cierto(/267 son RENOVACIONES y 5\.311 son primeras certificaciones/.test(f),
+    'el total se reparte entre renovaciones y primeras certificaciones');
+  cierto(/las dos partes suman el total/.test(f),
+    'y se dice que el reparto cuadra, que es lo que permite fiarse de el');
+  cierto(/No por previous_attempts/.test(f),
+    'y se deja escrito por que via se midio, porque la otra via daba 0 y habria enganado');
+
+  /* Si el reparto NO sumara, no se debe decir que suma. */
+  const malSumado = { ...c, campos_que_bpm_pide: { campos: [{ ...c.campos_que_bpm_pide.campos[0],
+    medido: { ...c.campos_que_bpm_pide.campos[0].medido, primeras_certificaciones: 5000 } }] } };
+  cierto(!/las dos partes suman el total/.test(fichaDelCorte(malSumado)),
+    'y si el reparto no cuadrara, no se afirmaria que cuadra');
+
+  /* Un campo sin medicion no debe fabricar la linea. */
+  const sinMedir = { ...c, campos_que_bpm_pide: { campos: [
+    { ...c.campos_que_bpm_pide.campos[0], medido: undefined, lo_que_falta_confirmar: undefined }] } };
+  cierto(!/MEDIDO FUERA DEL TABLERO/.test(fichaDelCorte(sinMedir)),
+    'y si no se midio nada, no se dice que se midio');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

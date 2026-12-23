@@ -56,13 +56,50 @@
    "punto_bpm": "P108",
    "lo_que_pidio_bpm": "135 renovaciones aprobadas y sin pagar, por empresa y canal",
    "existe_en_la_plataforma": true,
-   "donde_vive": "La plataforma distingue las certificaciones completas Y PAGADAS: su propio control de calidad reporta 118.205 sobre un universo de 160.471 registros de inscripcion. El estado de pago existe; lo que no llega es el desglose.",
-   "motivo": "no_expuesto",
-   "por_que_el_tablero_no_lo_informa": "Ninguno de los nueve endpoints que lee el tablero entrega las renovaciones aprobadas y sin pagar repartidas por empresa y canal. El tablero recibe el agregado, no el desglose, asi que no puede confirmar ni desmentir la cifra de 135.",
-   "lo_que_si_se_puede_hacer": "Esta pedida POR EMPRESA Y CANAL, es decir agregada, asi que no lleva un solo dato personal y se puede entregar sin ningun reparo. Sale de la base con una consulta.",
+   "donde_vive": "En la base de la plataforma, en DOS campos y no en uno. `cert_pay` (booleano) dice si esta pagada. `percentage` (float) lleva el estado: 0,75 a 0,99 es APROBADA —paso el examen final y esta pendiente de certificar— y 1 es COMPLETADA o certificada. Aprobada y completada no son dos campos: son dos valores del mismo. Una certificacion cuenta como vigente cuando percentage = 1, cert_pay = true y hay cert_date. El tablero no recibe este desglose; su control de calidad solo reporta el agregado de 118.205 completas y pagadas.",
+   "motivo": "medido_fuera_del_tablero",
+   "por_que_el_tablero_no_lo_informa": "Ninguno de los nueve endpoints que lee el tablero entrega este desglose, asi que lo de abajo NO es una cifra del tablero: se midio contra la base y se escribe aqui con su fecha para que conste de donde sale.",
+   "lo_que_si_se_puede_hacer": "Esta pedido POR EMPRESA Y CANAL, es decir agregado, asi que no lleva un solo dato personal y se entrega sin reparo. Y al repartirlo aparece lo que de verdad decide: de los 300 del canal empresa, 258 son de Grupo Éxito, que BPM dio por RETIRADO el 28 de noviembre y que no certifica desde octubre. Son saldos viejos de un cliente que ya no existe. Descontandolos quedan unos 42 entre Arcos Dorados, Cinepolis, Royal Films y una cola con una o dos cada una. 42 se puede gestionar; 5.578 solo asusta.",
    "consultado_el": "2026-12-22",
-   "fuente": "Medido contra el corte del 2026-12-22: la cifra 135 no aparece en ninguna parte de lo que publica el tablero.",
-   "que_haria_falta": "Sacar el desglose de la base y, si BPM quiere verlo en el tablero de forma permanente, exponerlo en un endpoint para que entre en cada corte en vez de ser una foto suelta."
+   "fuente": "Consulta de solo lectura a la base de la plataforma el 2026-12-22, hecha por UpLendy para contestar este punto. NO es una cifra del tablero y el tablero no puede recalcularla: si se quiere ver aqui de forma permanente, hay que exponerla en un endpoint.",
+   "que_haria_falta": "Que BPM diga de donde sale su cifra de 135 y con que criterio la conto. Y que se aclare lo de los 300 de empresa, porque contradice la regla de la propia plataforma. Si quieren el indicador en el tablero y no una foto suelta, exponer cert_pay y percentage agregados por empresa y canal en un endpoint.",
+   "medido": {
+    "fecha": "2026-12-22",
+    "criterio": "percentage de 0,75 a 0,99 (aprobadas, aun no certificadas) y cert_pay = false",
+    "total": 5578,
+    "por_canal": {
+     "empresa": 300,
+     "particular": 5278
+    },
+    "renovaciones": 267,
+    "primeras_certificaciones": 5311,
+    "como_se_distingue_una_renovacion": "Por re-inscripcion: la persona ya tiene un certificado PAGADO del mismo curso en otro registro user_course. No por previous_attempts, que cuenta los reintentos dentro del mismo registro —ese campo existe y funciona, lo usan 339 registros— y que para esto da 0.",
+    "por_empresa_mayores": [
+     {
+      "empresa": "Grupo Éxito",
+      "n": 258,
+      "ojo": "RETIRADO por BPM el 28 de noviembre de 2026"
+     },
+     {
+      "empresa": "Arcos Dorados",
+      "n": 16,
+      "ojo": "repartido entre sus dos codigos, uno marcado Disabled"
+     },
+     {
+      "empresa": "Cinépolis",
+      "n": 4
+     },
+     {
+      "empresa": "Royal Films",
+      "n": 3
+     }
+    ]
+   },
+   "la_cifra_que_pidio_bpm_no_cuadra": "BPM habla de «135 renovaciones aprobadas y sin pagar». Medidas son 267, de un total de 5.578 aprobados y sin pagar. No es 135 ni el doble exacto, asi que hay que saber con que criterio contaron: puede que midieran solo un canal, solo un curso o una ventana de fechas.",
+   "lo_que_falta_confirmar": [
+    "Los 300 del canal empresa no deberian existir. En la plataforma, a los usuarios de empresa se les pone cert_pay = true automaticamente porque certifican gratis, de modo que un usuario de empresa con cert_pay = false es una combinacion que la regla no permite. Puede que sean anteriores a esa regla, o que «canal empresa» aqui se decida por el codigo de referido y no por el mismo campo con el que la plataforma decide el cobro. Hay que aclararlo antes de cobrarle a nadie: 258 de esos 300 son de un cliente retirado.",
+    "Queda sin mirar un grupo distinto y quiza mas interesante: los que tienen percentage = 1 (completados) y cert_pay = false. Esos ya terminaron el curso entero sin pagar, y no entran en esta cuenta porque la pregunta era por los APROBADOS."
+   ]
   }
  ]
 }

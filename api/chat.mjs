@@ -1431,7 +1431,34 @@ export function fichaDelCorte(c) {
           + 'ni lo estimes: explica el motivo y ofrece la vía de abajo.');
       }
       L.push(`- Por qué el tablero no lo informa: ${x.por_que_el_tablero_no_lo_informa}`);
+      /* Lo medido FUERA del tablero se publica con su criterio y su fecha, y
+         diciendo que no es una cifra del tablero. Sin esas tres cosas, dentro
+         de dos semanas nadie sabe si se puede volver a calcular ni con qué
+         regla salió, y acaba citándose como si el tablero la sostuviera. */
+      const md = x.medido;
+      if (md) {
+        L.push(`- MEDIDO FUERA DEL TABLERO el ${md.fecha}, con este criterio: ${md.criterio}.`);
+        L.push(`- Resultado: ${nf(md.total)} en total`
+          + (md.por_canal
+            ? ` · empresa ${nf(md.por_canal.empresa)} · particular ${nf(md.por_canal.particular)}`
+            : '') + '.');
+        if (md.renovaciones != null) {
+          const suma = Number(md.renovaciones) + Number(md.primeras_certificaciones || 0);
+          L.push(`- De esos ${nf(md.total)}: ${nf(md.renovaciones)} son RENOVACIONES `
+            + `y ${nf(md.primeras_certificaciones)} son primeras certificaciones pendientes de pago`
+            + (suma === Number(md.total) ? ' (las dos partes suman el total).' : '.'));
+          if (md.como_se_distingue_una_renovacion) {
+            L.push(`- Cómo se distingue una renovación: ${md.como_se_distingue_una_renovacion}`);
+          }
+        }
+        for (const e of (md.por_empresa_mayores || [])) {
+          L.push(`  · ${e.empresa}: ${nf(e.n)}${e.ojo ? ` — OJO: ${e.ojo}` : ''}`);
+        }
+      }
       if (x.lo_que_si_se_puede_hacer) L.push(`- LO QUE SÍ SE PUEDE HACER: ${x.lo_que_si_se_puede_hacer}`);
+      for (const q of (x.lo_que_falta_confirmar || [])) {
+        L.push(`- TODAVÍA SIN CONFIRMAR: ${q}`);
+      }
       if (x.la_cifra_que_pidio_bpm_no_cuadra) L.push(`- OJO: ${x.la_cifra_que_pidio_bpm_no_cuadra}`);
       L.push(`- Qué haría falta: ${x.que_haria_falta}`);
       L.push(`- De dónde sale esto: ${x.fuente}`);
