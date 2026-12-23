@@ -1,306 +1,308 @@
 {
- "version": 1,
- "nota": "Campos que BPM ha pedido como indicador y que hoy NO se publican en el tablero. Se distingue el motivo porque cada uno se resuelve de una forma distinta y por una persona distinta: 'no_expuesto' es un dato que existe en la base y que ningun endpoint entrega; 'no_diligenciado' es un campo que si llega y que casi nadie llena; y 'habeas_data' es un dato que se puede sacar y que NO debe ir en el tablero, que es una decision y no una limitacion.",
- "campos": [
-  {
-   "id": "sede",
-   "punto_bpm": "P43",
-   "lo_que_pidio_bpm": "471 usuarios sin sede, por empresa",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "users.user_store_id (referencia a la colección stores: st_name, st_location, st_status, st_enterprise_id). En user_course NO hay sede: se llega a ella a través del usuario.",
-   "motivo": "no_expuesto",
-   "por_que_el_tablero_no_lo_informa": "El tablero lee nueve endpoints fijos de la plataforma de formación (certificaciones, empresas, recompra, serie, vencimientos, atribucion, cursos, calidad-dato). Ninguno expone la sede, así que no es que no se haya mirado: no llega.",
-   "cobertura": {
-    "con_dato": 4356,
-    "de": 158278,
-    "sin_dato": 153922,
-    "nota_empresas": "De los 61.336 usuarios con código de empresa, 56.986 (93 %) no tienen sede asignada."
-   },
-   "la_cifra_que_pidio_bpm_no_cuadra": "BPM pide «471 usuarios sin sede». Los usuarios sin sede son 153.922, no 471. Antes de construir nada hay que saber de dónde sale ese 471, porque no corresponde a ninguna medida de la plataforma.",
-   "consultado_el": "2026-12-22",
-   "fuente": "Consulta directa a la base de la plataforma de formación, hecha el 2026-12-22 a petición de UpLendy. Las cifras son de esa consulta, NO del tablero: el tablero no puede comprobarlas mientras la sede no se exponga.",
-   "que_haria_falta": "Dos cosas, y las dos son de BPM. Primera, exponer la sede en un endpoint para que el tablero pueda leerla. Segunda, y más importante: diligenciarla. Con el 93 % vacío, un reporte por sede dejaría invisible a nueve de cada diez personas, de modo que exponerla sin llenarla no sirve de nada."
-  },
-  {
-   "id": "vendedor",
-   "punto_bpm": "V21",
-   "lo_que_pidio_bpm": "Ventas por vendedor (7.15): revisar si la factura de Siigo trae el vendedor",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "El campo `seller` de la factura de Siigo.",
-   "motivo": "no_diligenciado",
-   "por_que_el_tablero_no_lo_informa": "Aquí sí llega y sí se lee: el tablero lo mide en cada corte y lo publica en cartera.json (vendedor_en_la_factura). Lo que pasa es que casi nunca viene puesto.",
-   "cobertura": {
-    "con_dato": 9,
-    "de": 4057,
-    "nota_empresas": "Además Siigo entrega un identificador de usuario (1077, 318), no un nombre, así que ni siquiera esos 9 se pueden atribuir a una persona sin que BPM diga quién es cada identificador."
-   },
-   "consultado_el": "2026-12-22",
-   "fuente": "Medido por el tablero contra Siigo en el corte del 2026-12-22. Esta cifra se recalcula sola en cada corte.",
-   "que_haria_falta": "Que se diligencie el vendedor al emitir la factura, y que BPM entregue la equivalencia entre identificador y persona. Con 9 de 4.057 un reparto por vendedor no representaría las ventas."
-  },
-  {
-   "id": "detalle_nominal_de_las_renovaciones",
-   "punto_bpm": "P49",
-   "lo_que_pidio_bpm": "Tasa de renovacion: el detalle de las 107 renovaciones anticipadas de julio",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "En los registros de inscripcion a curso de la base de la plataforma, persona por persona.",
-   "motivo": "habeas_data",
-   "por_que_el_tablero_no_lo_informa": "El tablero publica agregados. Una lista de 107 personas identificadas es dato personal, y este tablero no es un archivo cerrado: lo consulta un conector de IA y su contenido se copia a chats, documentos y carpetas compartidas. Publicar nombres ahi seria ponerlos a circular sin finalidad declarada, sin responsable del tratamiento y sin control de quien los copia. Por eso el detalle nominal NO va en el tablero, y no es que no se pueda sacar.",
-   "lo_que_si_se_puede_hacer": "UpLendy puede extraerlo de la base con un par de scripts y entregarlo por un canal controlado, a una persona concreta de BPM que quede como responsable, diciendo para que se va a usar. Eso cubre la duda real de BPM, que es legitima: julio trae 107 renovaciones anticipadas y agosto una sola, con cohortes parecidas, y hay que poder comprobar que son renovaciones y no reemisiones del mismo certificado a los pocos dias.",
-   "consultado_el": "2026-12-22",
-   "fuente": "Decision de UpLendy, no una limitacion tecnica. La duda que la motiva se mide en el tablero: la cohorte de julio y la de agosto estan publicadas con sus cifras.",
-   "que_haria_falta": "Que BPM pida la extraccion por el canal adecuado y nombre al responsable del tratamiento. El tablero seguira publicando la tasa, las cohortes y la comprobacion por dos caminos; el listado nominal se entrega aparte o no se entrega."
-  },
-  {
-   "id": "renovaciones_aprobadas_sin_pagar",
-   "punto_bpm": "P108",
-   "lo_que_pidio_bpm": "135 renovaciones aprobadas y sin pagar, por empresa y canal",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "En la base de la plataforma, en DOS campos y no en uno. `cert_pay` (booleano) dice si esta pagada. `percentage` (float) lleva el estado: 0,75 a 0,99 es APROBADA —paso el examen final y esta pendiente de certificar— y 1 es COMPLETADA o certificada. Aprobada y completada no son dos campos: son dos valores del mismo. Una certificacion cuenta como vigente cuando percentage = 1, cert_pay = true y hay cert_date. El tablero no recibe este desglose; su control de calidad solo reporta el agregado de 118.205 completas y pagadas.",
-   "motivo": "medido_fuera_del_tablero",
-   "por_que_el_tablero_no_lo_informa": "Ninguno de los nueve endpoints que lee el tablero entrega este desglose, asi que lo de abajo NO es una cifra del tablero: se midio contra la base y se escribe aqui con su fecha para que conste de donde sale.",
-   "lo_que_si_se_puede_hacer": "Esta pedido POR EMPRESA Y CANAL, es decir agregado, asi que no lleva un solo dato personal y se entrega sin reparo. Y al repartirlo aparece lo que de verdad decide: de los 300 del canal empresa, 258 son de Grupo Éxito, que BPM dio por RETIRADO el 28 de noviembre y que no certifica desde octubre. Son saldos viejos de un cliente que ya no existe. Descontandolos quedan unos 42 entre Arcos Dorados, Cinepolis, Royal Films y una cola con una o dos cada una. 42 se puede gestionar; 5.578 solo asusta.",
-   "consultado_el": "2026-12-22",
-   "fuente": "Consulta de solo lectura a la base de la plataforma el 2026-12-22, hecha por UpLendy para contestar este punto. NO es una cifra del tablero y el tablero no puede recalcularla: si se quiere ver aqui de forma permanente, hay que exponerla en un endpoint.",
-   "que_haria_falta": "Que BPM diga de donde sale su cifra de 135 y con que criterio la conto. Y que se aclare lo de los 300 de empresa, porque contradice la regla de la propia plataforma. Si quieren el indicador en el tablero y no una foto suelta, exponer cert_pay y percentage agregados por empresa y canal en un endpoint.",
-   "medido": {
-    "fecha": "2026-12-22",
-    "criterio": "percentage de 0,75 a 0,99 (aprobadas, aun no certificadas) y cert_pay = false",
-    "total": 5578,
-    "por_canal": {
-     "empresa": 300,
-     "particular": 5278
+  "version": 1,
+  "nota": "Campos que BPM ha pedido como indicador y que hoy NO se publican en el tablero. Se distingue el motivo porque cada uno se resuelve de una forma distinta y por una persona distinta: 'no_expuesto' es un dato que existe en la base y que ningun endpoint entrega; 'no_diligenciado' es un campo que si llega y que casi nadie llena; y 'habeas_data' es un dato que se puede sacar y que NO debe ir en el tablero, que es una decision y no una limitacion.",
+  "campos": [
+    {
+      "id": "sede",
+      "punto_bpm": "P43",
+      "lo_que_pidio_bpm": "471 usuarios sin sede, por empresa",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "users.user_store_id (referencia a la colección stores: st_name, st_location, st_status, st_enterprise_id). En user_course NO hay sede: se llega a ella a través del usuario.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "El tablero lee nueve endpoints fijos de la plataforma de formación (certificaciones, empresas, recompra, serie, vencimientos, atribucion, cursos, calidad-dato). Ninguno expone la sede, así que no es que no se haya mirado: no llega.",
+      "cobertura": {
+        "con_dato": 4356,
+        "de": 158278,
+        "sin_dato": 153922,
+        "nota_empresas": "De los 61.336 usuarios con código de empresa, 56.986 (93 %) no tienen sede asignada."
+      },
+      "la_cifra_que_pidio_bpm_no_cuadra": "BPM pide «471 usuarios sin sede». Los usuarios sin sede son 153.922, no 471. Antes de construir nada hay que saber de dónde sale ese 471, porque no corresponde a ninguna medida de la plataforma.",
+      "consultado_el": "2026-12-22",
+      "fuente": "Consulta directa a la base de la plataforma de formación, hecha el 2026-12-22 a petición de UpLendy. Las cifras son de esa consulta, NO del tablero: el tablero no puede comprobarlas mientras la sede no se exponga.",
+      "que_haria_falta": "Dos cosas, y las dos son de BPM. Primera, exponer la sede en un endpoint para que el tablero pueda leerla. Segunda, y más importante: diligenciarla. Con el 93 % vacío, un reporte por sede dejaría invisible a nueve de cada diez personas, de modo que exponerla sin llenarla no sirve de nada."
     },
-    "renovaciones": 267,
-    "primeras_certificaciones": 5311,
-    "como_se_distingue_una_renovacion": "Por re-inscripcion: la persona ya tiene un certificado PAGADO del mismo curso en otro registro user_course. No por previous_attempts, que cuenta los reintentos dentro del mismo registro —ese campo existe y funciona, lo usan 339 registros— y que para esto da 0.",
-    "por_empresa_mayores": [
-     {
-      "empresa": "Grupo Éxito",
-      "n": 258,
-      "ojo": "RETIRADO por BPM el 28 de noviembre de 2026"
-     },
-     {
-      "empresa": "Arcos Dorados",
-      "n": 16,
-      "ojo": "repartido entre sus dos codigos, uno marcado Disabled"
-     },
-     {
-      "empresa": "Cinépolis",
-      "n": 4
-     },
-     {
-      "empresa": "Royal Films",
-      "n": 3
-     }
-    ]
-   },
-   "la_cifra_que_pidio_bpm_no_cuadra": "BPM habla de «135 renovaciones aprobadas y sin pagar». Medidas son 267, de un total de 5.578 aprobados y sin pagar. No es 135 ni el doble exacto, asi que hay que saber con que criterio contaron: puede que midieran solo un canal, solo un curso o una ventana de fechas.",
-   "lo_que_falta_confirmar": [
-    "Los 300 del canal empresa no deberian existir. En la plataforma, a los usuarios de empresa se les pone cert_pay = true automaticamente porque certifican gratis, de modo que un usuario de empresa con cert_pay = false es una combinacion que la regla no permite. Puede que sean anteriores a esa regla, o que «canal empresa» aqui se decida por el codigo de referido y no por el mismo campo con el que la plataforma decide el cobro. Hay que aclararlo antes de cobrarle a nadie: 258 de esos 300 son de un cliente retirado.",
-    "Queda sin mirar un grupo distinto y quiza mas interesante: los que tienen percentage = 1 (completados) y cert_pay = false. Esos ya terminaron el curso entero sin pagar, y no entran en esta cuenta porque la pregunta era por los APROBADOS."
-   ]
-  },
-  {
-   "id": "canal_ingenieros_doble_conteo",
-   "punto_bpm": "P41",
-   "lo_que_pidio_bpm": "Canal Ingenieros sin doble conteo (1.915 vs 1.805)",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "Las dos cifras que cita BPM son del orden de las CERTIFICACIONES y las PERSONAS de un mes, no del canal de ingenieros: la plataforma de tramites tiene 39 expedientes en total (7 cerrados y 32 abiertos), dos ordenes de magnitud por debajo.",
-   "motivo": "medido_fuera_del_tablero",
-   "por_que_el_tablero_no_lo_informa": "No hay ningun doble conteo que corregir mientras no se sepa que se comparo. Se rastrearon las dos cifras contra los 42 cortes publicados desde octubre, que es el historial completo del repositorio.",
-   "medido": {
-    "fecha": "2026-12-22",
-    "criterio": "Busqueda de los valores 1915 y 1805 en TODOS los campos de los 42 cortes publicados en el repositorio desde el 2026-10-01",
-    "total": 1,
-    "hallazgos": [
-     "1.805 SI es una cifra nuestra, y significo dos cosas distintas en dos momentos: el 2026-11-02 era las CERTIFICACIONES de octubre, y del 2026-11-10 al 2026-11-12 era las PERSONAS de octubre (con las certificaciones en 1.847). El mismo numero, dos magnitudes, diez dias de diferencia.",
-     "1.915 NO ha existido nunca, en ningun campo de ningun corte publicado. Lo mas parecido que publica el tablero son las 1.913 personas de noviembre."
-    ]
-   },
-   "la_cifra_que_pidio_bpm_no_cuadra": "De las dos cifras, una es nuestra y la otra no. Comparar las personas de noviembre contra las de octubre no es un doble conteo: son dos meses distintos.",
-   "lo_que_si_se_puede_hacer": "Si BPM dice de donde tomo el 1.915 y de que dia, se rastrea igual que se rastreo el 1.805: el repositorio guarda el corte de todos los dias y se puede decir exactamente que publicaba el tablero esa fecha y que significaba cada campo.",
-   "lo_que_falta_confirmar": [
-    "De donde sale el 1.915 y de que fecha. Sin eso no hay doble conteo que buscar: lo unico medible hoy es que esa cifra no la publico el tablero."
-   ],
-   "consultado_el": "2026-12-22",
-   "fuente": "Rastreo sobre los 42 cortes publicados en el repositorio desde el 2026-10-01, el mismo historial con el que se contesto P39.",
-   "que_haria_falta": "Que BPM diga de donde salen sus dos cifras y de que dia. Si las dos venian de pantalla en fechas distintas, no es doble conteo sino lo de P39: un mes cerrado cuya cifra se movio, y eso ya esta publicado con su serie."
-  },
-  {
-   "id": "conciliacion_de_cartera_12_al_18_de_noviembre",
-   "punto_bpm": "P67",
-   "lo_que_pidio_bpm": "Las diferencias de $9,0 millones y $2,3 millones de la conciliacion de cartera del 12 al 18 de noviembre",
-   "existe_en_la_plataforma": false,
-   "donde_vive": "En ninguna parte del tablero para esas fechas: data/cartera.json y data/conciliacion.json se publicaron por primera vez el 18 de noviembre de 2026. Entre el 12 y el 17 el tablero no publicaba cartera, de modo que una conciliacion de esa ventana no pudo salir de aqui.",
-   "motivo": "medido_fuera_del_tablero",
-   "por_que_el_tablero_no_lo_informa": "No se puede explicar una diferencia sin saber entre que dos cifras se calculo. Se rastrearon las dos contra el repositorio, que guarda la cartera publicada de todos los dias desde el 18 de noviembre, y ninguna corresponde a nada que el tablero publicara.",
-   "medido": {
-    "fecha": "2026-12-23",
-    "criterio": "Rastreo de los saldos publicados en data/cartera.json entre el 10 y el 20 de noviembre de 2026, y busqueda de terceros con saldo cercano a 9,0 y a 2,3 millones",
-    "total": 0,
-    "hallazgos": [
-     "El tablero no publico cartera antes del 18 de noviembre de 2026: ese dia nacieron data/cartera.json y data/conciliacion.json. Para el 12 al 17 no hay nada nuestro contra lo que conciliar.",
-     "El 18 de noviembre la cartera bruta del tablero era $80.671.602,33, repartida en $42.895.713 hasta 30 dias, $7.862.709 de 31 a 60, $1.348.760 de 61 a 90 y $28.564.419 a mas de 90.",
-     "Ningun tercero tenia ese dia un saldo cercano a 9,0 millones. Los unicos cercanos a 2,3 millones eran INTEGRATIVA AGROPECUARIA ($2.188.000) y DISLICORES ($2.086.000), y ninguno de los dos es una diferencia: son saldos.",
-     "El unico movimiento de ese orden en la ventana fue el del 19 de noviembre, cuando la cartera bajo $2.495.300 de un dia para otro."
-    ]
-   },
-   "la_cifra_que_pidio_bpm_no_cuadra": "Las dos cifras son DIFERENCIAS, no saldos, y no se puede reconstruir una diferencia sin saber que dos numeros se restaron.",
-   "lo_que_si_se_puede_hacer": "Si BPM dice contra que se comparo y de que dia, se rastrea igual que se rastreo el 1.805 de P41: el repositorio guarda el corte y la cartera de todos los dias desde el 18 de noviembre, y se puede decir exactamente que publicaba el tablero esa fecha y que significaba cada campo. Para fechas anteriores al 18 no hay nada nuestro que rastrear, y eso tambien es una respuesta.",
-   "lo_que_falta_confirmar": [
-    "Entre que dos cifras se calcularon los $9,0 millones y los $2,3 millones, y de que dia es cada una. Sin eso no hay diferencia que explicar."
-   ],
-   "consultado_el": "2026-12-23",
-   "fuente": "Rastreo sobre las versiones de data/cartera.json publicadas entre el 10 y el 20 de noviembre de 2026, el mismo historial con el que se contestaron P39 y P41.",
-   "que_haria_falta": "Que BPM entregue la conciliacion del 12 al 18 de noviembre con sus dos columnas, o al menos diga de donde salio cada lado de la resta."
-  },
-  {
-   "id": "cruce_certificado_contra_facturado_octubre_noviembre",
-   "punto_bpm": "P66",
-   "lo_que_pidio_bpm": "El cruce de certificado contra facturado de octubre y noviembre, y «las 169 de mas». La entrega del 7 de diciembre fue rechazada el 8.",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "En el cruce del tablero. La cifra de 169 SI es nuestra y esta identificada.",
-   "motivo": "medido_fuera_del_tablero",
-   "por_que_el_tablero_no_lo_informa": "Hoy si lo informa: el cruce mes a mes publica cada mes con sus dos puntas, lo que falta facturar y lo que se facturo de mas. Lo que faltaba el 7 de diciembre era que octubre saliera como mes propio.",
-   "medido": {
-    "fecha": "2026-12-23",
-    "criterio": "Rastreo del valor 169 en las 44 versiones publicadas de data/conciliacion.json desde el 1 de noviembre, y revision del Excel entregado el 7 de diciembre",
-    "total": 1,
-    "hallazgos": [
-     "LAS 169 SON DE OCTUBRE, Y SON NUESTRAS: el 18 de noviembre de 2026, primer dia en que existio data/conciliacion.json, el cruce de octubre publicaba 169 facturadas de mas, 170 sin facturar y un neto de -1.",
-     "Al dia siguiente, el 19 de noviembre, esa misma cifra de octubre pasaba a 240 de mas. La de mas se movio 71 unidades en un dia.",
-     "Lo que se entrego el 7 de diciembre fue el cruce de NOVIEMBRE —141 de mas y 69 sin facturar, neto 72— y el saldo acumulado de junio a octubre. El cruce de octubre como mes propio no iba, y se habia pedido octubre Y noviembre. Esa es la razon mas probable del rechazo del 8 de diciembre.",
-     "El Excel entregado el 7 de diciembre es coherente consigo mismo: sus diez empresas con exceso suman 141, las sin facturar suman 69, y su fila TOTAL dice 72, que es la resta. Coincide con lo que el tablero publicaba el 4 de diciembre."
-    ]
-   },
-   "lo_que_si_se_puede_hacer": "Ya esta hecho: el cruce mes a mes publica cada mes con las dos puntas separadas, de junio a octubre, y el mes cerrado sale ademas con su detalle por empresa. Septiembre es el ejemplo de por que hacia falta: su diferencia neta es -33 y por debajo lleva 340 sin facturar y 373 facturadas de mas.",
-   "lo_que_falta_confirmar": [
-    "Si BPM sigue queriendo el cruce de octubre con el detalle por empresa, como el del mes cerrado, y no solo su linea en el mes a mes. Eso se puede publicar, pero conviene decidirlo antes: el detalle por empresa de un mes viejo se recalcula con los datos de hoy y por eso se mueve, que es lo que paso con las 169."
-   ],
-   "consultado_el": "2026-12-23",
-   "fuente": "Rastreo sobre las 44 versiones publicadas de data/conciliacion.json y sobre el archivo Conciliacion-cartera-BPM-7dic2026.xlsx que se entrego.",
-   "que_haria_falta": "Nada de BPM para la cifra: queda identificada. Si quieren el detalle por empresa de octubre aparte, decirlo."
-  },
-  {
-   "id": "las_cuatro_fallas_del_3_de_diciembre",
-   "punto_bpm": "P74",
-   "lo_que_pidio_bpm": "Las 4 fallas del 3 de diciembre. Tres estan corregidas y vigentes; falta mostrar la cuarta, «la lista de empresas del dia».",
-   "existe_en_la_plataforma": false,
-   "donde_vive": "No consta en ninguna parte cuales fueron las cuatro. Lo que si consta es que al dia siguiente, el 4 de diciembre, se corrigieron cinco cosas de golpe.",
-   "motivo": "medido_fuera_del_tablero",
-   "por_que_el_tablero_no_lo_informa": "No se puede mostrar la correccion de una falla que no esta escrita en ningun sitio. Se rastreo el repositorio y lo unico que hay son los cambios del dia siguiente.",
-   "medido": {
-    "fecha": "2026-12-23",
-    "criterio": "Rastreo de los commits del repositorio entre el 2 y el 5 de diciembre de 2026",
-    "total": 5,
-    "hallazgos": [
-     "El 4 de diciembre se corrigieron cinco cosas, y es muy probable que entre ellas esten las cuatro: (1) la cartera dice quien es cada cliente y la mora de 90 dias es la del tramo; (2) las partes del cruce suman su total, y comparable no es lo mismo que total; (3) el saldo acumulado muestra sus dos columnas y el neto; (4) queda fijado como se resuelve un NIT con digito de verificacion; (5) Alimentia tiene su regla, y un mes cerrado no se mide con un filtro movil.",
-     "«La lista de empresas del dia» NO corresponde a ninguna de esas cinco, ni a nada que el tablero publique: el corte saca las certificaciones POR MES, no por dia. Una lista diaria de empresas no existe, y la plataforma tampoco la expone."
-    ]
-   },
-   "la_cifra_que_pidio_bpm_no_cuadra": "El punto habla de cuatro fallas y de una lista que no se corresponde con nada publicado. Sin saber cuales eran las cuatro no se puede mostrar que esten corregidas, aunque probablemente lo esten.",
-   "lo_que_si_se_puede_hacer": "Que BPM mire las cinco lineas de arriba y diga cuales eran las cuatro. Las que esten ahi se pueden mostrar funcionando una por una, porque todas se pueden comprobar hoy por el conector.",
-   "lo_que_falta_confirmar": [
-    "Cuales eran las cuatro fallas del 3 de diciembre.",
-    "Que es «la lista de empresas del dia». Dos lecturas posibles: que pidan que empresas certificaron en una FECHA concreta —y eso la plataforma no lo expone por dia, solo por mes, asi que haria falta un endpoint nuevo del lado de BPM—, o que se refiera a otra cosa que se hablo ese dia de viva voz y no quedo escrita."
-   ],
-   "consultado_el": "2026-12-23",
-   "fuente": "Rastreo de los commits del repositorio del 2 al 5 de diciembre de 2026.",
-   "que_haria_falta": "Una respuesta de BPM a las dos preguntas de arriba. Con eso, los puntos que correspondan se cierran mostrandolos por el conector."
-  },
-  {
-   "id": "recompra_por_empresa_a_doce_meses",
-   "punto_bpm": "P60",
-   "lo_que_pidio_bpm": "Recompra por empresa a 12 meses, cuatro cruces contables y ocho indicadores por ingeniero",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "En la plataforma, pero NO en lo que entrega al tablero con la ventana de hoy.",
-   "motivo": "no_expuesto",
-   "por_que_el_tablero_no_lo_informa": "El endpoint de empresas entrega TRES meses de historia por empresa. Con tres meses no se puede medir una recompra a doce: no es que el calculo este mal hecho, es que faltan nueve meses de datos.",
-   "medido": {
-    "fecha": "2026-12-23",
-    "criterio": "Revision de la ventana que entrega cada endpoint en el corte del 2026-12-23",
-    "total": 3,
-    "hallazgos": [
-     "El endpoint de EMPRESAS entrega 3 meses por empresa: 2026-10, 2026-11 y 2026-12.",
-     "El endpoint de SERIE si entrega 24 meses, desde 2025-01, pero solo totales: certificados, personas y empresas activas. No reparte por empresa, de modo que no sirve para una recompra por empresa.",
-     "Es decir: la historia larga existe en la plataforma, pero la que llega repartida por empresa es de tres meses."
-    ]
-   },
-   "lo_que_si_se_puede_hacer": "Con lo que hay hoy se puede medir la recompra por COHORTE —que es lo que el tablero publica, con su ventana de gracia y su comprobacion por dos caminos— y la actividad por empresa de los ultimos tres meses. Lo que no se puede es la recompra por empresa a doce meses.",
-   "lo_que_falta_confirmar": [
-    "Los cuatro cruces contables y los ocho indicadores por ingeniero no estan definidos en ningun anexo aprobado: hace falta saber cuales son los cuatro y cuales los ocho antes de construir nada."
-   ],
-   "consultado_el": "2026-12-23",
-   "fuente": "Medido contra el corte del 2026-12-23. No es una limitacion del calculo sino de la ventana que entrega la plataforma.",
-   "que_haria_falta": "Ampliar a doce meses la ventana del endpoint de empresas. Es un cambio del lado de la plataforma; en cuanto llegue, el tablero puede medirlo sin mas."
-  },
-  {
-   "id": "valor_del_servicio_al_momento_de_la_venta",
-   "punto_bpm": "P61",
-   "lo_que_pidio_bpm": "El valor del servicio y el cruce de octubre en tres columnas",
-   "existe_en_la_plataforma": false,
-   "donde_vive": "En ninguna parte. BPM entrego el 28 de noviembre las tarifas por empresa (68) y las de tramites de Cencosud (11), y el tablero las usa para valorar. Lo que NO existe es el valor con el que se vendio cada servicio en el momento de venderlo.",
-   "motivo": "no_expuesto",
-   "por_que_el_tablero_no_lo_informa": "Una tarifa vigente hoy no es el precio al que se vendio un servicio hace cuatro meses. El tablero puede valorar con la tarifa pactada y lo dice asi, pero eso es una estimacion, no el valor de la venta. Para el cruce contable hace falta el segundo.",
-   "lo_que_si_se_puede_hacer": "El tablero ya publica el cruce con las columnas que si puede sostener: lo certificado, lo facturado y la diferencia, mes a mes y con las dos puntas separadas (ver P66). Y dice con que tarifa valoro cada empresa y de donde sale esa tarifa.",
-   "lo_que_falta_confirmar": [
-    "Que tres columnas quiere BPM exactamente. Si una de ellas es el valor al que se vendio, hoy no existe en ninguna plataforma y hay que crear el campo en la solicitud de tramites, con la tarifa vigente al momento de la venta. Esta en la COT, seccion 05, como punto F29."
-   ],
-   "consultado_el": "2026-12-23",
-   "fuente": "Anexo de tarifas entregado por BPM el 28 de noviembre de 2026, y el corte del 2026-12-23.",
-   "que_haria_falta": "Crear el campo del valor de venta en la solicitud de tramites. Sin el, el cruce contable no cubre tramites y el valor que se publique sera siempre una estimacion a tarifa, no una venta."
-  },
-  {
-   "id": "margen_bruto_por_linea",
-   "punto_bpm": "P54",
-   "lo_que_pidio_bpm": "Margen bruto por linea de negocio. BPM definio el 22 de diciembre que lo de laboratorio, ingreso y costo, va a la linea de ingenieros.",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "El ingreso por linea se publica en cada corte. El costo sale de las compras de Siigo, pero solo del grupo 61 del PUC.",
-   "motivo": "medido_fuera_del_tablero",
-   "por_que_el_tablero_no_lo_informa": "Con el costo que el tablero puede leer hoy, el margen bruto saldria en 96,1 %, y la meta que aprobo BPM el 28 de noviembre dice «presencial e ingenieros ≥ 40 %». Nadie pone una meta del 40 % a algo que da 96: lo que falta no es el calculo, es casi todo el costo. Publicarlo asi se leeria como un error del tablero, y una cifra que circula no se recoge.",
-   "medido": {
-    "fecha": "2026-12-23",
-    "criterio": "Ventas por linea de los ultimos 12 meses contra TODAS las cuentas del PUC que aparecen en las compras de Siigo entre 2025-12-01 y 2026-11-30",
-    "total": 109046984,
-    "hallazgos": [
-     "FALTA LA NOMINA, y es lo primero. En las 45 cuentas que traen las compras no estan los sueldos, ni las prestaciones, ni los aportes. Si estan dotacion, bienestar, examenes medicos y los honorarios del contador. El motivo no es que falte clasificarla: en Siigo la nomina no se registra como factura de compra, y el tablero lee /v1/purchases. Por esa via no se puede ver nunca.",
-     "Con lo que hay: ventas de 12 meses $1.028.919.333 contra $108.983.384 de costo de ventas y gastos, el 10,6 %. Quedaria un 89,4 % de «utilidad», que no es una utilidad: es lo que sale cuando falta el costo mas grande de un negocio de servicios.",
-     "El costo de ventas de 12 meses son $33.480.601 en cuatro cuentas, y el 70,5 % de eso es «Servicios de laboratorio» ($23.592.920).",
-     "CORRECCION de una cifra que UpLendy dio antes el 23 de diciembre: se dijo que el costo de laboratorio era «seis veces» el ingreso de su linea. Esa comparacion mezclaba dos meses de costo con un mes de ingreso. Medido bien, a doce meses los dos: $23.592.920 de costo contra $57.306.550 de ingreso, o sea 41,2 % de costo y 58,8 % de margen, que cumple de sobra su meta del 25 %. No hay anomalia en esa linea."
-    ]
-   },
-   "la_cifra_que_pidio_bpm_no_cuadra": "Sigue en pie el choque del laboratorio, aunque la alarma de las «seis veces» quedo descartada. BPM definio el 22 de diciembre que lo de laboratorio, ingreso y costo, va a la linea de ingenieros. El tablero tiene una linea «Aptos medicos y laboratorio» con ingreso propio que a doce meses factura $57.306.550 y cumple su meta. Si el costo se mueve a ingenieros y el ingreso se queda, las DOS lineas quedan mal.",
-   "lo_que_falta_confirmar": [
-    "De donde sale la NOMINA. Es lo que falta para que cualquier margen signifique algo, y no se puede leer por la via de las compras.",
-    "¿El ingreso de laboratorio tambien se mueve a la linea de ingenieros, o solo el costo? Si es solo el costo, por que.",
-    "¿A que linea va cada una de las cuatro cuentas del grupo 61?",
-    "Tres cuentas del grupo 51 que podrian ser costo directo y no gasto: procesamiento electronico de datos ($11,4 M), cumplimiento ($5,8 M) y examenes medicos ($1,18 M).",
-    "Que hace la cuenta 41350107 «Examenes de laboratorio» ($63.600) dentro de las compras: el grupo 41 es de ingresos."
-   ],
-   "lo_que_si_se_puede_hacer": "El ingreso por linea ya se publica, neto de notas credito y con la resta a la vista (P56). Y la meta de cada linea ya se reparte como pidio BPM, con la participacion de los ultimos doce meses (P58). Lo unico que falta para el margen es el costo: en cuanto se sepa que cuentas entran y a que linea va cada una, el calculo es inmediato.",
-   "consultado_el": "2026-12-23",
-   "fuente": "Corte del 2026-12-23: ingreso por linea del cruce de noviembre y costos leidos de las compras de Siigo.",
-   "que_haria_falta": "Que BPM conteste las cuatro preguntas de arriba. La tercera —lo del laboratorio— conviene mirarla aunque no se construya el margen, porque apunta a algo que puede estar mal clasificado."
-  },
-  {
-   "id": "rentabilidad_por_cliente",
-   "punto_bpm": "P55",
-   "lo_que_pidio_bpm": "Rentabilidad por cliente y utilidad. BPM dio la regla el 28 de noviembre: los gastos del mes en Siigo se reparten entre los clientes segun sus ventas del mes.",
-   "existe_en_la_plataforma": true,
-   "donde_vive": "Las compras de Siigo traen 45 cuentas del PUC en los ultimos 12 meses, por $109.046.984. La regla se puede aplicar en cuanto se sepa cuales de esas cuentas son «gastos».",
-   "motivo": "medido_fuera_del_tablero",
-   "por_que_el_tablero_no_lo_informa": "Falta decidir que cuentas entran, y falta la nomina, que no esta en las compras. Repartir solo lo que hoy se lee daria a todos los clientes una rentabilidad altisima y ningun cliente saldria nunca negativo, de modo que la meta —«ningun cliente grande con margen negativo»— estaria siempre en verde sin medir nada.",
-   "lo_que_si_se_puede_hacer": "UpLendy entrego el 23 de diciembre la lista completa de las 45 cuentas con su valor, agrupadas por grupo contable y con una propuesta de lectura, para que BPM solo tenga que marcar cuales entran y adonde van. Es mas facil contestar sobre una lista que en abstracto.",
-   "lo_que_falta_confirmar": [
-    "Que cuentas del PUC cuentan como «gastos del mes» para el reparto.",
-    "Si «segun sus ventas del mes» se refiere a las ventas de Siigo del mes cerrado.",
-    "Que es un «cliente grande», que la meta nombra y no esta definido.",
-    "De donde sale la nomina, por el mismo motivo que en P54."
-   ],
-   "consultado_el": "2026-12-23",
-   "fuente": "Lectura de solo lectura de las compras de Siigo entre 2025-12-01 y 2026-11-30, hecha por UpLendy para preparar esta clasificacion.",
-   "que_haria_falta": "Que BPM marque la lista entregada. Con eso el reparto se aplica de inmediato."
-  }
- ]
+    {
+      "id": "vendedor",
+      "punto_bpm": "V21",
+      "lo_que_pidio_bpm": "Ventas por vendedor (7.15): revisar si la factura de Siigo trae el vendedor",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "El campo `seller` de la factura de Siigo.",
+      "motivo": "no_diligenciado",
+      "por_que_el_tablero_no_lo_informa": "Aquí sí llega y sí se lee: el tablero lo mide en cada corte y lo publica en cartera.json (vendedor_en_la_factura). Lo que pasa es que casi nunca viene puesto.",
+      "cobertura": {
+        "con_dato": 9,
+        "de": 4057,
+        "nota_empresas": "Además Siigo entrega un identificador de usuario (1077, 318), no un nombre, así que ni siquiera esos 9 se pueden atribuir a una persona sin que BPM diga quién es cada identificador."
+      },
+      "consultado_el": "2026-12-22",
+      "fuente": "Medido por el tablero contra Siigo en el corte del 2026-12-22. Esta cifra se recalcula sola en cada corte.",
+      "que_haria_falta": "Que se diligencie el vendedor al emitir la factura, y que BPM entregue la equivalencia entre identificador y persona. Con 9 de 4.057 un reparto por vendedor no representaría las ventas."
+    },
+    {
+      "id": "detalle_nominal_de_las_renovaciones",
+      "punto_bpm": "P49",
+      "lo_que_pidio_bpm": "Tasa de renovacion: el detalle de las 107 renovaciones anticipadas de julio",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En los registros de inscripcion a curso de la base de la plataforma, persona por persona.",
+      "motivo": "habeas_data",
+      "por_que_el_tablero_no_lo_informa": "El tablero publica agregados. Una lista de 107 personas identificadas es dato personal, y este tablero no es un archivo cerrado: lo consulta un conector de IA y su contenido se copia a chats, documentos y carpetas compartidas. Publicar nombres ahi seria ponerlos a circular sin finalidad declarada, sin responsable del tratamiento y sin control de quien los copia. Por eso el detalle nominal NO va en el tablero, y no es que no se pueda sacar.",
+      "lo_que_si_se_puede_hacer": "UpLendy puede extraerlo de la base con un par de scripts y entregarlo por un canal controlado, a una persona concreta de BPM que quede como responsable, diciendo para que se va a usar. Eso cubre la duda real de BPM, que es legitima: julio trae 107 renovaciones anticipadas y agosto una sola, con cohortes parecidas, y hay que poder comprobar que son renovaciones y no reemisiones del mismo certificado a los pocos dias.",
+      "consultado_el": "2026-12-22",
+      "fuente": "Decision de UpLendy, no una limitacion tecnica. La duda que la motiva se mide en el tablero: la cohorte de julio y la de agosto estan publicadas con sus cifras.",
+      "que_haria_falta": "Que BPM pida la extraccion por el canal adecuado y nombre al responsable del tratamiento. El tablero seguira publicando la tasa, las cohortes y la comprobacion por dos caminos; el listado nominal se entrega aparte o no se entrega."
+    },
+    {
+      "id": "renovaciones_aprobadas_sin_pagar",
+      "punto_bpm": "P108",
+      "lo_que_pidio_bpm": "135 renovaciones aprobadas y sin pagar, por empresa y canal",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En la base de la plataforma, en DOS campos y no en uno. `cert_pay` (booleano) dice si esta pagada. `percentage` (float) lleva el estado: 0,75 a 0,99 es APROBADA —paso el examen final y esta pendiente de certificar— y 1 es COMPLETADA o certificada. Aprobada y completada no son dos campos: son dos valores del mismo. Una certificacion cuenta como vigente cuando percentage = 1, cert_pay = true y hay cert_date. El tablero no recibe este desglose; su control de calidad solo reporta el agregado de 118.205 completas y pagadas.",
+      "motivo": "medido_fuera_del_tablero",
+      "por_que_el_tablero_no_lo_informa": "Ninguno de los nueve endpoints que lee el tablero entrega este desglose, asi que lo de abajo NO es una cifra del tablero: se midio contra la base y se escribe aqui con su fecha para que conste de donde sale.",
+      "lo_que_si_se_puede_hacer": "Esta pedido POR EMPRESA Y CANAL, es decir agregado, asi que no lleva un solo dato personal y se entrega sin reparo. Y al repartirlo aparece lo que de verdad decide: de los 300 del canal empresa, 258 son de Grupo Éxito, que BPM dio por RETIRADO el 28 de noviembre y que no certifica desde octubre. Son saldos viejos de un cliente que ya no existe. Descontandolos quedan unos 42 entre Arcos Dorados, Cinepolis, Royal Films y una cola con una o dos cada una. 42 se puede gestionar; 5.578 solo asusta.",
+      "consultado_el": "2026-12-22",
+      "fuente": "Consulta de solo lectura a la base de la plataforma el 2026-12-22, hecha por UpLendy para contestar este punto. NO es una cifra del tablero y el tablero no puede recalcularla: si se quiere ver aqui de forma permanente, hay que exponerla en un endpoint.",
+      "que_haria_falta": "Que BPM diga de donde sale su cifra de 135 y con que criterio la conto. Y que se aclare lo de los 300 de empresa, porque contradice la regla de la propia plataforma. Si quieren el indicador en el tablero y no una foto suelta, exponer cert_pay y percentage agregados por empresa y canal en un endpoint.",
+      "medido": {
+        "fecha": "2026-12-22",
+        "criterio": "percentage de 0,75 a 0,99 (aprobadas, aun no certificadas) y cert_pay = false",
+        "total": 5578,
+        "por_canal": {
+          "empresa": 300,
+          "particular": 5278
+        },
+        "renovaciones": 267,
+        "primeras_certificaciones": 5311,
+        "como_se_distingue_una_renovacion": "Por re-inscripcion: la persona ya tiene un certificado PAGADO del mismo curso en otro registro user_course. No por previous_attempts, que cuenta los reintentos dentro del mismo registro —ese campo existe y funciona, lo usan 339 registros— y que para esto da 0.",
+        "por_empresa_mayores": [
+          {
+            "empresa": "Grupo Éxito",
+            "n": 258,
+            "ojo": "RETIRADO por BPM el 28 de noviembre de 2026"
+          },
+          {
+            "empresa": "Arcos Dorados",
+            "n": 16,
+            "ojo": "repartido entre sus dos codigos, uno marcado Disabled"
+          },
+          {
+            "empresa": "Cinépolis",
+            "n": 4
+          },
+          {
+            "empresa": "Royal Films",
+            "n": 3
+          }
+        ]
+      },
+      "la_cifra_que_pidio_bpm_no_cuadra": "BPM habla de «135 renovaciones aprobadas y sin pagar». Medidas son 267, de un total de 5.578 aprobados y sin pagar. No es 135 ni el doble exacto, asi que hay que saber con que criterio contaron: puede que midieran solo un canal, solo un curso o una ventana de fechas.",
+      "lo_que_falta_confirmar": [
+        "Los 300 del canal empresa no deberian existir. En la plataforma, a los usuarios de empresa se les pone cert_pay = true automaticamente porque certifican gratis, de modo que un usuario de empresa con cert_pay = false es una combinacion que la regla no permite. Puede que sean anteriores a esa regla, o que «canal empresa» aqui se decida por el codigo de referido y no por el mismo campo con el que la plataforma decide el cobro. Hay que aclararlo antes de cobrarle a nadie: 258 de esos 300 son de un cliente retirado.",
+        "Queda sin mirar un grupo distinto y quiza mas interesante: los que tienen percentage = 1 (completados) y cert_pay = false. Esos ya terminaron el curso entero sin pagar, y no entran en esta cuenta porque la pregunta era por los APROBADOS."
+      ]
+    },
+    {
+      "id": "canal_ingenieros_doble_conteo",
+      "punto_bpm": "P41",
+      "lo_que_pidio_bpm": "Canal Ingenieros sin doble conteo (1.915 vs 1.805)",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "Las dos cifras que cita BPM son del orden de las CERTIFICACIONES y las PERSONAS de un mes, no del canal de ingenieros: la plataforma de tramites tiene 39 expedientes en total (7 cerrados y 32 abiertos), dos ordenes de magnitud por debajo.",
+      "motivo": "medido_fuera_del_tablero",
+      "por_que_el_tablero_no_lo_informa": "El tablero SI publica la explicacion del par, y la publica desde antes de esta auditoria: el canal Ingenieros va aparte y no se suma, porque si sus personas ya estan contadas dentro del canal empresa, sumar los dos canales cuenta dos veces a la misma gente. Lo que el tablero NO publica es la cifra unificada, porque unirlas exige cruzar las dos bases persona por persona y ese cruce no se ha hecho.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Dos lecturas. Primera: busqueda de los valores 1915 y 1805 en TODOS los campos de los 42 cortes publicados en el repositorio desde el 2026-10-01. Segunda: lectura de la pantalla en produccion (https://tablero-gerencial-chi.vercel.app) el 2026-12-23, que es lo que la primera lectura no miro.",
+        "hallazgos": [
+          "1.805 SI es una cifra nuestra, y significo dos cosas distintas en dos momentos: el 2026-11-02 era las CERTIFICACIONES de octubre, y del 2026-11-10 al 2026-11-12 era las PERSONAS de octubre (con las certificaciones en 1.847). El mismo numero, dos magnitudes, diez dias de diferencia.",
+          "1.915 no aparece en ningun campo de ningun corte publicado. Eso NO significa que la cifra no exista: es del borrador anterior, que es anterior al tablero, y por eso no esta en el historial de cortes. Lo mas parecido que publica el tablero son las 1.913 personas de noviembre.",
+          "El tablero nombra el par y lo explica, en la seccion de volumen del mes: «si las personas del canal Ingenieros ya estan contadas dentro del canal empresa [...] sumar los dos canales cuenta dos veces a la misma gente - es lo que explicaba la diferencia entre 1.915 y 1.805 en el borrador anterior». Texto en public/index.html, lineas 440-446, verificado en produccion el 2026-12-23."
+        ]
+      },
+      "la_cifra_que_pidio_bpm_no_cuadra": "El doble conteo SI esta identificado y nombrado: son las personas del canal Ingenieros contadas dos veces si se suman los dos canales. Lo que no esta resuelto es si efectivamente se repiten, porque eso se decide cruzando las dos bases y no comparando dos totales.",
+      "lo_que_si_se_puede_hacer": "Cruzar las dos bases por el documento de la persona y decir cuantas de las del canal Ingenieros ya estan en el canal empresa. Ese es el dato que cierra el punto. Y si BPM dice de que dia es su 1.915, se rastrea igual que se rastreo el 1.805: el repositorio guarda el corte de todos los dias.",
+      "lo_que_falta_confirmar": [
+        "Si las personas del canal Ingenieros ya estan contadas dentro del canal empresa. Hasta que eso se verifique contra las dos bases, el canal va aparte y no se suma, que es lo que el tablero ya declara.",
+        "De que fecha es el 1.915 que cita BPM, para poder rastrearlo si viene de pantalla y no del borrador."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Rastreo sobre los 42 cortes publicados en el repositorio desde el 2026-10-01 (el mismo historial con el que se contesto P39) y lectura de la pantalla en produccion el 2026-12-23.",
+      "que_haria_falta": "El cruce de las dos bases por documento. Mientras no exista, la postura del tablero es la que ya publica: los canales van separados.",
+      "correccion": "El 2026-12-22 esta ficha afirmaba que el 1.915 «NO ha existido nunca» y que «no hay ningun doble conteo que corregir mientras no se sepa que se comparo». Las dos afirmaciones eran falsas y se corrigieron el 2026-12-23. El error fue de metodo: se busco la cifra en el JSON publicado y no en la pantalla, donde el tablero lleva meses explicando el par. Es el caso de la regla 1 del CLAUDE.md: verificar contra lo que se sirve, no contra lo que se guarda."
+    },
+    {
+      "id": "conciliacion_de_cartera_12_al_18_de_noviembre",
+      "punto_bpm": "P67",
+      "lo_que_pidio_bpm": "Las diferencias de $9,0 millones y $2,3 millones de la conciliacion de cartera del 12 al 18 de noviembre",
+      "existe_en_la_plataforma": false,
+      "donde_vive": "En ninguna parte del tablero para esas fechas: data/cartera.json y data/conciliacion.json se publicaron por primera vez el 18 de noviembre de 2026. Entre el 12 y el 17 el tablero no publicaba cartera, de modo que una conciliacion de esa ventana no pudo salir de aqui.",
+      "motivo": "medido_fuera_del_tablero",
+      "por_que_el_tablero_no_lo_informa": "No se puede explicar una diferencia sin saber entre que dos cifras se calculo. Se rastrearon las dos contra el repositorio, que guarda la cartera publicada de todos los dias desde el 18 de noviembre, y ninguna corresponde a nada que el tablero publicara.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Rastreo de los saldos publicados en data/cartera.json entre el 10 y el 20 de noviembre de 2026, y busqueda de terceros con saldo cercano a 9,0 y a 2,3 millones",
+        "total": 0,
+        "hallazgos": [
+          "El tablero no publico cartera antes del 18 de noviembre de 2026: ese dia nacieron data/cartera.json y data/conciliacion.json. Para el 12 al 17 no hay nada nuestro contra lo que conciliar.",
+          "El 18 de noviembre la cartera bruta del tablero era $80.671.602,33, repartida en $42.895.713 hasta 30 dias, $7.862.709 de 31 a 60, $1.348.760 de 61 a 90 y $28.564.419 a mas de 90.",
+          "Ningun tercero tenia ese dia un saldo cercano a 9,0 millones. Los unicos cercanos a 2,3 millones eran INTEGRATIVA AGROPECUARIA ($2.188.000) y DISLICORES ($2.086.000), y ninguno de los dos es una diferencia: son saldos.",
+          "El unico movimiento de ese orden en la ventana fue el del 19 de noviembre, cuando la cartera bajo $2.495.300 de un dia para otro."
+        ]
+      },
+      "la_cifra_que_pidio_bpm_no_cuadra": "Las dos cifras son DIFERENCIAS, no saldos, y no se puede reconstruir una diferencia sin saber que dos numeros se restaron.",
+      "lo_que_si_se_puede_hacer": "Si BPM dice contra que se comparo y de que dia, se rastrea igual que se rastreo el 1.805 de P41: el repositorio guarda el corte y la cartera de todos los dias desde el 18 de noviembre, y se puede decir exactamente que publicaba el tablero esa fecha y que significaba cada campo. Para fechas anteriores al 18 no hay nada nuestro que rastrear, y eso tambien es una respuesta.",
+      "lo_que_falta_confirmar": [
+        "Entre que dos cifras se calcularon los $9,0 millones y los $2,3 millones, y de que dia es cada una. Sin eso no hay diferencia que explicar."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Rastreo sobre las versiones de data/cartera.json publicadas entre el 10 y el 20 de noviembre de 2026, el mismo historial con el que se contestaron P39 y P41.",
+      "que_haria_falta": "Que BPM entregue la conciliacion del 12 al 18 de noviembre con sus dos columnas, o al menos diga de donde salio cada lado de la resta."
+    },
+    {
+      "id": "cruce_certificado_contra_facturado_octubre_noviembre",
+      "punto_bpm": "P66",
+      "lo_que_pidio_bpm": "El cruce de certificado contra facturado de octubre y noviembre, y «las 169 de mas». La entrega del 7 de diciembre fue rechazada el 8.",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En el cruce del tablero. La cifra de 169 SI es nuestra y esta identificada.",
+      "motivo": "medido_fuera_del_tablero",
+      "por_que_el_tablero_no_lo_informa": "Hoy si lo informa: el cruce mes a mes publica cada mes con sus dos puntas, lo que falta facturar y lo que se facturo de mas. Lo que faltaba el 7 de diciembre era que octubre saliera como mes propio.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Rastreo del valor 169 en las 44 versiones publicadas de data/conciliacion.json desde el 1 de noviembre, y revision del Excel entregado el 7 de diciembre",
+        "total": 1,
+        "hallazgos": [
+          "LAS 169 SON DE OCTUBRE, Y SON NUESTRAS: el 18 de noviembre de 2026, primer dia en que existio data/conciliacion.json, el cruce de octubre publicaba 169 facturadas de mas, 170 sin facturar y un neto de -1.",
+          "Al dia siguiente, el 19 de noviembre, esa misma cifra de octubre pasaba a 240 de mas. La de mas se movio 71 unidades en un dia.",
+          "Lo que se entrego el 7 de diciembre fue el cruce de NOVIEMBRE —141 de mas y 69 sin facturar, neto 72— y el saldo acumulado de junio a octubre. El cruce de octubre como mes propio no iba, y se habia pedido octubre Y noviembre. Esa es la razon mas probable del rechazo del 8 de diciembre.",
+          "El Excel entregado el 7 de diciembre es coherente consigo mismo: sus diez empresas con exceso suman 141, las sin facturar suman 69, y su fila TOTAL dice 72, que es la resta. Coincide con lo que el tablero publicaba el 4 de diciembre."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Ya esta hecho: el cruce mes a mes publica cada mes con las dos puntas separadas, de junio a octubre, y el mes cerrado sale ademas con su detalle por empresa. Septiembre es el ejemplo de por que hacia falta: su diferencia neta es -33 y por debajo lleva 340 sin facturar y 373 facturadas de mas.",
+      "lo_que_falta_confirmar": [
+        "Si BPM sigue queriendo el cruce de octubre con el detalle por empresa, como el del mes cerrado, y no solo su linea en el mes a mes. Eso se puede publicar, pero conviene decidirlo antes: el detalle por empresa de un mes viejo se recalcula con los datos de hoy y por eso se mueve, que es lo que paso con las 169."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Rastreo sobre las 44 versiones publicadas de data/conciliacion.json y sobre el archivo Conciliacion-cartera-BPM-7dic2026.xlsx que se entrego.",
+      "que_haria_falta": "Nada de BPM para la cifra: queda identificada. Si quieren el detalle por empresa de octubre aparte, decirlo."
+    },
+    {
+      "id": "las_cuatro_fallas_del_3_de_diciembre",
+      "punto_bpm": "P74",
+      "lo_que_pidio_bpm": "Las 4 fallas del 3 de diciembre. Tres estan corregidas y vigentes; falta mostrar la cuarta, «la lista de empresas del dia».",
+      "existe_en_la_plataforma": false,
+      "donde_vive": "No consta en ninguna parte cuales fueron las cuatro. Lo que si consta es que al dia siguiente, el 4 de diciembre, se corrigieron cinco cosas de golpe.",
+      "motivo": "medido_fuera_del_tablero",
+      "por_que_el_tablero_no_lo_informa": "No se puede mostrar la correccion de una falla que no esta escrita en ningun sitio. Se rastreo el repositorio y lo unico que hay son los cambios del dia siguiente.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Rastreo de los commits del repositorio entre el 2 y el 5 de diciembre de 2026",
+        "total": 5,
+        "hallazgos": [
+          "El 4 de diciembre se corrigieron cinco cosas, y es muy probable que entre ellas esten las cuatro: (1) la cartera dice quien es cada cliente y la mora de 90 dias es la del tramo; (2) las partes del cruce suman su total, y comparable no es lo mismo que total; (3) el saldo acumulado muestra sus dos columnas y el neto; (4) queda fijado como se resuelve un NIT con digito de verificacion; (5) Alimentia tiene su regla, y un mes cerrado no se mide con un filtro movil.",
+          "«La lista de empresas del dia» NO corresponde a ninguna de esas cinco, ni a nada que el tablero publique: el corte saca las certificaciones POR MES, no por dia. Una lista diaria de empresas no existe, y la plataforma tampoco la expone."
+        ]
+      },
+      "la_cifra_que_pidio_bpm_no_cuadra": "El punto habla de cuatro fallas y de una lista que no se corresponde con nada publicado. Sin saber cuales eran las cuatro no se puede mostrar que esten corregidas, aunque probablemente lo esten.",
+      "lo_que_si_se_puede_hacer": "Que BPM mire las cinco lineas de arriba y diga cuales eran las cuatro. Las que esten ahi se pueden mostrar funcionando una por una, porque todas se pueden comprobar hoy por el conector.",
+      "lo_que_falta_confirmar": [
+        "Cuales eran las cuatro fallas del 3 de diciembre.",
+        "Que es «la lista de empresas del dia». Dos lecturas posibles: que pidan que empresas certificaron en una FECHA concreta —y eso la plataforma no lo expone por dia, solo por mes, asi que haria falta un endpoint nuevo del lado de BPM—, o que se refiera a otra cosa que se hablo ese dia de viva voz y no quedo escrita."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Rastreo de los commits del repositorio del 2 al 5 de diciembre de 2026.",
+      "que_haria_falta": "Una respuesta de BPM a las dos preguntas de arriba. Con eso, los puntos que correspondan se cierran mostrandolos por el conector."
+    },
+    {
+      "id": "recompra_por_empresa_a_doce_meses",
+      "punto_bpm": "P60",
+      "lo_que_pidio_bpm": "Recompra por empresa a 12 meses, cuatro cruces contables y ocho indicadores por ingeniero",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En la plataforma, pero NO en lo que entrega al tablero con la ventana de hoy.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "El endpoint de empresas entrega TRES meses de historia por empresa. Con tres meses no se puede medir una recompra a doce: no es que el calculo este mal hecho, es que faltan nueve meses de datos.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Revision de la ventana que entrega cada endpoint en el corte del 2026-12-23",
+        "total": 3,
+        "hallazgos": [
+          "El endpoint de EMPRESAS entrega 3 meses por empresa: 2026-10, 2026-11 y 2026-12.",
+          "El endpoint de SERIE si entrega 24 meses, desde 2025-01, pero solo totales: certificados, personas y empresas activas. No reparte por empresa, de modo que no sirve para una recompra por empresa.",
+          "Es decir: la historia larga existe en la plataforma, pero la que llega repartida por empresa es de tres meses."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Con lo que hay hoy se puede medir la recompra por COHORTE —que es lo que el tablero publica, con su ventana de gracia y su comprobacion por dos caminos— y la actividad por empresa de los ultimos tres meses. Lo que no se puede es la recompra por empresa a doce meses.",
+      "lo_que_falta_confirmar": [
+        "Los cuatro cruces contables y los ocho indicadores por ingeniero no estan definidos en ningun anexo aprobado: hace falta saber cuales son los cuatro y cuales los ocho antes de construir nada."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Medido contra el corte del 2026-12-23. No es una limitacion del calculo sino de la ventana que entrega la plataforma.",
+      "que_haria_falta": "Ampliar a doce meses la ventana del endpoint de empresas. Es un cambio del lado de la plataforma; en cuanto llegue, el tablero puede medirlo sin mas."
+    },
+    {
+      "id": "valor_del_servicio_al_momento_de_la_venta",
+      "punto_bpm": "P61",
+      "lo_que_pidio_bpm": "El valor del servicio y el cruce de octubre en tres columnas",
+      "existe_en_la_plataforma": false,
+      "donde_vive": "En ninguna parte. BPM entrego el 28 de noviembre las tarifas por empresa (68) y las de tramites de Cencosud (11), y el tablero las usa para valorar. Lo que NO existe es el valor con el que se vendio cada servicio en el momento de venderlo.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "Una tarifa vigente hoy no es el precio al que se vendio un servicio hace cuatro meses. El tablero puede valorar con la tarifa pactada y lo dice asi, pero eso es una estimacion, no el valor de la venta. Para el cruce contable hace falta el segundo.",
+      "lo_que_si_se_puede_hacer": "El tablero ya publica el cruce con las columnas que si puede sostener: lo certificado, lo facturado y la diferencia, mes a mes y con las dos puntas separadas (ver P66). Y dice con que tarifa valoro cada empresa y de donde sale esa tarifa.",
+      "lo_que_falta_confirmar": [
+        "Que tres columnas quiere BPM exactamente. Si una de ellas es el valor al que se vendio, hoy no existe en ninguna plataforma y hay que crear el campo en la solicitud de tramites, con la tarifa vigente al momento de la venta. Esta en la COT, seccion 05, como punto F29."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Anexo de tarifas entregado por BPM el 28 de noviembre de 2026, y el corte del 2026-12-23.",
+      "que_haria_falta": "Crear el campo del valor de venta en la solicitud de tramites. Sin el, el cruce contable no cubre tramites y el valor que se publique sera siempre una estimacion a tarifa, no una venta."
+    },
+    {
+      "id": "margen_bruto_por_linea",
+      "punto_bpm": "P54",
+      "lo_que_pidio_bpm": "Margen bruto por linea de negocio. BPM definio el 22 de diciembre que lo de laboratorio, ingreso y costo, va a la linea de ingenieros.",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "El ingreso por linea se publica en cada corte. El costo sale de las compras de Siigo, pero solo del grupo 61 del PUC.",
+      "motivo": "medido_fuera_del_tablero",
+      "por_que_el_tablero_no_lo_informa": "Con el costo que el tablero puede leer hoy, el margen bruto saldria en 96,1 %, y la meta que aprobo BPM el 28 de noviembre dice «presencial e ingenieros ≥ 40 %». Nadie pone una meta del 40 % a algo que da 96: lo que falta no es el calculo, es casi todo el costo. Publicarlo asi se leeria como un error del tablero, y una cifra que circula no se recoge.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Ventas por linea de los ultimos 12 meses contra TODAS las cuentas del PUC que aparecen en las compras de Siigo entre 2025-12-01 y 2026-11-30",
+        "total": 109046984,
+        "hallazgos": [
+          "FALTA LA NOMINA, y es lo primero. En las 45 cuentas que traen las compras no estan los sueldos, ni las prestaciones, ni los aportes. Si estan dotacion, bienestar, examenes medicos y los honorarios del contador. El motivo no es que falte clasificarla: en Siigo la nomina no se registra como factura de compra, y el tablero lee /v1/purchases. Por esa via no se puede ver nunca.",
+          "Con lo que hay: ventas de 12 meses $1.028.919.333 contra $108.983.384 de costo de ventas y gastos, el 10,6 %. Quedaria un 89,4 % de «utilidad», que no es una utilidad: es lo que sale cuando falta el costo mas grande de un negocio de servicios.",
+          "El costo de ventas de 12 meses son $33.480.601 en cuatro cuentas, y el 70,5 % de eso es «Servicios de laboratorio» ($23.592.920).",
+          "CORRECCION de una cifra que UpLendy dio antes el 23 de diciembre: se dijo que el costo de laboratorio era «seis veces» el ingreso de su linea. Esa comparacion mezclaba dos meses de costo con un mes de ingreso. Medido bien, a doce meses los dos: $23.592.920 de costo contra $57.306.550 de ingreso, o sea 41,2 % de costo y 58,8 % de margen, que cumple de sobra su meta del 25 %. No hay anomalia en esa linea."
+        ]
+      },
+      "la_cifra_que_pidio_bpm_no_cuadra": "Sigue en pie el choque del laboratorio, aunque la alarma de las «seis veces» quedo descartada. BPM definio el 22 de diciembre que lo de laboratorio, ingreso y costo, va a la linea de ingenieros. El tablero tiene una linea «Aptos medicos y laboratorio» con ingreso propio que a doce meses factura $57.306.550 y cumple su meta. Si el costo se mueve a ingenieros y el ingreso se queda, las DOS lineas quedan mal.",
+      "lo_que_falta_confirmar": [
+        "De donde sale la NOMINA. Es lo que falta para que cualquier margen signifique algo, y no se puede leer por la via de las compras.",
+        "¿El ingreso de laboratorio tambien se mueve a la linea de ingenieros, o solo el costo? Si es solo el costo, por que.",
+        "¿A que linea va cada una de las cuatro cuentas del grupo 61?",
+        "Tres cuentas del grupo 51 que podrian ser costo directo y no gasto: procesamiento electronico de datos ($11,4 M), cumplimiento ($5,8 M) y examenes medicos ($1,18 M).",
+        "Que hace la cuenta 41350107 «Examenes de laboratorio» ($63.600) dentro de las compras: el grupo 41 es de ingresos."
+      ],
+      "lo_que_si_se_puede_hacer": "El ingreso por linea ya se publica, neto de notas credito y con la resta a la vista (P56). Y la meta de cada linea ya se reparte como pidio BPM, con la participacion de los ultimos doce meses (P58). Lo unico que falta para el margen es el costo: en cuanto se sepa que cuentas entran y a que linea va cada una, el calculo es inmediato.",
+      "consultado_el": "2026-12-23",
+      "fuente": "Corte del 2026-12-23: ingreso por linea del cruce de noviembre y costos leidos de las compras de Siigo.",
+      "que_haria_falta": "Que BPM conteste las cuatro preguntas de arriba. La tercera —lo del laboratorio— conviene mirarla aunque no se construya el margen, porque apunta a algo que puede estar mal clasificado."
+    },
+    {
+      "id": "rentabilidad_por_cliente",
+      "punto_bpm": "P55",
+      "lo_que_pidio_bpm": "Rentabilidad por cliente y utilidad. BPM dio la regla el 28 de noviembre: los gastos del mes en Siigo se reparten entre los clientes segun sus ventas del mes.",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "Las compras de Siigo traen 45 cuentas del PUC en los ultimos 12 meses, por $109.046.984. La regla se puede aplicar en cuanto se sepa cuales de esas cuentas son «gastos».",
+      "motivo": "medido_fuera_del_tablero",
+      "por_que_el_tablero_no_lo_informa": "Falta decidir que cuentas entran, y falta la nomina, que no esta en las compras. Repartir solo lo que hoy se lee daria a todos los clientes una rentabilidad altisima y ningun cliente saldria nunca negativo, de modo que la meta —«ningun cliente grande con margen negativo»— estaria siempre en verde sin medir nada.",
+      "lo_que_si_se_puede_hacer": "UpLendy entrego el 23 de diciembre la lista completa de las 45 cuentas con su valor, agrupadas por grupo contable y con una propuesta de lectura, para que BPM solo tenga que marcar cuales entran y adonde van. Es mas facil contestar sobre una lista que en abstracto.",
+      "lo_que_falta_confirmar": [
+        "Que cuentas del PUC cuentan como «gastos del mes» para el reparto.",
+        "Si «segun sus ventas del mes» se refiere a las ventas de Siigo del mes cerrado.",
+        "Que es un «cliente grande», que la meta nombra y no esta definido.",
+        "De donde sale la nomina, por el mismo motivo que en P54."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Lectura de solo lectura de las compras de Siigo entre 2025-12-01 y 2026-11-30, hecha por UpLendy para preparar esta clasificacion.",
+      "que_haria_falta": "Que BPM marque la lista entregada. Con eso el reparto se aplica de inmediato."
+    }
+  ]
 }
