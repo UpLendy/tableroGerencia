@@ -7,6 +7,7 @@
    que se pierde dinero de vista, así que se comprueba que lo apartado siga
    saliendo, con su cifra, y no simplemente borrado. */
 import { REGLA, listasDeCartera, cabecera, flujoDeCartera, moraA45, nuncaSeBloquea,
+  ocultarDocumento, nombreDeTercero,
   recompraEnJuego, ventasPorCanal, mesOnce, diasHabiles, sinFacturarDesdeHace,
   festivosEnMedio, porVendedor, bloqueables, DIAS_BLOQUEO, avisoDeBloqueo,
   SALDO_QUE_DA_QUE_PENSAR, codigoDeEmpresa, mismoNit, digitoDeVerificacion, directorioDeEmpresas,
@@ -107,6 +108,69 @@ console.log('\n-- el nombre se rescata solo de la lista conciliada --');
    Las exentas y las retiradas se siguen emparejando con el nombre que da
    Siigo, porque cambiar eso alteraria en silencio a quien alcanza una
    exencion. */
+/* ------------------------------------------------------------------
+   P70 · el documento de una persona natural no se publica
+
+   BPM pidio el 12 de diciembre que la conciliacion se reemitiera sin numeros
+   de documento, y tenia razon: la cartera trae personas naturales y su
+   documento es la cedula. El tablero las publicaba igual que a una empresa,
+   de modo que el nombre y el documento de varias personas salian por el
+   conector y de ahi a chats y documentos compartidos.
+
+   El dato bueno lo da Siigo en person_type y llega en `es_persona_natural`.
+   Mientras un corte no lo traiga, se decide por dos señales a la vez: que el
+   documento no empiece por 8 ni 9 —asi son los NIT de sociedad en Colombia— y
+   que el nombre no lleve sufijo de sociedad.
+
+   El respaldo se equivoca hacia ocultar de mas, a proposito: taparle el
+   identificador a una sociedad extranjera es cosmetico; publicar una cedula
+   no lo es.
+
+   OJO: los datos de esta prueba son INVENTADOS. Una prueba va al repositorio,
+   y meter aqui la cedula de una persona real seria cometer el mismo error que
+   esta prueba existe para impedir.
+   ------------------------------------------------------------------ */
+console.log('\n-- el documento de una persona natural no se publica --');
+{
+  const t = (nit, nombre, flag) => ({ nit, nombre, ...(flag === undefined ? {} : { es_persona_natural: flag }) });
+
+  cierto(ocultarDocumento(t('1012345678', 'NOMBRE APELLIDO SEGUNDOAPELLIDO')),
+    'un documento con pinta de cedula y nombre de persona se oculta');
+  cierto(ocultarDocumento(t('40123456', 'OTRO NOMBRE DE PERSONA')),
+    'tambien uno corto');
+  cierto(!ocultarDocumento(t('900155107', 'EMPRESA EJEMPLO S.A')),
+    'y el NIT de una sociedad colombiana NO se oculta');
+  cierto(!ocultarDocumento(t('11223344', 'SOCIEDAD EXTRANJERA SL')),
+    'ni el de una sociedad extranjera, que se reconoce por su sufijo');
+  cierto(!ocultarDocumento(t('70111222', 'OTRA SOCIEDAD SA')), 'ni con el sufijo SA');
+
+  /* Lo que diga Siigo manda sobre el respaldo, en los dos sentidos. */
+  cierto(!ocultarDocumento(t('1012345678', 'ALGO QUE PARECE PERSONA', false)),
+    'si Siigo dice que NO es persona, se publica aunque el respaldo dijera lo contrario');
+  cierto(ocultarDocumento(t('900155107', 'EMPRESA EJEMPLO S.A.S', true)),
+    'y si Siigo dice que SI lo es, se oculta aunque parezca una sociedad');
+
+  /* El nombre sigue saliendo: ocultar el documento no puede dejar una fila que
+     nadie sepa a quien cobrar. */
+  const r = nombreDeTercero([], '1012345678', 'NOMBRE APELLIDO SEGUNDOAPELLIDO', true);
+  cierto(r.nombre === 'NOMBRE APELLIDO SEGUNDOAPELLIDO', 'el nombre se publica entero');
+  cierto(!/1012345678/.test(r.nombre), 'y el documento no aparece por ningun lado');
+  cierto(r.documento_oculto === true, 'y queda marcado que se oculto, no que falte el dato');
+
+  /* Sin nombre Y con documento oculto no se publica una fila anonima a secas:
+     se dice lo que pasa. */
+  const sinNada = nombreDeTercero([], '1012345678', null, true);
+  cierto(/Persona natural/.test(sinNada.nombre) && !/1012345678/.test(sinNada.nombre),
+    'sin razon social se dice que es una persona natural, sin el numero');
+
+  /* Y en las listas, el campo nit tampoco lo lleva. */
+  const l = listasDeCartera({ total: 1000, detalle: [
+    { nit: '1012345678', nombre: 'NOMBRE APELLIDO SEGUNDOAPELLIDO', saldo: 1000, facturas: 1,
+      por_antiguedad: { 'mas de 90': 1000 } }] }, 'nada', null);
+  cierto(l.mas_60.clientes[0].nit === null,
+    'en la lista el campo nit va vacio, no solo oculto en el texto');
+}
+
 console.log('\n-- la mora usa el mismo rescate, y no cambia los emparejamientos --');
 {
   const cartera = {

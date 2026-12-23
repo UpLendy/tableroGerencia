@@ -17,7 +17,7 @@
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
-import { nombreDeTercero } from '../scripts/vistas-derivadas.mjs';
+import { nombreDeTercero, ocultarDocumento } from '../scripts/vistas-derivadas.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
 import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
@@ -372,7 +372,9 @@ export function fichaDelCorte(c) {
 
     ordenadas.forEach((e) =>
       L.push(
-        `- ${e.nombre}${e.nit ? ` (NIT ${e.nit})` : ' (sin NIT en la plataforma)'}` +
+        /* P70 · en la plataforma hay personas naturales registradas como empresa,
+           con su cedula en el campo del NIT. No se publica. */
+        `- ${e.nombre}${ocultarDocumento(e) ? '' : (e.nit ? ` (NIT ${e.nit})` : ' (sin NIT en la plataforma)')}` +
           `${e.unificada ? ' [códigos unificados]' : ''}: ` +
           ids.map((m) => `${m}=${nf(cuantas(e, m))}`).join(', ') + marca(e),
       ),
@@ -522,13 +524,14 @@ export function fichaDelCorte(c) {
   /* P68 y P97 · el nombre cuando Siigo no lo tiene. La regla vive en
      nombreDeTercero(), en scripts/vistas-derivadas.mjs, junto con el motivo de
      por qué solo se busca en la lista conciliada. Aquí solo se aplica. */
-  const nombreDe = (nit, nombre) =>
-    nombreDeTercero((c.conciliacion && c.conciliacion.empresas) || [], nit, nombre).nombre;
+  const nombreDe = (nit, nombre, t = null) =>
+    nombreDeTercero((c.conciliacion && c.conciliacion.empresas) || [], nit, nombre,
+      ocultarDocumento(t || { nit, nombre })).nombre;
   /* El nombre rescatado ya trae el NIT pegado, porque en las listas de mora y
      de bloqueo no sale por ningún otro lado. Donde la línea YA imprime el NIT
      aparte, repetirlo queda como «... · NIT 900641156 (NIT 900641156)». */
-  const nombreSinRepetirNit = (nit, nombre) => {
-    const x = nombreDe(nit, nombre);
+  const nombreSinRepetirNit = (nit, nombre, t = null) => {
+    const x = nombreDe(nit, nombre, t);
     return nit && x.includes(String(nit)) ? x.replace(new RegExp(`\\s*·?\\s*NIT ${nit}`), '') : x;
   };
 
@@ -578,6 +581,7 @@ export function fichaDelCorte(c) {
         + 'en Siigo, ni aparecen en la lista de empresas conciliada, así que el tablero no puede ponerles '
         + 'nombre sin inventárselo: '
         + sinNombre.sort((a, b) => Number(b.saldo) - Number(a.saldo))
+            .filter((d) => !ocultarDocumento(d))
             .map((d) => `NIT ${d.nit} (${cop(d.saldo)})`).join(' · ')
         + '. Se arregla capturando la razón social en Siigo; mientras tanto salen por su NIT a propósito.');
     }
@@ -600,12 +604,12 @@ export function fichaDelCorte(c) {
       );
       if ((nt.terceros || []).length) {
         L.push(`- Saldos a favor por tercero: ` +
-          nt.terceros.slice(0, 12).map((t) => `${nombreDe(t.nit, t.nombre)} ${cop(t.a_favor)}`).join(' · ') + '.');
+          nt.terceros.slice(0, 12).map((t) => `${nombreDe(t.nit, t.nombre, t)} ${cop(t.a_favor)}`).join(' · ') + '.');
       }
       if ((nt.sin_cruzar || []).length) {
         L.push(`- OJO: ${nf(nt.sin_cruzar.length)} tercero(s) tienen saldo a favor y NO tienen cartera, ` +
           `así que su saldo no resta de ningún lado: ` +
-          nt.sin_cruzar.slice(0, 8).map((t) => `${nombreDe(t.nit, t.nombre)} ${cop(t.a_favor)}`).join(' · ') + '.');
+          nt.sin_cruzar.slice(0, 8).map((t) => `${nombreDe(t.nit, t.nombre, t)} ${cop(t.a_favor)}`).join(' · ') + '.');
       }
     } else {
       /* P64 · El motivo venia con el cuerpo crudo de Siigo pegado: un JSON con
@@ -645,7 +649,7 @@ export function fichaDelCorte(c) {
         L.push(
           `- PAGOS ENTRANTES: entraron ${cop(pg.total)} de ${nf(pg.terceros.length)} cliente(s) ` +
             `en los últimos ${nf(pg.ventana.dias)} días (hasta el ${pg.ventana.hasta}). ` +
-            pg.terceros.slice(0, 10).map((t) => `${nombreDe(t.nit, t.nombre)} ${cop(t.valor)} el ${t.ultimo}`).join(' · ') + '. ' +
+            pg.terceros.slice(0, 10).map((t) => `${nombreDe(t.nit, t.nombre, t)} ${cop(t.valor)} el ${t.ultimo}`).join(' · ') + '. ' +
             `NO CONFUNDIR con el saldo a favor: esto es dinero que entró, no lo que sobra después de pagar. ` +
             `El saldo que el tablero muestra por cliente es el del corte del ${k.corte} y puede ser anterior al pago.`,
         );
@@ -669,7 +673,7 @@ export function fichaDelCorte(c) {
         .forEach((d) => {
           const vt = Object.entries(d.por_antiguedad || {}).filter(([, v]) => Number(v) > 0);
           L.push(
-            `- ${nombreSinRepetirNit(d.nit, d.nombre)} (NIT ${d.nit}): ${cop(d.saldo)} en ${nf(d.facturas)} factura(s), la más vieja de ${nf(d.mas_vieja_dias)} días` +
+            `- ${nombreSinRepetirNit(d.nit, d.nombre, d)}${ocultarDocumento(d) ? '' : ` (NIT ${d.nit})`}: ${cop(d.saldo)} en ${nf(d.facturas)} factura(s), la más vieja de ${nf(d.mas_vieja_dias)} días` +
               (vt.length ? ` · ${vt.map(([t, v]) => `${t} d ${cop(v)}`).join(', ')}` : ''),
           );
         });
@@ -825,7 +829,7 @@ export function fichaDelCorte(c) {
           .sort((a, b) => b.meses_sin_facturar - a.meses_sin_facturar || b.saldo - a.saldo)
           .forEach((e) =>
             L.push(
-              `- ${e.nombre}${e.nit_siigo ? ` (NIT ${e.nit_siigo})` : ''}: certificó ${nf(e.certificado)}, se le facturó ${nf(e.facturado)}, ` +
+              `- ${e.nombre}${ocultarDocumento({ nit: e.nit_siigo, nombre: e.nombre }) ? '' : (e.nit_siigo ? ` (NIT ${e.nit_siigo})` : '')}: certificó ${nf(e.certificado)}, se le facturó ${nf(e.facturado)}, ` +
                 `saldo ${nf(e.saldo)} · ${nf(e.meses_sin_facturar)} mes(es) con certificaciones sin factura`,
             ),
           );

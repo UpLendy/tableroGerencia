@@ -60,10 +60,53 @@ const enTramos = (fila, tramos) =>
  *     las retiradas se siguen emparejando con el nombre que da Siigo, para no
  *     cambiar en silencio a quién alcanza una exención.
  */
-export function nombreDeTercero(empresas, nit, nombre) {
+/** Sufijos que solo lleva una sociedad, nunca una persona. */
+const SUFIJO_DE_SOCIEDAD =
+  /\b(s\.?a\.?s?|ltda|limitada|e\.?u|s\.?c\.?a|s\.?e\.?n\.?c|b\.?i\.?c|cia|compania|compañia|corp|inc|llc|s\.?l|gmbh|societa|p\.?h|propiedad horizontal|ips|eps|fundacion|corporacion|cooperativa|coop|u\.?t|union temporal|consorcio|hotel|banco)\b/i;
+
+/**
+ * ¿Hay que ocultar el documento de este tercero?
+ *
+ * P70 · BPM pidió el 12 de diciembre que la conciliación se reemitiera sin
+ * números de documento, y tenía razón: la cartera trae personas naturales, y
+ * su documento es la cédula. El tablero las publicaba igual que a una empresa,
+ * de modo que el nombre y la cédula de diez personas salían por el conector y
+ * de ahí a chats y documentos compartidos.
+ *
+ * El dato bueno lo da Siigo en person_type y llega en `es_persona_natural`.
+ * Mientras un corte no lo traiga, se decide por dos señales a la vez: que el
+ * documento NO empiece por 8 ni por 9 —así son los NIT de sociedad en
+ * Colombia— y que el nombre no lleve ningún sufijo de sociedad.
+ *
+ * El respaldo se equivoca hacia ocultar de más: a una empresa extranjera se le
+ * puede tapar el identificador, y eso es un detalle cosmético. Publicar una
+ * cédula no lo es.
+ */
+export function ocultarDocumento(t) {
+  if (!t) return false;
+  if (t.es_persona_natural === true) return true;
+  if (t.es_persona_natural === false) return false;
+  const doc = String(t.nit || '').replace(/\D/g, '');
+  if (!doc || /^[89]/.test(doc)) return false;
+  /* Una cedula colombiana tiene entre 6 y 10 digitos, y la plataforma la
+     guarda a veces con su digito de verificacion pegado, que son 11. Un
+     identificador mas corto no es una cedula, y tratarlo como tal solo
+     consigue tapar datos que no hace falta tapar.
+     Esto se descubrio porque «Dr. Leonardo Palacios» y «CAMARON PAISA» estan
+     registrados como empresa en la plataforma con su cedula de 11 digitos en
+     el campo del NIT, y con el tope en 10 se colaban. */
+  if (doc.length < 6 || doc.length > 11) return false;
+  return !SUFIJO_DE_SOCIEDAD.test(String(t.nombre || ''));
+}
+
+export function nombreDeTercero(empresas, nit, nombre, ocultar = false) {
+  /* P70 · con el documento oculto nunca se escribe el numero. Si encima no hay
+     nombre, no queda nada que publicar y se dice asi: tapar el documento no
+     puede convertirse en publicar una fila anonima que nadie sabe cobrar. */
+  const doc = ocultar ? '' : ` · NIT ${nit}`;
   const n0 = String(nombre || '').trim();
   if (n0 && !/^(no aplica|n\/?a\.?)$/i.test(n0)) {
-    return { nombre: n0, sin_razon_social: false };
+    return { nombre: n0, sin_razon_social: false, documento_oculto: !!ocultar };
   }
   if (nit && Array.isArray(empresas)) {
     for (const e of empresas) {
@@ -71,17 +114,26 @@ export function nombreDeTercero(empresas, nit, nombre) {
       const rec = String(e.nombre || '').trim();
       if (!rec || /^(no aplica|n\/?a\.?)$/i.test(rec)) continue;
       return {
-        nombre: `${rec} · NIT ${nit}`,
+        nombre: `${rec}${doc}`,
         sin_razon_social: true,
         nombre_de_la_plataforma: true,
+        documento_oculto: !!ocultar,
         nota: 'El nombre sale de la plataforma, NO de Siigo: en Siigo este NIT sigue sin razón '
           + 'social y hay que corregirlo allí.',
       };
     }
   }
+  if (ocultar) {
+    return {
+      nombre: 'Persona natural sin razón social en Siigo (documento no se publica)',
+      sin_razon_social: true,
+      documento_oculto: true,
+    };
+  }
   return {
     nombre: nit ? `Sin razón social en Siigo · NIT ${nit}` : 'Sin razón social ni NIT en Siigo',
     sin_razon_social: true,
+    documento_oculto: false,
   };
 }
 
@@ -109,10 +161,10 @@ export function listasDeCartera(cartera, excluir = null, empresas = null) {
      lista de cobro parece un error del informe cuando en realidad es un dato
      que hay que corregir en Siigo. Se dice lo que pasa y se da el NIT, que es
      con lo que se puede buscar. */
-  const nombrar = (f) => nombreDeTercero(empresas, f.nit, f.nombre);
+  const nombrar = (f) => nombreDeTercero(empresas, f.nit, f.nombre, ocultarDocumento(f));
 
   const lista = (filas, tramos) => filas
-    .map((f) => ({ nit: f.nit, ...nombrar(f), saldo: enTramos(f, tramos), facturas: f.facturas }))
+    .map((f) => ({ nit: ocultarDocumento(f) ? null : f.nit, ...nombrar(f), saldo: enTramos(f, tramos), facturas: f.facturas }))
     .filter((f) => f.saldo > 0)
     .sort((a, b) => b.saldo - a.saldo);
 
@@ -369,10 +421,11 @@ export function moraA45(cartera, lista = null, anexos = null, empresas = null) {
     .map((f) => {
       const exenta = nuncaSeBloquea(lista, f.nombre, anexos);
       return {
-        nit: f.nit,
+        /* P70 · el documento de una persona natural no sale ni en su campo. */
+        nit: ocultarDocumento(f) ? null : f.nit,
         /* Para MOSTRAR. El emparejamiento de exentas de arriba sigue usando
            f.nombre, el que da Siigo, a propósito. */
-        ...nombreDeTercero(empresas, f.nit, f.nombre),
+        ...nombreDeTercero(empresas, f.nit, f.nombre, ocultarDocumento(f)),
         dias_de_mora: n(f.mas_vieja_dias),
         saldo: n(f.saldo),
         vencido: ['31 a 60', '61 a 90', 'mas de 90'].reduce((a, t) => a + n((f.por_antiguedad || {})[t]), 0),

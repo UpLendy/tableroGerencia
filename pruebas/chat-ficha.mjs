@@ -9,6 +9,7 @@
    ficha ahora lleva la lista entera de empresas con su NIT, quién debe cuánto
    y a quién falta facturarle. Si eso llegara a la vista de Equipo, el chat
    sería la puerta de atrás del tablero. Las dos mitades se prueban juntas. */
+import { ocultarDocumento } from '../scripts/vistas-derivadas.mjs';
 import { fichaDelCorte } from '../api/chat.mjs';
 import { adjuntarCartera } from '../scripts/alertas.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
@@ -80,11 +81,16 @@ console.log('\n-- un cliente nuevo no es una empresa perdida --');
   cierto(nuevas.length > 0, `hay ${nuevas.length} empresas que empezaron en ${mesUlt}`);
   cierto(nuevas.every((e) => fichaGerencia.includes(`${e.nombre}`)), 'todas aparecen');
   cierto(nuevas.every((e) => {
-    const l = fichaGerencia.split('\n').find((x) => x.startsWith('- ' + e.nombre + ' '));
+    /* El renglon ya no siempre lleva « (NIT ...)» detras del nombre: a una
+       persona natural no se le publica el documento (P70), asi que puede
+       venir el nombre y de seguido los dos puntos. */
+    const l = fichaGerencia.split('\n').find((x) => x.startsWith('- ' + e.nombre + ' ')
+      || x.startsWith('- ' + e.nombre + ':'));
     return l && /no aparece antes de/.test(l);
   }), 'y su renglón dice que antes no aparecían, sin llamarlas clientes nuevos');
   cierto(paradas.every((e) => {
-    const l = fichaGerencia.split('\n').find((x) => x.startsWith('- ' + e.nombre + ' '));
+    const l = fichaGerencia.split('\n').find((x) => x.startsWith('- ' + e.nombre + ' ')
+      || x.startsWith('- ' + e.nombre + ':'));
     return l && /sin certificar desde/.test(l);
   }), 'y el de las que sí dejaron de certificar dice desde cuándo');
   cierto(/## Empresas que aparecen por primera vez dentro de la ventana/.test(fichaGerencia),
@@ -111,8 +117,20 @@ if (cartera) {
   cierto(/cartera BRUTA/.test(fichaGerencia), 'y declara que es bruta, no la neta de contabilidad');
   const mayor = [...(cartera.detalle || [])].sort((a, b) => b.saldo - a.saldo)[0];
   cierto(!!mayor && fichaGerencia.includes(mayor.nombre), 'el mayor deudor va con nombre');
-  cierto((cartera.detalle || []).every((d) => fichaGerencia.includes(d.nit)),
+  cierto((cartera.detalle || []).every((d) => fichaGerencia.includes(d.nombre || d.nit)),
     'están todos los terceros con saldo, no una muestra');
+  /* P70 · el documento sale, SALVO el de una persona natural. Las dos
+     direcciones, porque una sola dejaria pasar el error que importa. */
+  const sociedades = (cartera.detalle || []).filter((d) => !ocultarDocumento(d));
+  const personas = (cartera.detalle || []).filter((d) => ocultarDocumento(d));
+  cierto(sociedades.length > 0 && sociedades.every((d) => fichaGerencia.includes(d.nit)),
+    `las ${sociedades.length} sociedades conservan su NIT, que es con lo que se busca en Siigo`);
+  cierto(personas.every((d) => !fichaGerencia.includes(String(d.nit))),
+    personas.length
+      ? `y el documento de las ${personas.length} personas naturales NO aparece en ninguna parte de la ficha`
+      : 'y hoy no hay personas naturales en la cartera');
+  cierto(personas.every((d) => !d.nombre || fichaGerencia.includes(d.nombre)),
+    'aunque su nombre sí, porque sin él la fila no se puede cobrar');
 }
 
 if (conciliacion) {
@@ -141,8 +159,16 @@ if (cartera && (cartera.detalle || []).length) {
      tiene que respetar al imprimirla. */
   const conNit = completo.empresas.filter((e) => e.nit);
   cierto(conNit.length > 0, 'hay empresas con NIT en el corte de Gerencia');
-  cierto(conNit.every((e) => fichaGerencia.includes(`NIT ${e.nit}`)),
-    'Gerencia ve el NIT de cada empresa');
+  /* P70 · en la plataforma hay personas naturales registradas como empresa,
+     con su documento en el campo del NIT. Ese no se publica. */
+  const soc = conNit.filter((e) => !ocultarDocumento(e));
+  const per = conNit.filter((e) => ocultarDocumento(e));
+  cierto(soc.length > 0 && soc.every((e) => fichaGerencia.includes(`NIT ${e.nit}`)),
+    `Gerencia ve el NIT de las ${soc.length} empresas que son sociedades`);
+  cierto(per.every((e) => !fichaGerencia.includes(String(e.nit))),
+    per.length
+      ? `y NO ve el documento de las ${per.length} registradas como empresa que son personas`
+      : 'y hoy ninguna registrada como empresa es una persona natural');
   cierto(conNit.every((e) => !fichaEquipo.includes(e.nit)),
     'el Equipo no ve ni un NIT de empresa');
   cierto(completo.empresas.every((e) => fichaEquipo.includes(e.nombre)),

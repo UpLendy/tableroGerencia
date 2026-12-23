@@ -334,11 +334,23 @@ export async function crearCliente() {
     async terceros() {
       const lista = await paginar('/v1/customers', {});
       const mapa = new Map();
+      /* P70 · QUIEN ES UNA PERSONA NATURAL.
+       *
+       * Siigo lo dice en person_type, y aqui se descartaba junto con todo lo
+       * demas: del maestro solo se guardaba el nombre. Sin ese dato el tablero
+       * no podia distinguir el NIT de una empresa de la CEDULA de una persona,
+       * y publicaba las dos igual.
+       *
+       * Va en un Set colgado del mapa en vez de cambiar el tipo de sus valores,
+       * para no tocar a quien ya lo usa como «documento -> nombre». */
+      const personas = new Set();
       for (const c of lista) {
         const nombre = Array.isArray(c.name) ? c.name.filter(Boolean).join(' ') : String(c.name || '');
-        mapa.set(String(c.identification || '').replace(/\D/g, ''),
-                 (c.commercial_name || nombre || '').trim());
+        const doc = String(c.identification || '').replace(/\D/g, '');
+        mapa.set(doc, (c.commercial_name || nombre || '').trim());
+        if (/^person$/i.test(String(c.person_type || ''))) personas.add(doc);
       }
+      mapa.personas = personas;
       return mapa;
     },
   };

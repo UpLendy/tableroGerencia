@@ -387,6 +387,10 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
     for (const f of x.facturas) t[tramoDe(f.dias)] += f.saldo;
     return {
       nit: x.nit, nombre: x.nombre, saldo: x.saldo,
+      /* P70 · Si Siigo dice que este tercero es una persona natural, se marca
+         aqui para que la ficha publique su nombre SIN su documento. El dato lo
+         da Siigo en person_type; el tablero no lo adivina. */
+      es_persona_natural: !!(terceros && terceros.personas && terceros.personas.has(String(x.nit))),
       facturas: x.facturas.length,
       mas_vieja_dias: x.facturas[0]?.dias ?? null,
       /* La misma antiguedad, contada desde el vencimiento, para las facturas
