@@ -75,13 +75,24 @@ export function mesTipico(cartera, meses = 6) {
 export const METAS = [
   { clave: 'ventas_mes',
     indicador: 'Ventas del mes = facturas en Siigo',
-    meta: '$75.000.000 al mes', semaforo_bpm: '≥ 100 % del ritmo esperado / 90–99 % / < 90 %',
+    meta: '$75.000.000 al mes',
+    /* La etiqueta se recalcula con la meta del mes: dejarla fija haria que la
+       pantalla dijera 75 millones mientras el semaforo mide contra 80. */
+    metaTexto: (c) => '$' + Number((c.meta_ventas && c.meta_ventas.ventas) || 75000000)
+      .toLocaleString('es-CO') + ' al mes'
+      + (c.meta_ventas && c.meta_ventas.origen === 'fijada'
+          ? ' · la fijo ' + (c.meta_ventas.por || 'la Direccion') : ''),
+    semaforo_bpm: '≥ 100 % del ritmo esperado / 90–99 % / < 90 %',
     mejor: 'alto', verde: 100, amarillo: 90, unidad: '% de la meta',
     nota: 'Incluye todo lo que BPM factura, no solo certificaciones. Se mide sobre el último mes cerrado.',
     leer: (c) => {
       const mes = cerrado(c);
       const f = ((c.cartera || {}).facturado_por_mes || {})[mes && mes.id];
-      return f ? pct(f.facturado, 75000000) : null;
+      /* P62.3 · la meta sale de data/metas.json, que la fija la Direccion por
+         mes. Los 75 millones solo se usan si no hay archivo todavia, y en ese
+         caso metaDelMes() ya lo declara en el corte. */
+      const objetivo = (c.meta_ventas && Number(c.meta_ventas.ventas)) || 75000000;
+      return f ? pct(f.facturado, objetivo) : null;
     } },
 
   { clave: 'certificaciones_dia',
@@ -403,7 +414,7 @@ export function evaluar(corte) {
     return {
       clave: m.clave, indicador: m.indicador,
       valor: valor === null ? null : Number(Number(valor).toFixed(2)),
-      unidad: m.unidad, meta: m.meta, semaforo_bpm: m.semaforo_bpm,
+      unidad: m.unidad, meta: (m.metaTexto ? m.metaTexto(c) : m.meta), semaforo_bpm: m.semaforo_bpm,
       mejor: m.mejor, semaforo: color, nota,
     };
   });
@@ -430,7 +441,8 @@ export function evaluar(corte) {
     medidos_sin_meta: MEDIDOS_SIN_META.map((m) => {
       let valor = null;
       try { valor = m.leer(c); } catch { valor = null; }
-      return { clave: m.clave, indicador: m.indicador, meta: m.meta, falta: m.falta, valor };
+      return { clave: m.clave, indicador: m.indicador,
+        meta: (m.metaTexto ? m.metaTexto(c) : m.meta), falta: m.falta, valor };
     }),
   };
 }

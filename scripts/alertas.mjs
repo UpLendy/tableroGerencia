@@ -20,6 +20,7 @@
  * ------------------------------------------------------------------------- */
 
 import { evaluar as evaluarMetas, cobertura39 } from './metas.mjs';
+import { metaDelMes, resumenDeMetas } from './metas-mes.mjs';
 import { evaluar39 } from './indicadores39.mjs';
 import { clasificar, alertasDeInactivas } from './inactivas.mjs';
 import { participacionPorLinea } from './lineas.mjs';
@@ -1191,7 +1192,22 @@ export function alertasDeMetas(corte) {
    consulta: lo que BPM le cobra a Cencosud por cada tramite. No generan
    alerta ni semaforo; estan para poder contestar «cuanto cobramos por una
    renovacion» sin que nadie tenga que abrir el contrato. */
-export function adjuntarReferencias(corte, anexos, campos = null, derivaHistoria = null) {
+export function adjuntarReferencias(corte, anexos, campos = null, derivaHistoria = null,
+                                    metasPorMes = null) {
+  /* P62.3 · LA META DEL MES, LO PRIMERO.
+     Va al principio y fuera de todo `if` porque mas abajo esta función tiene
+     un `return` temprano cuando no hay anexos, y porque participacionPorLinea
+     y la tabla de metas la necesitan las dos: si cada una la resolviera por su
+     cuenta volveriamos a tener la misma cifra en dos sitios, que es justo como
+     empezo esto. (El 23 de diciembre la puse dentro del if de la deriva y
+     `node --check` lo dio por bueno: las llaves cuadraban.) */
+  if (corte) {
+    const m = (corte.meses || []).find((x) => x && x.cerrado);
+    const mesId = (m && m.id) || String(corte.periodo || '').slice(0, 7) || null;
+    corte.meta_ventas = metaDelMes(metasPorMes, mesId);
+    corte.metas_por_mes = resumenDeMetas(metasPorMes, mesId);
+  }
+
   /* P43 y V21 · lo que BPM pide y no se puede informar. Se cuelga del corte
      para que la ficha lo escriba una sola vez y los tres caminos lo lleven. */
   if (campos && Array.isArray(campos.campos) && campos.campos.length) {
@@ -1226,7 +1242,8 @@ export function adjuntarReferencias(corte, anexos, campos = null, derivaHistoria
    * aquí es donde llega. */
   if (corte.cartera && corte.cartera.facturado_por_mes) {
     corte.participacion_por_linea = participacionPorLinea(
-      corte.cartera.facturado_por_mes, anexos, { meses: 12, meta: META_VENTAS_MES });
+      corte.cartera.facturado_por_mes, anexos,
+      { meses: 12, meta: (corte.meta_ventas && corte.meta_ventas.ventas) || META_VENTAS_MES });
   }
 
   /* P44 · EL SERVICIO PRESTADO QUE ESPERA LA ORDEN DE COMPRA DEL CLIENTE.

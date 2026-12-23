@@ -20,7 +20,7 @@
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
-import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerHistoriaEmpresas, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerHistoriaEmpresas, leerMetas, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
@@ -347,14 +347,14 @@ export default async function handler(req, res) {
        diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
        la alerta de la diferencia ni el rotulo que la explica. */
     const { corte } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
-    const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante, historiaEmpresas] = await Promise.all([
-      leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(), leerHistoriaEmpresas(),
+    const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante, historiaEmpresas, metasPorMes] = await Promise.all([
+      leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(), leerHistoriaEmpresas(), leerMetas(),
     ]);
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
     /* Al final: las metas se evaluan sobre el corte ya completo. */
-    adjuntarReferencias(corte, anexos, camposBpm, derivaHistoria);
+    adjuntarReferencias(corte, anexos, camposBpm, derivaHistoria, metasPorMes);
     adjuntarVistas(corte, carteraAyer, anexos, noSeBloquean, vigilante, historiaEmpresas);
     adjuntarMetas(corte, lista39);
     const texto = HERRAMIENTAS[d.ejecutar.nombre].correr(corte, d.ejecutar.argumentos);

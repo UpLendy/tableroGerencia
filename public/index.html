@@ -76,6 +76,16 @@
 /* El dia que va a medias se dibuja en hueco: una barra llena se lee como cerrada. */
 .vdbars .vdb.parcial{background:repeating-linear-gradient(135deg,var(--s1) 0 3px,transparent 3px 6px);
   outline:1px solid var(--s1);outline-offset:-1px;opacity:.75}
+.metaed{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--card2)}
+.metaed-l{font-size:12px;color:var(--ink2)}
+.metaed-v{font-size:15px;font-weight:600;margin-top:3px;display:flex;align-items:center;gap:10px}
+.metaed button{appearance:none;border:1px solid var(--border2);background:var(--card);color:var(--ink);
+  font:inherit;font-size:12px;padding:4px 10px;border-radius:7px;cursor:pointer}
+.metaed button.flojo{border-color:transparent;color:var(--ink3)}
+.metaed label{display:block;font-size:11.5px;color:var(--ink3);margin:9px 0 3px}
+.metaed input{width:100%;max-width:260px;font:inherit;font-size:13px;padding:5px 8px;
+  border:1px solid var(--border2);border-radius:7px;background:var(--card);color:var(--ink)}
+.metaed-b{margin-top:10px;display:flex;gap:8px}
 .al-a b{color:var(--ink2);font-weight:600}
 .al-ir{margin-top:8px}
 .al-ir button{appearance:none;border:0;background:none;font:inherit;font-size:11.5px;
@@ -942,6 +952,24 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
       <span class="note" id="metNota">&mdash;</span>
     </div>
     <p class="sub" id="metSub"></p>
+    <!-- P62.3 · la meta de ventas del mes, editable por la Direccion. El bloque
+         entero se oculta para el rol equipo: ve la meta en la tabla, no la toca. -->
+    <div id="metaEditor" class="metaed" hidden>
+      <div class="metaed-l">Meta de ventas de <b id="metaMes">&mdash;</b></div>
+      <div class="metaed-v"><span id="metaValor">&mdash;</span>
+        <button id="metaEditar" type="button">Editar</button></div>
+      <div id="metaForm" hidden>
+        <label for="metaInput">Nueva meta, en pesos</label>
+        <input id="metaInput" type="number" min="1" step="1000000" inputmode="numeric">
+        <label for="metaQuien">Quien la fija</label>
+        <input id="metaQuien" type="text" maxlength="60" placeholder="Nombre y apellido">
+        <div class="metaed-b">
+          <button id="metaGuardar" type="button">Guardar</button>
+          <button id="metaCancelar" type="button" class="flojo">Cancelar</button>
+        </div>
+      </div>
+      <p class="metaq" id="metaPie"></p>
+    </div>
     <div id="tablaMet"></div>
     <p class="metaq" id="metFalta"></p>
   </section>
@@ -2702,11 +2730,63 @@ function renderAtribucion(){
   $('tablaAtrC').innerHTML = tabla(a.por_campana, 'campana', 'Campaña');
 }
 
+/* ---- P62.3 · fijar la meta de ventas del mes, solo la Direccion ---- */
+function renderEditorDeMeta(){
+  const ed=$('metaEditor'), mv=CORTE.meta_ventas, mm=CORTE.metas_por_mes;
+  if(!mv||ROL!=='gerencia'){ ed.hidden=true; return; }
+  const mes=(CORTE.meses||[]).find(x=>x&&x.cerrado);
+  const mesId=(mes&&mes.id)||'';
+  ed.hidden=false;
+  $('metaMes').textContent=mesId||'este mes';
+  $('metaValor').textContent=cop(mv.ventas)+
+    (mv.origen==='fijada'?' · la fijo '+(mv.por||'la Direccion'):' · por defecto');
+
+  const pie=[];
+  if(mm&&mm.regla) pie.push(mm.regla);
+  if(mv.origen!=='fijada'&&mv.nota) pie.push(mv.nota);
+  $('metaPie').textContent=pie.join(' ');
+
+  const form=$('metaForm');
+  $('metaEditar').onclick=()=>{
+    form.hidden=!form.hidden;
+    if(!form.hidden){ $('metaInput').value=mv.ventas; $('metaInput').focus(); }
+  };
+  $('metaCancelar').onclick=()=>{ form.hidden=true; };
+  $('metaGuardar').onclick=()=>{ guardarLaMeta(mesId); };
+}
+
+/* Aparte y con nombre a proposito: una arrow `async` pegada a un onclick la
+   lee la prueba de pantalla-nombres como si fuera una llamada global. */
+async function guardarLaMeta(mesId){
+  const ventas=Number($('metaInput').value);
+  const por=String($('metaQuien').value||'').trim();
+  if(!Number.isFinite(ventas)||ventas<=0){ $('metaPie').textContent='La meta tiene que ser un numero mayor que cero.'; return; }
+  if(por.length<2){ $('metaPie').textContent='Falta quien la fija: queda en el historial del repositorio.'; return; }
+  $('metaGuardar').disabled=true;
+  $('metaPie').textContent='Guardando...';
+  try{
+    const r=await fetch('/api/metas',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mes:mesId,ventas,por})});
+    const d=await r.json();
+    if(!d.ok){ $('metaPie').textContent=d.error||'No se pudo guardar.'; }
+    else{
+      $('metaPie').textContent=(d.nota||'Guardada.')+' Recarga en un minuto para verla aplicada.';
+      $('metaValor').textContent=cop(d.meta.ventas)+' · la fijo '+(d.meta.por||por);
+      $('metaForm').hidden=true;
+    }
+  }catch(e){ $('metaPie').textContent='No se pudo hablar con el servidor: '+String(e.message); }
+  $('metaGuardar').disabled=false;
+}
+
 function renderMetas(){
   const m=CORTE.metas;
   const sec=$('sec-metas');
   if(!m||!Array.isArray(m.filas)||!m.filas.length){ sec.hidden=true; return; }
   sec.hidden=false;
+
+  /* P62.3 · el editor de la meta de ventas. Solo ROL gerencia, no VISTA: la
+     vista de gerencia se puede mirar desde desarrollo, y mirar no es fijar. */
+  renderEditorDeMeta();
 
   const R=m.resumen||{};
   $('metNota').textContent='Metas aprobadas por BPM el 28 de noviembre de 2026';

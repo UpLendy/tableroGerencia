@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "nota": "Las metas de ventas por mes. Las fija la Direccion desde el tablero (ruta /api/metas, solo rol gerencia) y cada cambio queda como un commit con su fecha y su autor. Un mes ya cerrado no admite cambio de meta: si se pudiera, su semaforo cambiaria hacia atras. Hasta el 2026-12-23 la meta era una constante escrita en el codigo, la misma para todos los meses, y es la que figura como por_defecto.",
+  "por_defecto": 75000000,
+  "meses": {},
+  "actualizado_en": "2026-12-23"
+}

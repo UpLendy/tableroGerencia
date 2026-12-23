@@ -103,16 +103,28 @@ for (const [nombre, f] of CAMINOS) {
   cierto(nombres.length === llamadas.length,
     `${nombre}: ${nombres.length} nombres y ${llamadas.length} llamadas`
     + (nombres.length === llamadas.length ? '' : ' · DESCUADRE'));
-  /* Y que cada nombre case con su lector: leerCartera -> cartera. */
-  let casan = 0;
+  /* Y que cada nombre case con su lector: leerCartera -> cartera.
+     Tres no casan a proposito, porque el nombre corto se lee mejor en el
+     codigo que el largo del lector. Van declarados: asi el dia que aparezca
+     un cuarto desparejado se entera alguien, en vez de ir subiendo un umbral
+     hasta que deje de comprobar nada. */
+  const DESPAREJADOS = { camposBpm: 'leerCamposQueBpmPide', lista39: 'leerIndicadores39',
+                         metasPorMes: 'leerMetas' };
+  const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const sueltos = [];
   for (let i = 0; i < Math.min(nombres.length, llamadas.length); i++) {
     const esperado = (llamadas[i].match(/leer([A-Za-z0-9]+)\s*\(/) || [])[1] || '';
     const dado = nombres[i];
-    if (esperado.toLowerCase().replace(/[^a-z0-9]/g, '')
-        === dado.toLowerCase().replace(/[^a-z0-9]/g, '')) casan++;
+    if (norm(esperado) === norm(dado)) continue;
+    const lector = (llamadas[i].match(/(leer[A-Za-z0-9]+)/) || [])[1] || llamadas[i];
+    if (DESPAREJADOS[dado] === lector) continue;   /* declarado, y en su sitio */
+    sueltos.push(`${dado} <- ${llamadas[i]}`);
   }
-  cierto(casan >= Math.min(nombres.length, llamadas.length) - 2,
-    `${nombre}: ${casan} de ${nombres.length} nombres casan con su lector`);
+  cierto(sueltos.length === 0,
+    sueltos.length
+      ? `${nombre}: hay ${sueltos.length} nombre(s) que no casan con su lector y no estan `
+        + `declarados: ${sueltos.join(' · ')}`
+      : `${nombre}: los ${nombres.length} nombres casan con su lector (3 declarados aparte)`);
 }
 
 console.log(fallos ? `\n${fallos} FALLAN\n` : '\ntodo en verde\n');

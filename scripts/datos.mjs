@@ -85,6 +85,14 @@ export async function leerDerivaHistoria() {
   catch { return null; }
 }
 
+/** Las metas por mes que fija la Direccion desde el tablero (P62.3 / 4B.13).
+ *  Hasta el 2026-12-23 la meta era una constante en el codigo. Si el archivo
+ *  no existe todavia, metaDelMes() usa esa constante y lo DICE. */
+export async function leerMetas() {
+  try { return await leerDato('metas.json'); }
+  catch { return null; }
+}
+
 /** La historia de certificaciones por empresa, mes a mes, que siembra
  *  scripts/sembrar-historia.mjs. El corte solo transporta tres meses; sin
  *  esto, la lista de inactivas dice que una empresa paro pero no cuanto

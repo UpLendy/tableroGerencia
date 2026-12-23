@@ -19,7 +19,7 @@ import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { nombreDeTercero, ocultarDocumento } from '../scripts/vistas-derivadas.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerHistoriaEmpresas, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerHistoriaEmpresas, leerMetas, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
@@ -582,6 +582,18 @@ export function fichaDelCorte(c) {
         + 'texto, ni en los campos. No es que falte el dato; es que no se publica. Las '
         + `${nf((k.detalle || []).length - ocultos.length)} restantes son sociedades y conservan `
         + 'su NIT, que es con lo que se busca en Siigo.');
+      /* 2026-12-23 · El aviso de USO, no solo de origen.
+         El conector lleva el rol de Direccion pegado al token, asi que estos
+         nombres salen a proposito: sin ellos no se puede cobrar. Pero quien
+         los recibe del otro lado es un modelo que puede copiarlos a un
+         documento o a una tarjeta de Trello sin que nadie lo decida, y ahi
+         dejan de estar donde se decidio que estuvieran. Decir de donde sale
+         un dato no es decir que se puede hacer con el. */
+      L.push('- USO DE ESOS NOMBRES (P70): son datos personales de personas naturales y se '
+        + 'entregan para gestionar el cobro, que es para lo que BPM los tiene. NO se pasan a '
+        + 'documentos, actas, correos, tarjetas de Trello ni a ningun sitio fuera de esta '
+        + 'conversacion sin que una persona lo decida expresamente. Si hace falta nombrar el '
+        + 'caso por escrito, se nombra por el saldo y la antiguedad, no por la persona.');
     }
 
     /* V19 · LA PRUEBA DE QUE SIIGO IGNORA SUS PROPIAS FECHAS, CON CIFRAS.
@@ -1287,6 +1299,33 @@ export function fichaDelCorte(c) {
   if (c.metas && Array.isArray(c.metas.filas) && c.metas.filas.length) {
     const m = c.metas, R = m.resumen || {};
     L.push('\n## Metas · cada indicador contra lo que aprobó BPM');
+    /* P62.3 · de donde sale la meta de ventas. Sin esto, una meta cambiada
+       por la Direccion se lee igual que una heredada del codigo, y la
+       pregunta «por que el semaforo esta en rojo» no se puede contestar. */
+    if (c.meta_ventas) {
+      const mv = c.meta_ventas, mm = c.metas_por_mes;
+      L.push(`La meta de ventas de este mes son ${cop(mv.ventas)}. `
+        + (mv.origen === 'fijada'
+            ? `La fijó ${mv.por || 'la Dirección'} desde el tablero el `
+              + `${String(mv.fijada_en || '').slice(0, 10)}.`
+            : `Nadie ha fijado meta para este mes, así que se usa la de por defecto. ${mv.nota || ''}`));
+      if (mm) {
+        L.push(`REGLA DE LAS METAS (P62.3): ${mm.regla}`);
+        if (mm.fijadas.length) {
+          L.push('Metas fijadas hasta ahora:');
+          for (const x of mm.fijadas.slice(0, 12)) {
+            L.push(`- ${x.mes}: ${cop(x.ventas)}, la puso ${x.por || 'sin nombre'} el `
+              + `${String(x.fijada_en || '').slice(0, 10)}`
+              + (x.anterior !== undefined ? ` (antes ${cop(x.anterior)})` : '')
+              + (x.congelada ? ' · congelada' : ''));
+          }
+        } else {
+          L.push('Todavía no hay ninguna meta fijada por mes: todas salen de la de por defecto, '
+            + `${cop(mm.por_defecto)}, que es la que estuvo escrita en el código hasta el 23 de `
+            + 'diciembre de 2026. La Dirección puede fijar la de cada mes desde el tablero.');
+        }
+      }
+    }
     L.push(
       'Las metas y los tres colores de cada una los aprobó BPM el 28 de noviembre de 2026. ' +
         'El tablero NO se las inventa ni las ajusta: lee el indicador y lo pone al lado de su meta. ' +
@@ -1914,14 +1953,14 @@ export default async function handler(req, res) {
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */
     try {
-      const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante, historiaEmpresas] = await Promise.all([
-        leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(), leerHistoriaEmpresas(),
+      const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante, historiaEmpresas, metasPorMes] = await Promise.all([
+        leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(), leerHistoriaEmpresas(), leerMetas(),
       ]);
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
-      adjuntarReferencias(completo, anexos, camposBpm, derivaHistoria);
+      adjuntarReferencias(completo, anexos, camposBpm, derivaHistoria, metasPorMes);
     adjuntarVistas(completo, carteraAyer, anexos, noSeBloquean, vigilante, historiaEmpresas);
     adjuntarMetas(completo, lista39);
     } catch (e) {
