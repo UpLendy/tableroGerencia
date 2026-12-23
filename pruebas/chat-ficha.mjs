@@ -900,5 +900,53 @@ console.log('\n-- la causa de las paradas del corte se publica --');
     'y lo que queda de su lado, que es levantar el escudo si quieren la reserva');
 }
 
+/* ------------------------------------------------------------------
+   P73 y P75 · lo que no hace falta y lo que falta por configurar
+
+   P73 pedia guardar el corte diario en el Drive. Esa peticion es ANTERIOR al
+   conector: hoy el corte se sirve en vivo y con su fecha, asi que una copia
+   diaria seria un segundo ejemplar del mismo dato envejeciendo solo. En
+   cuanto una cifra se mueva —y se mueven, ver P39— las dos versiones diran
+   cosas distintas. Decir «ya no hace falta» sin explicar por que suena a
+   excusa; con el motivo, es una decision.
+
+   P75 pedia el instructivo de Trello. El codigo existe y esta limitado a
+   proposito; falta UNA variable. El vigilante ya lo medía en cada corrida y
+   esa medicion no llegaba a quien pregunta.
+   ------------------------------------------------------------------ */
+console.log('\n-- el corte en el Drive y las alertas en Trello --');
+{
+  const sinCanal = fichaDelCorte({ corte: '2026-12-23', meses: [],
+    canal_de_aviso: { configurado: false, faltan: ['TRELLO_LISTA_AVISOS'],
+      motivo: 'No hay canal de aviso.' } });
+  cierto(/EL CORTE EN EL DRIVE YA NO HACE FALTA/.test(sinCanal), 'se dice que P73 ya no hace falta');
+  cierto(/envejeciendo por su cuenta/.test(sinCanal),
+    'y POR QUE, que es lo que distingue una decision de una excusa');
+  cierto(/el bueno es el conector/.test(sinCanal),
+    'y que si aun asi lo quieren, hay que decir cual manda');
+
+  cierto(/Hoy está apagado, y así se recomienda dejarlo/.test(sinCanal),
+    'se dice que hoy esta apagado y que asi conviene dejarlo');
+  cierto(/TRELLO_LISTA_AVISOS/.test(sinCanal), 'nombrando lo que haria falta si se encendiera');
+  cierto(/RECOMENDACIÓN: que el tablero NO escriba en Trello/.test(sinCanal),
+    'la recomendacion es NO encenderlo');
+  cierto(/habrá DOS fuentes de lo que está pendiente/.test(sinCanal),
+    'y el motivo: dos escritores son dos fuentes de lo que esta pendiente');
+  cierto(/SI AUN ASÍ BPM QUIERE ENCENDERLO/.test(sinCanal),
+    'pero se deja escrito como se enciende, porque la decision es suya y no nuestra');
+  cierto(/NO la de la Gerencia/.test(sinCanal),
+    'y se avisa de la cuenta: con la suya, nuestras pruebas saldrian firmadas por ellos');
+  cierto(/No mueve, no cierra, no archiva y no borra/.test(sinCanal),
+    'y que el tablero no puede tocar sus tarjetas, que es la pregunta que sigue');
+
+  /* Cuando este configurado, la ficha tiene que decirlo, no callarse. */
+  const conCanal = fichaDelCorte({ corte: '2026-12-23', meses: [],
+    canal_de_aviso: { configurado: true } });
+  cierto(/hoy está ENCENDIDO/.test(conCanal),
+    'y si alguien lo enciende, el tablero lo dice en vez de callarse');
+  cierto(/Conviene revisar si se quiere así/.test(conCanal),
+    'invitando a revisarlo, porque la recomendacion sigue siendo la contraria');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

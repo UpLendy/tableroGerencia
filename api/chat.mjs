@@ -1610,6 +1610,58 @@ export function fichaDelCorte(c) {
     }
   }
 
+  /* P73 y P75 · DOS PETICIONES DEL CORTE DIARIO: UNA NO HACE FALTA Y LA OTRA
+   * ESTÁ A UNA VARIABLE DE DISTANCIA.
+   *
+   * P73 pedía guardar el corte diario en el Drive de BPM. Esa petición es de
+   * antes de que existiera el conector: hoy el corte se sirve por aquí, en
+   * vivo y con su fecha, de modo que una copia en el Drive sería una segunda
+   * versión del mismo dato que envejece sola. Eso no es redundancia útil: es
+   * una fuente más que puede desmentir a la otra.
+   *
+   * P75 pedía el instructivo para conectar las alertas con Trello. El código
+   * existe desde hace tiempo y está limitado a propósito; lo único que falta
+   * es decirle en qué lista escribir. */
+  L.push(`\n## Corte diario en el Drive y alertas en Trello (P73 y P75)`);
+  L.push('- P73 · EL CORTE EN EL DRIVE YA NO HACE FALTA, y conviene decir por qué. Esa petición '
+    + 'es anterior al conector. Hoy el corte se consulta por aquí en vivo, con la fecha y la hora '
+    + 'en que se generó. Una copia diaria en el Drive sería un segundo ejemplar del mismo dato, '
+    + 'envejeciendo por su cuenta: en cuanto una cifra se mueva —y se mueven, ver P39— las dos '
+    + 'versiones dirán cosas distintas y habrá que decidir cuál manda. Si aun así BPM quiere el '
+    + 'archivo, se puede dejar, pero entonces hay que decir siempre que el bueno es el conector.');
+  /* P75 · LA RECOMENDACIÓN ES NO ENCENDERLO, y hay que decir por qué.
+   *
+   * El tablero PUEDE escribir en Trello: el código existe y está limitado a
+   * crear una tarjeta y comentar. Falta solo decirle en qué lista.
+   *
+   * Pero no debería encenderse, y el motivo no es técnico. Las alertas ya
+   * salen por el conector, y quien las lee allí es un asistente con todo el
+   * contexto del tablero delante: puede decidir qué merece una tarjeta, en qué
+   * lista va, cómo se redacta y si ya existe una igual. El tablero, desde
+   * aquí, no sabe nada de eso: solo sabe que un umbral se pasó.
+   *
+   * Si los dos escriben, lo mismo se dice dos veces y aparecen dos fuentes de
+   * lo que está pendiente, que es el problema que este tablero existe para
+   * evitar. La capacidad se deja documentada por si BPM decide otra cosa. */
+  const ca = c.canal_de_aviso;
+  L.push('- P75 · RECOMENDACIÓN: que el tablero NO escriba en Trello. Puede hacerlo —el código '
+    + 'existe y solo le falta saber en qué lista— pero no conviene. Las alertas ya salen por el '
+    + 'conector, y quien las lee allí tiene todo el contexto del tablero delante: puede decidir '
+    + 'qué merece una tarjeta, en qué lista va, cómo se redacta y si ya hay una igual abierta. El '
+    + 'tablero no sabe nada de eso: solo sabe que se pasó un umbral. Si escriben los dos, lo '
+    + 'mismo queda dicho dos veces y habrá DOS fuentes de lo que está pendiente, que es '
+    + 'exactamente el problema que este tablero existe para evitar.'
+    + (ca && ca.configurado === false ? ` Hoy está apagado, y así se recomienda dejarlo: falta ${(ca.faltan || []).join(', ')}.` : '')
+    + (ca && ca.configurado ? ' OJO: hoy está ENCENDIDO. Conviene revisar si se quiere así.' : ''));
+  L.push('- P75 · SI AUN ASÍ BPM QUIERE ENCENDERLO, dos cosas antes: hay que elegir la lista y '
+    + 'poner su identificador en la variable TRELLO_LISTA_AVISOS —no hace falta tocar código—, y '
+    + 'hay que decidir con qué cuenta se escribe. El token decide a nombre de quién aparecen las '
+    + 'tarjetas: tiene que ser una cuenta de UpLendy invitada al tablero, NO la de la Gerencia, '
+    + 'porque con la suya las constancias que deja UpLendy aparecerían firmadas por BPM.');
+  L.push('- P75 · Y EN TODO CASO, lo que el tablero puede hacer en Trello es solo crear una '
+    + 'tarjeta en una lista y comentar en una tarjeta. No mueve, no cierra, no archiva y no borra '
+    + 'nada. Es una limitación del código y no una promesa: no existe ninguna función que lo haga.');
+
   /* P72 · POR QUE SE PARO EL CORTE, Y POR QUE YA NO.
    *
    * BPM pidió la causa de las paradas del 23 al 29 de noviembre y del 4 al 7

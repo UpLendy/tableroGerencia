@@ -181,6 +181,33 @@
    "consultado_el": "2026-12-23",
    "fuente": "Rastreo sobre las 44 versiones publicadas de data/conciliacion.json y sobre el archivo Conciliacion-cartera-BPM-7dic2026.xlsx que se entrego.",
    "que_haria_falta": "Nada de BPM para la cifra: queda identificada. Si quieren el detalle por empresa de octubre aparte, decirlo."
+  },
+  {
+   "id": "las_cuatro_fallas_del_3_de_diciembre",
+   "punto_bpm": "P74",
+   "lo_que_pidio_bpm": "Las 4 fallas del 3 de diciembre. Tres estan corregidas y vigentes; falta mostrar la cuarta, «la lista de empresas del dia».",
+   "existe_en_la_plataforma": false,
+   "donde_vive": "No consta en ninguna parte cuales fueron las cuatro. Lo que si consta es que al dia siguiente, el 4 de diciembre, se corrigieron cinco cosas de golpe.",
+   "motivo": "medido_fuera_del_tablero",
+   "por_que_el_tablero_no_lo_informa": "No se puede mostrar la correccion de una falla que no esta escrita en ningun sitio. Se rastreo el repositorio y lo unico que hay son los cambios del dia siguiente.",
+   "medido": {
+    "fecha": "2026-12-23",
+    "criterio": "Rastreo de los commits del repositorio entre el 2 y el 5 de diciembre de 2026",
+    "total": 5,
+    "hallazgos": [
+     "El 4 de diciembre se corrigieron cinco cosas, y es muy probable que entre ellas esten las cuatro: (1) la cartera dice quien es cada cliente y la mora de 90 dias es la del tramo; (2) las partes del cruce suman su total, y comparable no es lo mismo que total; (3) el saldo acumulado muestra sus dos columnas y el neto; (4) queda fijado como se resuelve un NIT con digito de verificacion; (5) Alimentia tiene su regla, y un mes cerrado no se mide con un filtro movil.",
+     "«La lista de empresas del dia» NO corresponde a ninguna de esas cinco, ni a nada que el tablero publique: el corte saca las certificaciones POR MES, no por dia. Una lista diaria de empresas no existe, y la plataforma tampoco la expone."
+    ]
+   },
+   "la_cifra_que_pidio_bpm_no_cuadra": "El punto habla de cuatro fallas y de una lista que no se corresponde con nada publicado. Sin saber cuales eran las cuatro no se puede mostrar que esten corregidas, aunque probablemente lo esten.",
+   "lo_que_si_se_puede_hacer": "Que BPM mire las cinco lineas de arriba y diga cuales eran las cuatro. Las que esten ahi se pueden mostrar funcionando una por una, porque todas se pueden comprobar hoy por el conector.",
+   "lo_que_falta_confirmar": [
+    "Cuales eran las cuatro fallas del 3 de diciembre.",
+    "Que es «la lista de empresas del dia». Dos lecturas posibles: que pidan que empresas certificaron en una FECHA concreta —y eso la plataforma no lo expone por dia, solo por mes, asi que haria falta un endpoint nuevo del lado de BPM—, o que se refiera a otra cosa que se hablo ese dia de viva voz y no quedo escrita."
+   ],
+   "consultado_el": "2026-12-23",
+   "fuente": "Rastreo de los commits del repositorio del 2 al 5 de diciembre de 2026.",
+   "que_haria_falta": "Una respuesta de BPM a las dos preguntas de arriba. Con eso, los puntos que correspondan se cierran mostrandolos por el conector."
   }
  ]
 }

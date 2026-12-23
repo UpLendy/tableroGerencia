@@ -1272,6 +1272,12 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
   if (!corte) return corte;
   /* Si el vigilante detecto algo caido y no pudo avisar, eso va en las
      alertas: es el canal que no comparte credencial con las fuentes. */
+  /* P75 · el estado del canal de aviso se cuelga del corte para que la ficha
+     pueda decir si las alertas llegan a Trello o no, y qué falta. El vigilante
+     ya lo mide en cada corrida; lo que no hacía era llegar a quien pregunta. */
+  if (vigilante && vigilante.canal_de_aviso) {
+    corte.canal_de_aviso = vigilante.canal_de_aviso;
+  }
   const mudo = alertaDeVigilanteMudo(vigilante);
   if (mudo) corte.alertas = [mudo, ...(Array.isArray(corte.alertas) ? corte.alertas : [])];
   corte.inactivas = clasificar(corte, { retirados: noSeBloquean, anexos });

@@ -66,7 +66,8 @@ export const HERRAMIENTAS = {
       'un día para otro: no se pierde ninguna certificación, se le cambia la fecha a algunas al ' +
       'renovar. Usar cuando pregunten por certificaciones perdidas o por qué un mes ya no dice ' +
       'lo mismo que antes. Explica además por qué el corte se paró algunos días de noviembre y ' +
-      'diciembre, qué lo causó y cómo se resolvió.',
+      'diciembre, qué lo causó y cómo se resolvió, y qué falta para que las alertas lleguen a ' +
+      'Trello.',
     inputSchema: { type: 'object', additionalProperties: false },
     /* «Metas» va aquí y no en una herramienta nueva a propósito: añadir una
        obliga a quitar y volver a poner el conector en el Claude de Gerencia,
@@ -89,6 +90,9 @@ export const HERRAMIENTAS = {
          paradas se leen como que el tablero es inestable, cuando la causa está
          en el escudo del hosting de BPM. */
       'Por qué se paró el corte',
+      /* P73 y P75 · van con el corte porque las dos son sobre el corte diario:
+         dónde vive y cómo avisa cuando falla. */
+      'Corte diario en el Drive',
     ]),
   },
   cencosud: {
