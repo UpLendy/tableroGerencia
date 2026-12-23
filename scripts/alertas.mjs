@@ -1288,7 +1288,8 @@ export function alertasDeFacturacion(corte) {
   }];
 }
 
-export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBloquean = null, vigilante = null) {
+export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBloquean = null,
+                               vigilante = null, historiaEmpresas = null) {
   if (!corte) return corte;
   /* Si el vigilante detecto algo caido y no pudo avisar, eso va en las
      alertas: es el canal que no comparte credencial con las fuentes. */
@@ -1300,7 +1301,7 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
   }
   const mudo = alertaDeVigilanteMudo(vigilante);
   if (mudo) corte.alertas = [mudo, ...(Array.isArray(corte.alertas) ? corte.alertas : [])];
-  corte.inactivas = clasificar(corte, { retirados: noSeBloquean, anexos });
+  corte.inactivas = clasificar(corte, { retirados: noSeBloquean, anexos, historia: historiaEmpresas });
 
   corte.cabecera = cabecera(corte);
   corte.recompra_en_juego = recompraEnJuego(corte, anexos);

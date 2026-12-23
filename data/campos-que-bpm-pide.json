@@ -303,6 +303,55 @@
       "consultado_el": "2026-12-23",
       "fuente": "Lectura de solo lectura de las compras de Siigo entre 2025-12-01 y 2026-11-30, hecha por UpLendy para preparar esta clasificacion.",
       "que_haria_falta": "Que BPM marque la lista entregada. Con eso el reparto se aplica de inmediato."
+    },
+    {
+      "id": "registro_de_consultas_y_claves_por_consumidor",
+      "punto_bpm": "P62 (4B.12)",
+      "lo_que_pidio_bpm": "Registro de consultas y claves por consumidor",
+      "existe_en_la_plataforma": null,
+      "donde_vive": "No se sabe, porque no se sabe que se pidio.",
+      "motivo": "no_diligenciado",
+      "por_que_el_tablero_no_lo_informa": "La frase admite dos lecturas que piden trabajos distintos y a cargo de personas distintas, y hasta que BPM no diga cual es, cualquiera de las dos que se construya puede ser la equivocada. En los documentos de BPM «Consumidor» no es una palabra suelta: Consumidor Final es un CANAL de clientes con nombre propio (Normandy, Punto Empleo y GESA, que es el P51 y el 5.19). Leido asi, se estaria pidiendo una clave de acceso por cada cliente de ese canal y un registro de que consulto cada uno. Pero la misma frase tambien se lee como un registro de auditoria del tablero: quien entro, que seccion miro y cuando. Son dos cosas sin nada en comun.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Lectura del pliego del 22 de diciembre y de la auditoria del 14, buscando todos los usos de «consumidor» en los dos documentos.",
+        "hallazgos": [
+          "«Consumidor» aparece 3 veces en los documentos de BPM y 2 de ellas son «Consumidor Final» como canal de clientes (P51 y 5.19/6.18). La tercera es esta.",
+          "El tablero ya usa el concepto de consumidor final, pero para otra cosa: para decir que ciertas empresas van dentro de la factura a consumidor final y no tienen factura propia."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Las dos, pero no a la vez y no sin saber cual. Un registro de auditoria del tablero es trabajo del tablero. Claves por cliente del canal Consumidor Final es otra cosa: supone abrir el tablero a terceros, que es una decision de seguridad y no un desarrollo.",
+      "lo_que_falta_confirmar": [
+        "Cual de las dos lecturas es: registro de auditoria del tablero, o acceso con clave para cada cliente del canal Consumidor Final."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Pliego del 2026-12-22 (P62) y auditoria del 2026-12-14 (4B.12).",
+      "que_haria_falta": "Que BPM diga que es, en una frase. Es la unica de las cinco partes de P62 que no se puede ni empezar."
+    },
+    {
+      "id": "boton_de_reactivacion_de_empresas_inactivas",
+      "punto_bpm": "P90 (7.5)",
+      "lo_que_pidio_bpm": "Empresas inactivas 30/60/90 dias con 12 meses, contacto y boton de reactivacion",
+      "existe_en_la_plataforma": null,
+      "donde_vive": "Los tramos y los 12 meses, en el tablero. El contacto, en ningun sitio del tablero. El boton, en ninguno.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "El punto son tres cosas y solo dos se pueden hacer desde aqui. Los tramos 30/60/90 estan publicados desde el 2026-12-23 con su equivalencia en dias, y la historia de 12 meses por empresa tambien, con la mediana de lo que certificaba antes de parar. Lo que no hay es el contacto, que no esta en ningun dato que el tablero reciba, y el boton, que pide que el tablero HAGA algo y no que informe: hoy el tablero es de solo lectura por construccion.",
+      "medido": {
+        "fecha": "2026-12-23",
+        "criterio": "Busqueda de campos de contacto (telefono, celular, correo, persona, responsable, direccion) en los tres archivos de empresas que guarda el tablero: directorio-empresas.json, conciliacion.json e historia-empresas.json.",
+        "hallazgos": [
+          "Ninguno de los tres trae un solo campo de contacto. De cada empresa el tablero guarda codigo, nombre, NIT y el mes en que se la vio.",
+          "La ruta «empresas» de la plataforma es de donde salen esos tres campos. Que mas devuelve esa ruta NO se ha medido: el tablero se queda con tres campos y tira el resto, asi que podria estar llegando un contacto que no se guarda. Hace falta correr la sonda desde una maquina con salida a virtual.bpmsas.co para saberlo."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Si la ruta de empresas devuelve contacto, publicarlo es trabajo del tablero y se hace. Si no lo devuelve, hace falta que la plataforma lo exponga o que BPM entregue el directorio.",
+      "lo_que_falta_confirmar": [
+        "Que debe HACER el boton de reactivacion: marcar la empresa en el tablero, abrir una tarjeta de Trello, mandar un correo, o escribir en la plataforma. Cada una es un trabajo distinto y la ultima cambia lo que el tablero es, porque hoy no escribe en ninguna parte.",
+        "Si la ruta «empresas» de la plataforma devuelve algun contacto. Pendiente de la sonda."
+      ],
+      "consultado_el": "2026-12-23",
+      "fuente": "Pliego del 2026-12-22 (P90) y auditoria del 2026-12-14 (7.5). Lectura de los tres archivos de empresas del repositorio.",
+      "que_haria_falta": "Dos respuestas de BPM: que hace el boton, y de donde sale el contacto si la plataforma no lo da."
     }
   ]
 }

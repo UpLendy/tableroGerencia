@@ -13,7 +13,8 @@
      · Confundir «no compró en la ventana publicada» con «no compró nunca». El
        corte publica tres meses; de una empresa sin compras en esos tres solo
        se puede decir que lleva al menos tres, no cuántos. */
-import { REGLA, TRAMOS, clasificar, mesesEntre, ultimoMesConCompra, alertasDeInactivas }
+import { REGLA, TRAMOS, clasificar, mesesEntre, ultimoMesConCompra, alertasDeInactivas,
+         serieDeCertificaciones, historiaDeUna }
   from '../scripts/inactivas.mjs';
 
 let fallos = 0;
@@ -217,6 +218,81 @@ console.log('\n-- el aviso de inactivas cubre los tres plazos --');
   cierto(/no entran en esta cuenta/.test(tres[0].detalle),
     'y se recuerda que las retiradas no cuentan, que es lo que BPM reclamo dos veces');
 }
+
+
+/* --------------------------------------------------------------------------
+ * P90 · LA HISTORIA DE DOCE MESES, Y EL MES QUE FALTA.
+ *
+ * El fallo que esto fija lo cometi el 23 de diciembre: la historia sembrada
+ * guarda, de cada mes, LAS EMPRESAS QUE CERTIFICARON, y yo tomaba por hueco
+ * a la que no aparecia. El mes se leyo entero: si no esta, hizo cero.
+ *
+ * Con huecos, OUTSOURCING SEASIN salia con «3 meses con dato» de 10 y la
+ * lista para llamar se equivocaba justo en quien llevaba mas tiempo parado.
+ * ------------------------------------------------------------------------ */
+console.log('\nLa historia de 12 meses: un mes que falta es un CERO, no un hueco');
+
+const historia = {
+  meses: {
+    '2026-06': { por_empresa: { a: 10, b: 4 } },
+    '2026-07': { por_empresa: { a: 30 } },          /* b no certifico: cero */
+    '2026-08': { por_empresa: { a: 10, b: 2 } },
+    '2026-09': { por_empresa: { a: 10, c: 7 } },    /* c aparece por primera vez */
+  },
+};
+const corteH = corte([
+  { codigo: 'a', nombre: 'Constante', meses: { '2026-11': 0, '2026-10': 10, '2026-09': 10 } },
+  { codigo: 'b', nombre: 'Por tandas', meses: { '2026-11': 0, '2026-10': 0, '2026-09': 0 } },
+  { codigo: 'c', nombre: 'Nueva',     meses: { '2026-11': 0, '2026-10': 7, '2026-09': 7 } },
+]);
+const serie = serieDeCertificaciones(corteH, historia, { tope: 12 });
+
+iguales(serie.meses, ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'],
+  'la serie une la historia sembrada y la ventana del corte, sin repetir');
+cierto(serie.fuentes.pedidos === 12 && serie.fuentes.publicados === 6 && serie.fuentes.faltan === 6,
+  'y dice cuantos meses se pidieron, cuantos hay y cuantos faltan: ' +
+  serie.fuentes.publicados + ' de ' + serie.fuentes.pedidos);
+
+const hb = historiaDeUna(serie, 'b', '2026-11');
+iguales(hb.meses.map((x) => x.cert), [4, 0, 2, 0, 0, 0],
+  'julio, en que B no aparece en la historia, vale CERO y no null');
+cierto(hb.meses[1].deducido === true,
+  'y ese cero va marcado como deducido, no se hace pasar por lectura directa');
+iguales(hb.meses_medidos, 6, 'B tiene los 6 meses medidos, no solo los 2 en que aparece');
+iguales(hb.meses_comprando, 2, 'pero solo 2 comprando');
+iguales(hb.mediana_cuando_compraba, 3, 'la mediana sale de los meses en que compro: (4+2)/2 = 3');
+
+/* Y el caso contrario: antes del primer mes de una empresa no hay cero que
+   valga, porque todavia no era cliente. */
+const hc = historiaDeUna(serie, 'c', '2026-11');
+iguales(hc.meses.map((x) => x.cert), [null, null, null, 7, 7, 0],
+  'antes de su primer mes, C no vale cero: no era cliente y queda en null');
+cierto(hc.meses[0].antes_de_ser_cliente === true,
+  'y esos meses van marcados como anteriores a su primer registro');
+iguales(hc.desde, '2026-09', 'su historia empieza en el mes en que aparecio');
+
+/* La mediana contra el promedio: el caso Bioservicios. */
+const pico = {
+  meses: {
+    '2026-06': { por_empresa: { z: 3 } }, '2026-07': { por_empresa: { z: 2 } },
+    '2026-08': { por_empresa: { z: 88 } }, '2026-09': { por_empresa: { z: 3 } },
+  },
+};
+const cPico = corte([{ codigo: 'z', nombre: 'Con pico', meses: { '2026-11': 0, '2026-10': 3, '2026-09': 3 } }]);
+const hz = historiaDeUna(serieDeCertificaciones(cPico, pico, { tope: 12 }), 'z', '2026-11');
+iguales(hz.mediana_cuando_compraba, 3, 'una empresa de 3, 2, 88, 3, 3 certifica normalmente 3');
+cierto(hz.promedio_cuando_compraba >= 19, 'su promedio en cambio se va a ' + hz.promedio_cuando_compraba);
+cierto(hz.promedio_levantado_por_un_pico === true,
+  'y se marca que el promedio lo levanta un mes suelto, para no publicarlo como ritmo');
+iguales(hz.deja_de_certificar_al_mes, 3,
+  'lo que deja de certificar se mide contra la mediana, no contra el promedio inflado');
+
+/* Sin historia sembrada el tablero no se cae: da lo que tenga del corte. */
+const sinH = clasificar(corteH, { historia: null });
+cierto(Array.isArray(sinH.filas) && sinH.filas.length === 3,
+  'sin historia sembrada la clasificacion sigue saliendo');
+cierto(sinH.historia_por_empresa.publicados === 3,
+  'y declara que solo publica los 3 meses del corte, en vez de callarlo');
 
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

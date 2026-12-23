@@ -55,7 +55,129 @@ const tramoDe = (meses) => TRAMOS.find((t) => meses <= t.hasta) || TRAMOS[TRAMOS
  * La clasificación de todas las empresas del corte.
  * @param corte  data/corte.json
  */
-export function clasificar(corte, { retirados = null, anexos = null } = {}) {
+/* ---------------------------------------------------------------------------
+ * P90 · CUANTO CERTIFICABA ANTES DE PARAR.
+ *
+ * Saber que una empresa lleva dos meses parada no dice si vale la pena
+ * llamarla. Una que certificaba 350 al mes y paro no es lo mismo que una que
+ * certificaba 2. BPM pidio «12 meses» junto al tramo, y el corte solo
+ * transporta tres: los otros nueve estan en data/historia-empresas.json, que
+ * se siembra aparte para no pedirle doce meses a la plataforma cada noche.
+ *
+ * Aqui se unen las dos fuentes en UNA serie por empresa. El corte manda sobre
+ * la historia cuando un mes esta en las dos, porque es la lectura mas
+ * reciente y la plataforma mueve los meses cerrados (P39).
+ * ------------------------------------------------------------------------- */
+
+/** Une historia sembrada + ventana del corte en una sola serie por codigo.
+ *  @returns {{meses: string[], por_codigo: Object, fuentes: Object}}
+ */
+export function serieDeCertificaciones(corte, historia, { tope = 12 } = {}) {
+  const c = corte || {};
+  const mesesHistoria = (historia && historia.meses) || {};
+  const porCodigo = {};
+  const vistos = new Set();
+
+  const anotar = (codigo, mes, valor) => {
+    if (!codigo || !mes) return;
+    vistos.add(mes);
+    (porCodigo[codigo] || (porCodigo[codigo] = {}))[mes] = n(valor);
+  };
+
+  /* Primero la historia, que es la mas antigua. */
+  for (const [mes, reg] of Object.entries(mesesHistoria)) {
+    for (const [codigo, v] of Object.entries((reg && reg.por_empresa) || {})) {
+      anotar(codigo, mes, v);
+    }
+  }
+  /* Despues el corte, que pisa: es la lectura de hoy. */
+  for (const e of (Array.isArray(c.empresas) ? c.empresas : [])) {
+    for (const [mes, v] of Object.entries((e && e.meses) || {})) anotar(e.codigo, mes, v);
+  }
+
+  const meses = [...vistos].sort().slice(-tope);
+  return {
+    meses,
+    por_codigo: porCodigo,
+    fuentes: {
+      historia_sembrada: Object.keys(mesesHistoria).sort(),
+      ventana_del_corte: Object.keys((c.empresas && c.empresas[0] && c.empresas[0].meses) || {}).sort(),
+      /* Se dice cuantos meses se pidieron y cuantos hay: si BPM pide doce y
+         hay diez, eso se informa, no se rellena con ceros. */
+      pedidos: tope,
+      publicados: meses.length,
+      faltan: Math.max(0, tope - meses.length),
+    },
+  };
+}
+
+/** Lo que se cuelga de cada fila: la serie, su promedio y su mejor mes.
+ *
+ * UN MES QUE FALTA NO ES UN HUECO: ES UN CERO.
+ *
+ * La historia sembrada guarda, de cada mes, LAS EMPRESAS QUE CERTIFICARON.
+ * El mes entero se leyo; si una empresa no aparece es porque hizo cero, no
+ * porque falte la lectura. La primera version de esto los pintaba como
+ * huecos y le daba a una empresa «3 meses con dato» de 10: una lista para
+ * llamar que se equivoca justo en quien lleva mas tiempo parado.
+ *
+ * La unica excepcion de verdad es ANTES de su primer mes: ahi no es que
+ * certificara cero, es que todavia no era cliente, y eso si es un hueco.
+ */
+export function historiaDeUna(serie, codigo, hastaMes) {
+  const fila = (serie && serie.por_codigo && serie.por_codigo[codigo]) || null;
+  if (!fila) return null;
+  const todos = serie.meses || [];
+  const primero = todos.find((m) => fila[m] !== undefined);
+  if (!primero) return null;
+
+  const meses = todos.map((m) => ({
+    mes: m,
+    /* Lo que trae, si lo trae. Despues de su primer mes, un mes ausente es
+       un cero medido. Antes, es que no era cliente todavia. */
+    cert: fila[m] !== undefined ? n(fila[m]) : (m >= primero ? 0 : null),
+    ...(fila[m] === undefined && m >= primero ? { deducido: true } : {}),
+    ...(m < primero ? { antes_de_ser_cliente: true } : {}),
+  }));
+
+  const medidos = meses.filter((x) => x.cert !== null);
+  const activos = medidos.filter((x) => x.cert > 0);
+  if (!activos.length) return null;
+  const mejor = activos.reduce((a, b) => (b.cert > a.cert ? b : a));
+  /* El promedio que importa es el de los meses en que SI compraba: es contra
+     ese que se mide lo que se dejo de vender cuando paro. Meter los ceros
+     dentro del promedio hunde a quien compra por tandas, que es casi todo
+     el mundo aqui: se certifica cuando entra gente nueva, no todos los meses. */
+  const promedioActivo = Math.round(activos.reduce((a, x) => a + x.cert, 0) / activos.length);
+  /* Y la MEDIANA, que es la que hay que leer. Bioservicios certificaba 3, 2,
+     1, 3, 12, 3 y un mes de 88: su promedio sale 16 y su mediana 3. Decir
+     que «certificaba 16 al mes» por un pico es exactamente el tipo de cifra
+     que BPM nos ha devuelto tres veces. El promedio se publica al lado, no
+     se esconde, pero el titular es la mediana. */
+  const ord = activos.map((x) => x.cert).sort((p, q) => p - q);
+  const mitad = Math.floor(ord.length / 2);
+  const medianaActiva = ord.length % 2
+    ? ord[mitad] : Math.round((ord[mitad - 1] + ord[mitad]) / 2);
+  return {
+    meses,
+    desde: primero,
+    meses_medidos: medidos.length,
+    meses_comprando: activos.length,
+    promedio_cuando_compraba: promedioActivo,
+    mediana_cuando_compraba: medianaActiva,
+    /* Si el promedio dobla a la mediana, es que un mes suelto lo esta
+       levantando, y se dice en vez de dejar que se lea como el ritmo normal. */
+    promedio_levantado_por_un_pico: promedioActivo >= medianaActiva * 2,
+    mejor_mes: { mes: mejor.mes, certificaciones: mejor.cert },
+    total: medidos.reduce((a, x) => a + x.cert, 0),
+    /* Lo que se deja de certificar al mes desde que paro, medido contra su
+       propio promedio. Es la cifra que ordena a quien llamar primero. */
+    deja_de_certificar_al_mes:
+      hastaMes && n(fila[hastaMes]) === 0 ? medianaActiva : 0,
+  };
+}
+
+export function clasificar(corte, { retirados = null, anexos = null, historia = null } = {}) {
   const c = corte || {};
   /* Se mide contra el último mes CERRADO, no contra el mes en curso: una
      empresa que no ha certificado en los cuatro primeros días de diciembre no
@@ -78,6 +200,8 @@ export function clasificar(corte, { retirados = null, anexos = null } = {}) {
    * perdido para quien la lee. Se sacan aqui, en el origen, y se publican
    * aparte para que se vea que no se perdieron. */
   const fueraPorRetiro = [];
+  /* P90 · la serie larga se calcula UNA vez, no por empresa. */
+  const serie = serieDeCertificaciones(c, historia, { tope: 12 });
   for (const e of c.empresas) {
     const ret = retirados ? estaRetirada(retirados, e.nombre, anexos) : null;
     if (ret) {
@@ -99,6 +223,7 @@ export function clasificar(corte, { retirados = null, anexos = null } = {}) {
                   'Lleva al menos ese tiempo sin comprar; cuánto más, no se puede saber desde aquí.' }
         : {}),
       certificaciones_ultimo_mes: n((e.meses || {})[cerrado.id]),
+      historia: historiaDeUna(serie, e.codigo, cerrado.id),
     });
   }
 
@@ -109,9 +234,14 @@ export function clasificar(corte, { retirados = null, anexos = null } = {}) {
     const e = c.empresas.find((x) => x.codigo === f.codigo) || {};
     return Object.values(e.meses || {}).reduce((a, v) => a + n(v), 0);
   };
+  /* A igualdad de tramo y de tiempo parada, primero la que mas se deja de
+     certificar al mes contra su propio promedio: es el orden para llamar, y
+     ahora se puede calcular porque hay doce meses y no tres (P90). */
+  const perdida = (f) => (f.historia && f.historia.deja_de_certificar_al_mes) || 0;
   filas.sort((a, b) =>
     peso[a.tramo] - peso[b.tramo]
     || (b.meses_sin_comprar ?? 99) - (a.meses_sin_comprar ?? 99)
+    || perdida(b) - perdida(a)
     || volumen(b) - volumen(a));
 
   const cuenta = (k) => filas.filter((f) => f.tramo === k).length;
@@ -128,6 +258,9 @@ export function clasificar(corte, { retirados = null, anexos = null } = {}) {
       inactivas: cuenta('inactiva'),
       criticas: cuenta('critica'),
     },
+    /* P90 · cuantos meses de historia se estan publicando de verdad. BPM
+       pidio doce; si hay menos, se dice aqui y no se rellena con ceros. */
+    historia_por_empresa: serie.fuentes,
     tramos: TRAMOS,
     /* Las que no entran por estar retiradas, nombradas. Se publica aunque
        este vacia: una lista que solo aparece cuando hay algo no distingue

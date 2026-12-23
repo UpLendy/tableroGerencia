@@ -19,7 +19,7 @@ import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { nombreDeTercero, ocultarDocumento } from '../scripts/vistas-derivadas.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerHistoriaEmpresas, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
@@ -1058,9 +1058,37 @@ export function fichaDelCorte(c) {
     L.push(`\n## Empresas que dejaron de certificar (medido contra ${i.medido_contra})`);
     L.push(`${R.activas} activas, ${R.en_riesgo} en riesgo, ${R.inactivas} inactivas, `
       + `${R.criticas} críticas. ${i.nota_precision}`);
-    for (const f of i.para_llamar.slice(0, 15)) {
-      L.push(`- ${f.nombre}: ${f.tramo_nombre}, última compra ${f.ultima_compra || 'sin registro en la ventana'}`);
+    /* P90 · la historia larga junto al tramo. Sin ella la lista dice que una
+       empresa paró, pero no si paró de certificar 350 al mes o 2, que es lo
+       que decide a quién se llama primero. */
+    const h = i.historia_por_empresa;
+    if (h) {
+      L.push(`Cada empresa va con su historia de ${h.publicados} meses`
+        + (h.faltan ? `, de los ${h.pedidos} que pidió BPM: faltan ${h.faltan}, `
+            + 'y faltan porque la historia sembrada no llega más atrás, no porque esas '
+            + 'empresas no certificaran. Se siembran con scripts/sembrar-historia.mjs.'
+          : `, que son los ${h.pedidos} que pidió BPM.`));
     }
+    for (const f of i.para_llamar.slice(0, 15)) {
+      const hs = f.historia;
+      L.push(`- ${f.nombre}: ${f.tramo_nombre}, última compra ${f.ultima_compra || 'sin registro en la ventana'}`
+        + (hs
+            ? `. Certificaba normalmente ${hs.mediana_cuando_compraba} al mes en los `
+              + `${hs.meses_comprando} meses en que compró`
+              + (hs.promedio_levantado_por_un_pico
+                  ? ` (el promedio sale ${hs.promedio_cuando_compraba}, pero lo levanta un mes `
+                    + `suelto: la mediana, ${hs.mediana_cuando_compraba}, es el ritmo real)`
+                  : '')
+              + `. Mejor mes ${hs.mejor_mes.mes} con ${hs.mejor_mes.certificaciones}; `
+              + `${hs.total} en total en los ${hs.meses_medidos} meses medidos`
+              + (hs.deja_de_certificar_al_mes
+                  ? `. Dejó de certificar unas ${hs.deja_de_certificar_al_mes} al mes.` : '.')
+            : '. Sin historia sembrada: no se puede decir cuánto certificaba antes.'));
+    }
+    L.push('- CONTACTO Y BOTÓN DE REACTIVACIÓN (P90): el tablero NO tiene el teléfono ni el '
+      + 'correo de ninguna empresa. Se revisaron los tres archivos de empresas el 2026-12-23 y '
+      + 'no hay ningún campo de contacto. Y «botón de reactivación» pide que el tablero HAGA '
+      + 'algo, no que informe: hace falta que BPM diga qué debe hacer ese botón.');
     if (i.falta) L.push(`Falta: ${i.falta}`);
   }
 
@@ -1850,15 +1878,15 @@ export default async function handler(req, res) {
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */
     try {
-      const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante] = await Promise.all([
-        leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
+      const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante, historiaEmpresas] = await Promise.all([
+        leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(), leerHistoriaEmpresas(),
       ]);
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
       adjuntarReferencias(completo, anexos, camposBpm, derivaHistoria);
-    adjuntarVistas(completo, carteraAyer, anexos, noSeBloquean, vigilante);
+    adjuntarVistas(completo, carteraAyer, anexos, noSeBloquean, vigilante, historiaEmpresas);
     adjuntarMetas(completo, lista39);
     } catch (e) {
       console.error('[chat] cartera/conciliacion no disponibles:', e.message);

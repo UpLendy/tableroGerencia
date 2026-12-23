@@ -85,6 +85,15 @@ export async function leerDerivaHistoria() {
   catch { return null; }
 }
 
+/** La historia de certificaciones por empresa, mes a mes, que siembra
+ *  scripts/sembrar-historia.mjs. El corte solo transporta tres meses; sin
+ *  esto, la lista de inactivas dice que una empresa paro pero no cuanto
+ *  certificaba antes de parar, que es lo que BPM pide en P90. */
+export async function leerHistoriaEmpresas() {
+  try { return await leerDato('historia-empresas.json'); }
+  catch { return null; }
+}
+
 /** La cartera del dia anterior, para el flujo diario (P71). La guarda
  *  extraer-cartera.mjs antes de pisar la publicada, y solo si es de otro dia. */
 export async function leerCarteraAyer() {

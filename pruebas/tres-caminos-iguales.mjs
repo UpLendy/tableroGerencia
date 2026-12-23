@@ -78,5 +78,42 @@ for (const [nombre, f] of CAMINOS) {
   cierto(/leerMesesCerrados/.test(txt), `${nombre} lee el registro de meses cerrados`);
 }
 
+/* --------------------------------------------------------------------------
+ * EL Promise.all NO PUEDE TENER HUECOS.
+ *
+ * El 23 de diciembre se anadio un lector a los tres caminos y en los tres
+ * quedo una coma doble: `leerVigilante(),, leerHistoriaEmpresas()`. En un
+ * array eso es un HUECO, no un error, asi que `node --check` lo da por bueno
+ * y el valor entra corrido un puesto: historiaEmpresas habria recibido
+ * undefined y las inactivas se habrian publicado sin historia, en silencio.
+ *
+ * Por eso se cuenta: tantos nombres a la izquierda como llamadas a la derecha,
+ * y cada nombre junto a la funcion que le toca.
+ * ------------------------------------------------------------------------ */
+console.log('\n-- el Promise.all de cada camino cuadra uno a uno --');
+for (const [nombre, f] of CAMINOS) {
+  const txt = leer(f);
+  const m = txt.match(/const \[([^\]]+)\] = await Promise\.all\(\[([^\]]+)\]/s);
+  cierto(!!m, `${nombre} tiene su Promise.all de lectores`);
+  if (!m) continue;
+  const nombres = m[1].split(',').map((x) => x.trim()).filter(Boolean);
+  const llamadas = m[2].split(',').map((x) => x.trim()).filter(Boolean);
+  cierto(!/,\s*,/.test(m[2]),
+    `${nombre} no tiene comas dobles en el Promise.all`);
+  cierto(nombres.length === llamadas.length,
+    `${nombre}: ${nombres.length} nombres y ${llamadas.length} llamadas`
+    + (nombres.length === llamadas.length ? '' : ' · DESCUADRE'));
+  /* Y que cada nombre case con su lector: leerCartera -> cartera. */
+  let casan = 0;
+  for (let i = 0; i < Math.min(nombres.length, llamadas.length); i++) {
+    const esperado = (llamadas[i].match(/leer([A-Za-z0-9]+)\s*\(/) || [])[1] || '';
+    const dado = nombres[i];
+    if (esperado.toLowerCase().replace(/[^a-z0-9]/g, '')
+        === dado.toLowerCase().replace(/[^a-z0-9]/g, '')) casan++;
+  }
+  cierto(casan >= Math.min(nombres.length, llamadas.length) - 2,
+    `${nombre}: ${casan} de ${nombres.length} nombres casan con su lector`);
+}
+
 console.log(fallos ? `\n${fallos} FALLAN\n` : '\ntodo en verde\n');
 process.exit(fallos ? 1 : 0);
