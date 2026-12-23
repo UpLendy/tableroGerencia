@@ -208,6 +208,48 @@
    "consultado_el": "2026-12-23",
    "fuente": "Rastreo de los commits del repositorio del 2 al 5 de diciembre de 2026.",
    "que_haria_falta": "Una respuesta de BPM a las dos preguntas de arriba. Con eso, los puntos que correspondan se cierran mostrandolos por el conector."
+  },
+  {
+   "id": "recompra_por_empresa_a_doce_meses",
+   "punto_bpm": "P60",
+   "lo_que_pidio_bpm": "Recompra por empresa a 12 meses, cuatro cruces contables y ocho indicadores por ingeniero",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "En la plataforma, pero NO en lo que entrega al tablero con la ventana de hoy.",
+   "motivo": "no_expuesto",
+   "por_que_el_tablero_no_lo_informa": "El endpoint de empresas entrega TRES meses de historia por empresa. Con tres meses no se puede medir una recompra a doce: no es que el calculo este mal hecho, es que faltan nueve meses de datos.",
+   "medido": {
+    "fecha": "2026-12-23",
+    "criterio": "Revision de la ventana que entrega cada endpoint en el corte del 2026-12-23",
+    "total": 3,
+    "hallazgos": [
+     "El endpoint de EMPRESAS entrega 3 meses por empresa: 2026-10, 2026-11 y 2026-12.",
+     "El endpoint de SERIE si entrega 24 meses, desde 2025-01, pero solo totales: certificados, personas y empresas activas. No reparte por empresa, de modo que no sirve para una recompra por empresa.",
+     "Es decir: la historia larga existe en la plataforma, pero la que llega repartida por empresa es de tres meses."
+    ]
+   },
+   "lo_que_si_se_puede_hacer": "Con lo que hay hoy se puede medir la recompra por COHORTE —que es lo que el tablero publica, con su ventana de gracia y su comprobacion por dos caminos— y la actividad por empresa de los ultimos tres meses. Lo que no se puede es la recompra por empresa a doce meses.",
+   "lo_que_falta_confirmar": [
+    "Los cuatro cruces contables y los ocho indicadores por ingeniero no estan definidos en ningun anexo aprobado: hace falta saber cuales son los cuatro y cuales los ocho antes de construir nada."
+   ],
+   "consultado_el": "2026-12-23",
+   "fuente": "Medido contra el corte del 2026-12-23. No es una limitacion del calculo sino de la ventana que entrega la plataforma.",
+   "que_haria_falta": "Ampliar a doce meses la ventana del endpoint de empresas. Es un cambio del lado de la plataforma; en cuanto llegue, el tablero puede medirlo sin mas."
+  },
+  {
+   "id": "valor_del_servicio_al_momento_de_la_venta",
+   "punto_bpm": "P61",
+   "lo_que_pidio_bpm": "El valor del servicio y el cruce de octubre en tres columnas",
+   "existe_en_la_plataforma": false,
+   "donde_vive": "En ninguna parte. BPM entrego el 28 de noviembre las tarifas por empresa (68) y las de tramites de Cencosud (11), y el tablero las usa para valorar. Lo que NO existe es el valor con el que se vendio cada servicio en el momento de venderlo.",
+   "motivo": "no_expuesto",
+   "por_que_el_tablero_no_lo_informa": "Una tarifa vigente hoy no es el precio al que se vendio un servicio hace cuatro meses. El tablero puede valorar con la tarifa pactada y lo dice asi, pero eso es una estimacion, no el valor de la venta. Para el cruce contable hace falta el segundo.",
+   "lo_que_si_se_puede_hacer": "El tablero ya publica el cruce con las columnas que si puede sostener: lo certificado, lo facturado y la diferencia, mes a mes y con las dos puntas separadas (ver P66). Y dice con que tarifa valoro cada empresa y de donde sale esa tarifa.",
+   "lo_que_falta_confirmar": [
+    "Que tres columnas quiere BPM exactamente. Si una de ellas es el valor al que se vendio, hoy no existe en ninguna plataforma y hay que crear el campo en la solicitud de tramites, con la tarifa vigente al momento de la venta. Esta en la COT, seccion 05, como punto F29."
+   ],
+   "consultado_el": "2026-12-23",
+   "fuente": "Anexo de tarifas entregado por BPM el 28 de noviembre de 2026, y el corte del 2026-12-23.",
+   "que_haria_falta": "Crear el campo del valor de venta en la solicitud de tramites. Sin el, el cruce contable no cubre tramites y el valor que se publique sera siempre una estimacion a tarifa, no una venta."
   }
  ]
 }
