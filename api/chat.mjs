@@ -541,6 +541,47 @@ export function fichaDelCorte(c) {
     L.push(
       `- Total ${cop(k.total)} en ${nf(k.terceros)} terceros, sobre ${nf(k.facturas_revisadas)} facturas revisadas. Regla ${k.regla}.`,
     );
+    /* P68 y P97 · DECIR QUE EL NOMBRE NO VIENE DE SIIGO.
+     *
+     * Rescatar el nombre de un tercero que en Siigo no tiene razón social
+     * resuelve la lista de cobro, pero crea un riesgo nuevo: que alguien lo
+     * lea y dé por corregido lo que sigue mal. En Siigo esos terceros siguen
+     * sin razón social, y eso hay que arreglarlo allí.
+     *
+     * Va como una línea de resumen y no como una etiqueta en cada renglón: la
+     * etiqueta repetida ensucia la lista y se deja de leer a la tercera. */
+    const rescatados = (k.detalle || []).filter((d) => {
+      const n0 = String(d.nombre || '').trim();
+      return (!n0 || /^(no aplica|n\/?a\.?)$/i.test(n0))
+        && !/^(Sin razón social|Persona natural)/.test(nombreDe(d.nit, d.nombre, d));
+    });
+    if (rescatados.length) {
+      L.push(`- NOMBRES RESCATADOS (P68): ${nf(rescatados.length)} tercero(s) NO tienen razón `
+        + 'social en Siigo, y el nombre con el que salen aquí se tomó de la lista de empresas ya '
+        + 'conciliada. EN SIIGO EL DATO SIGUE MAL y hay que corregirlo allí; que aparezcan con '
+        + 'nombre no significa que esté arreglado. Son: '
+        + rescatados.map((d) => nombreSinRepetirNit(d.nit, d.nombre, d)).join(' · ') + '.');
+    }
+
+    /* P70 · QUE EL TABLERO DECLARE LO QUE NO PUBLICA.
+     *
+     * Ocultar el documento de una persona natural no basta: hay que decir que
+     * se oculta y a cuantos. Si no, un lector no puede distinguir «aqui falta
+     * un dato» de «aqui hay un dato que no se publica a proposito», y lo
+     * segundo acaba reportandose como un fallo del tablero.
+     *
+     * Y sirve de prueba del punto sin tener que nombrar a nadie: la linea dice
+     * cuantos son y que se les oculta, sin un solo nombre ni un solo numero. */
+    const ocultos = (k.detalle || []).filter((d) => ocultarDocumento(d));
+    if (ocultos.length) {
+      L.push(`- DATOS PERSONALES (P70): ${nf(ocultos.length)} de los ${nf((k.detalle || []).length)} `
+        + 'terceros con saldo son personas naturales. Su NOMBRE sí se publica, porque sin él la '
+        + 'fila no se puede cobrar, pero su DOCUMENTO no se publica en ninguna parte: ni en el '
+        + 'texto, ni en los campos. No es que falte el dato; es que no se publica. Las '
+        + `${nf((k.detalle || []).length - ocultos.length)} restantes son sociedades y conservan `
+        + 'su NIT, que es con lo que se busca en Siigo.');
+    }
+
     /* V19 · LA PRUEBA DE QUE SIIGO IGNORA SUS PROPIAS FECHAS, CON CIFRAS.
      *
      * BPM preguntó si el error de fechas también dañó las notas crédito y los

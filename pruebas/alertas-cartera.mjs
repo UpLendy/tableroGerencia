@@ -603,5 +603,35 @@ console.log('\n-- el acotado por fecha se publica con su reparto --');
     'y sin los contadores no se dice nada: es lo que pasaba antes y por eso no se podia probar');
 }
 
+/* P70 · el tablero declara lo que NO publica.
+   Ocultar no basta: hay que decir que se oculta y a cuantos, o un lector no
+   puede distinguir «aqui falta un dato» de «aqui hay un dato que no se publica
+   a proposito», y lo segundo acaba reportandose como un fallo nuestro.
+   Ademas esta linea sirve de prueba del punto sin nombrar a nadie. */
+console.log('\n-- el tablero dice cuantos documentos no publica --');
+{
+  const k = { regla: 'siigo-v1', corte: '2026-12-23', total: 2000000, terceros: 2,
+    facturas_revisadas: 10, mayores: [], por_antiguedad: [],
+    detalle: [
+      { nit: '1012345678', nombre: 'NOMBRE APELLIDO SEGUNDOAPELLIDO', saldo: 1000000, facturas: 1,
+        por_antiguedad: { 'hasta 30': 1000000 } },
+      { nit: '900155107', nombre: 'EMPRESA EJEMPLO S.A', saldo: 1000000, facturas: 1,
+        por_antiguedad: { 'hasta 30': 1000000 } },
+    ] };
+  const f = fichaDelCorte({ corte: '2026-12-23', meses: [], cartera: k });
+  cierto(/DATOS PERSONALES \(P70\): 1 de los 2 terceros/.test(f),
+    'se dice cuantos son personas naturales, sobre el total');
+  cierto(/su DOCUMENTO no se publica en ninguna parte/.test(f), 'y que no se publica su documento');
+  cierto(/No es que falte el dato; es que no se publica/.test(f),
+    'distinguiendo un dato que falta de uno que se calla a proposito');
+  cierto(!/1012345678/.test(f), 'y la propia linea no filtra el documento que dice ocultar');
+  cierto(/900155107/.test(f), 'mientras el NIT de la sociedad sigue publicandose');
+
+  /* Sin personas naturales no se escribe la linea: diria «0» y seria ruido. */
+  const soloEmpresas = { ...k, detalle: [k.detalle[1]] };
+  cierto(!/DATOS PERSONALES \(P70\)/.test(fichaDelCorte({ corte: '2026-12-23', meses: [], cartera: soloEmpresas })),
+    'y si no hay ninguna persona natural, no se dice nada');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);
