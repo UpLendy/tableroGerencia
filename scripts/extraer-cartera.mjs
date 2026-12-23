@@ -91,6 +91,41 @@ const c = cartera(vigentes, terceros, hasta, nombresPlataforma);
 c.generado_en = new Date().toISOString();
 c.ventana = { desde, hasta, meses: MESES };
 c.facturas_revisadas = vigentes.length;
+
+/* V19 · CUANTOS DOCUMENTOS DEVOLVIO SIIGO FUERA DE LA VENTANA QUE SE LE PIDIO.
+ *
+ * BPM preguntó si el error de fechas de Siigo —que ignora date_start y
+ * date_end— también afectó a las notas crédito y a los recibos de caja. La
+ * respuesta es que sí, porque no es un fallo de un endpoint: es la API
+ * entera. Las cuatro lecturas (facturas, compras, notas crédito y recibos)
+ * pasan por acotarPorFecha() y se filtran aquí.
+ *
+ * El problema era que ESO NO SE PODIA DEMOSTRAR. acotarPorFecha cuelga los
+ * contadores del array que devuelve, y JSON.stringify tira las propiedades
+ * que no son índices de un array, así que la medición se calculaba, se
+ * escribía en el log del Action y se perdía al publicar. Quedaba una
+ * afirmación sin cifra detrás.
+ *
+ * Aquí se copian a un objeto, que sí sobrevive, y así la pregunta de BPM se
+ * contesta con el número de cada lectura en vez de con una promesa. */
+const acotada = (lista, nombre) => ({
+  lectura: nombre,
+  devueltos_por_la_api: Number(lista && lista.devueltos_por_la_api) || 0,
+  fuera_de_la_ventana: Number(lista && lista.fuera_de_la_ventana) || 0,
+  sin_fecha: Number(lista && lista.sin_fecha) || 0,
+  se_quedaron: Array.isArray(lista) ? lista.length : 0,
+});
+c.acotado_por_fecha = {
+  nota: 'Siigo acepta date_start y date_end y NO los aplica: devuelve documentos fuera de la '
+    + 'ventana pedida. No es un fallo de un endpoint, es la API entera, así que alcanza por igual '
+    + 'a facturas, compras, notas crédito y recibos de caja. El tablero acota en cliente las '
+    + 'cuatro. Estas son las cifras de esta corrida.',
+  ventana: { desde, hasta },
+  lecturas: [
+    acotada(todas, 'facturas'),
+    acotada(notasCredito, 'notas de crédito'),
+  ],
+};
 c.fuente = 'api.siigo.com · facturas de venta';
 /* Lo facturado mes a mes sale gratis: ya estan todas las facturas en
    memoria. Es lo que llena la tarjeta de ingreso del tablero, que llevaba
@@ -217,6 +252,9 @@ await mkdir(new URL('../data', import.meta.url), { recursive: true });
    publica una neta a medias, que seria peor que publicar solo la bruta. */
 try {
   const recibos = await cli.recibos(desde, hasta);
+  /* V19 · el recibo es la lectura por la que preguntó BPM, así que su cifra
+     se añade aquí, donde ya se leyó, en vez de volver a pedirla. */
+  if (c.acotado_por_fecha) c.acotado_por_fecha.lecturas.push(acotada(recibos, 'recibos de caja'));
   const aFavor = saldosAFavor(recibos, { desde, hasta });
   c.saldos_a_favor = aFavor;
   c.cartera_neta = carteraNeta(c, aFavor);
@@ -234,6 +272,28 @@ try {
     `$${Math.round((c.cartera_neta || {}).neta || 0).toLocaleString('es-CO')}`);
 } catch (e) {
   console.log('  (no se pudieron leer los recibos de caja: ' + e.message + ')');
+}
+
+/* P71 · GUARDAR LA CARTERA ANTERIOR ANTES DE PISARLA.
+ *
+ * flujoDeCartera() lleva meses escrito y probado, y nunca se ejecutó: los tres
+ * caminos le pasaban `null` como cartera de ayer porque no había de dónde
+ * sacarla. El dato existía y se destruía en cada corrida.
+ *
+ * Se copia la publicada ANTES de sobrescribirla, y solo si es de OTRO DÍA: la
+ * cartera corre varias veces al día, y comparar contra la corrida de hace dos
+ * horas no es un flujo diario, es ruido. Así «ayer» significa ayer. */
+try {
+  const previa = JSON.parse(await readFile(new URL('../data/cartera.json', import.meta.url), 'utf8'));
+  const dia = (x) => String((x && x.corte) || '').slice(0, 10);
+  if (dia(previa) && dia(previa) !== dia(c)) {
+    await writeFile(new URL('../data/cartera-ayer.json', import.meta.url), JSON.stringify(previa, null, 2));
+    console.log(`  cartera anterior guardada (${dia(previa)}) para el flujo del día`);
+  } else {
+    console.log('  la cartera publicada es del mismo día: no se toca data/cartera-ayer.json');
+  }
+} catch {
+  console.log('  no había cartera publicada todavía: el flujo del día aparece desde el segundo corte');
 }
 
 await writeFile(new URL('../data/cartera.json', import.meta.url), JSON.stringify(c, null, 2));

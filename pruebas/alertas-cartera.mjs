@@ -554,5 +554,54 @@ console.log('\n-- el motivo de la cartera neta se lee como una frase --');
     'y sin HTTP 5xx no se culpa a Siigo, que seria afirmar lo que no consta');
 }
 
+/* ------------------------------------------------------------------
+   V19 · el error de fechas de Siigo, con cifras en vez de promesa
+
+   BPM pregunto si el error de fechas tambien daño las notas credito y los
+   recibos de caja. Si, y no por casualidad: la API acepta date_start y
+   date_end y no los aplica, asi que alcanza por igual a las cuatro lecturas.
+
+   Lo que faltaba no era el arreglo —las cuatro ya se acotaban en cliente—
+   sino poder demostrarlo: acotarPorFecha cuelga sus contadores del array que
+   devuelve, y JSON.stringify tira las propiedades que no son indices, de modo
+   que la medicion se calculaba, se escribia en el log y se perdia al publicar.
+   ------------------------------------------------------------------ */
+console.log('\n-- el acotado por fecha se publica con su reparto --');
+{
+  const base = { regla: 'siigo-v1', corte: '2026-12-23', total: 1, terceros: 1,
+    facturas_revisadas: 4063, detalle: [], mayores: [], por_antiguedad: [] };
+  const con = { ...base, acotado_por_fecha: {
+    nota: 'Siigo acepta date_start y date_end y NO los aplica.',
+    ventana: { desde: '2024-12-01', hasta: '2026-12-23' },
+    lecturas: [
+      { lectura: 'facturas', devueltos_por_la_api: 4500, fuera_de_la_ventana: 437, sin_fecha: 0, se_quedaron: 4063 },
+      { lectura: 'notas de crédito', devueltos_por_la_api: 560, fuera_de_la_ventana: 120, sin_fecha: 2, se_quedaron: 438 },
+      { lectura: 'recibos de caja', devueltos_por_la_api: 3107, fuera_de_la_ventana: 0, sin_fecha: 0, se_quedaron: 3107 },
+    ] } };
+  const f = fichaDelCorte({ corte: '2026-12-23', meses: [], cartera: con });
+
+  cierto(/notas de crédito: la API devolvió 560 documentos/.test(f),
+    'las notas de credito salen con su cifra, que es por lo que preguntaron');
+  cierto(/recibos de caja: la API devolvió 3\.107 documentos/.test(f), 'y los recibos tambien');
+  cierto(/120 caían fuera de la ventana y 2 venían sin fecha/.test(f),
+    'con el reparto entre lo que sobraba y lo que venia sin fecha');
+  cierto(/SÍ alcanza a las 2 lectura\(s\)/.test(f),
+    'y se concluye a cuantas lecturas alcanza, que es la respuesta al punto');
+  cierto(/cuatro años de compras/.test(f),
+    'nombrando el caso real, para que se vea que no es un riesgo teorico');
+
+  /* Si en una corrida no sobra nada, NO se puede concluir que la API acote. */
+  const limpio = { ...base, acotado_por_fecha: { ...con.acotado_por_fecha,
+    lecturas: con.acotado_por_fecha.lecturas.map((x) => ({ ...x, fuera_de_la_ventana: 0, sin_fecha: 0 })) } };
+  const fl = fichaDelCorte({ corte: '2026-12-23', meses: [], cartera: limpio });
+  cierto(/que hoy no sobre nada no significa que la API acote/.test(fl),
+    'y si hoy no sobro nada, no se concluye que el problema desaparecio');
+  cierto(!/SÍ alcanza/.test(fl), 'ni se afirma que alcanzo a ninguna');
+
+  /* Sin la medicion no se inventa la seccion. */
+  cierto(!/FECHAS DE SIIGO/.test(fichaDelCorte({ corte: '2026-12-23', meses: [], cartera: base })),
+    'y sin los contadores no se dice nada: es lo que pasaba antes y por eso no se podia probar');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);

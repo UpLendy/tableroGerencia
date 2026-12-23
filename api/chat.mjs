@@ -19,7 +19,7 @@ import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
 import { nombreDeTercero } from '../scripts/vistas-derivadas.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 
 export const config = { maxDuration: 60 };
@@ -538,6 +538,33 @@ export function fichaDelCorte(c) {
     L.push(
       `- Total ${cop(k.total)} en ${nf(k.terceros)} terceros, sobre ${nf(k.facturas_revisadas)} facturas revisadas. Regla ${k.regla}.`,
     );
+    /* V19 · LA PRUEBA DE QUE SIIGO IGNORA SUS PROPIAS FECHAS, CON CIFRAS.
+     *
+     * BPM preguntó si el error de fechas también dañó las notas crédito y los
+     * recibos de caja. Sí, y no por casualidad: la API acepta date_start y
+     * date_end y no los aplica, de modo que alcanza por igual a las cuatro
+     * lecturas. El tablero acota en cliente las cuatro.
+     *
+     * Se publica el reparto para que sea comprobable y no una afirmación. */
+    const ac = k.acotado_por_fecha;
+    if (ac && Array.isArray(ac.lecturas) && ac.lecturas.length) {
+      const conSobra = ac.lecturas.filter((x) => x.fuera_de_la_ventana > 0 || x.sin_fecha > 0);
+      L.push(`- FECHAS DE SIIGO (V19): ${ac.nota}`);
+      for (const x of ac.lecturas) {
+        L.push(`  · ${x.lectura}: la API devolvió ${nf(x.devueltos_por_la_api)} documentos para `
+          + `${ac.ventana.desde}..${ac.ventana.hasta}; se quedaron ${nf(x.se_quedaron)}`
+          + (x.fuera_de_la_ventana ? `, ${nf(x.fuera_de_la_ventana)} caían fuera de la ventana` : '')
+          + (x.sin_fecha ? ` y ${nf(x.sin_fecha)} venían sin fecha` : '') + '.');
+      }
+      L.push(conSobra.length
+        ? `- O sea que SÍ alcanza a las ${nf(conSobra.length)} lectura(s) de arriba que traen `
+          + 'documentos de más, y no solo a las facturas. Si alguna cifra de un periodo se '
+          + 'calculara sin acotar, saldría inflada: es lo que pasó el 13 de diciembre con el '
+          + 'costo de ventas, cuando «octubre y noviembre» resultaron ser cuatro años de compras.'
+        : '- En esta corrida ninguna lectura trajo documentos fuera de la ventana, pero el acotado '
+          + 'se aplica igual en las cuatro: que hoy no sobre nada no significa que la API acote.');
+    }
+
     /* P68 y P97 · los que SIGUEN sin nombre, nombrados como lista de tareas.
        BPM lleva semanas diciendo «5 clientes salen solo con NIT». Decirles
        cuáles son, con su saldo, convierte la queja en algo que alguien puede
@@ -929,11 +956,27 @@ export function fichaDelCorte(c) {
     for (const x of l.mas_90_sin_el_mayor.clientes.slice(0, 10)) L.push(`- ${x.nombre}: ${cop(x.saldo)}`);
   }
 
-  if (c.cartera_flujo && !c.cartera_flujo.no_medible) {
+  /* P71 · EL FLUJO DEL DIA, Y SU AUSENCIA EXPLICADA.
+   *
+   * Esta sección desaparecía sin decir nada cuando no había con qué comparar,
+   * y eso es lo que hace pensar que algo no está hecho. flujoDeCartera()
+   * devuelve un `no_medible` que explica por qué no hay flujo; antes se
+   * descartaba aquí y también en el llamador. Ahora se escribe.
+   *
+   * Es el mismo criterio que con la cartera neta: una cifra que no se puede
+   * dar se dice, con su motivo. Callarla cuesta más que darla. */
+  if (c.cartera_flujo) {
     const f = c.cartera_flujo;
     L.push('\n## Flujo de cartera del día');
-    L.push(`Del ${f.desde} al ${f.hasta}: entró ${cop(f.entro.valor)} de mora y se recuperaron `
-      + `${cop(f.recuperada.valor)}. ${f.nota}`);
+    if (f.no_medible) {
+      L.push(`- No se puede dar todavía. ${f.no_medible}`);
+      L.push('- Qué será cuando se pueda: cuánta mora ENTRÓ y cuánta se RECUPERÓ entre el corte '
+        + 'de ayer y el de hoy, cliente por cliente. Es la pregunta que se hace después de ver '
+        + 'que la cartera subió o bajó: no cuánto, sino de quién.');
+    } else {
+      L.push(`Del ${f.desde} al ${f.hasta}: entró ${cop(f.entro.valor)} de mora y se recuperaron `
+        + `${cop(f.recuperada.valor)}. ${f.nota}`);
+    }
   }
 
   if (c.ventas_por_canal && !c.ventas_por_canal.no_medible) {
@@ -1609,15 +1652,15 @@ export default async function handler(req, res) {
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */
     try {
-      const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante] = await Promise.all([
-        leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
+      const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante] = await Promise.all([
+        leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
       ]);
       adjuntarCartera(completo, cartera, conciliacion);
       adjuntarTrello(completo, trello);
       adjuntarCencosud(completo, cencosud);
       /* Al final: las metas se evaluan sobre el corte ya completo. */
       adjuntarReferencias(completo, anexos, camposBpm, derivaHistoria);
-    adjuntarVistas(completo, null, anexos, noSeBloquean, vigilante);
+    adjuntarVistas(completo, carteraAyer, anexos, noSeBloquean, vigilante);
     adjuntarMetas(completo, lista39);
     } catch (e) {
       console.error('[chat] cartera/conciliacion no disponibles:', e.message);
