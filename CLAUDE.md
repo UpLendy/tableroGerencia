@@ -36,6 +36,29 @@ Action publica cortes nuevos durante el día; razonar sobre un `data/*.json` de
 ayer lleva a afirmar cosas falsas. Ya pasó con `/v1/vouchers`: se informó de una
 caída «de una semana» que para entonces ya se había recuperado.
 
+### 1.1 No citar un hecho de antes en la sesión sin releer su fuente
+
+Esto vale para la hora, el estado de un archivo, una cifra, el contenido de una
+rama, lo que sea. **Una afirmación propia de hace dos horas no es evidencia: es
+un recuerdo.** Si el dato no se acaba de leer, se vuelve a leer antes de
+repetirlo.
+
+Es el mismo error que P39, cometido por nosotros en vez de por el tablero: una
+cifra que fue correcta el día que alguien la anotó y que se sigue citando
+después. En una sola sesión pasó dos veces:
+
+- se dijo que Siigo llevaba «una semana caído» leyendo un `cartera.json` de
+  ayer, cuando esa misma mañana ya había funcionado;
+- se dijo «son casi las once de la noche» durante horas, porque lo era al
+  empezar la sesión, mientras el reloj ya iba por las once de la **mañana** del
+  día siguiente.
+
+En sesiones largas el contexto se resume, y entonces los hechos dejan de ser «lo
+que dice el archivo» y pasan a ser «lo que dije que decía el archivo». Lo
+segundo no caduca solo. Por eso: **releer, no recordar.** Y al terminar un
+bloque grande, mejor empezar sesión nueva: una sesión nueva con este archivo
+delante arranca leyendo.
+
 ---
 
 ## 2. Toda sección de la ficha tiene que servirla alguna herramienta
