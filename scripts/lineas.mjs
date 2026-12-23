@@ -82,6 +82,85 @@ export function lineaDeServicio(indice, nombre) {
   return null;
 }
 
+/**
+ * P58 · La participación de cada línea en los últimos N meses, y la meta
+ * repartida por esa participación.
+ *
+ * BPM dio la regla el 28 de noviembre: «$75.000.000 al mes, repartidos por la
+ * participación de cada línea en las ventas de los últimos 12 meses».
+ *
+ * Esto parecía imposible y no lo era. El tablero publicaba el ingreso por
+ * línea de UN mes —el del cruce— y de ahí salió la idea de que no había
+ * historia. La hay: cartera.json guarda lo facturado mes a mes con su
+ * desglose por código de servicio, y son veinticinco meses, no uno.
+ *
+ * Por qué la regla pide doce meses y no uno, que se ve en cuanto se calcula:
+ * a doce meses manda Capacitación virtual con el 48 %, pero en noviembre suelto
+ * mandaba presencial. Repartir una meta anual con un mes daría una meta
+ * distinta cada mes, que no es una meta.
+ *
+ * Cada código se asigna a la línea de su nombre MÁS FRECUENTE, que es la misma
+ * regla que ya usa el reparto del mes y lo único defendible mientras un mismo
+ * código sirva para servicios distintos.
+ */
+export function participacionPorLinea(facturadoPorMes, anexos, { meses = 12, meta = null } = {}) {
+  const F = facturadoPorMes || {};
+  const ids = Object.keys(F).sort();
+  if (!ids.length) return { no_medible: 'No hay facturación mes a mes de la cual sacar la participación.' };
+  const ventana = ids.slice(-Math.max(1, meses));
+  const indice = indexarLineas(anexos);
+
+  const porLinea = new Map();
+  let total = 0;
+  let sinMapear = 0;
+  const noMapeados = new Map();
+  for (const m of ventana) {
+    for (const [, v] of Object.entries((F[m] || {}).por_codigo || {})) {
+      const nombres = Object.entries(v.nombres || {}).sort((x, y) => y[1] - x[1]);
+      const nom = nombres.length ? nombres[0][0] : '';
+      const valor = Number(v.valor || 0);
+      total += valor;
+      const e = lineaDeServicio(indice, nom);
+      if (!e || !e.linea) {
+        sinMapear += valor;
+        noMapeados.set(nom, (noMapeados.get(nom) || 0) + valor);
+        continue;
+      }
+      porLinea.set(e.linea, (porLinea.get(e.linea) || 0) + valor);
+    }
+  }
+  if (!total) return { no_medible: 'La ventana mirada no tiene facturación.' };
+
+  const filas = [...porLinea]
+    .map(([linea, valor]) => ({
+      linea,
+      valor,
+      participacion: Math.round((valor / total) * 10000) / 100,
+      ...(meta ? { meta_del_mes: Math.round((Number(meta) * valor) / total) } : {}),
+    }))
+    .sort((a, b) => b.valor - a.valor);
+
+  return {
+    regla: 'lineas-participacion-v1',
+    meses_mirados: ventana.length,
+    desde: ventana[0],
+    hasta: ventana[ventana.length - 1],
+    total,
+    filas,
+    meta_total: meta ? Number(meta) : null,
+    sin_mapear: {
+      valor: sinMapear,
+      participacion: Math.round((sinMapear / total) * 10000) / 100,
+      mayores: [...noMapeados].sort((a, b) => b[1] - a[1]).slice(0, 5)
+        .map(([nombre, valor]) => ({ nombre, valor })),
+    },
+    nota: 'Cada código se asigna a la línea de su nombre más frecuente, la misma regla que usa '
+      + 'el reparto del mes. Lo que no casa con ninguna línea del anexo NO se reparte: se publica '
+      + 'aparte, porque repartirlo a prorrata movería plata de una línea a otra sin que nadie '
+      + 'lo haya decidido.',
+  };
+}
+
 /** El nombre que más veces aparece bajo un código, y si hay más de uno. */
 export function nombreDelCodigo(entrada) {
   const nombres = (entrada && entrada.nombres) || {};

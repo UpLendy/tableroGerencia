@@ -22,6 +22,10 @@
 import { evaluar as evaluarMetas, cobertura39 } from './metas.mjs';
 import { evaluar39 } from './indicadores39.mjs';
 import { clasificar, alertasDeInactivas } from './inactivas.mjs';
+import { participacionPorLinea } from './lineas.mjs';
+
+/** P58 · la meta de ventas del mes que aprobó BPM el 28 de noviembre de 2026. */
+export const META_VENTAS_MES = 75000000;
 import { cabecera, listasDeCartera, flujoDeCartera, moraA45, bloqueables, recompraEnJuego,
          ventasPorCanal, mesOnce, sinFacturarDesdeHace } from './vistas-derivadas.mjs';
 import { procedencia } from './procedencia.mjs';
@@ -1209,6 +1213,22 @@ export function adjuntarReferencias(corte, anexos, campos = null, derivaHistoria
         + 'clientes: hacerlo inventaría ingreso.',
     };
   }
+  /* P58 · LA PARTICIPACIÓN DE CADA LÍNEA EN LOS ÚLTIMOS 12 MESES.
+   *
+   * La regla la dio BPM el 28 de noviembre: 75 millones al mes repartidos por
+   * la participación de cada línea en las ventas de los últimos doce.
+   *
+   * Parecía imposible y no lo era: el tablero publicaba el ingreso por línea
+   * de UN mes, el del cruce, y de ahí salió la idea de que no había historia.
+   * La hay, en lo facturado mes a mes de la cartera, y son veinticinco meses.
+   *
+   * Va aquí porque hace falta el anexo con el mapa de servicio a línea, y
+   * aquí es donde llega. */
+  if (corte.cartera && corte.cartera.facturado_por_mes) {
+    corte.participacion_por_linea = participacionPorLinea(
+      corte.cartera.facturado_por_mes, anexos, { meses: 12, meta: META_VENTAS_MES });
+  }
+
   /* P44 · EL SERVICIO PRESTADO QUE ESPERA LA ORDEN DE COMPRA DEL CLIENTE.
    *
    * BPM entregó esta lista el 28 de noviembre y el tablero la recibía, la

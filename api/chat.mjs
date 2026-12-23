@@ -931,6 +931,40 @@ export function fichaDelCorte(c) {
           + 'La cifra de cada línea de arriba ya lleva su resta hecha: no hay que volver a restarla.');
       }
     }
+    /* P58 · LA META POR LÍNEA, REPARTIDA COMO PIDIÓ BPM.
+     *
+     * La regla es suya, del 28 de noviembre: 75 millones al mes repartidos por
+     * la participación de cada línea en las ventas de los últimos doce meses.
+     *
+     * Se publica la participación ANTES que la meta, y con los dos números
+     * juntos, porque una meta sin la participación de la que sale no se puede
+     * discutir: hay que creérsela. */
+    const pl = c.participacion_por_linea;
+    if (pl && !pl.no_medible && Array.isArray(pl.filas) && pl.filas.length) {
+      L.push(`\n### La meta de cada línea (P58) · ${nf(pl.meses_mirados)} meses, de ${pl.desde} a ${pl.hasta}`);
+      L.push(`La regla la aprobó BPM el 28 de noviembre: ${cop(pl.meta_total)} al mes, repartidos `
+        + 'por la participación de cada línea en las ventas de los últimos doce meses. '
+        + 'La participación sale de lo facturado en Siigo mes a mes.');
+      for (const f of pl.filas) {
+        L.push(`- ${f.linea}: ${String(f.participacion).replace('.', ',')} % de las ventas `
+          + `(${cop(f.valor)} en ${nf(pl.meses_mirados)} meses) → meta ${cop(f.meta_del_mes)} al mes`);
+      }
+      const suma = pl.filas.reduce((a2, f) => a2 + Number(f.meta_del_mes || 0), 0);
+      if (pl.sin_mapear && pl.sin_mapear.valor > 0) {
+        L.push(`- POR QUÉ LAS METAS NO SUMAN ${cop(pl.meta_total)} sino ${cop(suma)}: hay `
+          + `${cop(pl.sin_mapear.valor)} (${String(pl.sin_mapear.participacion).replace('.', ',')} %) `
+          + 'en servicios que no casan con ninguna línea del anexo. NO se reparten a prorrata: '
+          + 'hacerlo movería plata de una línea a otra sin que nadie lo haya decidido. Los mayores: '
+          + pl.sin_mapear.mayores.map((x) => `${String(x.nombre).replace(/\s+/g, ' ').slice(0, 40)} ${cop(x.valor)}`).join(' · ')
+          + '. En cuanto BPM diga a qué línea va cada uno, entran y las metas suman el total.');
+      }
+      L.push('- POR QUÉ DOCE MESES Y NO UNO, que es la parte de la regla que importa: a doce '
+        + 'meses manda Capacitación virtual, pero hay meses sueltos en que manda presencial. '
+        + 'Repartir la meta con un solo mes daría una meta distinta cada mes, y eso no es una meta.');
+      L.push('- ESTO ES META DE VENTAS, no de margen: se reparte lo que hay que facturar, no lo '
+        + 'que hay que ganar. El margen por línea necesita el costo directo de cada una.');
+    }
+
     const fuera = [];
     if (lin.notas_credito && lin.notas_credito.valor) {
       fuera.push(`notas crédito por ${cop(lin.notas_credito.valor)}, que restan del total `

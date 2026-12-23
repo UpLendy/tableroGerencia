@@ -13,7 +13,7 @@
 import {
   REGLA, normalizarServicio, indexarLineas, lineaDeServicio,
   nombreDelCodigo, ingresoPorLinea, loQueFalta,
-  lineasDeFactura, imputarNotasCredito,
+  lineasDeFactura, imputarNotasCredito, participacionPorLinea,
 } from '../scripts/lineas.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -240,6 +240,64 @@ console.log('\n-- las notas credito restan de la linea de su factura --');
   cierto(dic.no_medible, 'un mes sin particular leido se declara no medible');
   iguales(dic.total, 99000, 'pero el total del mes sigue siendo firme');
   cierto(!dic.canales, 'y no se publica un reparto inventado');
+}
+
+/* ------------------------------------------------------------------
+   P58 · la participacion de cada linea en 12 meses
+
+   La regla la dio BPM el 28 de noviembre: 75 millones al mes repartidos por la
+   participacion de cada linea en las ventas de los ultimos doce meses.
+
+   Parecia imposible porque el tablero publicaba el ingreso por linea de UN mes
+   —el del cruce— y de ahi salio la idea de que no habia historia. La hay: lo
+   facturado mes a mes de la cartera son veinticinco meses con su desglose por
+   codigo de servicio.
+
+   Lo que mas importa probar no es la suma, es que lo que NO casa con ninguna
+   linea del anexo no se reparta a prorrata. Repartirlo moveria plata de una
+   linea a otra sin que nadie lo haya decidido, y ademas taparia que falta
+   clasificar esos servicios.
+   ------------------------------------------------------------------ */
+console.log('\n-- la participacion por linea y la meta repartida --');
+{
+  const anexos = { linea_por_servicio: [
+    { servicio: 'CURSO VIRTUAL', linea: 'Capacitación virtual' },
+    { servicio: 'CURSO PRESENCIAL', linea: 'Capacitación presencial' },
+  ] };
+  const F = {
+    '2026-01': { por_codigo: { A: { valor: 600, nombres: { 'CURSO VIRTUAL': 3 } },
+                               B: { valor: 300, nombres: { 'CURSO PRESENCIAL': 2 } },
+                               C: { valor: 100, nombres: { 'ALGO RARO': 1 } } } },
+    '2026-02': { por_codigo: { A: { valor: 400, nombres: { 'CURSO VIRTUAL': 2 } } } },
+  };
+  const r = participacionPorLinea(F, anexos, { meses: 12, meta: 75000000 });
+
+  iguales(r.total, 1400, 'suma todo lo facturado de la ventana');
+  iguales(r.meses_mirados, 2, 'y dice cuantos meses miro de verdad, no los que se le pidieron');
+  iguales(r.filas[0].linea, 'Capacitación virtual', 'la linea mayor va primero');
+  iguales(r.filas[0].valor, 1000, 'sumando sus codigos de todos los meses');
+  iguales(r.filas[0].participacion, 71.43, 'con su participacion sobre el total');
+  iguales(r.filas[0].meta_del_mes, Math.round(75000000 * 1000 / 1400),
+    'y la meta repartida por esa participacion');
+
+  /* Lo que no casa NO se reparte, y se publica aparte. */
+  iguales(r.sin_mapear.valor, 100, 'lo que no casa con ninguna linea queda aparte');
+  cierto(r.sin_mapear.mayores.some((x) => x.nombre === 'ALGO RARO'),
+    'y se nombra, para que se pueda clasificar');
+  const suma = r.filas.reduce((a, f) => a + f.meta_del_mes, 0);
+  cierto(suma < 75000000,
+    'por eso las metas NO suman el total: lo no clasificado no se reparte a prorrata');
+
+  /* Cada codigo va a la linea de su nombre MAS frecuente. */
+  const ambiguo = participacionPorLinea(
+    { '2026-01': { por_codigo: { A: { valor: 100,
+      nombres: { 'CURSO VIRTUAL': 9, 'CURSO PRESENCIAL': 1 } } } } }, anexos, { meses: 12 });
+  iguales(ambiguo.filas[0].linea, 'Capacitación virtual',
+    'un codigo con varios nombres va al de su nombre mas frecuente');
+
+  /* Sin datos no se inventa un reparto. */
+  cierto(!!participacionPorLinea({}, anexos, {}).no_medible,
+    'sin facturacion mes a mes se dice que no se puede medir');
 }
 
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
