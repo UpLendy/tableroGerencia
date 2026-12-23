@@ -775,6 +775,24 @@ console.log('\n-- lo medido fuera del tablero lleva criterio, fecha y aviso --')
     { ...c.campos_que_bpm_pide.campos[0], medido: undefined, lo_que_falta_confirmar: undefined }] } };
   cierto(!/MEDIDO FUERA DEL TABLERO/.test(fichaDelCorte(sinMedir)),
     'y si no se midio nada, no se dice que se midio');
+
+  /* P41 · un rastreo que da hallazgos en texto, no una cifra. El punto pedia
+     corregir un doble conteo entre 1.915 y 1.805; rastreadas contra los 42
+     cortes publicados, una es nuestra y la otra no ha existido nunca. Eso es
+     una respuesta, y es mejor que «no lo podemos reproducir». */
+  const conHallazgos = { ...c, campos_que_bpm_pide: { campos: [{
+    ...c.campos_que_bpm_pide.campos[0], punto_bpm: 'P41',
+    medido: { fecha: '2026-12-22', criterio: 'Busqueda en los 42 cortes publicados',
+      total: 1, hallazgos: [
+        '1.805 SI es una cifra nuestra, y significo dos cosas en dos momentos.',
+        '1.915 NO ha existido nunca en ningun corte publicado.',
+      ] } }] } };
+  const fh = fichaDelCorte(conHallazgos);
+  cierto(/1\.805 SI es una cifra nuestra/.test(fh), 'los hallazgos del rastreo salen uno por uno');
+  cierto(/1\.915 NO ha existido nunca/.test(fh),
+    'incluido el hallazgo negativo, que es la mitad de la respuesta');
+  cierto(!/son RENOVACIONES/.test(fh),
+    'y un rastreo sin reparto no inventa el reparto de otro punto');
 }
 
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');

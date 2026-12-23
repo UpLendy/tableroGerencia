@@ -100,6 +100,32 @@
     "Los 300 del canal empresa no deberian existir. En la plataforma, a los usuarios de empresa se les pone cert_pay = true automaticamente porque certifican gratis, de modo que un usuario de empresa con cert_pay = false es una combinacion que la regla no permite. Puede que sean anteriores a esa regla, o que «canal empresa» aqui se decida por el codigo de referido y no por el mismo campo con el que la plataforma decide el cobro. Hay que aclararlo antes de cobrarle a nadie: 258 de esos 300 son de un cliente retirado.",
     "Queda sin mirar un grupo distinto y quiza mas interesante: los que tienen percentage = 1 (completados) y cert_pay = false. Esos ya terminaron el curso entero sin pagar, y no entran en esta cuenta porque la pregunta era por los APROBADOS."
    ]
+  },
+  {
+   "id": "canal_ingenieros_doble_conteo",
+   "punto_bpm": "P41",
+   "lo_que_pidio_bpm": "Canal Ingenieros sin doble conteo (1.915 vs 1.805)",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "Las dos cifras que cita BPM son del orden de las CERTIFICACIONES y las PERSONAS de un mes, no del canal de ingenieros: la plataforma de tramites tiene 39 expedientes en total (7 cerrados y 32 abiertos), dos ordenes de magnitud por debajo.",
+   "motivo": "medido_fuera_del_tablero",
+   "por_que_el_tablero_no_lo_informa": "No hay ningun doble conteo que corregir mientras no se sepa que se comparo. Se rastrearon las dos cifras contra los 42 cortes publicados desde octubre, que es el historial completo del repositorio.",
+   "medido": {
+    "fecha": "2026-12-22",
+    "criterio": "Busqueda de los valores 1915 y 1805 en TODOS los campos de los 42 cortes publicados en el repositorio desde el 2026-10-01",
+    "total": 1,
+    "hallazgos": [
+     "1.805 SI es una cifra nuestra, y significo dos cosas distintas en dos momentos: el 2026-11-02 era las CERTIFICACIONES de octubre, y del 2026-11-10 al 2026-11-12 era las PERSONAS de octubre (con las certificaciones en 1.847). El mismo numero, dos magnitudes, diez dias de diferencia.",
+     "1.915 NO ha existido nunca, en ningun campo de ningun corte publicado. Lo mas parecido que publica el tablero son las 1.913 personas de noviembre."
+    ]
+   },
+   "la_cifra_que_pidio_bpm_no_cuadra": "De las dos cifras, una es nuestra y la otra no. Comparar las personas de noviembre contra las de octubre no es un doble conteo: son dos meses distintos.",
+   "lo_que_si_se_puede_hacer": "Si BPM dice de donde tomo el 1.915 y de que dia, se rastrea igual que se rastreo el 1.805: el repositorio guarda el corte de todos los dias y se puede decir exactamente que publicaba el tablero esa fecha y que significaba cada campo.",
+   "lo_que_falta_confirmar": [
+    "De donde sale el 1.915 y de que fecha. Sin eso no hay doble conteo que buscar: lo unico medible hoy es que esa cifra no la publico el tablero."
+   ],
+   "consultado_el": "2026-12-22",
+   "fuente": "Rastreo sobre los 42 cortes publicados en el repositorio desde el 2026-10-01, el mismo historial con el que se contesto P39.",
+   "que_haria_falta": "Que BPM diga de donde salen sus dos cifras y de que dia. Si las dos venian de pantalla en fechas distintas, no es doble conteo sino lo de P39: un mes cerrado cuya cifra se movio, y eso ya esta publicado con su serie."
   }
  ]
 }

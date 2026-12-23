@@ -1442,6 +1442,7 @@ export function fichaDelCorte(c) {
           + (md.por_canal
             ? ` · empresa ${nf(md.por_canal.empresa)} · particular ${nf(md.por_canal.particular)}`
             : '') + '.');
+        for (const h of (md.hallazgos || [])) L.push(`  · ${h}`);
         if (md.renovaciones != null) {
           const suma = Number(md.renovaciones) + Number(md.primeras_certificaciones || 0);
           L.push(`- De esos ${nf(md.total)}: ${nf(md.renovaciones)} son RENOVACIONES `
