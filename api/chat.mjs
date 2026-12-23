@@ -550,11 +550,25 @@ export function fichaDelCorte(c) {
           nt.sin_cruzar.slice(0, 8).map((t) => `${t.nombre || t.nit} ${cop(t.a_favor)}`).join(' · ') + '.');
       }
     } else {
+      /* P64 · El motivo venia con el cuerpo crudo de Siigo pegado: un JSON con
+         llaves, comillas y un enlace a su documentacion. Quien lee la ficha no
+         puede hacer nada con eso y lo unico que consigue es que la linea
+         parezca un error del tablero. Se deja el endpoint y el codigo, que es
+         lo accionable, y se tira el resto. */
+      const crudo = String((k.cartera_neta && k.cartera_neta.no_medible) || '');
+      const limpio = crudo.replace(/\s*·?\s*\{[\s\S]*$/, '').trim()
+        || 'El corte todavía no trae los saldos a favor.';
       L.push(
-        `- CARTERA NETA: no se puede dar hoy. ` +
-          `${(k.cartera_neta && k.cartera_neta.no_medible) || 'El corte todavía no trae los saldos a favor.'} ` +
-          `Si preguntan por la neta, se dice esto y NO se da la bruta como si fuera la neta.`,
+        `- CARTERA NETA: no se puede dar hoy. ${limpio}` + (/[.!?]$/.test(limpio) ? '' : '.') +
+          ` Si preguntan por la neta, se dice esto y NO se da la bruta como si fuera la neta.`,
       );
+      if (/HTTP 5\d\d/.test(crudo)) {
+        L.push('- Ese error es del lado de Siigo, no del tablero: su endpoint de recibos de caja '
+          + 'responde con un fallo de servidor. El tablero reintenta durante más de cuatro minutos '
+          + 'antes de rendirse. Mientras no responda, los saldos a favor no se pueden leer y la neta '
+          + 'no se puede calcular; lo que SÍ la resolvería de inmediato es el balance por tercero '
+          + 'que se le pidió a BPM, porque esa cifra no depende de que Siigo conteste por la API.');
+      }
     }
 
     /* 7.1 · lo que acaba de entrar. Tambien se escribe cuando no hay nada:

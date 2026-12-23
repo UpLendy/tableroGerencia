@@ -3,6 +3,7 @@
    que no afirmen nada que la cartera no diga. */
 import { alertasDeCartera, alertasDeConciliacion, alertasDeFrescura, adjuntarCartera, generarAlertas, UMBRALES } from '../scripts/alertas.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
+import { fichaDelCorte } from '../api/chat.mjs';
 
 let fallos = 0;
 const cierto = (v, q) => {
@@ -514,6 +515,43 @@ console.log('\n-- mes vencido: la alerta mira el calendario --');
   cierto(!alertasDeConciliacion(limpio, {}, Date.parse('2026-12-28T12:00:00Z'))
     .some((x) => x.id.startsWith('mes-vencido-pasado')),
     'y si no falta nada por facturar, no suena aunque sea fin de mes');
+}
+
+/* ------------------------------------------------------------------
+   P64 · el motivo de que no haya cartera neta tiene que ser legible
+
+   La linea venia con el cuerpo crudo de Siigo pegado: un JSON con llaves,
+   comillas y un enlace a su documentacion. Quien lee la ficha no puede hacer
+   nada con eso, y lo unico que consigue es que parezca un error del tablero
+   cuando es un fallo del servidor de Siigo.
+
+   Se prueba que quede el endpoint y el codigo —que es lo accionable— y que
+   se diga de quien es el fallo y que lo resolveria.
+   ------------------------------------------------------------------ */
+console.log('\n-- el motivo de la cartera neta se lee como una frase --');
+{
+  const k = {
+    regla: 'siigo-v1', corte: '2026-12-22', total: 80903168.87, terceros: 40,
+    facturas_revisadas: 4057, por_antiguedad: [], detalle: [], mayores: [],
+    cartera_neta: { no_medible: 'Sin los saldos a favor no se puede calcular la neta. '
+      + 'Siigo /v1/vouchers: HTTP 500 · {"Status":500,"Errors":[{"Code":"unhandled_error"}]}' },
+  };
+  const f = fichaDelCorte({ corte: '2026-12-22', meses: [], cartera: k });
+  cierto(/Siigo \/v1\/vouchers: HTTP 500\./.test(f),
+    'queda el endpoint y el codigo, que es lo unico accionable');
+  cierto(!/\{"Status"/.test(f), 'y se tira el JSON crudo de Siigo');
+  cierto(!/developer\.siigo\.com/.test(f), 'y el enlace a su documentacion');
+  cierto(/del lado de Siigo, no del tablero/.test(f),
+    'se dice de quien es el fallo, que es lo que evita que nos lo cobren a nosotros');
+  cierto(/balance por tercero/.test(f),
+    'y que lo resolveria de inmediato, que es lo que BPM puede hacer hoy');
+
+  /* Un motivo que ya viene limpio no debe quedar mutilado. */
+  const limpio = { ...k, cartera_neta: { no_medible: 'El corte de hoy no trajo los recibos.' } };
+  const fl = fichaDelCorte({ corte: '2026-12-22', meses: [], cartera: limpio });
+  cierto(/El corte de hoy no trajo los recibos\./.test(fl), 'un motivo ya legible pasa entero');
+  cierto(!/del lado de Siigo/.test(fl),
+    'y sin HTTP 5xx no se culpa a Siigo, que seria afirmar lo que no consta');
 }
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
