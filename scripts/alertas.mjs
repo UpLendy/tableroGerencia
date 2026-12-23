@@ -1242,7 +1242,11 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
        botón escribe en la plataforma de formación y eso va aparte. */
     corte.bloqueables_60 = bloqueables(corte.mora_45);
     corte.sin_facturar_desde = sinFacturarDesdeHace(corte.cartera);
-    if (carteraAyer) corte.cartera_flujo = flujoDeCartera(corte.cartera, carteraAyer);
+    /* Se llama SIEMPRE, tambien sin cartera de ayer. La funcion devuelve un
+       no_medible que explica que el flujo aparece desde el segundo corte, y
+       antes ese mensaje se tiraba: la seccion desaparecia sin decir por que,
+       que es justo lo que hace pensar que algo no esta hecho. */
+    corte.cartera_flujo = flujoDeCartera(corte.cartera, carteraAyer);
   }
   const nuevas = [...alertasDeInactivas(corte.inactivas), ...alertasDeFacturacion(corte)];
   if (nuevas.length) {

@@ -20,7 +20,7 @@
  * ------------------------------------------------------------------------- */
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
-import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
+import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
 import { fichaDelCorte } from './chat.mjs';
 import { responder, resultado, tokenValido, ERR } from '../scripts/mcp.mjs';
@@ -123,6 +123,8 @@ export const HERRAMIENTAS = {
       'completa de clientes con saldo. Trae además quién lleva más de 45 días de mora y a quién ' +
       'alcanza el bloqueo a los 60, con DOS cifras por cliente —lo que debe y lo que de verdad ' +
       'está vencido— y los días contados desde la factura y desde el vencimiento. Es cartera ' +
+      'Trae además el flujo del día: cuánta mora entró y cuánta se recuperó contra el corte ' +
+      'anterior, cliente por cliente. Es ' +
       'BRUTA, sin descontar anticipos ni saldos a favor, así que no es la cartera neta de ' +
       'contabilidad.',
     inputSchema: { type: 'object', additionalProperties: false },
@@ -131,7 +133,11 @@ export const HERRAMIENTAS = {
        no salían por ninguna herramienta del conector, así que para quien revisa
        por la conexión —como hace BPM— sencillamente no existían. */
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
-      ['Cuentas por cobrar', 'Mora ·', 'Bloqueo por mora', 'Cartera · las dos listas']) ||
+      ['Cuentas por cobrar', 'Mora ·', 'Bloqueo por mora', 'Cartera · las dos listas',
+       /* P71 · el flujo del día. Entra aquí el 2026-12-23: la sección existía
+          en la ficha y no la servía nadie, y además solo aparecía cuando había
+          con qué compararla, de modo que casi nunca. */
+       'Flujo de cartera del día']) ||
       'La lectura de Siigo no está disponible en este corte.',
   },
   sin_facturar: {
@@ -326,15 +332,15 @@ export default async function handler(req, res) {
        diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
        la alerta de la diferencia ni el rotulo que la explica. */
     const { corte } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
-    const [cartera, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante] = await Promise.all([
-      leerCartera(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
+    const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante] = await Promise.all([
+      leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(),
     ]);
     adjuntarCartera(corte, cartera, conciliacion);
     adjuntarTrello(corte, trello);
     adjuntarCencosud(corte, cencosud);
     /* Al final: las metas se evaluan sobre el corte ya completo. */
     adjuntarReferencias(corte, anexos, camposBpm, derivaHistoria);
-    adjuntarVistas(corte, null, anexos, noSeBloquean, vigilante);
+    adjuntarVistas(corte, carteraAyer, anexos, noSeBloquean, vigilante);
     adjuntarMetas(corte, lista39);
     const texto = HERRAMIENTAS[d.ejecutar.nombre].correr(corte, d.ejecutar.argumentos);
     return res.status(200).json(resultado(d.ejecutar.id, texto, false, d.antiguo === true));

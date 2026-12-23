@@ -795,5 +795,44 @@ console.log('\n-- lo medido fuera del tablero lleva criterio, fecha y aviso --')
     'y un rastreo sin reparto no inventa el reparto de otro punto');
 }
 
+/* ------------------------------------------------------------------
+   P71 · el flujo del dia, y su ausencia explicada
+
+   flujoDeCartera() llevaba meses escrito y probado, y NUNCA se ejecuto: los
+   tres caminos le pasaban null como cartera de ayer porque no habia de donde
+   sacarla, y el dato se destruia en cada corrida al pisar cartera.json.
+
+   Y habia un segundo descarte encima del primero: la funcion devuelve un
+   `no_medible` que explica por que no hay flujo, y tanto el llamador como la
+   ficha lo tiraban. La seccion desaparecia sin decir nada, que es justo lo que
+   hace pensar que algo no esta hecho.
+
+   Mismo criterio que con la cartera neta: una cifra que no se puede dar se
+   dice, con su motivo. Callarla cuesta mas que darla.
+   ------------------------------------------------------------------ */
+console.log('\n-- el flujo del dia explica su ausencia en vez de desaparecer --');
+{
+  const sinAyer = fichaDelCorte({ corte: '2026-12-23', meses: [],
+    cartera_flujo: { regla: 'vistas-v1', desde: null, hasta: '2026-12-23',
+      no_medible: 'No hay una cartera anterior publicada contra la cual comparar. '
+        + 'El flujo diario aparece a partir del segundo corte.' } });
+  cierto(/## Flujo de cartera del día/.test(sinAyer),
+    'la seccion sale aunque no haya con que comparar');
+  cierto(/aparece a partir del segundo corte/.test(sinAyer),
+    'con el motivo, que antes se descartaba dos veces');
+  cierto(/Qué será cuando se pueda/.test(sinAyer),
+    'y con que dara cuando se pueda, para que se entienda que no falta nada por hacer');
+
+  const conAyer = fichaDelCorte({ corte: '2026-12-23', meses: [],
+    cartera_flujo: { regla: 'vistas-v1', desde: '2026-12-22', hasta: '2026-12-23',
+      entro: { valor: 1200000, clientes: [] }, recuperada: { valor: 37468340, clientes: [] },
+      nota: 'Se compara el saldo vencido de cada cliente.' } });
+  cierto(/Del 2026-12-22 al 2026-12-23/.test(conAyer), 'y con cartera de ayer da las dos fechas');
+  cierto(/entró \$1\.200\.000 de mora y se recuperaron \$37\.468\.340/.test(conAyer),
+    'con lo que entro y lo que se recupero');
+  cierto(!/No se puede dar todavía/.test(conAyer),
+    'y entonces no se dice que no se puede dar');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

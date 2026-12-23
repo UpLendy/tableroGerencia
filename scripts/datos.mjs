@@ -85,6 +85,13 @@ export async function leerDerivaHistoria() {
   catch { return null; }
 }
 
+/** La cartera del dia anterior, para el flujo diario (P71). La guarda
+ *  extraer-cartera.mjs antes de pisar la publicada, y solo si es de otro dia. */
+export async function leerCarteraAyer() {
+  try { return await leerDato('cartera-ayer.json'); }
+  catch { return null; }
+}
+
 /** La lista de empresas que nunca se bloquean por mora. La edita la Gerencia. */
 export async function leerNoSeBloquean() {
   try { return await leerDato('no-se-bloquean.json'); }
