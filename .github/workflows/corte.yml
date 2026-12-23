@@ -14,7 +14,13 @@ name: Corte automático (en reserva)
 # de forma consistente.
 on:
   schedule:
-    - cron: "37 9 * * *"
+    # P72 · 30 minutos DESPUES que Vercel, no en el mismo minuto.
+    #
+    # Los dos corrian a las 09:37 UTC, de modo que no eran una reserva sino una
+    # carrera: dos procesos publicando el mismo archivo a la vez. Asi esto es
+    # lo que dice ser, una reserva: si Vercel publico, este encuentra el corte
+    # del dia ya puesto y no pisa nada; si Vercel fallo, este lo cubre.
+    - cron: "7 10 * * *"
   workflow_dispatch:
     inputs:
       periodo:
@@ -98,7 +104,11 @@ jobs:
               exit 0
             fi
             git add data/corte.json data/meses-cerrados.json
-            git commit -m "Corte automático $(date -u +%Y-%m-%d)"
+            # P72 · quien publico el corte tiene que quedar escrito. Hasta hoy
+            # este flujo y /api/publicar escribian el MISMO mensaje con la MISMA
+            # identidad, asi que era imposible saber cual de los dos estaba
+            # publicando y, por tanto, si Vercel ya habia tomado el relevo.
+            git commit -m "Corte automático $(date -u +%Y-%m-%d) · publicado desde GitHub Actions"
             # El flujo de la cartera también empuja a main. Si publicó mientras
             # tanto, este push se cae y el ciclo vuelve a empezar sobre lo que
             # haya llegado, que es lo correcto: nunca se le pisa el trabajo.

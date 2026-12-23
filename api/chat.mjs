@@ -1610,6 +1610,33 @@ export function fichaDelCorte(c) {
     }
   }
 
+  /* P72 · POR QUE SE PARO EL CORTE, Y POR QUE YA NO.
+   *
+   * BPM pidió la causa de las paradas del 23 al 29 de noviembre y del 4 al 7
+   * de diciembre. Está identificada desde entonces y vivía solo en un
+   * comentario del código, donde ellos no la ven nunca.
+   *
+   * No es un fallo del tablero ni de la plataforma: es el escudo del hosting
+   * de BPM. Se escribe aquí porque es la clase de cosa que, sin explicación,
+   * se lee como que el tablero es inestable. */
+  L.push(`\n## Por qué se paró el corte en noviembre y diciembre (P72)`);
+  L.push('- CAUSA: Imunify360, el escudo del hosting de virtual.bpmsas.co, devuelve 403 a las '
+    + 'direcciones de GitHub Actions antes de que la plataforma llegue a contestar. No es el '
+    + 'tablero ni la plataforma: es el escudo, y está del lado de BPM.');
+  L.push('- POR QUÉ NO SE ARREGLÓ CON UNA LISTA BLANCA: son más de 2.500 rangos de direcciones y '
+    + 'además rotan, así que no hay lista que los cubra. Y el bloqueo no era constante: algunas '
+    + 'corridas pasaban y otras no, según qué dirección le tocara al servidor esa noche. Por eso '
+    + 'el corte unos días salía y otros no, que es justo lo que se vio.');
+  L.push('- CÓMO SE RESOLVIÓ: el corte se mudó a Vercel, que sí alcanza la plataforma de forma '
+    + 'consistente —el tablero la consulta en vivo desde allí todos los días—. El flujo de GitHub '
+    + 'Actions sigue encendido como reserva, media hora más tarde, por si Vercel fallara.');
+  L.push('- CÓMO COMPROBARLO: desde el 2026-12-23 cada corte dice en su propio mensaje quién lo '
+    + 'publicó, «publicado desde Vercel» o «publicado desde GitHub Actions». Antes los dos '
+    + 'escribían lo mismo y no se podía saber cuál había sido.');
+  L.push('- LO QUE SIGUE PENDIENTE DE BPM: si quieren que el flujo de GitHub vuelva a ser viable, '
+    + 'hay que pedirle al proveedor del hosting que levante Imunify360 para esas direcciones. '
+    + 'Mientras no pase, la reserva solo funciona de milagro.');
+
   if (c.universo)
     L.push(`\n## Universo: ${nf(c.universo.user_course)} inscripciones, ${nf(c.universo.users)} usuarios, ${nf(c.universo.courses)} cursos.`);
 

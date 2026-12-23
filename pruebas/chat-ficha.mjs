@@ -870,5 +870,35 @@ console.log('\n-- el flujo del dia explica su ausencia en vez de desaparecer --'
     'y entonces no se dice que no se puede dar');
 }
 
+/* ------------------------------------------------------------------
+   P72 · por que se paro el corte, dicho donde BPM lo ve
+
+   La causa estaba identificada desde noviembre y vivia en un comentario del
+   codigo, donde ellos no la ven nunca. No es un fallo del tablero ni de la
+   plataforma: es Imunify360, el escudo del hosting de BPM, que devuelve 403 a
+   las direcciones de GitHub Actions.
+
+   Sin esa explicacion, unas paradas de varios dias se leen como que el tablero
+   es inestable, que es lo contrario de lo que paso: el corte se mudo a Vercel
+   justamente para no depender de eso.
+   ------------------------------------------------------------------ */
+console.log('\n-- la causa de las paradas del corte se publica --');
+{
+  const f = fichaDelCorte({ corte: '2026-12-23', meses: [] });
+  cierto(/## Por qué se paró el corte en noviembre y diciembre \(P72\)/.test(f),
+    'la seccion sale siempre, no solo cuando algo falla');
+  cierto(/Imunify360/.test(f) && /403/.test(f), 'con la causa y el codigo de error');
+  cierto(/es el escudo, y está del lado de BPM/.test(f),
+    'diciendo de que lado esta, que es lo que evita que nos lo cobren a nosotros');
+  cierto(/2\.500 rangos/.test(f),
+    'y por que una lista blanca no lo resuelve, que es la primera pregunta que sale');
+  cierto(/algunas corridas pasaban y otras no/.test(f),
+    'y por que unos dias salia y otros no, que es lo que BPM vio');
+  cierto(/publicado desde Vercel|publicado desde GitHub Actions/.test(f),
+    'con la forma de comprobar hoy cual de los dos publica');
+  cierto(/LO QUE SIGUE PENDIENTE DE BPM/.test(f),
+    'y lo que queda de su lado, que es levantar el escudo si quieren la reserva');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

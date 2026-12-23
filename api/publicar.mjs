@@ -110,7 +110,11 @@ export default async function handler(req, res) {
 
     const pub = await publicarArchivos({
       repo: REPO, token: process.env.GITHUB_TOKEN, rama: RAMA, archivos,
-      mensaje: `Corte automático ${r.corte.corte}`,
+      /* P72 · el mensaje dice quien publico. Antes este y el flujo de
+         GitHub Actions escribian exactamente lo mismo con la misma
+         identidad, y no habia forma de saber cual de los dos estaba
+         publicando ni si Vercel ya habia tomado el relevo. */
+      mensaje: `Corte automático ${r.corte.corte} · publicado desde Vercel`,
     });
 
     return res.status(200).json({ ok: true, periodo, corte: r.corte.corte,

@@ -65,7 +65,8 @@ export const HERRAMIENTAS = {
       'con la serie día a día que lo demuestra, por qué la cifra de un mes YA CERRADO cambia de ' +
       'un día para otro: no se pierde ninguna certificación, se le cambia la fecha a algunas al ' +
       'renovar. Usar cuando pregunten por certificaciones perdidas o por qué un mes ya no dice ' +
-      'lo mismo que antes.',
+      'lo mismo que antes. Explica además por qué el corte se paró algunos días de noviembre y ' +
+      'diciembre, qué lo causó y cómo se resolvió.',
     inputSchema: { type: 'object', additionalProperties: false },
     /* «Metas» va aquí y no en una herramienta nueva a propósito: añadir una
        obliga a quitar y volver a poner el conector en el Claude de Gerencia,
@@ -83,6 +84,11 @@ export const HERRAMIENTAS = {
          herramienta, y porque es la respuesta a la pregunta que más veces nos
          han hecho: «¿por qué ya no dice lo mismo?». */
       'Certificaciones que se mueven',
+      /* P72 · por qué se paró el corte en noviembre y diciembre. Va aquí
+         porque la pregunta es sobre el corte, y porque sin la explicación esas
+         paradas se leen como que el tablero es inestable, cuando la causa está
+         en el escudo del hosting de BPM. */
+      'Por qué se paró el corte',
     ]),
   },
   cencosud: {
