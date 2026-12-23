@@ -783,27 +783,38 @@ export function fichaDelCorte(c) {
        * El signo importa: negativo es que se facturó MÁS de lo certificado ese
        * mes, que casi siempre es el mes anterior llegando tarde, no un cobro
        * de más. */
+      /* P66 · El reparto de cada mes entre lo que FALTA facturar y lo que se
+         facturó DE MÁS. La diferencia neta sola no sirve: un mes puede salir
+         casi cuadrado y esconder dos errores grandes en sentidos opuestos, que
+         es justo lo que BPM reclama cuando pide «las de más» aparte. */
       const porMes = (s.meses || []).map((m) => {
-        let cert = 0, fact = 0, conSaldo = 0;
+        let cert = 0, fact = 0, conSaldo = 0, deMas = 0, deMenos = 0, nMas = 0, nMenos = 0;
         for (const e of (s.empresas || [])) {
           const x = (e.por_mes || {})[m];
           if (!x) continue;
           const cv = Number(x.certificado || 0), fv = Number(x.facturado_al_mes_siguiente || 0);
           cert += cv; fact += fv;
-          if (cv > fv) conSaldo++;
+          if (cv > fv) { conSaldo++; deMenos += cv - fv; nMenos++; }
+          else if (fv > cv) { deMas += fv - cv; nMas++; }
         }
-        return { m, cert, fact, dif: cert - fact, conSaldo };
+        return { m, cert, fact, dif: cert - fact, conSaldo, deMas, deMenos, nMas, nMenos };
       });
       if (porMes.length) {
         L.push(`\n### El cruce mes a mes (P40)`);
         L.push('mes · certificado · facturado al mes siguiente · diferencia · empresas con saldo');
         for (const x of porMes) {
           L.push(`- ${x.m}: ${nf(x.cert)} certificadas · ${nf(x.fact)} facturadas · `
-            + `${x.dif > 0 ? '+' : ''}${nf(x.dif)} · ${nf(x.conSaldo)} empresas con saldo`);
+            + `${x.dif > 0 ? '+' : ''}${nf(x.dif)} · `
+            + `falta facturar ${nf(x.deMenos)} en ${nf(x.nMenos)} empresa(s) y se facturó `
+            + `DE MÁS ${nf(x.deMas)} en ${nf(x.nMas)} empresa(s)`);
         }
         L.push('- Cómo se lee el signo: positivo es que falta facturar ese mes; NEGATIVO es que se '
           + 'facturó más de lo certificado, que casi siempre es el mes anterior llegando tarde y '
           + 'no un cobro de más. Por eso el mes suelto engaña y el acumulado no.');
+        L.push('- Y por eso van separadas las dos puntas: un mes puede salir casi cuadrado y '
+          + 'esconder dos errores grandes en sentidos opuestos. La diferencia neta NO es «lo que '
+          + 'falta por facturar»; lo que falta es la columna de «falta facturar», sin descontarle '
+          + 'lo que a otras empresas se les facturó de más, porque una cosa no paga la otra.');
       }
 
       const con = (s.empresas || []).filter((e) => Number(e.saldo) > 0);

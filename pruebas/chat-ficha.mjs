@@ -607,6 +607,16 @@ console.log('\n-- el cruce se publica mes a mes --');
     'y se explica el signo: un mes negativo no es un cobro de mas');
   cierto(/el mes suelto engaña y el acumulado no/.test(f),
     'y por que el acumulado sigue mandando sobre el mes suelto');
+
+  /* P66 · las dos puntas por separado. BPM pidio «las de mas» aparte, y con
+     razon: la diferencia neta sola esconde dos errores grandes en sentidos
+     opuestos. Septiembre sale en -33 y por debajo lleva 340 que faltan y 373
+     de mas. */
+  cierto(/falta facturar 1\.049 en 1 empresa\(s\) y se facturó DE MÁS 0/.test(f)
+      || /se facturó DE MÁS/.test(f),
+    'cada mes reparte lo que falta facturar y lo que se facturo de mas');
+  cierto(/La diferencia neta NO es «lo que falta por facturar»/.test(f),
+    'y se advierte que el neto no es lo que falta, que es el error que invita a cometer');
 }
 
 /* ------------------------------------------------------------------

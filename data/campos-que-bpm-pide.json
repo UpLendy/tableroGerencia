@@ -154,6 +154,33 @@
    "consultado_el": "2026-12-23",
    "fuente": "Rastreo sobre las versiones de data/cartera.json publicadas entre el 10 y el 20 de noviembre de 2026, el mismo historial con el que se contestaron P39 y P41.",
    "que_haria_falta": "Que BPM entregue la conciliacion del 12 al 18 de noviembre con sus dos columnas, o al menos diga de donde salio cada lado de la resta."
+  },
+  {
+   "id": "cruce_certificado_contra_facturado_octubre_noviembre",
+   "punto_bpm": "P66",
+   "lo_que_pidio_bpm": "El cruce de certificado contra facturado de octubre y noviembre, y «las 169 de mas». La entrega del 7 de diciembre fue rechazada el 8.",
+   "existe_en_la_plataforma": true,
+   "donde_vive": "En el cruce del tablero. La cifra de 169 SI es nuestra y esta identificada.",
+   "motivo": "medido_fuera_del_tablero",
+   "por_que_el_tablero_no_lo_informa": "Hoy si lo informa: el cruce mes a mes publica cada mes con sus dos puntas, lo que falta facturar y lo que se facturo de mas. Lo que faltaba el 7 de diciembre era que octubre saliera como mes propio.",
+   "medido": {
+    "fecha": "2026-12-23",
+    "criterio": "Rastreo del valor 169 en las 44 versiones publicadas de data/conciliacion.json desde el 1 de noviembre, y revision del Excel entregado el 7 de diciembre",
+    "total": 1,
+    "hallazgos": [
+     "LAS 169 SON DE OCTUBRE, Y SON NUESTRAS: el 18 de noviembre de 2026, primer dia en que existio data/conciliacion.json, el cruce de octubre publicaba 169 facturadas de mas, 170 sin facturar y un neto de -1.",
+     "Al dia siguiente, el 19 de noviembre, esa misma cifra de octubre pasaba a 240 de mas. La de mas se movio 71 unidades en un dia.",
+     "Lo que se entrego el 7 de diciembre fue el cruce de NOVIEMBRE —141 de mas y 69 sin facturar, neto 72— y el saldo acumulado de junio a octubre. El cruce de octubre como mes propio no iba, y se habia pedido octubre Y noviembre. Esa es la razon mas probable del rechazo del 8 de diciembre.",
+     "El Excel entregado el 7 de diciembre es coherente consigo mismo: sus diez empresas con exceso suman 141, las sin facturar suman 69, y su fila TOTAL dice 72, que es la resta. Coincide con lo que el tablero publicaba el 4 de diciembre."
+    ]
+   },
+   "lo_que_si_se_puede_hacer": "Ya esta hecho: el cruce mes a mes publica cada mes con las dos puntas separadas, de junio a octubre, y el mes cerrado sale ademas con su detalle por empresa. Septiembre es el ejemplo de por que hacia falta: su diferencia neta es -33 y por debajo lleva 340 sin facturar y 373 facturadas de mas.",
+   "lo_que_falta_confirmar": [
+    "Si BPM sigue queriendo el cruce de octubre con el detalle por empresa, como el del mes cerrado, y no solo su linea en el mes a mes. Eso se puede publicar, pero conviene decidirlo antes: el detalle por empresa de un mes viejo se recalcula con los datos de hoy y por eso se mueve, que es lo que paso con las 169."
+   ],
+   "consultado_el": "2026-12-23",
+   "fuente": "Rastreo sobre las 44 versiones publicadas de data/conciliacion.json y sobre el archivo Conciliacion-cartera-BPM-7dic2026.xlsx que se entrego.",
+   "que_haria_falta": "Nada de BPM para la cifra: queda identificada. Si quieren el detalle por empresa de octubre aparte, decirlo."
   }
  ]
 }
