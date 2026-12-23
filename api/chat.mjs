@@ -176,7 +176,9 @@ export function fichaDelCorte(c) {
       : ' [mes cerrado]'}: ` +
     `${nf(m.cert)} certificaciones · ${nf(m.personas)} personas distintas · ` +
     `canal empresa ${nf(m.canal.emp)} y particular ${nf(m.canal.par)} · ` +
-    `valor del servicio ${cop(m.ingreso)} · ventas pagadas ${m.ingresoBPM === null ? 'ausente, la produce BPM' : cop(m.ingresoBPM)} · ` +
+    /* P57 · decia «ausente, la produce BPM». Se dice por qué no está, no
+       quién debería ponerla: el tablero lee Siigo, y lo cobrado no vive ahí. */
+    `valor del servicio ${cop(m.ingreso)} · ventas pagadas ${m.ingresoBPM === null ? 'no se puede medir desde el tablero: lee lo facturado en Siigo, no lo cobrado' : cop(m.ingresoBPM)} · ` +
     `${nf(m.activas)} empresas con actividad de ${nf(m.registradas)} registradas`
     + (m.por_que_dos_cifras_de_activas ? ` · OJO, hay DOS cifras de empresas activas y las dos `
       + `son ciertas: ${m.por_que_dos_cifras_de_activas}` : '');
@@ -900,7 +902,34 @@ export function fichaDelCorte(c) {
         + 'entregó BPM el 28 de noviembre.',
     );
     if (lin.lineas.length) {
-      for (const x of lin.lineas) L.push(`- ${x.linea}: ${cop(x.valor)}`);
+      /* P56 · LA PRUEBA DE QUE LAS LÍNEAS VAN NETAS DE NOTAS CRÉDITO.
+       *
+       * El tablero lo afirmaba y no lo demostraba, y una afirmación sobre
+       * dinero sin la resta delante no se puede verificar: hay que creérsela.
+       * Los tres números viven en el dato desde siempre —bruto, lo que restan
+       * las notas crédito, y el neto— y solo salía el último.
+       *
+       * Se publica la resta entera en las líneas que tienen notas crédito. En
+       * las que no tienen, poner «menos $0» sería ruido: se deja la cifra. */
+      for (const x of lin.lineas) {
+        const nc = Number(x.notas_credito || 0);
+        const bruto = Number(x.bruto || 0);
+        if (nc > 0 && bruto > 0) {
+          const cuadra = Math.abs(bruto - nc - Number(x.valor || 0)) < 1;
+          L.push(`- ${x.linea}: ${cop(x.valor)} · facturado ${cop(bruto)} menos ${cop(nc)} `
+            + `en notas crédito${cuadra ? '' : ' · OJO: la resta NO cuadra contra el neto publicado'}`);
+        } else {
+          L.push(`- ${x.linea}: ${cop(x.valor)}`);
+        }
+      }
+      const conNC = lin.lineas.filter((x) => Number(x.notas_credito || 0) > 0);
+      if (conNC.length) {
+        const tNC = conNC.reduce((a2, x) => a2 + Number(x.notas_credito || 0), 0);
+        L.push(`- LAS LÍNEAS VAN NETAS DE NOTAS CRÉDITO, y esta es la resta (P56): `
+          + `${cop(tNC)} descontados en ${nf(conNC.length)} línea(s). Cada nota crédito se imputa `
+          + 'a la línea de la factura que anula, como pidió BPM en el anexo del 28 de noviembre. '
+          + 'La cifra de cada línea de arriba ya lleva su resta hecha: no hay que volver a restarla.');
+      }
     }
     const fuera = [];
     if (lin.notas_credito && lin.notas_credito.valor) {

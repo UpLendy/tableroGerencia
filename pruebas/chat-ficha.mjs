@@ -948,5 +948,45 @@ console.log('\n-- el corte en el Drive y las alertas en Trello --');
     'invitando a revisarlo, porque la recomendacion sigue siendo la contraria');
 }
 
+/* ------------------------------------------------------------------
+   P56 · la prueba de que las lineas van netas de notas credito
+
+   El tablero lo AFIRMABA y no lo demostraba. Una afirmacion sobre dinero sin
+   la resta delante no se puede verificar: hay que creersela, y BPM pidio
+   justamente la prueba contra Siigo.
+
+   Los tres numeros vivian en el dato desde siempre —bruto, lo que restan las
+   notas credito, y el neto— y solo salia el ultimo.
+
+   Se prueba tambien el caso en que la resta NO cuadre, porque publicar tres
+   cifras que no cuadran entre si sin avisar seria peor que publicar una sola.
+   ------------------------------------------------------------------ */
+console.log('\n-- las lineas ensenan su resta de notas credito --');
+{
+  const arma = (lineas) => ({ corte: '2026-12-23', meses: [],
+    conciliacion: { lineas: { periodo: '2026-11', lineas, total: 0, repartido: 0 } } });
+
+  const f = fichaDelCorte(arma([
+    { linea: 'Capacitación presencial', valor: 62671684, bruto: 69616524, notas_credito: 6944840 },
+    { linea: 'Trámites INVIMA', valor: 6909360, bruto: 6909360, notas_credito: 0 },
+  ]));
+  cierto(/facturado \$69\.616\.524 menos \$6\.944\.840 en notas crédito/.test(f),
+    'la linea con notas credito ensena la resta entera');
+  cierto(/- Trámites INVIMA: \$6\.909\.360$/m.test(f),
+    'y la que no tiene notas credito no lleva un «menos $0», que seria ruido');
+  cierto(/LAS LÍNEAS VAN NETAS DE NOTAS CRÉDITO, y esta es la resta/.test(f),
+    'se resume la resta de todas, que es lo que pidio BPM');
+  cierto(/no hay que volver a restarla/.test(f),
+    'y se avisa de no restarla dos veces, que es el error que invita a cometer');
+  cierto(!/la resta NO cuadra/.test(f), 'y cuando cuadra no se dice que no cuadre');
+
+  /* Si los tres numeros no cuadran entre si, hay que decirlo. */
+  const roto = fichaDelCorte(arma([
+    { linea: 'Rota', valor: 1000, bruto: 5000, notas_credito: 1000 },
+  ]));
+  cierto(/OJO: la resta NO cuadra contra el neto publicado/.test(roto),
+    'y si bruto menos notas credito no da el neto, se dice en vez de publicarlo como si nada');
+}
+
 console.log(fallos ? `\n${fallos} FALLAS\n` : '\nTodo en orden\n');
 process.exit(fallos ? 1 : 0);

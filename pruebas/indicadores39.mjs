@@ -27,10 +27,19 @@ console.log('\n-- la lista de los 39 esta completa y bien formada --');
     'todos traen nombre, grupo y clave');
   const claves = lista.lista.map((x) => x.clave);
   iguales(claves.length, new Set(claves).size, 'ninguna clave repetida');
-  /* El que no se puede medir tiene que decir de quien es el dato. */
-  const sinDueno = lista.lista.filter((x) => x.estado !== 'cubierto' && !x.quien_debe_el_dato);
-  iguales(sinDueno.map((x) => x.n), [],
-    'todo indicador que no esta cubierto dice quien debe el dato');
+  /* P57 · El que no se puede medir tiene que decir POR QUE, no de quien es.
+     BPM pidio quitar los textos que les atribuian los datos que faltan, y
+     tenian razon: una atribucion solo dice de quien es la culpa, mientras un
+     motivo dice que hay que cambiar para que el indicador exista. */
+  const sinMotivo = lista.lista.filter((x) => x.estado !== 'cubierto' && !x.por_que_no_se_puede_medir);
+  iguales(sinMotivo.map((x) => x.n), [],
+    'todo indicador que no esta cubierto dice POR QUE no se puede medir');
+  const senalan = lista.lista.filter((x) => /^BPM\b|^La Gerencia\b/.test(String(x.por_que_no_se_puede_medir || '')));
+  iguales(senalan.map((x) => x.n), [],
+    'y ninguno empieza señalando a BPM ni a la Gerencia');
+  const viejos = lista.lista.filter((x) => x.quien_debe_el_dato);
+  iguales(viejos.map((x) => x.n), [],
+    'y no queda ninguno con el campo viejo, que seria decir lo mismo por otra puerta');
   /* Y los lectores que existen apuntan a claves reales. */
   const huerfanos = Object.keys(LECTORES).filter((k) => !claves.includes(k));
   iguales(huerfanos, [], 'ningun lector apunta a una clave que no esta en la lista');

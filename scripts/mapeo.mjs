@@ -75,7 +75,7 @@ function armarMes(cert, emp) {
         precio: Number(c.precio_vigente || 0),
         certificados: Number(c.certificados || 0),
       })),
-    ingresoBPM: null,                       // ventas pagadas: las produce BPM
+    ingresoBPM: null,                       // ventas pagadas: no viven en Siigo (P57)
     canal: { emp: d.por_canal.empresa, par: d.por_canal.particular },
     activasCodigos: e ? e.activas : null,   // lo que reporta la plataforma
     activas: null,                          // se completa tras unificar

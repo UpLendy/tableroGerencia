@@ -183,7 +183,13 @@ export function evaluar39(corte, lista) {
     /* Sin cifra, el indicador NO desaparece: dice por que, y distingue una
        averia de hoy de un dato que no existe o que debe BPM. */
     if (r && r.falta) return { ...x, estado_hoy: 'sin_cifra', falta: r.falta, averia_de_hoy: true };
-    const falta = x.quien_debe_el_dato
+    /* P57 · El motivo dice POR QUE no se puede medir, no QUIEN lo debe. BPM
+       pidió quitar los textos que les atribuían los datos que faltan, y
+       tenían razón: una atribución solo dice de quién es la culpa, mientras
+       un motivo dice qué hay que cambiar para que el indicador exista. El
+       campo se llamaba `quien_debe_el_dato` y ahora es
+       `por_que_no_se_puede_medir`, que es lo que de verdad guarda. */
+    const falta = x.por_que_no_se_puede_medir || x.quien_debe_el_dato
       || (lector
         ? 'El tablero sabe calcularlo, pero este corte no trae la fuente que necesita.'
         : 'Sin lector en el tablero todavia.');
