@@ -633,5 +633,51 @@ console.log('\n-- el tablero dice cuantos documentos no publica --');
     'y si no hay ninguna persona natural, no se dice nada');
 }
 
+/* ------------------------------------------------------------------
+   P76 · la alerta de ritmo de VENTAS
+
+   Ya existia una cuando caia el ritmo de certificaciones. BPM pidio la de
+   ventas, que no es lo mismo y puede ir en sentido contrario: se puede
+   certificar mucho y facturar poco, que es justo el problema que persigue
+   todo el cruce de certificado contra facturado.
+
+   Se compara por ritmo DIARIO y no por total, porque el mes en curso va a
+   medias y compararlo entero contra uno cerrado da un derrumbe falso todos
+   los meses. Lo que se prueba aqui es sobre todo eso.
+   ------------------------------------------------------------------ */
+console.log('\n-- el ritmo de facturacion avisa cuando cae --');
+{
+  const arma = (dia, mes, prev) => ({
+    regla: 'siigo-v1', corte: `2026-12-${String(dia).padStart(2, '0')}`,
+    total: 1, terceros: 1, detalle: [], mayores: [], por_antiguedad: [],
+    facturado_por_mes: { '2026-12': { facturado: mes }, '2026-11': { facturado: prev } },
+  });
+  const ritmo = (c) => alertasDeCartera(c).find((a) => a.id.startsWith('ritmo-ventas'));
+
+  /* Noviembre cerro en 112,9 M sobre 30 dias = 3,76 M/dia. A los 23 dias de
+     diciembre, 53,8 M son 2,34 M/dia: un 38 % por debajo. */
+  const cae = ritmo(arma(23, 53802523, 112911184));
+  cierto(!!cae, 'con el ritmo un 38 % por debajo, la alerta salta');
+  cierto(cae.severidad === 'critica', 'y por encima del 25 % sale como critica');
+  cierto(/ritmo de FACTURACIÓN/.test(cae.titulo), 'el titulo dice que es facturacion, no certificaciones');
+  cierto(/por ritmo diario y NO por total/.test(cae.detalle),
+    'y explica que se compara por ritmo diario, que es lo que evita el derrumbe falso');
+  cierto(/incluye trámites, asesorías y apto médico/.test(cae.detalle),
+    'y advierte que lo facturado no es solo certificaciones');
+
+  /* Al mismo ritmo que el mes pasado NO debe saltar. */
+  cierto(!ritmo(arma(23, Math.round(112911184 / 30 * 23), 112911184)),
+    'al mismo ritmo diario que el mes pasado no salta, aunque el total vaya muy por debajo');
+
+  /* Y por encima tampoco. */
+  cierto(!ritmo(arma(23, 112911184, 112911184)), 'ni cuando va por encima');
+
+  /* Antes del dia 4 el ritmo no significa nada. */
+  cierto(!ritmo(arma(2, 100000, 112911184)), 'antes del dia 4 no se opina del ritmo');
+
+  /* Sin mes anterior no hay con que comparar. */
+  cierto(!ritmo(arma(23, 1000, 0)), 'y sin mes anterior no se inventa una comparacion');
+}
+
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
 process.exit(fallos ? 1 : 0);

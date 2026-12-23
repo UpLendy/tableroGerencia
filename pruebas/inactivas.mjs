@@ -174,5 +174,49 @@ console.log('\n-- las retiradas no entran, y no arrastran a quien se les parece 
     'la nota lo dice aunque este vacia, para distinguir «ninguna» de «no se aplico»');
 }
 
+/* ------------------------------------------------------------------
+   P77 · el aviso cubre los TRES plazos, no dos
+
+   La alerta cubria el tramo de un mes y el de tres o mas, y se saltaba entero
+   el de DOS meses, que es el «mas de 60 dias» del pliego. BPM lo dijo asi:
+   «hay alerta a un mes; faltan 60/90». El hueco estaba justo en medio: una
+   empresa parada dos meses no aparecia en ningun aviso.
+
+   Se prueba el caso que antes se perdia —solo empresas de dos meses— porque
+   es el que demuestra el fallo.
+   ------------------------------------------------------------------ */
+console.log('\n-- el aviso de inactivas cubre los tres plazos --');
+{
+  const f = (nombre, tramo) => ({ nombre, tramo, ultima_compra: '2026-09' });
+  const arma = (filas) => ({ medido_contra: '2026-11', resumen: {}, filas,
+    para_llamar: filas.filter((x) => x.tramo !== 'activa') });
+
+  /* EL CASO QUE ANTES SE PERDIA: solo empresas de dos meses. */
+  const soloDos = alertasDeInactivas(arma([f('DOS MESES S.A.S', 'inactiva')]));
+  cierto(soloDos.length === 1, 'con solo empresas de dos meses SI hay aviso (antes no salia ninguno)');
+  cierto(/más de 60 días/.test(soloDos[0].titulo), 'y el titulo habla de los 60 dias del pliego');
+  cierto(soloDos[0].severidad === 'atencion',
+    'y no sale como simple aviso: dos meses parada ya no es una pausa');
+
+  /* Los tres juntos: uno solo con los tres tramos, no tres alertas. */
+  const tres = alertasDeInactivas(arma([
+    f('TRES MESES', 'critica'), f('DOS MESES', 'inactiva'), f('UN MES', 'en_riesgo')]));
+  cierto(tres.length === 1, 'los tres tramos van en UNA alerta, no en tres');
+  cierto(/Más de 90 días/.test(tres[0].detalle) && /Más de 60 días/.test(tres[0].detalle)
+    && /De 31 a 60 días/.test(tres[0].detalle), 'y los tres salen nombrados con su equivalencia en dias');
+  cierto(/más de 90 días/.test(tres[0].titulo),
+    'el titulo lo pone el peor tramo, no el que mas empresas tenga');
+
+  /* Un mes solo sigue siendo un aviso, no una urgencia. */
+  const unMes = alertasDeInactivas(arma([f('UN MES', 'en_riesgo')]));
+  cierto(unMes[0].severidad === 'aviso', 'un mes sigue siendo aviso y no atencion');
+
+  /* Y si no hay ninguna parada, no se inventa una alerta. */
+  cierto(alertasDeInactivas(arma([f('VIVA', 'activa')])).length === 0,
+    'sin empresas paradas no hay alerta');
+  cierto(/no entran en esta cuenta/.test(tres[0].detalle),
+    'y se recuerda que las retiradas no cuentan, que es lo que BPM reclamo dos veces');
+}
+
 console.log(fallos ? `\n${fallos} fallos\n` : '\nTodo bien\n');
 process.exit(fallos ? 1 : 0);

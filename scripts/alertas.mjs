@@ -550,7 +550,7 @@ export function generarAlertas(c, umbrales = {}) {
  * Las dos nombran pesos y nombran clientes, así que son de gerencia y nunca
  * salen hacia la vista de Equipo.
  * ----------------------------------------------------------------------- */
-export function alertasDeCartera(cartera, umbrales = {}) {
+export function alertasDeCartera(cartera, umbrales = {}, ahora = Date.now()) {
   const U = { ...UMBRALES, ...umbrales };
   const A = [];
   if (!cartera || !Number.isFinite(Number(cartera.total)) || Number(cartera.total) <= 0) return A;
@@ -695,6 +695,57 @@ export function alertasDeCartera(cartera, umbrales = {}) {
         seccion: 'cobrar',
         accion: 'Confirmar la fecha de pago antes de contar con esa plata.',
       });
+    }
+  }
+
+  /* P76 · EL RITMO DE VENTAS, NO SOLO EL DE CERTIFICACIONES.
+   *
+   * Ya existía una alerta cuando caía el ritmo de certificaciones. BPM pidió
+   * la de VENTAS, que no es lo mismo y puede ir en sentido contrario: se puede
+   * certificar mucho y facturar poco, que es justo el problema que persigue
+   * todo el cruce de certificado contra facturado.
+   *
+   * Se compara por ritmo diario y no por total, porque el mes en curso va a
+   * medias: compararlo entero contra uno cerrado da un derrumbe falso todos
+   * los meses. Es el mismo criterio que la alerta de certificaciones.
+   *
+   * OJO con lo que mide: lo facturado en Siigo incluye trámites, asesorías y
+   * apto médico, no solo certificaciones. Va dicho en la alerta para que nadie
+   * la cruce contra el valor a precio de lista del tablero, que mide otra cosa. */
+  const fm = cartera && cartera.facturado_por_mes;
+  if (fm && cartera.corte) {
+    const hoy = new Date(ahora);
+    const mesId = String(cartera.corte).slice(0, 7);
+    const dia = Number(String(cartera.corte).slice(8, 10)) || hoy.getUTCDate();
+    const [a0, m0] = mesId.split('-').map(Number);
+    const prevId = `${m0 === 1 ? a0 - 1 : a0}-${String(m0 === 1 ? 12 : m0 - 1).padStart(2, '0')}`;
+    const vMes = Number((fm[mesId] || {}).facturado || 0);
+    const vPrev = Number((fm[prevId] || {}).facturado || 0);
+    const diasMes = new Date(Date.UTC(a0, m0, 0)).getUTCDate();
+    /* Antes del día 4 el ritmo de un mes no significa nada: un festivo o un
+       lunes flojo lo mueven entero. */
+    if (vPrev > 0 && dia > 3 && dia < diasMes) {
+      const ritmo = vMes / dia;
+      const ritmoPrev = vPrev / new Date(Date.UTC(a0, m0 - 1, 0)).getUTCDate();
+      const dif = (ritmo / ritmoPrev - 1) * 100;
+      if (dif < -(Number(U.ritmoCaida) || 10)) {
+        A.push({
+          id: `ritmo-ventas-${mesId}`,
+          severidad: dif < -25 ? 'critica' : 'atencion',
+          para: 'gerencia',
+          titulo: `El ritmo de FACTURACIÓN de ${mesId} va ${pc(Math.abs(dif))} por debajo de ${prevId}`,
+          detalle: `${cop(Math.round(ritmo))} facturados por día contra ${cop(Math.round(ritmoPrev))} `
+            + `el mes pasado. ${mesId} lleva ${nf(dia)} de ${nf(diasMes)} días y va en `
+            + `${cop(vMes)}; ${prevId} cerró en ${cop(vPrev)}. Se compara por ritmo diario y NO por `
+            + 'total, porque el mes en curso va a medias. OJO: esto es lo facturado en Siigo, que '
+            + 'incluye trámites, asesorías y apto médico, no solo certificaciones; no se compara '
+            + 'contra el valor a precio de lista del tablero, que mide otra cosa.',
+          cifra: Number(dif.toFixed(1)),
+          seccion: 'cartera',
+          accion: 'Mirar si es menos venta o es facturación que no se ha emitido: el cruce de '
+            + 'certificado contra facturado lo distingue.',
+        });
+      }
     }
   }
 
@@ -1224,6 +1275,7 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
   const mudo = alertaDeVigilanteMudo(vigilante);
   if (mudo) corte.alertas = [mudo, ...(Array.isArray(corte.alertas) ? corte.alertas : [])];
   corte.inactivas = clasificar(corte, { retirados: noSeBloquean, anexos });
+
   corte.cabecera = cabecera(corte);
   corte.recompra_en_juego = recompraEnJuego(corte, anexos);
   corte.ventas_por_canal = ventasPorCanal(corte);

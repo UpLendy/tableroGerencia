@@ -145,23 +145,56 @@ export function clasificar(corte, { retirados = null, anexos = null } = {}) {
 }
 
 /** La alerta: solo las que cambiaron de tramo hacia peor merecen interrumpir. */
+/**
+ * P77 · El aviso de las que dejaron de certificar, por los TRES plazos.
+ *
+ * Esta alerta cubria el tramo de un mes y el de tres o mas, y se SALTABA
+ * entero el de dos meses, que es el «mas de 60 dias» del pliego. BPM lo dijo
+ * con esas palabras: «hay alerta a un mes; faltan 60/90». Tenian razon, y el
+ * hueco estaba justo en medio: una empresa que llevaba dos meses parada no
+ * aparecia en ningun aviso, ni como riesgo ni como critica.
+ *
+ * Va UNA alerta con los tres tramos, no una por tramo ni una por empresa: son
+ * listas para llamar, y varios avisos seguidos no se leen, se cierran.
+ *
+ * La gravedad la pone el peor tramo que haya, no el numero de empresas. Una
+ * sola que lleva tres meses es peor noticia que ocho que llevan uno: a los
+ * tres meses ya no es una pausa.
+ *
+ * Y se nombra la equivalencia en dias en cada tramo, porque el pliego habla de
+ * 30, 60 y 90 dias y el corte mide en meses completos: sin la equivalencia
+ * delante, cada lado cuenta una cosa distinta.
+ */
 export function alertasDeInactivas(clasificacion) {
   const c = clasificacion;
-  if (!c || !c.resumen || !c.para_llamar.length) return [];
-  const criticas = c.filas.filter((f) => f.tramo === 'critica');
-  const riesgo = c.filas.filter((f) => f.tramo === 'en_riesgo');
-  if (!criticas.length && !riesgo.length) return [];
+  if (!c || !c.resumen || !Array.isArray(c.filas) || !(c.para_llamar || []).length) return [];
+  const de = (clave) => c.filas.filter((f) => f.tramo === clave);
+  const criticas = de('critica');
+  const paradas = de('inactiva');
+  const riesgo = de('en_riesgo');
+  if (!criticas.length && !paradas.length && !riesgo.length) return [];
 
   const nombres = (l) => l.slice(0, 5).map((f) => f.nombre).join(', ')
     + (l.length > 5 ? ` y ${l.length - 5} más` : '');
 
+  const lineas = [];
+  if (criticas.length) lineas.push(`Más de 90 días (tres meses o más): ${nombres(criticas)}.`);
+  if (paradas.length) lineas.push(`Más de 60 días (dos meses): ${nombres(paradas)}.`);
+  if (riesgo.length) lineas.push(`De 31 a 60 días (un mes): ${nombres(riesgo)}.`);
+
+  const titulo = criticas.length
+    ? `${criticas.length} empresa(s) llevan más de 90 días sin certificar`
+    : paradas.length
+      ? `${paradas.length} empresa(s) llevan más de 60 días sin certificar`
+      : `${riesgo.length} empresa(s) llevan un mes sin certificar`;
+
   return [{
-    severidad: criticas.length ? 'atencion' : 'aviso',
-    titulo: criticas.length
-      ? `${criticas.length} empresa(s) llevan tres meses o más sin certificar`
-      : `${riesgo.length} empresa(s) llevan un mes sin certificar`,
-    detalle: (criticas.length ? `Críticas: ${nombres(criticas)}.\n` : '')
-      + (riesgo.length ? `En riesgo: ${nombres(riesgo)}.` : ''),
+    severidad: criticas.length ? 'atencion' : (paradas.length ? 'atencion' : 'aviso'),
+    titulo,
+    detalle: lineas.join('\n')
+      + `\nSe mide contra ${c.medido_contra || 'el último mes cerrado'}, que es un mes CERRADO y `
+      + 'no el mes en curso: una empresa que no ha certificado en los primeros días del mes no '
+      + 'está parada, está en el mes. Las que BPM dio por retiradas no entran en esta cuenta.',
     accion: 'Repartir las llamadas de reactivación, empezando por las de arriba de la lista.',
     ir: 'inactivas',
   }];
