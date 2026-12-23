@@ -71,6 +71,11 @@
   min-height:2px}
 .chispa .cb.cero{height:2px!important;background:var(--ink3);opacity:.55}
 .chispa .cb.hueco{height:2px!important;background:var(--ink3);opacity:.22;border-radius:1px}
+.vdbars{display:flex;align-items:flex-end;gap:2px;height:58px}
+.vdbars .vdb{display:block;flex:1;min-width:3px;background:var(--s1);border-radius:2px 2px 0 0}
+/* El dia que va a medias se dibuja en hueco: una barra llena se lee como cerrada. */
+.vdbars .vdb.parcial{background:repeating-linear-gradient(135deg,var(--s1) 0 3px,transparent 3px 6px);
+  outline:1px solid var(--s1);outline-offset:-1px;opacity:.75}
 .al-a b{color:var(--ink2);font-weight:600}
 .al-ir{margin-top:8px}
 .al-ir button{appearance:none;border:0;background:none;font:inherit;font-size:11.5px;
@@ -864,6 +869,22 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
     <h3 style="font-size:13px;margin:18px 0 8px">Mas de 60 dias</h3>
     <div id="tablaCv60"></div>
     <p class="metaq" id="cvPie"></p>
+  </section>
+
+  <!-- ============ 6i2 · VENTAS DEL DIA (7.18 / P94) ======================== -->
+  <section id="sec-ventas-dia" hidden>
+    <div class="shead">
+      <h2>Ventas del dia &middot; ranking y comparativo</h2>
+      <span class="note" id="vdNota">&mdash;</span>
+    </div>
+    <p class="sub" id="vdSub"></p>
+    <div class="grid kpis" id="vdKpis"></div>
+    <div id="vdSerie" style="margin-top:16px"></div>
+    <h3 style="font-size:13px;margin:18px 0 8px" id="vdTitDia">Quien compro ese dia</h3>
+    <div id="tablaVdDia"></div>
+    <h3 style="font-size:13px;margin:18px 0 8px">Los mayores del mes</h3>
+    <div id="tablaVdMes"></div>
+    <p class="metaq" id="vdPie"></p>
   </section>
 
   <!-- ============ 6j · INGRESO POR LINEA Y VENTAS POR CANAL (5.9) ========== -->
@@ -2462,6 +2483,66 @@ function renderCarteraVistas(){
 }
 
 /* ---- ingreso por linea y ventas por canal ---- */
+/* ---- 7.18 / P94 · las ventas del dia ---- */
+function renderVentasDia(){
+  const v=CORTE.ventas_diarias, sec=$('sec-ventas-dia');
+  if(!v){ sec.hidden=true; return; }
+  sec.hidden=false;
+  if(v.no_medible){
+    $('vdNota').textContent='sin dato todavia';
+    $('vdSub').textContent=v.no_medible;
+    $('vdKpis').innerHTML=''; $('vdSerie').innerHTML='';
+    $('vdTitDia').hidden=true;
+    $('tablaVdDia').innerHTML=''; $('tablaVdMes').innerHTML='';
+    $('vdPie').textContent='Cuando haya dato: cuanto se facturo cada dia, quien compro ese dia '+
+      'ordenado de mayor a menor, el mejor dia del mes y el promedio diario contra el mes pasado.';
+    return;
+  }
+  $('vdTitDia').hidden=false;
+  const u=v.ultimo_dia, m=v.mes, k=v.comparativo;
+  $('vdNota').textContent='ultimo dia: '+u.dia;
+  $('vdSub').textContent=u.nota;
+
+  const kpi=(l,val,d)=>'<div class="kpi"><div class="kl">'+esc(l)+'</div><div class="kv">'+val+
+    '</div><div class="kd">'+esc(d)+'</div></div>';
+  let ks=kpi('El ultimo dia',cop(u.facturado),u.facturas+' factura(s) · va a medias')+
+    kpi('En lo que va del mes',cop(m.facturado),m.dias_con_factura+' dia(s) con factura')+
+    kpi('Promedio por dia',cop(m.promedio_por_dia_con_factura),'sobre los dias CON factura');
+  if(m.mejor_dia) ks+=kpi('El mejor dia',cop(m.mejor_dia.facturado),m.mejor_dia.dia);
+  $('vdKpis').innerHTML=ks;
+
+  /* La serie: una barra por dia, el ultimo en hueco porque va a medias. */
+  const tope=Math.max(1,...v.serie.map(x=>x.facturado));
+  $('vdSerie').innerHTML='<div class="vdbars">'+v.serie.map(x=>{
+    const alto=Math.max(2,Math.round((x.facturado/tope)*54));
+    return '<i class="vdb'+(x.parcial?' parcial':'')+'" style="height:'+alto+'px" title="'+
+      esc(x.dia+': '+cop(x.facturado)+(x.parcial?' (a medias)':''))+'"></i>';
+  }).join('')+'</div>'+
+  '<p class="metaq">'+esc(v.serie[0].dia+' a '+v.serie[v.serie.length-1].dia+
+    ' · la ultima barra, en hueco, es el dia que va a medias')+'</p>';
+
+  const tabla=(filas)=>filas.length
+    ? '<table><thead><tr><th>Cliente</th><th>Facturado</th><th>Facturas</th></tr></thead><tbody>'+
+      filas.map(x=>'<tr><td>'+esc(x.nombre)+
+        (x.es_persona_natural?'<div class="metaq">no se publica quien es, solo cuanto</div>':'')+
+        '</td><td><b>'+cop(x.valor)+'</b></td><td style="color:var(--ink3)">'+nf(x.facturas)+
+        '</td></tr>').join('')+'</tbody></table>'
+    : '<p class="metaq">Ninguna factura.</p>';
+  $('tablaVdDia').innerHTML=tabla(u.ranking);
+  $('tablaVdMes').innerHTML=tabla(m.ranking);
+
+  $('vdPie').innerHTML=[
+    v.regla,
+    k&&k.no_medible?('Contra '+k.contra+': '+k.no_medible)
+      :(k?('Contra '+k.contra+': '+cop(k.promedio_mes_anterior_mismos_dias)+' por dia en los mismos '+
+          'dias y '+cop(k.promedio_mes_anterior_completo)+' en el mes completo. Diferencia contra '+
+          'los mismos dias: '+(k.diferencia_contra_mismos_dias>=0?'+':'')+
+          cop(k.diferencia_contra_mismos_dias)+' por dia. '+k.nota):null),
+    'De una persona natural se publica cuanto compro, nunca su nombre ni su documento. En la '+
+    'cartera si aparece el nombre, porque ahi hay que poder nombrar a quien se le cobra.'
+  ].filter(Boolean).map(t=>esc(t)).join('<br>');
+}
+
 function renderLineas(){
   const L=(CORTE.conciliacion||{}).lineas, V=CORTE.ventas_por_canal, sec=$('sec-lineas');
   const hayL=L&&Array.isArray(L.lineas), hayV=V&&!V.no_medible;
@@ -2794,7 +2875,7 @@ const ANCLAS = {
   trello:'sec-trello', cencosud:'sec-cencosud', metas:'sec-metas', conexiones:'sec-conexiones',
   atribucion:'sec-atribucion',
   mora:'sec-mora', inactivas:'sec-inactivas', cartera_vistas:'sec-cartera-vistas',
-  lineas:'sec-lineas', renovacion:'sec-renovacion',
+  lineas:'sec-lineas', renovacion:'sec-renovacion', ventas_dia:'sec-ventas-dia',
 };
 /* El enlace dice qué va a encontrar, no «ver más»: desde una alerta de cartera
    lo que hay abajo son nombres de quien debe, y conviene anunciarlo. */
@@ -2805,6 +2886,7 @@ const QUE_HAY_ABAJO = {
   volumen:'Ver el volumen del mes', salud:'Ver el índice', trello:'Ver qué va tarde',
   cencosud:'Ver los meses de Cencosud', metas:'Ver cada meta y como va', conexiones:'Ver de cuando es cada cifra',
   mora:'Ver quien lleva mas de 45 dias', inactivas:'Ver que empresas se pararon',
+  ventas_dia:'Ver las ventas del dia',
   cartera_vistas:'Ver la cartera sin el mayor', lineas:'Ver el ingreso por linea',
   renovacion:'Ver que hay en juego',
 };
@@ -3503,7 +3585,7 @@ function pintar(opts){
   renderSalud(); renderKpis(); renderPrio(); renderVenc(); renderYoy();
   renderEmp(); renderCursos(); renderCalidad(); renderSerie(); renderRecompra();
   renderTramites(); renderAlimentia(); renderCobrar(); renderCruce(); renderTrello(); renderCencosud(); renderMora(); renderBloqueo(); renderInactivas(); renderCarteraVistas();
-  renderLineas(); renderRenovacion(); renderConexiones(); renderAtribucion(); renderMetas();
+  renderVentasDia(); renderLineas(); renderRenovacion(); renderConexiones(); renderAtribucion(); renderMetas();
   /* Al final a propósito: cada alerta enlaza a su sección y para saber si esa
      sección existe y es visible para este rol hay que haberla pintado ya. */
   renderAlertas();

@@ -1136,3 +1136,138 @@ export function mesOnce(venc30, venc60) {
     },
   };
 }
+
+/* ---------------------------------------------------------------------------
+ * P94 · RANKING Y COMPARATIVO DE VENTAS DIARIAS.
+ *
+ * BPM lo pidio el 11 de diciembre (7.18) y lo que faltaba no era el dato: era
+ * el dia. Cada factura de Siigo trae su fecha y el tablero se quedaba con el
+ * mes. facturadoPorDia() lo guarda entero y esto lo lee.
+ *
+ * Tres advertencias van PEGADAS a la cifra, no en una nota al pie:
+ *
+ *   · El ultimo dia casi siempre va a medias. El corte se saca a media manana
+ *     y lo que se facture despues no esta. Un ultimo dia bajo no es una caida.
+ *
+ *   · Un dia sin ventas no es un dia malo si es domingo. El promedio se saca
+ *     sobre los dias CON factura, y aparte se dice cuantos dias del mes no
+ *     tuvieron ninguna.
+ *
+ *   · Los nombres pasan por la misma regla de P70 que la cartera: a una
+ *     persona natural no se le publica el nombre ni el documento.
+ * ------------------------------------------------------------------------- */
+
+/** @param porDia  cartera.facturado_por_dia
+ *  @param empresas  la lista conciliada, para resolver nombres (nunca el corte) */
+export function ventasDiarias(porDia, { hasta = null, empresas = null, dias = 30, top = 10 } = {}) {
+  const todos = Object.keys(porDia || {}).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  if (!todos.length) {
+    return { no_medible: 'La cartera todavia no trae la facturacion por dia. Aparece en el '
+      + 'primer corte que se publique despues del 23 de diciembre de 2026, que es cuando se '
+      + 'empezo a guardar el dia de cada factura.' };
+  }
+  const corte = hasta && /^\d{4}-\d{2}-\d{2}$/.test(hasta) ? hasta : todos[todos.length - 1];
+  const dentro = todos.filter((d) => d <= corte);
+  if (!dentro.length) return { no_medible: 'No hay ningun dia facturado hasta ' + corte + '.' };
+
+  const ultimo = dentro[dentro.length - 1];
+  const mes = ultimo.slice(0, 7);
+  const mesAnterior = (() => {
+    const [a, m] = mes.split('-').map(Number);
+    const d = new Date(Date.UTC(a, m - 2, 1));
+    return d.toISOString().slice(0, 7);
+  })();
+
+  /* P70, y aqui mas estricto que en la cartera A PROPOSITO.
+     nombreDeTercero() tapa el documento pero publica el nombre cuando Siigo
+     lo tiene, y en la cartera eso se sostiene: a quien le debe a uno hay que
+     poder nombrarlo para cobrarle. En un RANKING DE VENTAS no hay nada que
+     cobrar, asi que el nombre de una persona natural no cumple ninguna
+     funcion y no se publica. Se dice cuanto compro, sin decir quien es. */
+  const nombrar = (c) => {
+    const tapar = ocultarDocumento({ nit: c.nit, nombre: c.nombre });
+    if (tapar) {
+      return {
+        nit: null,
+        nombre: 'Persona natural (no se publica ni el nombre ni el documento)',
+        es_persona_natural: true,
+        documento_oculto: true,
+      };
+    }
+    return { nit: c.nit, ...nombreDeTercero(empresas, c.nit, c.nombre, false) };
+  };
+  const ranking = (claves) => {
+    const suma = new Map();
+    for (const d of claves) {
+      for (const c of Object.values((porDia[d] || {}).por_cliente || {})) {
+        const v = suma.get(c.nit) || { nit: c.nit, nombre: c.nombre, valor: 0, facturas: 0 };
+        v.valor += Number(c.valor) || 0;
+        v.facturas += Number(c.facturas) || 0;
+        suma.set(c.nit, v);
+      }
+    }
+    return [...suma.values()]
+      .map((c) => ({ ...nombrar(c), valor: Math.round(c.valor), facturas: c.facturas }))
+      .filter((c) => c.valor > 0)
+      .sort((a, b) => b.valor - a.valor)
+      .slice(0, top);
+  };
+
+  const delMes = dentro.filter((d) => d.startsWith(mes));
+  const delAnterior = todos.filter((d) => d.startsWith(mesAnterior));
+  const total = (ds) => ds.reduce((a, d) => a + (Number((porDia[d] || {}).facturado) || 0), 0);
+  const prom = (ds) => (ds.length ? Math.round(total(ds) / ds.length) : 0);
+
+  /* El mismo numero de dias CON factura del mes anterior, para que la
+     comparacion no sea «23 dias contra 30». */
+  const anteriorRecortado = delAnterior.slice(0, delMes.length);
+
+  const serie = dentro.slice(-dias).map((d) => ({
+    dia: d,
+    facturado: Math.round(Number((porDia[d] || {}).facturado) || 0),
+    facturas: (porDia[d] || {}).facturas || 0,
+    ...(d === ultimo ? { parcial: true } : {}),
+  }));
+  const mejor = delMes.reduce((a, d) =>
+    (Number((porDia[d] || {}).facturado) || 0) > (Number((porDia[a] || {}).facturado) || 0) ? d : a, delMes[0]);
+
+  return {
+    hasta: corte,
+    ultimo_dia: {
+      dia: ultimo,
+      facturado: Math.round(Number((porDia[ultimo] || {}).facturado) || 0),
+      facturas: (porDia[ultimo] || {}).facturas || 0,
+      parcial: true,
+      nota: 'El ultimo dia va a medias: el corte se saca a media manana y lo que se facture '
+        + 'despues entra en el corte de manana. Un ultimo dia bajo no es una caida.',
+      ranking: ranking([ultimo]),
+    },
+    mes: {
+      id: mes,
+      dias_con_factura: delMes.length,
+      facturado: Math.round(total(delMes)),
+      promedio_por_dia_con_factura: prom(delMes),
+      mejor_dia: mejor ? { dia: mejor, facturado: Math.round(Number((porDia[mejor] || {}).facturado) || 0) } : null,
+      ranking: ranking(delMes),
+    },
+    comparativo: delAnterior.length ? {
+      contra: mesAnterior,
+      /* Dos comparaciones, porque una sola enganaria: el mes anterior ENTERO
+         y el mes anterior recortado a los mismos dias que lleva este. */
+      promedio_mes_anterior_completo: prom(delAnterior),
+      promedio_mes_anterior_mismos_dias: prom(anteriorRecortado),
+      dias_del_mes_anterior: delAnterior.length,
+      diferencia_contra_mismos_dias: prom(delMes) - prom(anteriorRecortado),
+      nota: `Se comparan ${delMes.length} dia(s) con factura de ${mes} contra los primeros `
+        + `${anteriorRecortado.length} de ${mesAnterior}. El mes anterior completo tuvo `
+        + `${delAnterior.length} dias con factura.`,
+    } : {
+      contra: mesAnterior,
+      no_medible: `No hay facturacion guardada de ${mesAnterior}: la serie por dia empieza en `
+        + `${todos[0]}. La comparacion mes contra mes se podra dar cuando haya dos meses.`,
+    },
+    serie,
+    regla: 'Por fecha de factura de Siigo. El promedio se saca sobre los dias CON factura, no '
+      + 'sobre los dias del calendario: un sabado sin ventas no es un dia malo.',
+  };
+}

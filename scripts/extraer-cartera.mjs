@@ -22,7 +22,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { crearCliente, faltaConfiguracion } from './siigo.mjs';
 import { incoherencias } from './conciliacion.mjs';
-import { cartera, facturadoPorMes, particularPorMes, comprasPorTercero, conciliar,
+import { cartera, facturadoPorMes, particularPorMes, facturadoPorDia, comprasPorTercero, conciliar,
          saldosAFavor, carteraNeta, pagosRecibidos, unidadesPorTerceroYMes, saldoAcumulado,
          digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
@@ -137,6 +137,8 @@ c.facturado_por_mes = facturadoPorMes(vigentes);
    total de cualquier mes, y por eso mostraba $16.075.000 en septiembre,
    octubre y noviembre. Empresa, que se calcula restando, salia mal con el. */
 c.particular_por_mes = particularPorMes(vigentes);
+/* P94 · el mismo barrido, sin tirar el dia. */
+c.facturado_por_dia = facturadoPorDia(vigentes);
 c.nota_facturado =
   'Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, ' +
   'asesorias presenciales y apto medico. No es comparable con el valor a ' +
@@ -152,6 +154,23 @@ if (Math.round(sumaTramos) !== Math.round(c.total)) {
   fallos.push(`el total dice ${c.total} y los tramos de antigüedad suman ${sumaTramos}`);
 }
 if (c.total < 0) fallos.push('la cartera da negativa');
+/* P94 · un mismo cliente no puede estar partido en dos por el digito de
+   verificacion. El 2026-12-23 se midio: de 106 terceros, CERO pares que
+   difieran solo en el ultimo digito, asi que Siigo manda el documento sin
+   DV y agrupar por digitos() es correcto. Si eso cambia, las ventas del dia
+   repartirian un cliente en dos y el ranking saldria mal; se avisa aqui en
+   vez de descubrirlo en una reunion. */
+{
+  const nits = new Set();
+  for (const d of Object.values(c.facturado_por_dia || {})) {
+    for (const k of Object.keys(d.por_cliente || {})) nits.add(k);
+  }
+  const partidos = [...nits].filter((n) => n.length > 1 && nits.has(n.slice(0, -1)));
+  if (partidos.length) {
+    fallos.push(`hay ${partidos.length} cliente(s) partido(s) por el digito de verificacion `
+      + `en las ventas por dia: ${partidos.slice(0, 3).join(', ')}`);
+  }
+}
 if (c.mayores.some((m) => m.saldo < 1)) fallos.push('hay un tercero con saldo cero, negativo o de centavos en la lista');
 if (c.detalle && c.detalle.some((d) => d.saldo < 1)) {
   const quienes = c.detalle.filter((d) => d.saldo < 1).map((d) => `${d.nombre} (${d.saldo})`).join(', ');

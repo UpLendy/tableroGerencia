@@ -27,7 +27,7 @@ import { participacionPorLinea } from './lineas.mjs';
 /** P58 · la meta de ventas del mes que aprobó BPM el 28 de noviembre de 2026. */
 export const META_VENTAS_MES = 75000000;
 import { cabecera, listasDeCartera, flujoDeCartera, moraA45, bloqueables, recompraEnJuego,
-         ventasPorCanal, mesOnce, sinFacturarDesdeHace } from './vistas-derivadas.mjs';
+         ventasPorCanal, mesOnce, sinFacturarDesdeHace, ventasDiarias} from './vistas-derivadas.mjs';
 import { procedencia } from './procedencia.mjs';
 import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
 /* Las tolerancias de cada fuente las fija el vigilante y se leen de ahi, no
@@ -1302,6 +1302,14 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
   const mudo = alertaDeVigilanteMudo(vigilante);
   if (mudo) corte.alertas = [mudo, ...(Array.isArray(corte.alertas) ? corte.alertas : [])];
   corte.inactivas = clasificar(corte, { retirados: noSeBloquean, anexos, historia: historiaEmpresas });
+
+  /* P94 · las ventas del dia. Va aqui y no dentro del if de cartera: si la
+     cartera todavia no trae el dia, la vista lo DICE en vez de desaparecer,
+     que es el fallo de P71 y no se repite. */
+  corte.ventas_diarias = ventasDiarias(
+    (corte.cartera && corte.cartera.facturado_por_dia) || null,
+    { hasta: (corte.cartera && String(corte.cartera.generado_en || '').slice(0, 10)) || null,
+      empresas: (corte.conciliacion && corte.conciliacion.empresas) || null });
 
   corte.cabecera = cabecera(corte);
   corte.recompra_en_juego = recompraEnJuego(corte, anexos);

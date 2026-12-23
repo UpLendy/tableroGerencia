@@ -525,6 +525,42 @@ export function particularPorMes(facturas) {
   return meses;
 }
 
+/* ---------------------------------------------------------------------------
+ * P94 · LAS VENTAS DEL DIA.
+ *
+ * BPM pidio «ranking y comparativos de ventas diarias» (7.18) y el tablero
+ * solo guardaba el mes. La fecha estaba: cada factura de Siigo la trae, y
+ * facturadoPorMes la usa para quedarse con los siete primeros caracteres y
+ * tirar el dia. Aqui se guarda entero.
+ *
+ * Se guarda NIT y nombre tal como vienen, igual que hace el detalle de la
+ * cartera. Quien decide si un nombre se publica o se tapa es la vista, con
+ * ocultarDocumento(), que es donde vive esa regla desde P70. Ponerla tambien
+ * aqui seria tener la misma decision en dos sitios, y en dos sitios se
+ * desincroniza.
+ * ------------------------------------------------------------------------- */
+export function facturadoPorDia(facturas) {
+  const dias = {};
+  for (const f of facturas || []) {
+    const dia = String(f.date || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) continue;
+    const e = dias[dia] || { facturado: 0, facturas: 0, por_cliente: {} };
+    const valor = num(f.total);
+    e.facturado += valor;
+    e.facturas++;
+    const nit = digitos(f?.customer?.identification) || '?';
+    const c = e.por_cliente[nit] || {
+      nit, nombre: String(f?.customer?.name || f?.customer?.commercial_name || '').trim(), valor: 0, facturas: 0,
+    };
+    c.valor += valor;
+    c.facturas++;
+    if (!c.nombre) c.nombre = String(f?.customer?.name || '').trim();
+    e.por_cliente[nit] = c;
+    dias[dia] = e;
+  }
+  return dias;
+}
+
 export function facturadoPorMes(facturas) {
   const meses = {};
   for (const f of facturas) {

@@ -67,7 +67,9 @@ export const HERRAMIENTAS = {
       'renovar. Usar cuando pregunten por certificaciones perdidas o por qué un mes ya no dice ' +
       'lo mismo que antes. Explica además por qué el corte se paró algunos días de noviembre y ' +
       'diciembre, qué lo causó y cómo se resolvió, y qué falta para que las alertas lleguen a ' +
-      'Trello.',
+      'Trello. Trae además las ventas DÍA a día: cuánto se facturó cada día, quién compró ' +
+      'ese día ordenado de mayor a menor y cómo va el promedio diario contra el del mes ' +
+      'anterior en los mismos días.',
     inputSchema: { type: 'object', additionalProperties: false },
     /* «Metas» va aquí y no en una herramienta nueva a propósito: añadir una
        obliga a quitar y volver a poner el conector en el Claude de Gerencia,
@@ -80,6 +82,9 @@ export const HERRAMIENTAS = {
          herramienta, de modo que para quien revisa por el conector no
          existian. Ver la prueba pruebas/mcp-sin-huerfanas.mjs. */
       'Cursos con movimiento', 'Origen de los registros',
+      /* P94 · las ventas por dia. Van en el corte del mes porque son la misma
+         facturacion que ya sirve esta herramienta, solo que sin tirar el dia. */
+      'Ventas del día',
       /* P39 · por qué una cifra de un mes cerrado cambia de un día para otro.
          Va aquí porque es de los meses del corte, que es lo que sirve esta
          herramienta, y porque es la respuesta a la pregunta que más veces nos

@@ -1092,6 +1092,42 @@ export function fichaDelCorte(c) {
     if (i.falta) L.push(`Falta: ${i.falta}`);
   }
 
+  /* P94 · VENTAS DEL DIA: RANKING Y COMPARATIVO.
+     Se escribe aunque no haya dato todavia, con el motivo. La seccion que
+     desaparece en silencio es lo que hace pensar que algo no esta hecho. */
+  if (c.ventas_diarias) {
+    const v = c.ventas_diarias;
+    L.push('\n## Ventas del día · ranking y comparativo (P94)');
+    if (v.no_medible) {
+      L.push(`- Todavía no se puede dar. ${v.no_medible}`);
+      L.push('- Qué será cuando se pueda: cuánto se facturó cada día, quién compró ese día '
+        + 'ordenado de mayor a menor, el mejor día del mes y cómo va el promedio diario '
+        + 'contra el del mes pasado en los mismos días.');
+    } else {
+      const u = v.ultimo_dia, m = v.mes;
+      L.push(`Último día facturado: ${u.dia}, ${cop(u.facturado)} en ${u.facturas} factura(s). `
+        + u.nota);
+      for (const x of u.ranking) L.push(`- ${x.nombre}: ${cop(x.valor)} en ${x.facturas} factura(s)`);
+      L.push(`En lo que va de ${m.id}: ${cop(m.facturado)} en ${m.dias_con_factura} día(s) con `
+        + `factura, ${cop(m.promedio_por_dia_con_factura)} por día.`
+        + (m.mejor_dia ? ` El mejor día fue ${m.mejor_dia.dia} con ${cop(m.mejor_dia.facturado)}.` : ''));
+      L.push('Los mayores del mes:');
+      for (const x of m.ranking) L.push(`- ${x.nombre}: ${cop(x.valor)} en ${x.facturas} factura(s)`);
+      const k = v.comparativo;
+      if (k && k.no_medible) L.push(`Contra ${k.contra}: ${k.no_medible}`);
+      else if (k) {
+        L.push(`Contra ${k.contra}: ${cop(k.promedio_mes_anterior_mismos_dias)} por día en los `
+          + `mismos días, ${cop(k.promedio_mes_anterior_completo)} en el mes completo. `
+          + `Diferencia contra los mismos días: ${k.diferencia_contra_mismos_dias >= 0 ? '+' : ''}`
+          + `${cop(k.diferencia_contra_mismos_dias)} por día. ${k.nota}`);
+      }
+      L.push(`REGLA: ${v.regla}`);
+      L.push('PERSONAS NATURALES: en este ranking NO se publica el nombre de una persona '
+        + 'natural, solo cuánto compró. En la cartera sí se publica, porque ahí hay que poder '
+        + 'nombrar a quien se le cobra; aquí no hay nada que cobrar.');
+    }
+  }
+
   if (c.cartera_listas && !c.cartera_listas.no_medible) {
     const l = c.cartera_listas, a = l.mas_90_sin_el_mayor.apartado;
     L.push('\n## Cartera · las dos listas que pidió BPM');
