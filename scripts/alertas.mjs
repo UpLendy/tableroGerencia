@@ -1236,7 +1236,8 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
        esta puesta. */
     corte.cartera_listas = listasDeCartera(corte.cartera, null,
       (corte.conciliacion && corte.conciliacion.empresas) || null);
-    corte.mora_45 = moraA45(corte.cartera, noSeBloquean, anexos);
+    corte.mora_45 = moraA45(corte.cartera, noSeBloquean, anexos,
+      (corte.conciliacion && corte.conciliacion.empresas) || null);
     /* A quién le tocaría el bloqueo a los 60. Se calcula, no se ejecuta: el
        botón escribe en la plataforma de formación y eso va aparte. */
     corte.bloqueables_60 = bloqueables(corte.mora_45);

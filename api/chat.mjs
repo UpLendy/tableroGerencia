@@ -17,7 +17,7 @@
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
-import { mismoNit } from '../scripts/vistas-derivadas.mjs';
+import { nombreDeTercero } from '../scripts/vistas-derivadas.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
 import { leerCartera, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
@@ -519,44 +519,17 @@ export function fichaDelCorte(c) {
      contestar nada sobre quien debe ni a quien falta facturarle: justo las dos
      preguntas que la Direccion trae primero. Van enteras. A Equipo no llegan
      porque despojarParaEquipo borra los dos bloques antes de armar la ficha. */
-  /* P68 y P97 · EL NOMBRE, CUANDO SIIGO NO LO TIENE.
-   *
-   * Siigo deja terceros sin razón social —vacía o «No aplica»— y entonces las
-   * listas de cobro salían con el NIT pelado: «890105652 (NIT 890105652)». Un
-   * número en vez de un cliente obliga a quien lee a ir a buscarlo a otra
-   * parte, que es justo lo que un informe debe ahorrar. Y no era solo la lista
-   * de cartera: el cobro de Mall Plaza, $37.468.340, salía en los pagos
-   * entrantes como «901120943».
-   *
-   * La plataforma sí los conoce. Se cruza por NIT con mismoNit(), que resuelve
-   * el dígito de verificación, porque la cartera trae nueve dígitos y la
-   * plataforma diez.
-   *
-   * Esto NO tapa el problema: el nombre se publica diciendo que viene de la
-   * plataforma, para que quede claro que en Siigo el dato sigue mal y hay que
-   * corregirlo allí. */
-  /* Se busca SOLO en las empresas del cruce, que es la lista ya conciliada
-     contra Siigo. Se probó a caer de vuelta en la lista de empresas del corte
-     y hubo que quitarlo: el NIT 901120943 —el cobro de $37.468.340 del 17 de
-     diciembre— aparece ahí como «Mallplaza cc», y el anexo que entregó BPM el
-     28 de noviembre dice que ese NIT es MALL PLAZA SERVICIOS S A S, que SÍ es
-     cliente, y avisa expresamente de no confundirla con Mallplaza cc, que está
-     RETIRADA. Publicar el nombre de una empresa retirada como pagadora de
-     treinta y siete millones es peor que publicar el NIT: el NIT no afirma
-     nada, el nombre equivocado sí. Un nombre solo se rescata cuando viene de
-     la lista conciliada. */
-  const dondeBuscarNombre = (c.conciliacion && c.conciliacion.empresas) || [];
-  const nombreDe = (nit, nombre) => {
-    const n0 = String(nombre || '').trim();
-    if (n0 && !/^(no aplica|n\/?a\.?)$/i.test(n0) && n0 !== String(nit || '')) return n0;
-    if (!nit) return n0 || 'sin nombre ni NIT';
-    for (const x of dondeBuscarNombre) {
-      if (!(mismoNit(x.nit, nit) || mismoNit(x.nit_siigo, nit)
-            || (x.nits || []).some((y) => mismoNit(y, nit)))) continue;
-      const rec = String(x.nombre || '').trim();
-      if (rec && !/^(no aplica|n\/?a\.?)$/i.test(rec)) return `${rec} [nombre de la plataforma]`;
-    }
-    return `Sin razón social en Siigo · NIT ${nit}`;
+  /* P68 y P97 · el nombre cuando Siigo no lo tiene. La regla vive en
+     nombreDeTercero(), en scripts/vistas-derivadas.mjs, junto con el motivo de
+     por qué solo se busca en la lista conciliada. Aquí solo se aplica. */
+  const nombreDe = (nit, nombre) =>
+    nombreDeTercero((c.conciliacion && c.conciliacion.empresas) || [], nit, nombre).nombre;
+  /* El nombre rescatado ya trae el NIT pegado, porque en las listas de mora y
+     de bloqueo no sale por ningún otro lado. Donde la línea YA imprime el NIT
+     aparte, repetirlo queda como «... · NIT 900641156 (NIT 900641156)». */
+  const nombreSinRepetirNit = (nit, nombre) => {
+    const x = nombreDe(nit, nombre);
+    return nit && x.includes(String(nit)) ? x.replace(new RegExp(`\\s*·?\\s*NIT ${nit}`), '') : x;
   };
 
   if (c.cartera) {
@@ -669,7 +642,7 @@ export function fichaDelCorte(c) {
         .forEach((d) => {
           const vt = Object.entries(d.por_antiguedad || {}).filter(([, v]) => Number(v) > 0);
           L.push(
-            `- ${nombreDe(d.nit, d.nombre)} (NIT ${d.nit}): ${cop(d.saldo)} en ${nf(d.facturas)} factura(s), la más vieja de ${nf(d.mas_vieja_dias)} días` +
+            `- ${nombreSinRepetirNit(d.nit, d.nombre)} (NIT ${d.nit}): ${cop(d.saldo)} en ${nf(d.facturas)} factura(s), la más vieja de ${nf(d.mas_vieja_dias)} días` +
               (vt.length ? ` · ${vt.map(([t, v]) => `${t} d ${cop(v)}`).join(', ')}` : ''),
           );
         });

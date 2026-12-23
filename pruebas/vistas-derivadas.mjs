@@ -101,6 +101,42 @@ console.log('\n-- el nombre se rescata solo de la lista conciliada --');
     'y el cruce funciona en los dos sentidos del digito de verificacion');
 }
 
+/* La misma regla tiene que valer en la lista de mora, que es OTRA lista y
+   antes construia el nombre por su cuenta. Y hay un limite que importa mas
+   que el rescate: el nombre rescatado es para MOSTRAR, nunca para emparejar.
+   Las exentas y las retiradas se siguen emparejando con el nombre que da
+   Siigo, porque cambiar eso alteraria en silencio a quien alcanza una
+   exencion. */
+console.log('\n-- la mora usa el mismo rescate, y no cambia los emparejamientos --');
+{
+  const cartera = {
+    total: 1000000,
+    detalle: [{ nit: '900641156', nombre: null, saldo: 1506000, facturas: 6,
+      mas_vieja_dias: 447, mas_vieja_vencida_dias: 440, vencido: 912000,
+      facturas_con_vencimiento: 6, facturas_sin_vencimiento: 0,
+      por_antiguedad: { 'mas de 90': 1506000 } }],
+  };
+  const empresas = [{ nit: '9006411565', nombre: 'OSYA OCUPACIONAL IPS S.A.S' }];
+
+  const sin = moraA45(cartera, null, null);
+  cierto(/Sin razón social en Siigo · NIT 900641156/.test(sin.clientes[0].nombre),
+    'sin la lista, la mora publica el NIT');
+
+  const con = moraA45(cartera, null, null, empresas);
+  cierto(/OSYA OCUPACIONAL IPS S\.A\.S/.test(con.clientes[0].nombre),
+    'con la lista, la mora rescata el nombre igual que las otras listas');
+  cierto(con.clientes[0].sin_razon_social === true,
+    'y sigue marcado como sin razon social: en Siigo el dato sigue mal');
+
+  /* Una exenta se empareja por el nombre de Siigo. Si el rescate se colara en
+     el emparejamiento, una empresa sin razon social pasaria a ser exenta por
+     su nombre de plataforma, que es una decision de la Gerencia y no nuestra. */
+  const lista = { empresas: [{ nombre: 'OSYA OCUPACIONAL IPS S.A.S' }] };
+  const conExenta = moraA45(cartera, lista, null, empresas);
+  cierto(conExenta.clientes[0].nunca_se_bloquea !== true,
+    'el nombre rescatado NO convierte a nadie en exento: eso se empareja con el nombre de Siigo');
+}
+
 const m90 = l.mas_90_sin_el_mayor;
 
 iguales(m90.apartado.nombre, 'MALL PLAZA', 'se aparta al de mayor saldo');

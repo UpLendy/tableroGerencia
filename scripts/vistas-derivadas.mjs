@@ -36,6 +36,55 @@ const enTramos = (fila, tramos) =>
  * @param excluir  nombre del cliente que tapa el resto. Si no se da, se toma
  *                 el mayor, que es lo que BPM quería ver apartado.
  */
+/**
+ * El nombre de un tercero de la cartera, cuando Siigo no se lo tiene.
+ *
+ * Siigo deja terceros con la razón social vacía o en «No aplica», y entonces
+ * las listas de cobro salían con el NIT pelado. La lista de empresas ya
+ * conciliada contra Siigo sí los conoce, así que se cruza por NIT con
+ * mismoNit(), que resuelve el dígito de verificación: la cartera trae nueve
+ * dígitos y la plataforma diez.
+ *
+ * Dos límites deliberados:
+ *
+ *  1. Solo se busca en la lista CONCILIADA. Se probó a caer de vuelta en la
+ *     lista de empresas del corte y hubo que quitarlo: el NIT 901120943 figura
+ *     allí como «Mallplaza cc», y el anexo que entregó BPM el 28 de noviembre
+ *     dice que ese NIT es MALL PLAZA SERVICIOS S A S —que SÍ es cliente— y
+ *     avisa de no confundirla con Mallplaza cc, que está RETIRADA. Publicar el
+ *     nombre de una empresa retirada como deudora de treinta y siete millones
+ *     es peor que publicar el NIT: el NIT no afirma nada, el nombre
+ *     equivocado sí.
+ *
+ *  2. El nombre rescatado es para MOSTRAR, nunca para emparejar. Las exentas y
+ *     las retiradas se siguen emparejando con el nombre que da Siigo, para no
+ *     cambiar en silencio a quién alcanza una exención.
+ */
+export function nombreDeTercero(empresas, nit, nombre) {
+  const n0 = String(nombre || '').trim();
+  if (n0 && !/^(no aplica|n\/?a\.?)$/i.test(n0)) {
+    return { nombre: n0, sin_razon_social: false };
+  }
+  if (nit && Array.isArray(empresas)) {
+    for (const e of empresas) {
+      if (!(mismoNit(e.nit, nit) || mismoNit(e.nit_siigo, nit))) continue;
+      const rec = String(e.nombre || '').trim();
+      if (!rec || /^(no aplica|n\/?a\.?)$/i.test(rec)) continue;
+      return {
+        nombre: `${rec} · NIT ${nit}`,
+        sin_razon_social: true,
+        nombre_de_la_plataforma: true,
+        nota: 'El nombre sale de la plataforma, NO de Siigo: en Siigo este NIT sigue sin razón '
+          + 'social y hay que corregirlo allí.',
+      };
+    }
+  }
+  return {
+    nombre: nit ? `Sin razón social en Siigo · NIT ${nit}` : 'Sin razón social ni NIT en Siigo',
+    sin_razon_social: true,
+  };
+}
+
 export function listasDeCartera(cartera, excluir = null, empresas = null) {
   const c = cartera || {};
   const detalle = Array.isArray(c.detalle) ? c.detalle : [];
@@ -60,49 +109,7 @@ export function listasDeCartera(cartera, excluir = null, empresas = null) {
      lista de cobro parece un error del informe cuando en realidad es un dato
      que hay que corregir en Siigo. Se dice lo que pasa y se da el NIT, que es
      con lo que se puede buscar. */
-  /* P68 y P97 · ANTES DE RENDIRSE, BUSCAR EL NOMBRE EN LA PLATAFORMA.
-   *
-   * BPM lleva semanas señalando que «5 clientes salen solo con NIT». Es cierto
-   * que Siigo no les tiene razón social —viene vacía o dice «No aplica»—, pero
-   * la plataforma SÍ los conoce: los cuatro que salían hoy estaban, con su
-   * nombre, en la lista de empresas del cruce.
-   *
-   * Es decir, el tablero tenía el nombre a mano y publicaba el NIT pelado. Una
-   * lista de cobro con un número en vez de un cliente obliga a quien la lee a
-   * ir a buscarlo a otra parte, que es justo lo que un informe debe ahorrar.
-   *
-   * Se cruza por NIT con mismoNit(), que ya resuelve el dígito de verificación:
-   * la cartera trae el NIT de nueve dígitos y la plataforma el de diez.
-   *
-   * Si se encuentra, se publica el nombre Y se deja dicho de dónde salió, para
-   * que nadie crea que Siigo ya está corregido: el dato de Siigo sigue mal y
-   * hay que arreglarlo allí. */
-  const dePlataforma = (nit) => {
-    if (!nit || !Array.isArray(empresas)) return null;
-    const e = empresas.find((x) => mismoNit(x.nit, nit) || mismoNit(x.nit_siigo, nit));
-    const nom = e && String(e.nombre || '').trim();
-    return nom && !/^(no aplica|n\/?a\.?)$/i.test(nom) ? nom : null;
-  };
-
-  const nombrar = (f) => {
-    const n0 = String(f.nombre || '').trim();
-    if (n0 && !/^(no aplica|n\/?a\.?)$/i.test(n0)) return { nombre: n0, sin_razon_social: false };
-
-    const rescatado = dePlataforma(f.nit);
-    if (rescatado) {
-      return {
-        nombre: `${rescatado} · NIT ${f.nit}`,
-        sin_razon_social: true,
-        nombre_de_la_plataforma: true,
-        nota: 'El nombre sale de la plataforma, NO de Siigo: en Siigo este NIT sigue sin razón '
-          + 'social y hay que corregirlo allí.',
-      };
-    }
-    return {
-      nombre: f.nit ? `Sin razón social en Siigo · NIT ${f.nit}` : 'Sin razón social ni NIT en Siigo',
-      sin_razon_social: true,
-    };
-  };
+  const nombrar = (f) => nombreDeTercero(empresas, f.nit, f.nombre);
 
   const lista = (filas, tramos) => filas
     .map((f) => ({ nit: f.nit, ...nombrar(f), saldo: enTramos(f, tramos), facturas: f.facturas }))
@@ -353,7 +360,7 @@ export function exentasSinEmparejar(lista, cartera, anexos = null) {
  * @param cartera  data/cartera.json
  * @param lista    data/no-se-bloquean.json, o null
  */
-export function moraA45(cartera, lista = null, anexos = null) {
+export function moraA45(cartera, lista = null, anexos = null, empresas = null) {
   const detalle = (cartera && Array.isArray(cartera.detalle)) ? cartera.detalle : null;
   if (!detalle) return { regla: REGLA, no_medible: 'La cartera no trae el detalle por cliente.' };
 
@@ -363,7 +370,9 @@ export function moraA45(cartera, lista = null, anexos = null) {
       const exenta = nuncaSeBloquea(lista, f.nombre, anexos);
       return {
         nit: f.nit,
-        nombre: String(f.nombre || '').trim() || (f.nit ? `Sin razón social en Siigo · NIT ${f.nit}` : 'Sin razón social ni NIT'),
+        /* Para MOSTRAR. El emparejamiento de exentas de arriba sigue usando
+           f.nombre, el que da Siigo, a propósito. */
+        ...nombreDeTercero(empresas, f.nit, f.nombre),
         dias_de_mora: n(f.mas_vieja_dias),
         saldo: n(f.saldo),
         vencido: ['31 a 60', '61 a 90', 'mas de 90'].reduce((a, t) => a + n((f.por_antiguedad || {})[t]), 0),
