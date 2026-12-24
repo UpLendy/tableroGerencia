@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-23T20:14:09.863Z",
+  "generado_en": "2026-12-24T00:53:00.253Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -18,7 +18,7 @@
           "nombre": "Jenny (ingenieros y contabilidad)",
           "vivas": 13,
           "vencidas": 3,
-          "por_vencer": 2,
+          "por_vencer": 3,
           "sin_fecha": 6,
           "quietas": 0,
           "dias_mas_quieta": 3
@@ -28,7 +28,7 @@
           "nombre": "Ana (empresas, plataforma empresas y nuevos clientes)",
           "vivas": 8,
           "vencidas": 0,
-          "por_vencer": 4,
+          "por_vencer": 3,
           "sin_fecha": 2,
           "quietas": 0,
           "dias_mas_quieta": 1
@@ -61,7 +61,7 @@
           "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6acc986059e4b5029b060c4a",
@@ -117,16 +117,16 @@
       "nombre": "Cencosud 2026",
       "url": "https://trello.com/b/oqP8z4jK/cencosud-2026",
       "vivas": 14,
-      "vencidas": 1,
-      "por_vencer": 2,
+      "vencidas": 3,
+      "por_vencer": 0,
       "sin_fecha": 9,
       "columnas": [
         {
           "id": "6accd8e4b63fb6a3db48b8c6",
           "nombre": "📌 RUTINAS – Reporte diario y acta del miércoles",
           "vivas": 3,
-          "vencidas": 0,
-          "por_vencer": 2,
+          "vencidas": 2,
+          "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 0,
           "dias_mas_quieta": 6
@@ -149,7 +149,7 @@
           "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6aeb83e8fa3244579b33f67a",
@@ -159,7 +159,7 @@
           "por_vencer": 0,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6aeb88cdb9ff899ff9e3431b",
@@ -169,7 +169,7 @@
           "por_vencer": 0,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6ab52d1e49e0f489b754fb8d",
@@ -189,7 +189,7 @@
           "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         }
       ],
       "excluidas": [
@@ -249,17 +249,13 @@
       "nombre": "Miércoles 23 de diciembre – Aptos, cierre Cencosud 2026, bebidas alcohólicas + agenda de Sebastián (ajuste de Mónica, 22 dic)",
       "dias": 0,
       "url": "https://trello.com/c/qHiGjySM"
-    }
-  ],
-  "por_vencer": [
+    },
     {
       "tablero": "Cencosud 2026",
       "tablero_id": "oqP8z4jK",
       "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
       "nombre": "🗓️ Reporte diario + Excel (lunes a viernes, antes de 6:00 p.m.)",
-      "faltan": 0,
-      "tramo": "hoy",
-      "vence": "2026-12-23",
+      "dias": 0,
       "url": "https://trello.com/c/NPnlrm1o"
     },
     {
@@ -267,37 +263,27 @@
       "tablero_id": "oqP8z4jK",
       "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
       "nombre": "📝 Acta semanal – todos los miércoles (Yanis)",
-      "faltan": 0,
-      "tramo": "hoy",
-      "vence": "2026-12-23",
+      "dias": 0,
       "url": "https://trello.com/c/pWIdfBbm"
-    },
+    }
+  ],
+  "por_vencer": [
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Miércoles 23 de diciembre — Llamadas P1 AM, masivo de API y cartera plataforma",
-      "faltan": 1,
-      "tramo": "1 a 2 días",
+      "faltan": 0,
+      "tramo": "hoy",
       "vence": "2026-12-24",
       "url": "https://trello.com/c/eci2GZik"
     },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
-      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
-      "nombre": "Miércoles 23 de diciembre — Vencimientos grandes, históricas buenas y cotizaciones VENTAS",
-      "faltan": 1,
-      "tramo": "1 a 2 días",
-      "vence": "2026-12-24",
-      "url": "https://trello.com/c/iUXBJjbi"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Jueves 24 de diciembre — NO TRABAJA (repone sáb 26 dic y sáb 2 ene)",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-25",
       "url": "https://trello.com/c/vWHT9mAq"
@@ -307,7 +293,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "Jueves 24 de diciembre — Cierre pre-festivo, cotizaciones y enfriamiento (8:00 a. m. – 2:00 p. m.)",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-25",
       "url": "https://trello.com/c/EGXnLbsA"
@@ -317,8 +303,8 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "🗓️ Sábados de trabajo – diciembre 2026 (8:00 a. m. – 12:00 m.) – 12 y 26 dic (cambio 7 dic)",
-      "faltan": 3,
-      "tramo": "3 a 7 días",
+      "faltan": 2,
+      "tramo": "1 a 2 días",
       "vence": "2026-12-26",
       "url": "https://trello.com/c/83ZLmARW"
     },
@@ -327,7 +313,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Sábado 26 de diciembre — Cuadre 24–25 dic, barrido llamadas y cierre semanal",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-27",
       "url": "https://trello.com/c/nVS8dzLZ"
@@ -337,7 +323,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "Sábado 26 de diciembre — Correo y mensajes de empresas 24–25 dic, barrido y seguimiento de cotizaciones",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-27",
       "url": "https://trello.com/c/OKTGhl2X"
@@ -347,7 +333,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "Lunes 28 de diciembre – Bloque 3, carpetas y paquete de cierre (de Sebastián) + turno de la línea y aseo (ajuste de Mónica, 22 dic)",
-      "faltan": 5,
+      "faltan": 4,
       "tramo": "3 a 7 días",
       "vence": "2026-12-28",
       "url": "https://trello.com/c/aG3ejuiN"
@@ -357,20 +343,30 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "(de Sebastián) 📧 Revisar y confirmar la certificación bancaria recibida – Dolphins Plus (23 dic)",
-      "faltan": 6,
+      "faltan": 5,
       "tramo": "3 a 7 días",
       "vence": "2026-12-29",
       "url": "https://trello.com/c/O2rhNpwK"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "Jueves 31 de diciembre – Turno de la línea y aseo (de Sebastián – ajuste de Mónica, 22 dic)",
+      "faltan": 7,
+      "tramo": "3 a 7 días",
+      "vence": "2026-12-31",
+      "url": "https://trello.com/c/mtWiHHKh"
     }
   ],
   "tramos_por_vencer": [
     {
       "tramo": "hoy",
-      "tarjetas": 2
+      "tarjetas": 1
     },
     {
       "tramo": "1 a 2 días",
-      "tarjetas": 4
+      "tarjetas": 3
     },
     {
       "tramo": "3 a 7 días",
@@ -394,14 +390,14 @@
   "resumen": {
     "tableros": 2,
     "vivas": 49,
-    "vencidas": 6,
-    "por_vencer": 11,
-    "por_vencer_pronto": 4,
+    "vencidas": 8,
+    "por_vencer": 9,
+    "por_vencer_pronto": 3,
     "sin_fecha": 26,
     "columnas_paradas": 2,
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 385
+    "total": 246
   }
 }
