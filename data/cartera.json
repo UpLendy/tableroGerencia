@@ -1,23 +1,80 @@
 {
   "regla": "conciliacion-v1",
   "corte": "2026-12-24",
-  "total": 78214870.87,
-  "terceros": 107,
+  "total": 77564877.54,
+  "terceros": 103,
   "residuos_de_redondeo": 0,
   "valor_de_los_residuos": 0,
+  "en_otra_moneda": {
+    "monedas": [
+      {
+        "moneda": "USD",
+        "total": 649993.3300000001,
+        "facturas": [
+          {
+            "nit": "70903381",
+            "nombre": "SOTTANO SA",
+            "documento": "FV-4-8",
+            "fecha": "2026-10-10",
+            "saldo": 23249.77
+          },
+          {
+            "nit": "655069958",
+            "nombre": "BARILLA G. E R. FRATELLI - SOCIETA PER AZIONI",
+            "documento": "FV-4-7",
+            "fecha": "2026-09-04",
+            "saldo": 490
+          },
+          {
+            "nit": "13116736",
+            "nombre": "NICO JAMONES SL",
+            "documento": "FV-4-5",
+            "fecha": "2026-05-19",
+            "saldo": 318068.31
+          },
+          {
+            "nit": "03158920",
+            "nombre": "Aceitunas Cazorla SL",
+            "documento": "FV-4-4",
+            "fecha": "2026-05-08",
+            "saldo": 77046.31
+          },
+          {
+            "nit": "70903381",
+            "nombre": "SOTTANO SA",
+            "documento": "FV-4-3",
+            "fecha": "2026-05-08",
+            "saldo": 231138.94
+          }
+        ],
+        "tasas_que_declara_siigo": [
+          3194.44,
+          3141.36,
+          3796.78,
+          3729.27
+        ]
+      }
+    ],
+    "total_de_facturas": 5,
+    "nota": "Estas facturas NO estan sumadas en el total en pesos y no se convierten: no se sabe a que tasa se pactaron, y aplicarles la TRM de hoy seria inventarse una cifra. Se publican en su moneda para que se cobren por su valor real.",
+    "claves_de_moneda_que_mando_siigo": {
+      "currency": 5
+    },
+    "facturas_con_saldo_revisadas": 214
+  },
   "por_antiguedad": {
     "hasta 30": 41666957,
     "31 a 60": 27874965.54,
-    "61 a 90": 2793529.77,
-    "mas de 90": 5879418.56,
+    "61 a 90": 2770280,
+    "mas de 90": 5252675,
     "sin fecha": 0
   },
   "base_de_los_tramos": "fecha de la factura",
   "cobertura_vencimiento": {
-    "facturas": 214,
-    "con_vencimiento": 214,
+    "facturas": 209,
+    "con_vencimiento": 209,
     "sin_vencimiento": 0,
-    "saldo_con_vencimiento": 78214870.87,
+    "saldo_con_vencimiento": 77564877.54,
     "saldo_sin_vencimiento": 0,
     "cobertura": 1,
     "nota": "Siigo SI entrega la fecha de vencimiento, en payments[].due_date, pero no en todas las facturas. Donde falta, la antiguedad solo se puede contar desde la fecha de la factura, que no es lo mismo. Las dos cifras se publican por separado y no se mezclan."
@@ -556,25 +613,6 @@
       }
     },
     {
-      "nit": "13116736",
-      "nombre": "NICO JAMONES SL",
-      "saldo": 318068.31,
-      "es_persona_natural": false,
-      "facturas": 1,
-      "mas_vieja_dias": 219,
-      "mas_vieja_vencida_dias": 205,
-      "facturas_con_vencimiento": 1,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 318068.31,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "901776348",
       "nombre": "HACEMOS BUENOS MOMENTOS S.A.S.",
       "saldo": 267000,
@@ -590,25 +628,6 @@
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "70903381",
-      "nombre": "SOTTANO SA",
-      "saldo": 254388.71,
-      "es_persona_natural": false,
-      "facturas": 2,
-      "mas_vieja_dias": 230,
-      "mas_vieja_vencida_dias": 216,
-      "facturas_con_vencimiento": 2,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 0,
-        "61 a 90": 23249.77,
-        "mas de 90": 231138.94,
         "sin fecha": 0
       }
     },
@@ -1392,25 +1411,6 @@
       }
     },
     {
-      "nit": "03158920",
-      "nombre": "Aceitunas Cazorla SL",
-      "saldo": 77046.31,
-      "es_persona_natural": false,
-      "facturas": 1,
-      "mas_vieja_dias": 230,
-      "mas_vieja_vencida_dias": 216,
-      "facturas_con_vencimiento": 1,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 77046.31,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "900407343",
       "nombre": "E&D CAFES S.A.S.",
       "saldo": 70000,
@@ -2036,25 +2036,6 @@
         "mas de 90": 0,
         "sin fecha": 0
       }
-    },
-    {
-      "nit": "655069958",
-      "nombre": "BARILLA G. E R. FRATELLI - SOCIETA PER AZIONI",
-      "saldo": 490,
-      "es_persona_natural": false,
-      "facturas": 1,
-      "mas_vieja_dias": 111,
-      "mas_vieja_vencida_dias": 81,
-      "facturas_con_vencimiento": 1,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 0,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 490,
-        "sin fecha": 0
-      }
     }
   ],
   "mayores": [
@@ -2344,7 +2325,7 @@
       }
     }
   ],
-  "generado_en": "2026-12-24T01:33:17.661Z",
+  "generado_en": "2026-12-24T17:50:18.728Z",
   "ventana": {
     "desde": "2024-12-01",
     "hasta": "2026-12-24",
@@ -2815,10 +2796,10 @@
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nOrden de compra #P44281": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nOrden de compra #P44297": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL \nOrden de compra #P44277": 1,
-            "APP VIRTUAL JANNIS": 1,
             "APP VIRTUAL MONICA": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ABRIL": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MAYO": 1
+            "APP VIRTUAL JANNIS": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MAYO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ABRIL": 1
           }
         },
         "21004": {
@@ -2869,10 +2850,10 @@
           "valor": 92589932.27,
           "nombres": {
             "ASESORIAS Y/O CURSOS PRESENCIALES": 37,
-            "CURSOS PRESENCIALES": 1,
             "PSB": 1,
-            "TABLA NUTRICIONAL": 1,
+            "CURSOS PRESENCIALES": 1,
             "ETIQUETADO": 1,
+            "TABLA NUTRICIONAL": 1,
             "MANIPULACION\nALIMENTOS NO\nPRESENCIAL OC 3101495171": 1,
             "CURSO MANIPULACION\nMEDICAMENTOS OC 3101495170": 1,
             "CURSO MANIPULACION\nMEDICAMENTOS OC 3101495169": 1,
@@ -27879,7 +27860,7 @@
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 119281
+    "total": 187162
   },
   "vendedor_en_la_factura": {
     "hay": true,

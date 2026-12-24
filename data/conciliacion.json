@@ -2182,12 +2182,12 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 161,
   "periodo": "2026-11",
-  "generado_en": "2026-12-24T01:33:33.178Z",
+  "generado_en": "2026-12-24T17:50:35.289Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-22",
-    "generado_en": "2026-12-22T17:13:26.091Z"
+    "corte": "2026-12-24",
+    "generado_en": "2026-12-24T17:10:38.150Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
