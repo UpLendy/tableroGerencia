@@ -1,30 +1,30 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-23T20:48:20.064Z",
+  "revisado_en": "2026-12-24T20:45:27.943Z",
   "fuentes": [
     {
       "clave": "corte",
       "nombre": "Corte del tablero",
-      "estado": "dia-saltado",
-      "horas": 28
+      "estado": "bien",
+      "horas": 4
     },
     {
       "clave": "cartera",
       "nombre": "Cartera (Siigo)",
       "estado": "bien",
-      "horas": 19
+      "horas": 1
     },
     {
       "clave": "conciliacion",
       "nombre": "Cruce contra lo facturado",
       "estado": "bien",
-      "horas": 19
+      "horas": 1
     },
     {
       "clave": "trello",
       "nombre": "Lectura de Trello",
       "estado": "bien",
-      "horas": 1
+      "horas": 0
     },
     {
       "clave": "cencosud",
@@ -33,16 +33,11 @@
       "horas": 1
     }
   ],
-  "caidas": [
-    "Corte del tablero"
-  ],
+  "caidas": [],
   "aviso": {
     "enviado": false,
-    "por_que": "sin-canal",
-    "motivo": "no hay canal automatico configurado (falta TRELLO_LISTA_AVISOS)",
-    "falta": [
-      "TRELLO_LISTA_AVISOS"
-    ]
+    "por_que": "no-hacia-falta",
+    "motivo": "no hacia falta: nada caido"
   },
   "canal_de_aviso": {
     "configurado": false,
