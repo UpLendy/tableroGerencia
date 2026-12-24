@@ -2180,9 +2180,9 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 160,
+  "facturas_del_siguiente": 161,
   "periodo": "2026-11",
-  "generado_en": "2026-12-23T01:28:30.113Z",
+  "generado_en": "2026-12-24T01:33:33.178Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
@@ -2196,11 +2196,10 @@
       "2026-07",
       "2026-08",
       "2026-09",
-      "2026-10"
-    ],
-    "meses_sin_historia": [
+      "2026-10",
       "2026-11"
     ],
+    "meses_sin_historia": [],
     "nota": "Certificado de cada mes contra lo facturado al mes siguiente, porque a las empresas se les factura a mes vencido. Un saldo que vuelve a cero era cadencia; uno que se queda arriba es facturacion que no se hizo.",
     "empresas": [
       {
@@ -2231,50 +2230,22 @@
           "2026-10": {
             "certificado": 4,
             "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": 5
-      },
-      {
-        "codigo": "24e633",
-        "nombre": "OPERADORA HOTELERA DE LA SABANA S.A.S",
-        "nit": "9012706384",
-        "nit_siigo": "901270638",
-        "certificado": 45,
-        "facturado": 0,
-        "saldo": 45,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 45,
-            "facturado_al_mes_siguiente": 0
           },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
+          "2026-11": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 0
           }
         },
-        "meses_sin_facturar": 5
+        "meses_sin_facturar": 6
       },
       {
         "codigo": "9fec23",
         "nombre": "SECURICOL SEGURIDAD PRIVADA LIMITADA",
         "nit": "9000829070",
         "nit_siigo": "9000829070",
-        "certificado": 25,
+        "certificado": 35,
         "facturado": 0,
-        "saldo": 25,
+        "saldo": 35,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
@@ -2295,9 +2266,49 @@
           "2026-10": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 10,
+            "facturado_al_mes_siguiente": 0
           }
         },
-        "meses_sin_facturar": 5
+        "meses_sin_facturar": 6
+      },
+      {
+        "codigo": "ae06f2",
+        "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
+        "nit": "900236520-7",
+        "nit_siigo": "900236520",
+        "certificado": 1,
+        "facturado": 0,
+        "saldo": 1,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": 6
       },
       {
         "codigo": "e5a3fc",
@@ -2327,209 +2338,201 @@
           "2026-10": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": 5
-      },
-      {
-        "codigo": "eb8357",
-        "nombre": "LOGISTICA CIRCULAR S.A.S",
-        "nit": "9017305936",
-        "nit_siigo": "901730593",
-        "certificado": 16,
-        "facturado": 7,
-        "saldo": 9,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 1
           },
-          "2026-07": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 4,
-            "facturado_al_mes_siguiente": 4
-          },
-          "2026-09": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-10": {
-            "certificado": 5,
+          "2026-11": {
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
           }
         },
-        "meses_sin_facturar": 2.8
+        "meses_sin_facturar": 6
       },
       {
-        "codigo": "603a8e",
-        "nombre": "ROYAL FILMS S.A.S",
-        "nit": "8901056523",
-        "nit_siigo": "890105652",
-        "certificado": 434,
-        "facturado": 226,
-        "saldo": 208,
+        "codigo": "24e633",
+        "nombre": "OPERADORA HOTELERA DE LA SABANA S.A.S",
+        "nit": "9012706384",
+        "nit_siigo": "901270638",
+        "certificado": 45,
+        "facturado": 14,
+        "saldo": 31,
         "por_mes": {
           "2026-06": {
-            "certificado": 56,
-            "facturado_al_mes_siguiente": 40
-          },
-          "2026-07": {
-            "certificado": 61,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 133,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 94,
-            "facturado_al_mes_siguiente": 186
-          },
-          "2026-10": {
-            "certificado": 90,
-            "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": 2.4
-      },
-      {
-        "codigo": "1ba628",
-        "nombre": "RECISERVICIOS LA COSTA S.A.S",
-        "nit": "9011641451",
-        "nit_siigo": "901164145",
-        "certificado": 157,
-        "facturado": 87,
-        "saldo": 70,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 47,
-            "facturado_al_mes_siguiente": 40
-          },
-          "2026-07": {
             "certificado": 45,
             "facturado_al_mes_siguiente": 0
           },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
           "2026-08": {
-            "certificado": 24,
-            "facturado_al_mes_siguiente": 22
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-09": {
-            "certificado": 27,
-            "facturado_al_mes_siguiente": 25
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-10": {
-            "certificado": 14,
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 14
           }
         },
-        "meses_sin_facturar": 2.2
+        "meses_sin_facturar": 4.1
       },
       {
-        "codigo": "a6824d",
-        "nombre": "GRUPO EMPRESARIAL PUERTO DE BARRANQUILLA S.A",
-        "nit": "8001868916",
-        "nit_siigo": "800186891",
-        "certificado": 41,
-        "facturado": 24,
-        "saldo": 17,
+        "codigo": "5cdd15",
+        "nombre": "DOLPHINS PLUS S.A",
+        "nit": "8110147333",
+        "nit_siigo": "811014733",
+        "certificado": 3,
+        "facturado": 1,
+        "saldo": 2,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
             "certificado": 3,
             "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": 4
+      },
+      {
+        "codigo": "15daa2",
+        "nombre": "MULTIGRASAS DE COLOMBIA SAS",
+        "nit": "901426815",
+        "nit_siigo": "901426815",
+        "certificado": 3,
+        "facturado": 2,
+        "saldo": 1,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-08": {
-            "certificado": 21,
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
           },
           "2026-09": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 24
+            "facturado_al_mes_siguiente": 0
           },
           "2026-10": {
-            "certificado": 17,
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-11": {
+            "certificado": 2,
             "facturado_al_mes_siguiente": 0
           }
         },
-        "meses_sin_facturar": 2.1
+        "meses_sin_facturar": 2
       },
       {
-        "codigo": "1689a7",
-        "nombre": "ECO VIDA INTEGRAL",
-        "nit": "9007613749",
-        "nit_siigo": "900761374",
-        "certificado": 85,
-        "facturado": 53,
-        "saldo": 32,
+        "codigo": "21d93a",
+        "nombre": "RANCHERO RUSTICO PAISA S.A.S.",
+        "nit": "901618081",
+        "nit_siigo": "901618081",
+        "certificado": 3,
+        "facturado": 2,
+        "saldo": 1,
         "por_mes": {
           "2026-06": {
-            "certificado": 19,
-            "facturado_al_mes_siguiente": 18
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
-            "certificado": 21,
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
           },
           "2026-08": {
-            "certificado": 11,
-            "facturado_al_mes_siguiente": 10
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-09": {
-            "certificado": 27,
-            "facturado_al_mes_siguiente": 25
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-10": {
-            "certificado": 7,
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 2
           }
         },
-        "meses_sin_facturar": 1.9
+        "meses_sin_facturar": 2
       },
       {
-        "codigo": "2b5b45",
-        "nombre": "Cinépolis .",
-        "nit": "900185315",
-        "nit_siigo": "900185315",
-        "certificado": 232,
-        "facturado": 177,
-        "saldo": 55,
+        "codigo": "b92576",
+        "nombre": "SERVICIOS AUXILIARES DE MANTENIMIENTO Y LIMPIEZA-SAMYL COLOMBIA SAS",
+        "nit": "900558491",
+        "nit_siigo": "900558491",
+        "certificado": 12,
+        "facturado": 9,
+        "saldo": 3,
         "por_mes": {
           "2026-06": {
-            "certificado": 70,
-            "facturado_al_mes_siguiente": 53
-          },
-          "2026-07": {
-            "certificado": 92,
-            "facturado_al_mes_siguiente": 65
-          },
-          "2026-08": {
-            "certificado": 22,
-            "facturado_al_mes_siguiente": 21
-          },
-          "2026-09": {
-            "certificado": 39,
-            "facturado_al_mes_siguiente": 31
-          },
-          "2026-10": {
-            "certificado": 9,
+            "certificado": 2,
             "facturado_al_mes_siguiente": 7
+          },
+          "2026-07": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-11": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 0
           }
         },
-        "meses_sin_facturar": 1.2
+        "meses_sin_facturar": 1.5
       },
       {
         "codigo": "7016fa",
         "nombre": "SUCROAL S.A",
         "nit": "8913009598",
         "nit_siigo": "891300959",
-        "certificado": 82,
-        "facturado": 64,
+        "certificado": 92,
+        "facturado": 74,
         "saldo": 18,
         "por_mes": {
           "2026-06": {
@@ -2551,6 +2554,46 @@
           "2026-10": {
             "certificado": 25,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 10,
+            "facturado_al_mes_siguiente": 10
+          }
+        },
+        "meses_sin_facturar": 1.2
+      },
+      {
+        "codigo": "603a8e",
+        "nombre": "ROYAL FILMS S.A.S",
+        "nit": "8901056523",
+        "nit_siigo": "890105652",
+        "certificado": 558,
+        "facturado": 456,
+        "saldo": 102,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 56,
+            "facturado_al_mes_siguiente": 40
+          },
+          "2026-07": {
+            "certificado": 61,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 133,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 94,
+            "facturado_al_mes_siguiente": 186
+          },
+          "2026-10": {
+            "certificado": 90,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 124,
+            "facturado_al_mes_siguiente": 230
           }
         },
         "meses_sin_facturar": 1.1
@@ -2560,9 +2603,9 @@
         "nombre": "OSYA OCUPACIONAL IPS S.A.S",
         "nit": "9006411565",
         "nit_siigo": "900641156",
-        "certificado": 108,
-        "facturado": 88,
-        "saldo": 20,
+        "certificado": 128,
+        "facturado": 104,
+        "saldo": 24,
         "por_mes": {
           "2026-06": {
             "certificado": 40,
@@ -2583,44 +2626,85 @@
           "2026-10": {
             "certificado": 19,
             "facturado_al_mes_siguiente": 20
+          },
+          "2026-11": {
+            "certificado": 20,
+            "facturado_al_mes_siguiente": 16
           }
         },
-        "meses_sin_facturar": 0.9
+        "meses_sin_facturar": 1.1
       },
       {
-        "codigo": "f3bad2",
-        "nombre": "ALMACENES GENERALES DE DEPOSITO DE CAFE S A ALMACAFE",
-        "nit": "8600109734",
-        "nit_siigo": "860010973",
-        "certificado": 16,
-        "facturado": 13,
-        "saldo": 3,
+        "codigo": "692cd9",
+        "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
+        "nit": "9004208881",
+        "nit_siigo": "900420888",
+        "certificado": 38,
+        "facturado": 31,
+        "saldo": 7,
         "por_mes": {
           "2026-06": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 4
           },
           "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 11
           },
           "2026-08": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 3
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 7
+          },
+          "2026-09": {
+            "certificado": 8,
+            "facturado_al_mes_siguiente": 4
+          },
+          "2026-10": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 5
+          },
+          "2026-11": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": 1.1
+      },
+      {
+        "codigo": "2e62ce",
+        "nombre": "PRO-SER COLOMBIA SAS",
+        "nit": "9009220800",
+        "nit_siigo": "900922080",
+        "certificado": 32,
+        "facturado": 26,
+        "saldo": 6,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 6
+          },
+          "2026-07": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 6
+          },
+          "2026-08": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 10
           },
           "2026-09": {
             "certificado": 10,
-            "facturado_al_mes_siguiente": 9
+            "facturado_al_mes_siguiente": 2
           },
           "2026-10": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 1
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-11": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 0
           }
         },
-        "agrupa": [
-          "ALMACAFÉ ARMENIA"
-        ],
-        "meses_sin_facturar": 0.9
+        "meses_sin_facturar": 1.1
       },
       {
         "codigo": "be428a",
@@ -2650,114 +2734,94 @@
           "2026-10": {
             "certificado": 2,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           }
         },
-        "meses_sin_facturar": 0.8
+        "meses_sin_facturar": 1
       },
       {
-        "codigo": "ac3f36",
-        "nombre": "HOTEL HILTON GARDEN INN",
-        "nit": "900694108",
-        "nit_siigo": "900694108",
-        "certificado": 6,
-        "facturado": 5,
-        "saldo": 1,
+        "codigo": "d85ce6",
+        "nombre": "FASALACT SAS",
+        "nit": "900589003",
+        "nit_siigo": "900589003",
+        "certificado": 54,
+        "facturado": 47,
+        "saldo": 7,
         "por_mes": {
           "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 4
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 7
           },
           "2026-07": {
+            "certificado": 9,
+            "facturado_al_mes_siguiente": 6
+          },
+          "2026-08": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 5
+          },
+          "2026-09": {
             "certificado": 5,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 1
+            "facturado_al_mes_siguiente": 16
           },
           "2026-10": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 17,
+            "facturado_al_mes_siguiente": 12
+          },
+          "2026-11": {
+            "certificado": 13,
+            "facturado_al_mes_siguiente": 1
           }
         },
         "meses_sin_facturar": 0.8
       },
       {
-        "codigo": "2e62ce",
-        "nombre": "PRO-SER COLOMBIA SAS",
-        "nit": "9009220800",
-        "nit_siigo": "900922080",
-        "certificado": 30,
-        "facturado": 26,
-        "saldo": 4,
+        "codigo": "2b5b45",
+        "nombre": "Cinépolis .",
+        "nit": "900185315",
+        "nit_siigo": "900185315",
+        "certificado": 282,
+        "facturado": 248,
+        "saldo": 34,
         "por_mes": {
           "2026-06": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 6
+            "certificado": 70,
+            "facturado_al_mes_siguiente": 53
           },
           "2026-07": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 6
+            "certificado": 92,
+            "facturado_al_mes_siguiente": 65
           },
           "2026-08": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 10
+            "certificado": 22,
+            "facturado_al_mes_siguiente": 21
           },
           "2026-09": {
-            "certificado": 10,
-            "facturado_al_mes_siguiente": 2
+            "certificado": 39,
+            "facturado_al_mes_siguiente": 31
           },
           "2026-10": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 2
+            "certificado": 9,
+            "facturado_al_mes_siguiente": 7
+          },
+          "2026-11": {
+            "certificado": 50,
+            "facturado_al_mes_siguiente": 71
           }
         },
         "meses_sin_facturar": 0.7
-      },
-      {
-        "codigo": "7f6fc3",
-        "nombre": "AMERICAN CHEESE CAKES",
-        "nit": "860352254",
-        "nit_siigo": "860352254",
-        "certificado": 8,
-        "facturado": 7,
-        "saldo": 1,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 1
-          },
-          "2026-07": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-09": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 3
-          },
-          "2026-10": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 1
-          }
-        },
-        "meses_sin_facturar": 0.6
       },
       {
         "codigo": "8340e0",
         "nombre": "ALADINO SALAS DE JUEGOS",
         "nit": "810000870",
         "nit_siigo": "810000870",
-        "certificado": 92,
+        "certificado": 93,
         "facturado": 82,
-        "saldo": 10,
+        "saldo": 11,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
@@ -2778,21 +2842,97 @@
           "2026-10": {
             "certificado": 5,
             "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": 0.7
+      },
+      {
+        "codigo": "1ba628",
+        "nombre": "RECISERVICIOS LA COSTA S.A.S",
+        "nit": "9011641451",
+        "nit_siigo": "901164145",
+        "certificado": 179,
+        "facturado": 164,
+        "saldo": 15,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 47,
+            "facturado_al_mes_siguiente": 40
+          },
+          "2026-07": {
+            "certificado": 45,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 24,
+            "facturado_al_mes_siguiente": 22
+          },
+          "2026-09": {
+            "certificado": 27,
+            "facturado_al_mes_siguiente": 25
+          },
+          "2026-10": {
+            "certificado": 14,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 22,
+            "facturado_al_mes_siguiente": 77
           }
         },
         "meses_sin_facturar": 0.5
       },
       {
-        "codigo": "bd17d3",
-        "nombre": "PAPELES Y NEGOCIOS",
-        "nit": "811039091",
-        "nit_siigo": "811039091",
-        "certificado": 11,
-        "facturado": 10,
+        "codigo": "1689a7",
+        "nombre": "ECO VIDA INTEGRAL",
+        "nit": "9007613749",
+        "nit_siigo": "900761374",
+        "certificado": 96,
+        "facturado": 90,
+        "saldo": 6,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 19,
+            "facturado_al_mes_siguiente": 18
+          },
+          "2026-07": {
+            "certificado": 21,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 10
+          },
+          "2026-09": {
+            "certificado": 27,
+            "facturado_al_mes_siguiente": 25
+          },
+          "2026-10": {
+            "certificado": 7,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 37
+          }
+        },
+        "meses_sin_facturar": 0.4
+      },
+      {
+        "codigo": "f3bad2",
+        "nombre": "ALMACENES GENERALES DE DEPOSITO DE CAFE S A ALMACAFE",
+        "nit": "8600109734",
+        "nit_siigo": "860010973",
+        "certificado": 16,
+        "facturado": 15,
         "saldo": 1,
         "por_mes": {
           "2026-06": {
-            "certificado": 1,
+            "certificado": 2,
             "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
@@ -2800,92 +2940,107 @@
             "facturado_al_mes_siguiente": 0
           },
           "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 3
           },
           "2026-09": {
-            "certificado": 9,
+            "certificado": 10,
             "facturado_al_mes_siguiente": 9
           },
           "2026-10": {
             "certificado": 1,
             "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
           }
         },
-        "meses_sin_facturar": 0.5
-      },
-      {
-        "codigo": "8ac087",
-        "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
-        "nit": "8002443874",
-        "nit_siigo": "800244387",
-        "certificado": 1449,
-        "facturado": 1331,
-        "saldo": 118,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 261,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 276,
-            "facturado_al_mes_siguiente": 795
-          },
-          "2026-08": {
-            "certificado": 213,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 349,
-            "facturado_al_mes_siguiente": 207
-          },
-          "2026-10": {
-            "certificado": 350,
-            "facturado_al_mes_siguiente": 329
-          }
-        },
+        "agrupa": [
+          "ALMACAFÉ ARMENIA"
+        ],
         "meses_sin_facturar": 0.4
       },
       {
-        "codigo": "39a3fe",
-        "nombre": "VICTORIA C SAS",
-        "nit": "9011326511",
-        "nit_siigo": "901132651",
-        "certificado": 12,
-        "facturado": 11,
+        "codigo": "eb8357",
+        "nombre": "LOGISTICA CIRCULAR S.A.S",
+        "nit": "9017305936",
+        "nit_siigo": "901730593",
+        "certificado": 19,
+        "facturado": 18,
         "saldo": 1,
         "por_mes": {
           "2026-06": {
             "certificado": 1,
-            "facturado_al_mes_siguiente": 4
+            "facturado_al_mes_siguiente": 1
           },
           "2026-07": {
-            "certificado": 4,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-08": {
-            "certificado": 2,
+            "certificado": 3,
             "facturado_al_mes_siguiente": 0
           },
+          "2026-08": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 4
+          },
           "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 5
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 2
           },
           "2026-10": {
             "certificado": 5,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 11
           }
         },
-        "meses_sin_facturar": 0.4
+        "meses_sin_facturar": 0.3
+      },
+      {
+        "codigo": "cc43d6",
+        "nombre": "Integrativa Agropecuaria S.A.S.",
+        "nit": "9010711571",
+        "nit_siigo": "901071157",
+        "certificado": 222,
+        "facturado": 216,
+        "saldo": 6,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 35,
+            "facturado_al_mes_siguiente": 23
+          },
+          "2026-07": {
+            "certificado": 20,
+            "facturado_al_mes_siguiente": 22
+          },
+          "2026-08": {
+            "certificado": 21,
+            "facturado_al_mes_siguiente": 109
+          },
+          "2026-09": {
+            "certificado": 99,
+            "facturado_al_mes_siguiente": 13
+          },
+          "2026-10": {
+            "certificado": 15,
+            "facturado_al_mes_siguiente": 47
+          },
+          "2026-11": {
+            "certificado": 32,
+            "facturado_al_mes_siguiente": 2
+          }
+        },
+        "meses_sin_facturar": 0.2
       },
       {
         "codigo": "044787",
         "nombre": "Grupo Sanilab",
         "nit": "8320084649",
         "nit_siigo": "901216537",
-        "certificado": 112,
-        "facturado": 105,
-        "saldo": 7,
+        "certificado": 128,
+        "facturado": 123,
+        "saldo": 5,
         "por_mes": {
           "2026-06": {
             "certificado": 13,
@@ -2906,85 +3061,25 @@
           "2026-10": {
             "certificado": 27,
             "facturado_al_mes_siguiente": 14
+          },
+          "2026-11": {
+            "certificado": 16,
+            "facturado_al_mes_siguiente": 18
           }
         },
         "agrupa": [
           "SANILAB IPS SAS",
           "MERCADOS UNO A"
         ],
-        "meses_sin_facturar": 0.3
-      },
-      {
-        "codigo": "1f2ad1",
-        "nombre": "Centro Aseo",
-        "nit": "9000732541",
-        "nit_siigo": "900073254",
-        "certificado": 79,
-        "facturado": 75,
-        "saldo": 4,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 5,
-            "facturado_al_mes_siguiente": 8
-          },
-          "2026-07": {
-            "certificado": 8,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 27
-          },
-          "2026-09": {
-            "certificado": 27,
-            "facturado_al_mes_siguiente": 39
-          },
-          "2026-10": {
-            "certificado": 39,
-            "facturado_al_mes_siguiente": 1
-          }
-        },
-        "meses_sin_facturar": 0.3
-      },
-      {
-        "codigo": "692cd9",
-        "nombre": "DISTRIMARCAS AGENTE COMERCIAL SAS",
-        "nit": "9004208881",
-        "nit_siigo": "900420888",
-        "certificado": 33,
-        "facturado": 31,
-        "saldo": 2,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 4
-          },
-          "2026-07": {
-            "certificado": 4,
-            "facturado_al_mes_siguiente": 11
-          },
-          "2026-08": {
-            "certificado": 11,
-            "facturado_al_mes_siguiente": 7
-          },
-          "2026-09": {
-            "certificado": 8,
-            "facturado_al_mes_siguiente": 4
-          },
-          "2026-10": {
-            "certificado": 4,
-            "facturado_al_mes_siguiente": 5
-          }
-        },
-        "meses_sin_facturar": 0.3
+        "meses_sin_facturar": 0.2
       },
       {
         "codigo": "e7c194",
         "nombre": "VIVE CAFÉ S.A. BIC",
         "nit": "8301317261",
         "nit_siigo": "830131726",
-        "certificado": 25,
-        "facturado": 24,
+        "certificado": 26,
+        "facturado": 25,
         "saldo": 1,
         "por_mes": {
           "2026-06": {
@@ -3006,61 +3101,105 @@
           "2026-10": {
             "certificado": 18,
             "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
           }
         },
         "meses_sin_facturar": 0.2
       },
       {
-        "codigo": "af291e",
-        "nombre": "ASEOS COLOMBIANOS ASEOCOLBA SA",
-        "nit": "800146077",
-        "nit_siigo": "800146077",
-        "certificado": 4,
-        "facturado": 4,
+        "codigo": "e76e26",
+        "nombre": "ASTEMPRO LTDA",
+        "nit": "900818593",
+        "nit_siigo": "900818593",
+        "certificado": 20,
+        "facturado": 20,
         "saldo": 0,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "facturado_al_mes_siguiente": 2
           },
           "2026-07": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 1
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 6
           },
           "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 7,
+            "facturado_al_mes_siguiente": 6
           },
           "2026-09": {
-            "certificado": 1,
+            "certificado": 6,
             "facturado_al_mes_siguiente": 1
           },
           "2026-10": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 2
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 4
+          },
+          "2026-11": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 1
           }
         },
         "meses_sin_facturar": 0
       },
       {
-        "codigo": "bb28bf",
-        "nombre": "DISTRITIENDAS DE NARIÑO LTDA C.I.",
-        "nit": "8140028309",
-        "nit_siigo": "814002830",
-        "certificado": 2,
-        "facturado": 2,
+        "codigo": "705a1a",
+        "nombre": "CUSTOM MARITIME SERVICES S.A.S.",
+        "nit": "900728049",
+        "nit_siigo": "900728049",
+        "certificado": 13,
+        "facturado": 13,
         "saldo": 0,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 1
+            "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 1
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-08": {
-            "certificado": 1,
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 13
+          },
+          "2026-11": {
+            "certificado": 13,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": 0
+      },
+      {
+        "codigo": "d489a4",
+        "nombre": "DISPROLACTEOS .",
+        "nit": "901022172",
+        "nit_siigo": "901022172",
+        "certificado": 71,
+        "facturado": 71,
+        "saldo": 0,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
           },
           "2026-09": {
@@ -3070,6 +3209,10 @@
           "2026-10": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 71,
+            "facturado_al_mes_siguiente": 71
           }
         },
         "meses_sin_facturar": 0
@@ -3102,70 +3245,262 @@
           "2026-10": {
             "certificado": 3,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           }
         },
         "meses_sin_facturar": 0
       },
       {
-        "codigo": "c7d780",
-        "nombre": "HARISSA FOODS",
-        "nit": "901437119",
-        "nit_siigo": "901437119",
-        "certificado": 9,
-        "facturado": 9,
+        "codigo": "04379a",
+        "nombre": "⁠E&D cafés S.A.S.",
+        "nit": "900407343",
+        "nit_siigo": "900407343",
+        "certificado": 14,
+        "facturado": 14,
         "saldo": 0,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 2
+            "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
-            "certificado": 2,
+            "certificado": 0,
             "facturado_al_mes_siguiente": 0
           },
           "2026-08": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 1
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-09": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 5
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 10
           },
           "2026-10": {
+            "certificado": 10,
+            "facturado_al_mes_siguiente": 4
+          },
+          "2026-11": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": 0
+      },
+      {
+        "codigo": "ac3f36",
+        "nombre": "HOTEL HILTON GARDEN INN",
+        "nit": "900694108",
+        "nit_siigo": "900694108",
+        "certificado": 6,
+        "facturado": 6,
+        "saldo": 0,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 4
+          },
+          "2026-07": {
             "certificado": 5,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-10": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
             "facturado_al_mes_siguiente": 1
           }
         },
         "meses_sin_facturar": 0
       },
       {
-        "codigo": "4a1320",
-        "nombre": "EMPRESA POWER SERVICES LTDA",
-        "nit": "900008662",
-        "nit_siigo": "900008662",
-        "certificado": 128,
-        "facturado": 130,
-        "saldo": -2,
+        "codigo": "c57e9b",
+        "nombre": "INVERSIONES RCP SAS",
+        "nit": "9006595836",
+        "nit_siigo": "900659583",
+        "certificado": 39,
+        "facturado": 39,
+        "saldo": 0,
         "por_mes": {
           "2026-06": {
-            "certificado": 19,
-            "facturado_al_mes_siguiente": 43
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 7
           },
           "2026-07": {
-            "certificado": 44,
-            "facturado_al_mes_siguiente": 36
+            "certificado": 7,
+            "facturado_al_mes_siguiente": 3
           },
           "2026-08": {
-            "certificado": 36,
-            "facturado_al_mes_siguiente": 19
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 10
           },
           "2026-09": {
-            "certificado": 19,
+            "certificado": 10,
+            "facturado_al_mes_siguiente": 7
+          },
+          "2026-10": {
+            "certificado": 7,
+            "facturado_al_mes_siguiente": 10
+          },
+          "2026-11": {
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 2
+          }
+        },
+        "meses_sin_facturar": 0
+      },
+      {
+        "codigo": "bd17d3",
+        "nombre": "PAPELES Y NEGOCIOS",
+        "nit": "811039091",
+        "nit_siigo": "811039091",
+        "certificado": 11,
+        "facturado": 11,
+        "saldo": 0,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 9,
             "facturado_al_mes_siguiente": 9
           },
           "2026-10": {
-            "certificado": 10,
-            "facturado_al_mes_siguiente": 23
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 1
+          }
+        },
+        "meses_sin_facturar": 0
+      },
+      {
+        "codigo": "39a3fe",
+        "nombre": "VICTORIA C SAS",
+        "nit": "9011326511",
+        "nit_siigo": "901132651",
+        "certificado": 12,
+        "facturado": 12,
+        "saldo": 0,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 4
+          },
+          "2026-07": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-08": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 5
+          },
+          "2026-10": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 1
+          }
+        },
+        "meses_sin_facturar": 0
+      },
+      {
+        "codigo": "c404e8",
+        "nombre": "J&D DISTRIBUCIONES DEL OCCIDENTE",
+        "nit": "900417713",
+        "nit_siigo": "900417713",
+        "certificado": 83,
+        "facturado": 84,
+        "saldo": -1,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 83
+          },
+          "2026-11": {
+            "certificado": 83,
+            "facturado_al_mes_siguiente": 1
+          }
+        },
+        "meses_sin_facturar": -0.1
+      },
+      {
+        "codigo": "dad4ef",
+        "nombre": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S.",
+        "nit": "890916575",
+        "nit_siigo": "890916575",
+        "certificado": 406,
+        "facturado": 414,
+        "saldo": -8,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 25
+          },
+          "2026-09": {
+            "certificado": 46,
+            "facturado_al_mes_siguiente": 149
+          },
+          "2026-10": {
+            "certificado": 162,
+            "facturado_al_mes_siguiente": 228
+          },
+          "2026-11": {
+            "certificado": 198,
+            "facturado_al_mes_siguiente": 12
           }
         },
         "meses_sin_facturar": -0.1
@@ -3198,6 +3533,46 @@
           "2026-10": {
             "certificado": 22,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": -0.2
+      },
+      {
+        "codigo": "1f2ad1",
+        "nombre": "Centro Aseo",
+        "nit": "9000732541",
+        "nit_siigo": "900073254",
+        "certificado": 80,
+        "facturado": 83,
+        "saldo": -3,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 8
+          },
+          "2026-07": {
+            "certificado": 8,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 27
+          },
+          "2026-09": {
+            "certificado": 27,
+            "facturado_al_mes_siguiente": 39
+          },
+          "2026-10": {
+            "certificado": 39,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 8
           }
         },
         "meses_sin_facturar": -0.2
@@ -3230,81 +3605,57 @@
           "2026-10": {
             "certificado": 3,
             "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           }
         },
         "meses_sin_facturar": -0.2
       },
       {
-        "codigo": "99b3d6",
-        "nombre": "SURTIALIADOS SAS",
-        "nit": "900269636",
-        "nit_siigo": "900269636",
-        "certificado": 43,
-        "facturado": 46,
-        "saldo": -3,
+        "codigo": "4a1320",
+        "nombre": "EMPRESA POWER SERVICES LTDA",
+        "nit": "900008662",
+        "nit_siigo": "900008662",
+        "certificado": 153,
+        "facturado": 157,
+        "saldo": -4,
         "por_mes": {
           "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 19,
+            "facturado_al_mes_siguiente": 43
           },
           "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 8
+            "certificado": 44,
+            "facturado_al_mes_siguiente": 36
           },
           "2026-08": {
-            "certificado": 9,
-            "facturado_al_mes_siguiente": 20
+            "certificado": 36,
+            "facturado_al_mes_siguiente": 19
           },
           "2026-09": {
-            "certificado": 22,
-            "facturado_al_mes_siguiente": 12
-          },
-          "2026-10": {
-            "certificado": 12,
-            "facturado_al_mes_siguiente": 6
-          }
-        },
-        "meses_sin_facturar": -0.3
-      },
-      {
-        "codigo": "dadd5b",
-        "nombre": "SERVICIOS TEMPORALES DE COLOMBIA - TEMPOCOLBA",
-        "nit": "8020102166",
-        "nit_siigo": "802010216",
-        "certificado": 14,
-        "facturado": 15,
-        "saldo": -1,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 7,
+            "certificado": 19,
             "facturado_al_mes_siguiente": 9
           },
-          "2026-08": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-09": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 2
-          },
           "2026-10": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 2
+            "certificado": 10,
+            "facturado_al_mes_siguiente": 23
+          },
+          "2026-11": {
+            "certificado": 25,
+            "facturado_al_mes_siguiente": 27
           }
         },
-        "meses_sin_facturar": -0.4
+        "meses_sin_facturar": -0.2
       },
       {
         "codigo": "c4d643",
         "nombre": "AXDA COLOMBIA SAS",
         "nit": "901935596",
         "nit_siigo": "901935596",
-        "certificado": 10,
-        "facturado": 11,
+        "certificado": 11,
+        "facturado": 12,
         "saldo": -1,
         "por_mes": {
           "2026-06": {
@@ -3326,70 +3677,118 @@
           "2026-10": {
             "certificado": 10,
             "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
           }
         },
         "meses_sin_facturar": -0.5
       },
       {
-        "codigo": "b92576",
-        "nombre": "SERVICIOS AUXILIARES DE MANTENIMIENTO Y LIMPIEZA-SAMYL COLOMBIA SAS",
-        "nit": "900558491",
-        "nit_siigo": "900558491",
-        "certificado": 8,
-        "facturado": 9,
-        "saldo": -1,
+        "codigo": "8ac087",
+        "nombre": "ARCOS DORADOS COLOMBIA S.A.S.",
+        "nit": "8002443874",
+        "nit_siigo": "800244387",
+        "certificado": 1789,
+        "facturado": 1949,
+        "saldo": -160,
         "por_mes": {
           "2026-06": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 7
-          },
-          "2026-07": {
-            "certificado": 6,
+            "certificado": 261,
             "facturado_al_mes_siguiente": 0
           },
+          "2026-07": {
+            "certificado": 276,
+            "facturado_al_mes_siguiente": 795
+          },
           "2026-08": {
-            "certificado": 0,
+            "certificado": 213,
             "facturado_al_mes_siguiente": 0
           },
           "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 349,
+            "facturado_al_mes_siguiente": 207
           },
           "2026-10": {
+            "certificado": 350,
+            "facturado_al_mes_siguiente": 329
+          },
+          "2026-11": {
+            "certificado": 340,
+            "facturado_al_mes_siguiente": 618
+          }
+        },
+        "meses_sin_facturar": -0.5
+      },
+      {
+        "codigo": "c7d780",
+        "nombre": "HARISSA FOODS",
+        "nit": "901437119",
+        "nit_siigo": "901437119",
+        "certificado": 10,
+        "facturado": 11,
+        "saldo": -1,
+        "por_mes": {
+          "2026-06": {
             "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-07": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-09": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 5
+          },
+          "2026-10": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
             "facturado_al_mes_siguiente": 2
           }
         },
         "meses_sin_facturar": -0.6
       },
       {
-        "codigo": "d85ce6",
-        "nombre": "FASALACT SAS",
-        "nit": "900589003",
-        "nit_siigo": "900589003",
-        "certificado": 41,
-        "facturado": 46,
+        "codigo": "99b3d6",
+        "nombre": "SURTIALIADOS SAS",
+        "nit": "900269636",
+        "nit_siigo": "900269636",
+        "certificado": 49,
+        "facturado": 54,
         "saldo": -5,
         "por_mes": {
           "2026-06": {
-            "certificado": 4,
-            "facturado_al_mes_siguiente": 7
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
-            "certificado": 9,
-            "facturado_al_mes_siguiente": 6
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 8
           },
           "2026-08": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 5
+            "certificado": 9,
+            "facturado_al_mes_siguiente": 20
           },
           "2026-09": {
-            "certificado": 5,
-            "facturado_al_mes_siguiente": 16
+            "certificado": 22,
+            "facturado_al_mes_siguiente": 12
           },
           "2026-10": {
-            "certificado": 17,
-            "facturado_al_mes_siguiente": 12
+            "certificado": 12,
+            "facturado_al_mes_siguiente": 6
+          },
+          "2026-11": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 8
           }
         },
         "meses_sin_facturar": -0.6
@@ -3399,8 +3798,8 @@
         "nombre": "Produempak EFC",
         "nit": "900445797-6",
         "nit_siigo": "900445797",
-        "certificado": 51,
-        "facturado": 57,
+        "certificado": 52,
+        "facturado": 58,
         "saldo": -6,
         "por_mes": {
           "2026-06": {
@@ -3422,73 +3821,121 @@
           "2026-10": {
             "certificado": 6,
             "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
           }
         },
-        "meses_sin_facturar": -0.6
+        "meses_sin_facturar": -0.7
       },
       {
-        "codigo": "cc43d6",
-        "nombre": "Integrativa Agropecuaria S.A.S.",
-        "nit": "9010711571",
-        "nit_siigo": "901071157",
-        "certificado": 190,
-        "facturado": 214,
-        "saldo": -24,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 35,
-            "facturado_al_mes_siguiente": 23
-          },
-          "2026-07": {
-            "certificado": 20,
-            "facturado_al_mes_siguiente": 22
-          },
-          "2026-08": {
-            "certificado": 21,
-            "facturado_al_mes_siguiente": 109
-          },
-          "2026-09": {
-            "certificado": 99,
-            "facturado_al_mes_siguiente": 13
-          },
-          "2026-10": {
-            "certificado": 15,
-            "facturado_al_mes_siguiente": 47
-          }
-        },
-        "meses_sin_facturar": -0.6
-      },
-      {
-        "codigo": "e76e26",
-        "nombre": "ASTEMPRO LTDA",
-        "nit": "900818593",
-        "nit_siigo": "900818593",
-        "certificado": 16,
-        "facturado": 19,
+        "codigo": "9a107d",
+        "nombre": "MANEL FOODS S.A.S.",
+        "nit": "901412787",
+        "nit_siigo": "901412787",
+        "certificado": 21,
+        "facturado": 24,
         "saldo": -3,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 2
+            "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 6
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           },
           "2026-08": {
-            "certificado": 7,
-            "facturado_al_mes_siguiente": 6
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 12
           },
           "2026-09": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 1
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 6
           },
           "2026-10": {
-            "certificado": 1,
+            "certificado": 6,
             "facturado_al_mes_siguiente": 4
+          },
+          "2026-11": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 2
           }
         },
         "meses_sin_facturar": -0.9
+      },
+      {
+        "codigo": "2ca4f9",
+        "nombre": "R & A FOOD SAS BRAZZEIRO",
+        "nit": "901103672",
+        "nit_siigo": "901103672",
+        "certificado": 32,
+        "facturado": 37,
+        "saldo": -5,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 8
+          },
+          "2026-08": {
+            "certificado": 8,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-10": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 22
+          },
+          "2026-11": {
+            "certificado": 22,
+            "facturado_al_mes_siguiente": 5
+          }
+        },
+        "meses_sin_facturar": -0.9
+      },
+      {
+        "codigo": "a6824d",
+        "nombre": "GRUPO EMPRESARIAL PUERTO DE BARRANQUILLA S.A",
+        "nit": "8001868916",
+        "nit_siigo": "800186891",
+        "certificado": 41,
+        "facturado": 48,
+        "saldo": -7,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 21,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 24
+          },
+          "2026-10": {
+            "certificado": 17,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 24
+          }
+        },
+        "meses_sin_facturar": -1
       },
       {
         "codigo": "adafe6",
@@ -3518,146 +3965,22 @@
           "2026-10": {
             "certificado": 2,
             "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": -1.3
-      },
-      {
-        "codigo": "66accf",
-        "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
-        "nit": "901817612",
-        "nit_siigo": "901817612",
-        "certificado": 69,
-        "facturado": 87,
-        "saldo": -18,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 7,
-            "facturado_al_mes_siguiente": 17
           },
-          "2026-07": {
-            "certificado": 17,
-            "facturado_al_mes_siguiente": 5
-          },
-          "2026-08": {
-            "certificado": 5,
-            "facturado_al_mes_siguiente": 11
-          },
-          "2026-09": {
-            "certificado": 11,
-            "facturado_al_mes_siguiente": 29
-          },
-          "2026-10": {
-            "certificado": 29,
-            "facturado_al_mes_siguiente": 25
-          }
-        },
-        "meses_sin_facturar": -1.3
-      },
-      {
-        "codigo": "9a107d",
-        "nombre": "MANEL FOODS S.A.S.",
-        "nit": "901412787",
-        "nit_siigo": "901412787",
-        "certificado": 17,
-        "facturado": 22,
-        "saldo": -5,
-        "por_mes": {
-          "2026-06": {
+          "2026-11": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 12
-          },
-          "2026-09": {
-            "certificado": 11,
-            "facturado_al_mes_siguiente": 6
-          },
-          "2026-10": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 4
           }
         },
         "meses_sin_facturar": -1.5
-      },
-      {
-        "codigo": "d53a9f",
-        "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
-        "nit": "9001496931",
-        "nit_siigo": "900149693",
-        "certificado": 50,
-        "facturado": 65,
-        "saldo": -15,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 27,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 5,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 16,
-            "facturado_al_mes_siguiente": 65
-          }
-        },
-        "meses_sin_facturar": -1.5
-      },
-      {
-        "codigo": "c57e9b",
-        "nombre": "INVERSIONES RCP SAS",
-        "nit": "9006595836",
-        "nit_siigo": "900659583",
-        "certificado": 28,
-        "facturado": 37,
-        "saldo": -9,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 7
-          },
-          "2026-07": {
-            "certificado": 7,
-            "facturado_al_mes_siguiente": 3
-          },
-          "2026-08": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 10
-          },
-          "2026-09": {
-            "certificado": 10,
-            "facturado_al_mes_siguiente": 7
-          },
-          "2026-10": {
-            "certificado": 7,
-            "facturado_al_mes_siguiente": 10
-          }
-        },
-        "meses_sin_facturar": -1.6
       },
       {
         "codigo": "d4d8c7",
         "nombre": "OSTI EST SAS",
         "nit": "9005096555",
         "nit_siigo": "900509655",
-        "certificado": 100,
-        "facturado": 136,
-        "saldo": -36,
+        "certificado": 114,
+        "facturado": 147,
+        "saldo": -33,
         "por_mes": {
           "2026-06": {
             "certificado": 22,
@@ -3678,18 +4001,22 @@
           "2026-10": {
             "certificado": 23,
             "facturado_al_mes_siguiente": 14
+          },
+          "2026-11": {
+            "certificado": 14,
+            "facturado_al_mes_siguiente": 11
           }
         },
-        "meses_sin_facturar": -1.8
+        "meses_sin_facturar": -1.7
       },
       {
-        "codigo": "04379a",
-        "nombre": "⁠E&D cafés S.A.S.",
-        "nit": "900407343",
-        "nit_siigo": "900407343",
+        "codigo": "a3eda9",
+        "nombre": "Sedial Group",
+        "nit": "9002177843",
+        "nit_siigo": "900217784",
         "certificado": 10,
-        "facturado": 14,
-        "saldo": -4,
+        "facturado": 13,
+        "saldo": -3,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
@@ -3705,11 +4032,51 @@
           },
           "2026-09": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 10
+            "facturado_al_mes_siguiente": 0
           },
           "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 10
+          },
+          "2026-11": {
             "certificado": 10,
-            "facturado_al_mes_siguiente": 4
+            "facturado_al_mes_siguiente": 3
+          }
+        },
+        "meses_sin_facturar": -1.8
+      },
+      {
+        "codigo": "c2779c",
+        "nombre": "ÜMAN TEMPORAL SERVICES SAS",
+        "nit": "9006706251",
+        "nit_siigo": "900670625",
+        "certificado": 12,
+        "facturado": 16,
+        "saldo": -4,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-08": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 3
+          },
+          "2026-09": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 6
+          },
+          "2026-11": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 5
           }
         },
         "meses_sin_facturar": -2
@@ -3742,349 +4109,69 @@
           "2026-10": {
             "certificado": 5,
             "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": -2.2
-      },
-      {
-        "codigo": "b459c8",
-        "nombre": "EMBOTELLADORA CAPRI LTDA",
-        "nit": "8000320712",
-        "nit_siigo": "800032071",
-        "certificado": 88,
-        "facturado": 160,
-        "saldo": -72,
-        "por_mes": {
-          "2026-06": {
+          },
+          "2026-11": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 74
-          },
-          "2026-07": {
-            "certificado": 75,
-            "facturado_al_mes_siguiente": 79
-          },
-          "2026-08": {
-            "certificado": 6,
-            "facturado_al_mes_siguiente": 3
-          },
-          "2026-09": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 4
-          },
-          "2026-10": {
-            "certificado": 4,
             "facturado_al_mes_siguiente": 0
           }
         },
-        "meses_sin_facturar": -4.1
+        "meses_sin_facturar": -2.7
       },
       {
-        "codigo": "c2779c",
-        "nombre": "ÜMAN TEMPORAL SERVICES SAS",
-        "nit": "9006706251",
-        "nit_siigo": "900670625",
-        "certificado": 6,
-        "facturado": 11,
-        "saldo": -5,
+        "codigo": "dadd5b",
+        "nombre": "SERVICIOS TEMPORALES DE COLOMBIA - TEMPOCOLBA",
+        "nit": "8020102166",
+        "nit_siigo": "802010216",
+        "certificado": 15,
+        "facturado": 22,
+        "saldo": -7,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 0
           },
           "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-08": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 3
-          },
-          "2026-09": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 6
-          }
-        },
-        "meses_sin_facturar": -4.2
-      },
-      {
-        "codigo": "dad4ef",
-        "nombre": "DISTRIBUIDORA DE VINOS Y LICORES S.A.S.",
-        "nit": "890916575",
-        "nit_siigo": "890916575",
-        "certificado": 208,
-        "facturado": 402,
-        "saldo": -194,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 25
-          },
-          "2026-09": {
-            "certificado": 46,
-            "facturado_al_mes_siguiente": 149
-          },
-          "2026-10": {
-            "certificado": 162,
-            "facturado_al_mes_siguiente": 228
-          }
-        },
-        "meses_sin_facturar": -4.7
-      },
-      {
-        "codigo": "15daa2",
-        "nombre": "MULTIGRASAS DE COLOMBIA SAS",
-        "nit": "901426815",
-        "nit_siigo": "901426815",
-        "certificado": 1,
-        "facturado": 2,
-        "saldo": -1,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 2
-          }
-        },
-        "meses_sin_facturar": -5
-      },
-      {
-        "codigo": "e14b95",
-        "nombre": "COLOMBIA HELADOS SAS",
-        "nit": "900529422",
-        "nit_siigo": "900529422",
-        "certificado": 5,
-        "facturado": 11,
-        "saldo": -6,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 3
-          },
-          "2026-09": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-10": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 6
-          }
-        },
-        "meses_sin_facturar": -6
-      },
-      {
-        "codigo": "444ba5",
-        "nombre": "PRICESMART EL POBLADO",
-        "nit": "900319753",
-        "nit_siigo": "900319753",
-        "certificado": 56,
-        "facturado": 164,
-        "saldo": -108,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 100
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 13
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 1
-          },
-          "2026-09": {
-            "certificado": 48,
-            "facturado_al_mes_siguiente": 44
-          },
-          "2026-10": {
-            "certificado": 8,
-            "facturado_al_mes_siguiente": 6
-          }
-        },
-        "meses_sin_facturar": -9.6
-      },
-      {
-        "codigo": "2ca4f9",
-        "nombre": "R & A FOOD SAS BRAZZEIRO",
-        "nit": "901103672",
-        "nit_siigo": "901103672",
-        "certificado": 10,
-        "facturado": 32,
-        "saldo": -22,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 8
-          },
-          "2026-08": {
-            "certificado": 8,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-10": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 22
-          }
-        },
-        "meses_sin_facturar": -11
-      },
-      {
-        "codigo": "63b7c5",
-        "nombre": "FLORIUS S.A.S.",
-        "nit": "9011789157",
-        "nit_siigo": "9011789157",
-        "certificado": 2,
-        "facturado": 10,
-        "saldo": -8,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-10": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 8
-          }
-        },
-        "meses_sin_facturar": -20
-      },
-      {
-        "codigo": "721afa",
-        "nombre": "U T ZZZ ZOE",
-        "nit": "901902595",
-        "nit_siigo": "901902595",
-        "certificado": 5,
-        "facturado": 68,
-        "saldo": -63,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 3,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 32
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 2
-          },
-          "2026-10": {
-            "certificado": 2,
-            "facturado_al_mes_siguiente": 34
-          }
-        },
-        "meses_sin_facturar": -63
-      },
-      {
-        "codigo": "af42d4",
-        "nombre": "INVERSIONES PAYSANDU S.A.S",
-        "nit": "810006450",
-        "nit_siigo": "810006450",
-        "certificado": 1,
-        "facturado": 20,
-        "saldo": -19,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
+            "certificado": 7,
             "facturado_al_mes_siguiente": 9
           },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 4
-          },
           "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 6
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 2
           },
           "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 1
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 2
           },
           "2026-10": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-11": {
             "certificado": 1,
-            "facturado_al_mes_siguiente": 0
+            "facturado_al_mes_siguiente": 7
           }
         },
-        "meses_sin_facturar": -95
+        "meses_sin_facturar": -2.8
       },
       {
-        "codigo": "5cdd15",
-        "nombre": "DOLPHINS PLUS S.A",
-        "nit": "8110147333",
-        "nit_siigo": "811014733",
-        "certificado": 0,
-        "facturado": 1,
+        "codigo": "bb28bf",
+        "nombre": "DISTRITIENDAS DE NARIÑO LTDA C.I.",
+        "nit": "8140028309",
+        "nit_siigo": "814002830",
+        "certificado": 2,
+        "facturado": 3,
         "saldo": -1,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "facturado_al_mes_siguiente": 1
           },
           "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
           },
           "2026-08": {
-            "certificado": 0,
+            "certificado": 1,
             "facturado_al_mes_siguiente": 0
           },
           "2026-09": {
@@ -4092,52 +4179,24 @@
             "facturado_al_mes_siguiente": 0
           },
           "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 1
           }
         },
-        "meses_sin_facturar": null
-      },
-      {
-        "codigo": "a3eda9",
-        "nombre": "Sedial Group",
-        "nit": "9002177843",
-        "nit_siigo": "900217784",
-        "certificado": 0,
-        "facturado": 10,
-        "saldo": -10,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 10
-          }
-        },
-        "meses_sin_facturar": null
+        "meses_sin_facturar": -3
       },
       {
         "codigo": "e1ba56",
         "nombre": "CARIBE THIEL S.A.S",
         "nit": "9020309724",
         "nit_siigo": "902030972",
-        "certificado": 0,
-        "facturado": 12,
-        "saldo": -12,
+        "certificado": 10,
+        "facturado": 15,
+        "saldo": -5,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
@@ -4158,17 +4217,93 @@
           "2026-10": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 11
+          },
+          "2026-11": {
+            "certificado": 10,
+            "facturado_al_mes_siguiente": 3
           }
         },
-        "meses_sin_facturar": null
+        "meses_sin_facturar": -3
       },
       {
-        "codigo": "705a1a",
-        "nombre": "CUSTOM MARITIME SERVICES S.A.S.",
-        "nit": "900728049",
-        "nit_siigo": "900728049",
-        "certificado": 0,
-        "facturado": 13,
+        "codigo": "d53a9f",
+        "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
+        "nit": "9001496931",
+        "nit_siigo": "900149693",
+        "certificado": 65,
+        "facturado": 98,
+        "saldo": -33,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 27,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 16,
+            "facturado_al_mes_siguiente": 65
+          },
+          "2026-11": {
+            "certificado": 15,
+            "facturado_al_mes_siguiente": 33
+          }
+        },
+        "meses_sin_facturar": -3
+      },
+      {
+        "codigo": "7f6fc3",
+        "nombre": "AMERICAN CHEESE CAKES",
+        "nit": "860352254",
+        "nit_siigo": "860352254",
+        "certificado": 9,
+        "facturado": 14,
+        "saldo": -5,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-07": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-09": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 3
+          },
+          "2026-10": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 7
+          }
+        },
+        "meses_sin_facturar": -3.3
+      },
+      {
+        "codigo": "ea6e74",
+        "nombre": "C.I. INTEGRAL DE SERVICIOS S.A.S B.I.C.",
+        "nit": "9002330266",
+        "nit_siigo": "900233026",
+        "certificado": 20,
+        "facturado": 33,
         "saldo": -13,
         "por_mes": {
           "2026-06": {
@@ -4189,18 +4324,274 @@
           },
           "2026-10": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 13
+            "facturado_al_mes_siguiente": 31
+          },
+          "2026-11": {
+            "certificado": 20,
+            "facturado_al_mes_siguiente": 2
           }
         },
-        "meses_sin_facturar": null
+        "meses_sin_facturar": -3.9
+      },
+      {
+        "codigo": "af291e",
+        "nombre": "ASEOS COLOMBIANOS ASEOCOLBA SA",
+        "nit": "800146077",
+        "nit_siigo": "800146077",
+        "certificado": 6,
+        "facturado": 10,
+        "saldo": -4,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-10": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-11": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 6
+          }
+        },
+        "meses_sin_facturar": -4
+      },
+      {
+        "codigo": "721afa",
+        "nombre": "U T ZZZ ZOE",
+        "nit": "901902595",
+        "nit_siigo": "901902595",
+        "certificado": 39,
+        "facturado": 71,
+        "saldo": -32,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 32
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-10": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 34
+          },
+          "2026-11": {
+            "certificado": 34,
+            "facturado_al_mes_siguiente": 3
+          }
+        },
+        "meses_sin_facturar": -4.9
+      },
+      {
+        "codigo": "b459c8",
+        "nombre": "EMBOTELLADORA CAPRI LTDA",
+        "nit": "8000320712",
+        "nit_siigo": "800032071",
+        "certificado": 88,
+        "facturado": 174,
+        "saldo": -86,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 74
+          },
+          "2026-07": {
+            "certificado": 75,
+            "facturado_al_mes_siguiente": 79
+          },
+          "2026-08": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 3
+          },
+          "2026-09": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 4
+          },
+          "2026-10": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 14
+          }
+        },
+        "meses_sin_facturar": -5.9
+      },
+      {
+        "codigo": "63b7c5",
+        "nombre": "FLORIUS S.A.S.",
+        "nit": "9011789157",
+        "nit_siigo": "9011789157",
+        "certificado": 5,
+        "facturado": 10,
+        "saldo": -5,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-10": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 8
+          },
+          "2026-11": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": -6
+      },
+      {
+        "codigo": "66accf",
+        "nombre": "FARMACIAS DE SIMILARES COLOMBIA SAS",
+        "nit": "901817612",
+        "nit_siigo": "901817612",
+        "certificado": 74,
+        "facturado": 157,
+        "saldo": -83,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 7,
+            "facturado_al_mes_siguiente": 17
+          },
+          "2026-07": {
+            "certificado": 17,
+            "facturado_al_mes_siguiente": 5
+          },
+          "2026-08": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 11
+          },
+          "2026-09": {
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 29
+          },
+          "2026-10": {
+            "certificado": 29,
+            "facturado_al_mes_siguiente": 25
+          },
+          "2026-11": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 70
+          }
+        },
+        "meses_sin_facturar": -6.7
+      },
+      {
+        "codigo": "444ba5",
+        "nombre": "PRICESMART EL POBLADO",
+        "nit": "900319753",
+        "nit_siigo": "900319753",
+        "certificado": 58,
+        "facturado": 164,
+        "saldo": -106,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 100
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 13
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-09": {
+            "certificado": 48,
+            "facturado_al_mes_siguiente": 44
+          },
+          "2026-10": {
+            "certificado": 8,
+            "facturado_al_mes_siguiente": 6
+          },
+          "2026-11": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "meses_sin_facturar": -11
+      },
+      {
+        "codigo": "e14b95",
+        "nombre": "COLOMBIA HELADOS SAS",
+        "nit": "900529422",
+        "nit_siigo": "900529422",
+        "certificado": 11,
+        "facturado": 34,
+        "saldo": -23,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 3
+          },
+          "2026-09": {
+            "certificado": 3,
+            "facturado_al_mes_siguiente": 2
+          },
+          "2026-10": {
+            "certificado": 2,
+            "facturado_al_mes_siguiente": 6
+          },
+          "2026-11": {
+            "certificado": 6,
+            "facturado_al_mes_siguiente": 23
+          }
+        },
+        "meses_sin_facturar": -12.5
       },
       {
         "codigo": "3b0e79",
         "nombre": "EL GURU NUTRICIONAL SAS",
         "nit": "901806035",
         "nit_siigo": "901806035",
-        "certificado": 0,
-        "facturado": 13,
+        "certificado": 1,
+        "facturado": 14,
         "saldo": -13,
         "por_mes": {
           "2026-06": {
@@ -4222,9 +4613,13 @@
           "2026-10": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 1
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
           }
         },
-        "meses_sin_facturar": null
+        "meses_sin_facturar": -78
       },
       {
         "codigo": "493318",
@@ -4254,73 +4649,49 @@
           "2026-10": {
             "certificado": 0,
             "facturado_al_mes_siguiente": 17
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
           }
         },
         "meses_sin_facturar": null
       },
       {
-        "codigo": "ea6e74",
-        "nombre": "C.I. INTEGRAL DE SERVICIOS S.A.S B.I.C.",
-        "nit": "9002330266",
-        "nit_siigo": "900233026",
-        "certificado": 0,
-        "facturado": 31,
-        "saldo": -31,
+        "codigo": "af42d4",
+        "nombre": "INVERSIONES PAYSANDU S.A.S",
+        "nit": "810006450",
+        "nit_siigo": "810006450",
+        "certificado": 1,
+        "facturado": 21,
+        "saldo": -20,
         "por_mes": {
           "2026-06": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "facturado_al_mes_siguiente": 9
           },
           "2026-07": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "facturado_al_mes_siguiente": 4
           },
           "2026-08": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "facturado_al_mes_siguiente": 6
           },
           "2026-09": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 0
+            "facturado_al_mes_siguiente": 1
           },
           "2026-10": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
             "certificado": 0,
-            "facturado_al_mes_siguiente": 31
+            "facturado_al_mes_siguiente": 1
           }
         },
-        "meses_sin_facturar": null
-      },
-      {
-        "codigo": "c404e8",
-        "nombre": "J&D DISTRIBUCIONES DEL OCCIDENTE",
-        "nit": "900417713",
-        "nit_siigo": "900417713",
-        "certificado": 0,
-        "facturado": 83,
-        "saldo": -83,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 83
-          }
-        },
-        "meses_sin_facturar": null
+        "meses_sin_facturar": -120
       }
     ],
     "fuera": {
@@ -4351,23 +4722,23 @@
     "concentracion": {
       "umbral_menudo": 5,
       "mayores": 5,
-      "saldo_mayores": 499,
-      "pct_mayores": 71.1,
+      "saldo_mayores": 250,
+      "pct_mayores": 67.9,
       "menudas": 11,
-      "saldo_menudas": 20
+      "saldo_menudas": 18
     },
     "resumen": {
-      "empresas": 66,
+      "empresas": 69,
       "con_saldo": 25,
       "fuera_via_consumidor_final": 2,
       "fuera_sin_nit": 0,
       "agrupadas": 2,
-      "certificado": 4501,
-      "facturado": 4621,
-      "saldo": 702,
-      "sin_facturar": 702,
-      "facturado_de_mas": 822,
-      "neto": -120
+      "certificado": 5749,
+      "facturado": 6089,
+      "saldo": 368,
+      "sin_facturar": 368,
+      "facturado_de_mas": 708,
+      "neto": -340
     }
   }
 }
