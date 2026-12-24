@@ -576,6 +576,27 @@ export function fichaDelCorte(c) {
      * cuantos son y que se les oculta, sin un solo nombre ni un solo numero. */
     const ocultos = (k.detalle || []).filter((d) => ocultarDocumento(d));
     if (ocultos.length) {
+      /* 2026-12-24 · lo que no esta en pesos. Va PEGADO a la cartera, no en una
+         seccion aparte, porque la pregunta que contesta es «este total los
+         incluye?» y esa se hace mirando el total. */
+      const om = k.en_otra_moneda;
+      if (om && om.monedas && om.monedas.length) {
+        L.push(`- FACTURAS EN OTRA MONEDA: hay ${nf(om.total_de_facturas)} factura(s) con saldo `
+          + `que NO estan en pesos y por eso NO entran en el total de arriba. ${om.nota}`);
+        for (const g of om.monedas) {
+          L.push(`  · ${g.moneda} ${g.total.toLocaleString('es-CO')} en ${nf(g.facturas.length)} `
+            + `factura(s): ` + g.facturas.map((x) => `${x.nombre || 'NIT ' + x.nit} `
+              + `(${x.documento}, ${x.fecha}, ${g.moneda} ${x.saldo.toLocaleString('es-CO')})`).join(' · ')
+            + (g.tasas_que_declara_siigo.length
+                ? `. Siigo declara una tasa de ${g.tasas_que_declara_siigo.join(' y ')}, que se `
+                  + 'informa pero NO se aplica: no consta que la factura se pactara a esa tasa.'
+                : '. Siigo no declara tasa para estas facturas.'));
+        }
+      } else if (om) {
+        L.push('- FACTURAS EN OTRA MONEDA: ninguna en este corte. El tablero SI mira la moneda '
+          + 'de cada factura desde el 24 de diciembre de 2026; antes de esa fecha no la miraba y '
+          + 'trataba todo como pesos.');
+      }
       L.push(`- DATOS PERSONALES (P70): ${nf(ocultos.length)} de los ${nf((k.detalle || []).length)} `
         + 'terceros con saldo son personas naturales. Su NOMBRE sí se publica, porque sin él la '
         + 'fila no se puede cobrar, pero su DOCUMENTO no se publica en ninguna parte: ni en el '

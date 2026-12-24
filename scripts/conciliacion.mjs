@@ -300,6 +300,53 @@ export function mejorNombre(deSiigo, dePlataforma) {
  * `hoy` entra como parámetro y no se toma del reloj: así el mismo corte
  * produce el mismo resultado si se vuelve a armar.
  */
+/* ---------------------------------------------------------------------------
+ * LA MONEDA DE LA FACTURA.
+ *
+ * Hasta el 24 de diciembre de 2026 el tablero no miraba la moneda en NINGUN
+ * sitio: cogia el valor de Siigo y lo trataba como pesos, siempre. Con
+ * clientes nacionales eso no se noto nunca. Con BARILLA G. E R. FRATELLI
+ * —una sociedad italiana— si: el tablero publicaba su factura como «$490»,
+ * y lo que hay son 490 DOLARES. Lo encontro BPM, no nosotros.
+ *
+ * NO SE CONVIERTE A PESOS, y es una decision, no una limitacion: no sabemos
+ * a que tasa se pacto la factura, y aplicar la TRM de hoy a una factura de
+ * hace 110 dias es inventarse una cifra con aspecto de medida. Se publica en
+ * su moneda, aparte, y FUERA del total en pesos, que es lo unico que se puede
+ * afirmar.
+ *
+ * El nombre del campo se lee de varias formas a proposito: la sonda contra
+ * Siigo no se pudo correr (la red no llega desde donde se escribio esto), asi
+ * que en vez de apostar por uno se miran los que puede usar y se publica
+ * cuales aparecieron de verdad. Si manana el diagnostico sale vacio, el campo
+ * es otro y se vera en el acto en vez de seguir sumando dolares como pesos.
+ * ------------------------------------------------------------------------- */
+export const MONEDA_DE_CASA = 'COP';
+
+/** El codigo de moneda de una factura, o null si no viene. */
+export function monedaDe(f) {
+  const c = f && f.currency;
+  const bruto = (c && typeof c === 'object' ? c.code : c)
+    ?? (f && (f.currency_code ?? f.moneda ?? f.currencyCode));
+  const cod = String(bruto ?? '').trim().toUpperCase();
+  return cod || null;
+}
+
+/** La tasa que Siigo diga que uso, SOLO para informar. No se multiplica por ella. */
+export function tasaDe(f) {
+  const c = f && f.currency;
+  const t = (c && typeof c === 'object' ? (c.exchange_rate ?? c.rate) : null)
+    ?? (f && (f.exchange_rate ?? f.trm));
+  const n0 = Number(t);
+  return Number.isFinite(n0) && n0 > 0 ? n0 : null;
+}
+
+/** true si la factura esta en pesos (o si no dice nada, que es el caso normal). */
+export const enPesos = (f) => {
+  const m = monedaDe(f);
+  return !m || m === MONEDA_DE_CASA;
+};
+
 export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) {
   const ref = Date.parse(hoy);
   const porNit = new Map();
@@ -320,12 +367,43 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
    * para que nadie tenga que adivinar si falto una factura. */
   let residuosDeRedondeo = 0;
   let valorDeLosResiduos = 0;
+  /* Lo que NO esta en pesos sale del total y se publica aparte, en su moneda.
+     Y el diagnostico: que claves de moneda trajo Siigo de verdad, para poder
+     comprobar manana que se esta leyendo la que es. */
+  const otrasMonedas = new Map();
+  const clavesVistas = new Map();
 
   for (const f of facturas) {
     const saldo = num(f.balance);
     if (saldo <= 0) continue;
     if (saldo < 1) { residuosDeRedondeo++; valorDeLosResiduos += saldo; continue; }
     const nit = digitos(f?.customer?.identification);
+
+    /* El diagnostico se cuenta sobre TODAS las facturas con saldo, tengan o
+       no moneda: saber que 4.063 no traen ninguna clave y una trae `currency`
+       es lo que distingue «Siigo no lo manda» de «lo leemos mal». */
+    for (const k of ['currency', 'currency_code', 'currencyCode', 'moneda', 'exchange_rate']) {
+      if (f && f[k] !== undefined && f[k] !== null && f[k] !== '') {
+        clavesVistas.set(k, (clavesVistas.get(k) || 0) + 1);
+      }
+    }
+
+    if (!enPesos(f)) {
+      const cod = monedaDe(f);
+      const g = otrasMonedas.get(cod) || { moneda: cod, total: 0, facturas: [], tasas_que_declara_siigo: [] };
+      g.total += saldo;
+      g.facturas.push({
+        nit,
+        nombre: mejorNombre(terceros.get(nit), nombresPlataforma.get(nit)),
+        documento: f.name || String(f.number || ''),
+        fecha: f.date,
+        saldo,
+      });
+      const t = tasaDe(f);
+      if (t && !g.tasas_que_declara_siigo.includes(t)) g.tasas_que_declara_siigo.push(t);
+      otrasMonedas.set(cod, g);
+      continue;
+    }
     const e = porNit.get(nit)
       || { nit, nombre: mejorNombre(terceros.get(nit), nombresPlataforma.get(nit)), saldo: 0, facturas: [] };
     const dias = Number.isFinite(ref) && f.date
@@ -434,6 +512,24 @@ export function cartera(facturas, terceros, hoy, nombresPlataforma = new Map()) 
        problema ya no es el redondeo sino como se esta aplicando el recaudo. */
     residuos_de_redondeo: residuosDeRedondeo,
     valor_de_los_residuos: valorDeLosResiduos,
+    /* LO QUE NO ESTA EN PESOS.
+       Se publica siempre, aunque este vacio: una lista que solo aparece
+       cuando hay algo no distingue «ninguna factura en otra moneda» de
+       «nadie miro la moneda», que es justo lo que pasaba hasta hoy. */
+    en_otra_moneda: {
+      monedas: [...otrasMonedas.values()],
+      total_de_facturas: [...otrasMonedas.values()].reduce((a2, g) => a2 + g.facturas.length, 0),
+      nota: otrasMonedas.size
+        ? 'Estas facturas NO estan sumadas en el total en pesos y no se convierten: no se sabe '
+          + 'a que tasa se pactaron, y aplicarles la TRM de hoy seria inventarse una cifra. Se '
+          + 'publican en su moneda para que se cobren por su valor real.'
+        : 'Ninguna factura con saldo viene en una moneda distinta del peso en este corte.',
+      /* El diagnostico, para poder comprobar que se esta leyendo el campo que
+         es. Si esto sale vacio y aun asi hay una factura en dolares, el campo
+         de Siigo se llama de otra forma y hay que mirarlo. */
+      claves_de_moneda_que_mando_siigo: Object.fromEntries(clavesVistas),
+      facturas_con_saldo_revisadas: facturas.filter((f) => num(f.balance) >= 1).length,
+    },
     por_antiguedad: tramos,
     /* Los tramos de arriba siguen contandose desde la FECHA DE LA FACTURA, a
        proposito: son los que BPM lleva semanas reconciliando y cambiarles la

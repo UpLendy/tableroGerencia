@@ -655,6 +655,10 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
         </div>
       </div>
     </div>
+    <!-- 2026-12-24 · lo que no esta en pesos. Va pegado al total, no en una
+         seccion aparte, porque la pregunta que contesta es si el total de
+         arriba lo incluye. -->
+    <p class="metaq" id="cobMoneda"></p>
   </section>
 
   <!-- ============ 6c · CRUCE CON SIIGO ============ -->
@@ -1445,9 +1449,32 @@ function renderCruce(){
 }
 
 /* ------------------------------------------- cuentas por cobrar */
+function renderMonedaCartera(c){
+  const el=$('cobMoneda'), om=c&&c.en_otra_moneda;
+  if(!om){ el.textContent=''; return; }
+  if(!om.monedas||!om.monedas.length){
+    el.textContent='Facturas en otra moneda: ninguna en este corte. El tablero mira la moneda de '+
+      'cada factura desde el 24 de diciembre de 2026; antes trataba todo como pesos.';
+    return;
+  }
+  const partes=om.monedas.map(g=>{
+    const fs=g.facturas.map(x=>esc((x.nombre||('NIT '+x.nit))+' · '+x.documento+' · '+
+      g.moneda+' '+nf(x.saldo))).join('<br>&nbsp;&nbsp;&nbsp;');
+    return '<b>'+esc(g.moneda+' '+nf(g.total))+'</b> en '+nf(g.facturas.length)+' factura(s):<br>'+
+      '&nbsp;&nbsp;&nbsp;'+fs+
+      (g.tasas_que_declara_siigo.length
+        ? '<br>&nbsp;&nbsp;&nbsp;'+esc('Siigo declara una tasa de '+
+            g.tasas_que_declara_siigo.map(t=>nf(t)).join(' y ')+', que se informa pero NO se aplica.')
+        : '');
+  });
+  el.innerHTML='<b>'+esc('Estas facturas NO entran en el total de arriba.')+'</b> '+
+    esc(om.nota)+'<br>'+partes.join('<br>');
+}
+
 function renderCobrar(){
   const c = CORTE.cartera;
   const sec = $('secCobrar');
+  renderMonedaCartera(c);
   /* Sin el bloque no hay seccion. Pasa en la vista de Equipo, donde el
      servidor lo quita antes de enviar el corte, y mientras la lectura de
      Siigo no haya corrido. No hace falta comprobar el rol aqui. */
