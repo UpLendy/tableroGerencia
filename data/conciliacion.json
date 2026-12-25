@@ -2182,7 +2182,7 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 161,
   "periodo": "2026-11",
-  "generado_en": "2026-12-24T19:35:44.385Z",
+  "generado_en": "2026-12-25T01:25:44.281Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
