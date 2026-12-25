@@ -2325,7 +2325,7 @@
       }
     }
   ],
-  "generado_en": "2026-12-25T01:25:32.898Z",
+  "generado_en": "2026-12-25T17:49:39.452Z",
   "ventana": {
     "desde": "2024-12-01",
     "hasta": "2026-12-25",
@@ -2798,8 +2798,8 @@
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL \nOrden de compra #P44277": 1,
             "APP VIRTUAL MONICA": 1,
             "APP VIRTUAL JANNIS": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MAYO": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ABRIL": 1
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL ABRIL": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MAYO": 1
           }
         },
         "21004": {
@@ -3479,8 +3479,8 @@
             "APP DE MANIPULACION DE ALIMENTOS -PENSILVANIA": 1,
             "APP DE MANIPULACION DE ALIMENTOS-NORCASIA": 1,
             "APP DE MANIPULACION DE ALIMENTOS- MARQUETALIA": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MONTELIBANO": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-CUBA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MONTELIBANO": 1,
             "N DE ALIMENTOS VIRTUAL": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL SEPTIEMBRE": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MES DE SEPTIEMBRE": 1
@@ -27860,7 +27860,7 @@
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 57628
+    "total": 49599
   },
   "vendedor_en_la_factura": {
     "hay": true,
