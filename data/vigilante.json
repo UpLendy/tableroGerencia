@@ -1,6 +1,6 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-24T20:45:27.943Z",
+  "revisado_en": "2026-12-25T20:43:50.071Z",
   "fuentes": [
     {
       "clave": "corte",
@@ -24,7 +24,7 @@
       "clave": "trello",
       "nombre": "Lectura de Trello",
       "estado": "bien",
-      "horas": 0
+      "horas": 1
     },
     {
       "clave": "cencosud",
