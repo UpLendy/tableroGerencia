@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-25T19:04:46.242Z",
+  "generado_en": "2026-12-25T20:12:27.526Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -179,7 +179,7 @@
           "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         }
       ],
       "excluidas": [
@@ -197,7 +197,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "🔁 Programación y pago a proveedores – cada viernes",
-      "dias": 41,
+      "dias": 42,
       "url": "https://trello.com/c/yMshQmru"
     },
     {
@@ -464,6 +464,6 @@
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 225
+    "total": 563
   }
 }
