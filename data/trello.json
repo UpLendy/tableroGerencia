@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-25T00:49:48.721Z",
+  "generado_en": "2026-12-25T19:04:46.242Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -8,40 +8,40 @@
       "id": "gvFNfzLH",
       "nombre": "Tablero oficina 2",
       "url": "https://trello.com/b/gvFNfzLH/tablero-oficina-2",
-      "vivas": 38,
-      "vencidas": 6,
-      "por_vencer": 12,
+      "vivas": 42,
+      "vencidas": 8,
+      "por_vencer": 14,
       "sin_fecha": 16,
       "columnas": [
         {
           "id": "6782af374826adc1ed4808e9",
           "nombre": "Jenny (ingenieros y contabilidad)",
-          "vivas": 16,
+          "vivas": 19,
           "vencidas": 3,
-          "por_vencer": 6,
+          "por_vencer": 9,
           "sin_fecha": 6,
           "quietas": 0,
-          "dias_mas_quieta": 4
+          "dias_mas_quieta": 5
         },
         {
           "id": "6a56b478664c827ac8488359",
           "nombre": "Ana (empresas, plataforma empresas y nuevos clientes)",
-          "vivas": 9,
-          "vencidas": 0,
+          "vivas": 10,
+          "vencidas": 1,
           "por_vencer": 4,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 2
+          "dias_mas_quieta": 3
         },
         {
           "id": "6b16a59fa8aeb434a2d92283",
           "nombre": "Alejandra (redes, atención al cliente y nuevos clientes)",
           "vivas": 7,
-          "vencidas": 2,
-          "por_vencer": 2,
+          "vencidas": 3,
+          "por_vencer": 1,
           "sin_fecha": 3,
           "quietas": 0,
-          "dias_mas_quieta": 2
+          "dias_mas_quieta": 3
         },
         {
           "id": "64b823faf05e86384be311c6",
@@ -51,7 +51,7 @@
           "por_vencer": 0,
           "sin_fecha": 4,
           "quietas": 4,
-          "dias_mas_quieta": 29
+          "dias_mas_quieta": 30
         },
         {
           "id": "6acc986059e4b5029b060c4a",
@@ -61,7 +61,7 @@
           "por_vencer": 0,
           "sin_fecha": 0,
           "quietas": 0,
-          "dias_mas_quieta": 3
+          "dias_mas_quieta": 4
         },
         {
           "id": "6abf8b8e3bb773864da9527f",
@@ -71,7 +71,7 @@
           "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 1,
-          "dias_mas_quieta": 29
+          "dias_mas_quieta": 30
         },
         {
           "id": "6abf8e0bd32400cc6e1efebd",
@@ -129,7 +129,7 @@
           "por_vencer": 0,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6afc84dfc2968f1ccab81046",
@@ -159,7 +159,7 @@
           "por_vencer": 0,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6ab52d1e49e0f489b754fb8d",
@@ -169,7 +169,7 @@
           "por_vencer": 0,
           "sin_fecha": 0,
           "quietas": 0,
-          "dias_mas_quieta": 0
+          "dias_mas_quieta": 1
         },
         {
           "id": "6aeee4ee42d2d695db85354c",
@@ -205,7 +205,7 @@
       "tablero_id": "oqP8z4jK",
       "columna": "Jannis",
       "nombre": "📋 Prioridades del día – Yanis (tarjeta ÚNICA: se actualiza aquí cada día)",
-      "dias": 31,
+      "dias": 32,
       "url": "https://trello.com/c/WGD3mdv0"
     },
     {
@@ -213,7 +213,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "🎯 Meta semanal (evidencia: LO QUE CONSIGO, GESTIONES o enlace de Drive)",
       "nombre": "🎯 ANA – semana 14 al 20 dic – meta 20 independientes",
-      "dias": 3,
+      "dias": 4,
       "url": "https://trello.com/c/JMqFPsy4"
     },
     {
@@ -221,7 +221,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "Martes 22 de diciembre – Mall Plaza, Victoria, asistencias y bebidas alcohólicas",
-      "dias": 2,
+      "dias": 3,
       "url": "https://trello.com/c/SA55JVBg"
     },
     {
@@ -229,7 +229,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Martes 22 de diciembre — Llamadas P1 AM, CUADRE 2026, soporte y LinkedIn",
-      "dias": 1,
+      "dias": 2,
       "url": "https://trello.com/c/g3tLxPwq"
     },
     {
@@ -237,7 +237,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "Miércoles 23 de diciembre – Aptos, cierre Cencosud 2026, bebidas alcohólicas + agenda contable (ajuste de Mónica, 22 dic)",
-      "dias": 1,
+      "dias": 2,
       "url": "https://trello.com/c/qHiGjySM"
     },
     {
@@ -245,8 +245,24 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Miércoles 23 de diciembre — Llamadas P1 AM, masivo de API y cartera plataforma",
-      "dias": 0,
+      "dias": 1,
       "url": "https://trello.com/c/eci2GZik"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
+      "nombre": "Jueves 24 de diciembre — NO TRABAJA (repone sáb 26 dic y sáb 2 ene)",
+      "dias": 0,
+      "url": "https://trello.com/c/vWHT9mAq"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
+      "nombre": "Jueves 24 de diciembre — Cierre pre-festivo, cotizaciones y enfriamiento (8:00 a. m. – 2:00 p. m.)",
+      "dias": 0,
+      "url": "https://trello.com/c/EGXnLbsA"
     },
     {
       "tablero": "Cencosud 2026",
@@ -258,26 +274,6 @@
     }
   ],
   "por_vencer": [
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
-      "nombre": "Jueves 24 de diciembre — NO TRABAJA (repone sáb 26 dic y sáb 2 ene)",
-      "faltan": 0,
-      "tramo": "hoy",
-      "vence": "2026-12-25",
-      "url": "https://trello.com/c/vWHT9mAq"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
-      "nombre": "Jueves 24 de diciembre — Cierre pre-festivo, cotizaciones y enfriamiento (8:00 a. m. – 2:00 p. m.)",
-      "faltan": 0,
-      "tramo": "hoy",
-      "vence": "2026-12-25",
-      "url": "https://trello.com/c/EGXnLbsA"
-    },
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
@@ -351,6 +347,46 @@
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
+      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
+      "nombre": "📧 Dejar a Johana Barrera como contacto único de BPM en directorio y plataforma – Arcos Dorados (24 dic)",
+      "faltan": 5,
+      "tramo": "3 a 7 días",
+      "vence": "2026-12-30",
+      "url": "https://trello.com/c/3YTQKIoe"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "📧 Verificar el pago de EPS del periodo noviembre 2026 (aviso de título ejecutivo) – EPS SURA (24 dic)",
+      "faltan": 5,
+      "tramo": "3 a 7 días",
+      "vence": "2026-12-30",
+      "url": "https://trello.com/c/ItSv1rMk"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "📧 Facturar con las OC 5900058075 y 5900058143 (con HES) – Mall Plaza (24 dic)",
+      "faltan": 5,
+      "tramo": "3 a 7 días",
+      "vence": "2026-12-30",
+      "url": "https://trello.com/c/7pfkWhgb"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "📧 Facturar las 3 OC de diciembre (corte 21 dic) – Grupo Ecovida / Reciservicios (24 dic)",
+      "faltan": 5,
+      "tramo": "3 a 7 días",
+      "vence": "2026-12-30",
+      "url": "https://trello.com/c/UE0sPJOU"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Entrar al portal de proveedores y aceptar el acuerdo de facturación – La Pipa Comercializadora (23 dic)",
       "faltan": 5,
@@ -392,7 +428,7 @@
   "tramos_por_vencer": [
     {
       "tramo": "hoy",
-      "tarjetas": 2
+      "tarjetas": 0
     },
     {
       "tramo": "1 a 2 días",
@@ -400,7 +436,7 @@
     },
     {
       "tramo": "3 a 7 días",
-      "tarjetas": 8
+      "tarjetas": 12
     }
   ],
   "columnas_paradas": [
@@ -408,26 +444,26 @@
       "tablero": "Tablero oficina 2",
       "columna": "Mensuales todos",
       "tarjetas": 4,
-      "dias": 29
+      "dias": 30
     },
     {
       "tablero": "Tablero oficina 2",
       "columna": "💰 Ventas (con cotización y FV)",
       "tarjetas": 1,
-      "dias": 29
+      "dias": 30
     }
   ],
   "resumen": {
     "tableros": 2,
-    "vivas": 52,
-    "vencidas": 8,
-    "por_vencer": 13,
-    "por_vencer_pronto": 3,
+    "vivas": 56,
+    "vencidas": 10,
+    "por_vencer": 15,
+    "por_vencer_pronto": 1,
     "sin_fecha": 25,
     "columnas_paradas": 2,
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 441
+    "total": 225
   }
 }
