@@ -732,7 +732,7 @@
       "motivo": "Congelado el 2026-12-12, no al cerrar el mes. Es la cifra que la plataforma reportaba ese día, no la del cierre: los certificados que se mudaron de mes ya se habían ido. Se congela para que deje de moverse en pantalla, no para declararla oficial."
     }
   },
-  "actualizado_en": "2026-12-25T17:11:22.817Z",
+  "actualizado_en": "2026-12-26T16:14:29.897Z",
   "sembrado": {
     "por": "pruebas/corte-offline.mjs",
     "desde": "muestras/ · volcado del 2026-11-05",
