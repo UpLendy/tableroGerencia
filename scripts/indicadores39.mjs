@@ -128,8 +128,12 @@ export const LECTORES = {
     if (!a || !ok(a.a2026)) return null;
     const dif = n(a.a2026) - n(a.a2025);
     return `${a.lbl}: ${nf(a.a2026)} este anio contra ${nf(a.a2025)} el anterior `
-      + `(${dif >= 0 ? '+' : ''}${nf(dif)}). Reemplaza al resumen tipo WAYTIC, que BPM retiro el 22 '
-      + 'de diciembre porque ya no se usa.`;
+      /* 2026-12-26 · esto estaba escrito como si fuera una concatenacion con
+         comillas simples DENTRO de una plantilla, asi que el ' + ' salia
+         impreso tal cual y la frase se cortaba. Lo vio BPM el 24 (N08, error
+         2), no nosotros, y llevaba publicado desde el 22. */
+      + `(${dif >= 0 ? '+' : ''}${nf(dif)}). Reemplaza al resumen tipo WAYTIC, `
+      + 'que BPM retiro el 22 de diciembre porque ya no se usa.';
   },
 
   funciones_persona: (c) => {

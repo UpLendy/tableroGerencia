@@ -83,8 +83,8 @@ jobs:
 
       - name: Publicar si cambió
         run: |
-          if git diff --quiet -- data/cartera.json data/conciliacion.json data/costos.json \
-             && [ -z "$(git ls-files --others --exclude-standard -- data/cartera.json data/conciliacion.json data/costos.json)" ]; then
+          if git diff --quiet -- data/cartera.json data/conciliacion.json data/costos.json data/cartera-ayer.json \
+             && [ -z "$(git ls-files --others --exclude-standard -- data/cartera.json data/conciliacion.json data/costos.json data/cartera-ayer.json)" ]; then
             echo "La cartera no cambió. No se publica nada."
             exit 0
           fi
@@ -102,6 +102,15 @@ jobs:
           # Los costos pueden no existir: el paso que los lee puede fallar
           # sin tumbar esto, que es justo para lo que esta el || true.
           cp data/costos.json /tmp/costos.json 2>/dev/null || true
+          # N08, error 5 · LA CARTERA DE AYER.
+          #
+          # extraer-cartera.mjs la guarda antes de pisar la publicada, y este
+          # paso nunca la recogia: el `git reset --hard` de abajo la dejaba
+          # fuera y el `git add` no la nombraba, asi que no se commiteaba
+          # NUNCA. Por eso el flujo diario llevaba 42 cortes diciendo «aparece
+          # a partir del segundo corte»: para el, cada corte era el primero.
+          # Lo vio BPM el 24 de diciembre, no nosotros.
+          cp data/cartera-ayer.json /tmp/cartera-ayer.json 2>/dev/null || true
 
           for i in 1 2 3; do
             git fetch origin main
@@ -109,11 +118,12 @@ jobs:
             cp /tmp/cartera.json data/cartera.json
             cp /tmp/conciliacion.json data/conciliacion.json 2>/dev/null || true
             cp /tmp/costos.json data/costos.json 2>/dev/null || true
-            if git diff --quiet -- data/cartera.json data/conciliacion.json data/costos.json; then
+            cp /tmp/cartera-ayer.json data/cartera-ayer.json 2>/dev/null || true
+            if git diff --quiet -- data/cartera.json data/conciliacion.json data/costos.json data/cartera-ayer.json; then
               echo "Nada cambió respecto a lo publicado. No se publica."
               exit 0
             fi
-            git add data/cartera.json data/conciliacion.json data/costos.json
+            git add data/cartera.json data/conciliacion.json data/costos.json data/cartera-ayer.json
             git commit -m "Cartera $(date -u +%Y-%m-%d)"
             # El otro flujo también empuja a main. Si publicó mientras tanto,
             # este push se cae y el ciclo vuelve a empezar sobre lo que haya

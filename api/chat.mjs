@@ -764,15 +764,32 @@ export function fichaDelCorte(c) {
     /* Las partes tienen que sumar su total, y el mes vencido NO es una parte:
        es un subconjunto de las que difieren. Decirlo como una categoria mas
        era la segunda razon de que la cuenta no cuadrara. */
+    /* 2026-12-26 · N08, error 4. Aqui faltaban DOS estados que si entran en
+       `comparables`: `facturado_a_un_tercero` y `cuadra_contando_a_quien_paga`.
+       Con 24 + 18 + 8 contra 52 comparables, la cuenta se iba en 2 y la frase
+       de abajo seguia prometiendo que cuadraba. Lo vio BPM, no nosotros.
+
+       Y la leccion mas util: esa frase era una PROMESA, no una comprobacion.
+       Ahora se suma de verdad y, si no cuadra, se dice que no cuadra en vez
+       de afirmar lo contrario. */
     const comp = r.comparables ?? r.total;
-    const partes = [
-      `${nf(r.cuadran)} cuadran`,
-      `${nf(r.difieren)} difieren`,
-      ...(r.no_comparables ? [`${nf(r.no_comparables)} no se pueden comparar porque se les factura por paquetes`] : []),
-      ...(r.certifican_sin_facturar ? [`${nf(r.certifican_sin_facturar)} certificaron sin una sola factura`] : []),
-      `${nf(r.sin_factura_en_el_periodo)} no tienen ninguna factura en el periodo`,
+    const trozos = [
+      [r.cuadran, 'cuadran'],
+      [r.difieren, 'difieren'],
+      [r.no_comparables, 'no se pueden comparar porque se les factura por paquetes'],
+      [r.certifican_sin_facturar, 'certificaron sin una sola factura'],
+      [r.sin_factura_en_el_periodo, 'no tienen ninguna factura en el periodo'],
+      [r.facturado_a_un_tercero, 'se les factura a través de otra empresa'],
+      [r.cuadra_contando_a_quien_paga, 'cuadran si se cuenta a quien paga por ellas'],
     ];
-    L.push(`- De ${nf(comp)} empresas comparables: ${partes.join(', ')}. Estas partes suman el total; si te piden la cuenta, cuadra.`);
+    const partes = trozos.filter(([v]) => Number(v) > 0).map(([v, t]) => `${nf(v)} ${t}`);
+    const suma = trozos.reduce((a, [v]) => a + (Number(v) || 0), 0);
+    L.push(`- De ${nf(comp)} empresas comparables: ${partes.join(', ')}. `
+      + (suma === Number(comp)
+          ? 'Estas partes suman el total; si te piden la cuenta, cuadra.'
+          : `OJO: estas partes suman ${nf(suma)} y el total dice ${nf(comp)}. `
+            + `Faltan ${nf(Math.abs(Number(comp) - suma))} por explicar y el tablero NO sabe `
+            + 'de cuáles se trata. La cifra del total es la buena; el desglose está incompleto.'));
     if (r.posible_desfase) {
       L.push(
         `- De las ${nf(r.difieren)} que difieren, ${nf(r.posible_desfase)} se explican porque se les factura a mes vencido. ` +
@@ -1200,7 +1217,22 @@ export function fichaDelCorte(c) {
     L.push(`\n## Ventas del mes por canal · ${v.periodo}`);
     L.push(`Total ${cop(v.total)}. ` + v.canales.map((x) => `${x.canal} ${cop(x.valor)} (${x.porcentaje} %)`).join(' · ') + '.');
     L.push(v.nota);
-    L.push('Por vendedor NO se puede: ' + v.por_vendedor.por_que_no);
+    /* 2026-12-26 · N08, error 1. Esta linea escribia «Por vendedor NO se
+       puede: undefined» desde que la medicion EMPEZO A FUNCIONAR: cuando
+       porVendedor() encuentra el campo devuelve el reparto y ya no devuelve
+       `por_que_no`, pero aqui se imprimia sin mirar si existia. Un dato que
+       mejora no puede dejar una frase rota detras. */
+    const pv = v.por_vendedor || {};
+    if (pv.por_que_no) {
+      L.push('Por vendedor NO se puede: ' + pv.por_que_no);
+    } else if (Array.isArray(pv.valor) && pv.valor.length) {
+      L.push(`Por vendedor SÍ se puede, en parte: el reparto sale de `
+        + `${nf(pv.de_cuantas_facturas)} factura(s) de ${nf(pv.de_un_total_de)} que traen el `
+        + `campo. ${pv.advertencia || ''}`);
+    } else {
+      L.push('Por vendedor: la factura de Siigo trae el campo, pero ninguna del periodo lo '
+        + 'tiene diligenciado, así que no hay por dónde repartir.');
+    }
     /* V21 · Y LA MEDIDA DE POR QUE NO, que es lo que pidio BPM: si la factura
        de Siigo trae el vendedor. Lo trae, y casi nunca esta puesto. */
     const vd = c.cartera && c.cartera.vendedor_en_la_factura;

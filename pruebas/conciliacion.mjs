@@ -2,6 +2,7 @@
    forma real que devuelve Siigo. Lo que se comprueba no es que el código
    corra, sino que NO afirme cosas que no puede saber. */
 import { fichaDelCorte } from '../api/chat.mjs';
+import { readFileSync } from 'node:fs';
 import { incoherencias, ESTADOS_DE_EMPRESA, ESTADOS_COMPARABLES, facturaDelRenglon } from '../scripts/conciliacion.mjs';
 import { resolverNit, comprasPorTercero, conciliar, cartera, CONSUMIDOR_FINAL,
          unidadesPorTerceroYMes, saldoAcumulado, UMBRAL_MENUDO, mejorNombre, nombreInservible, esViaConsumidorFinal, VIA_CONSUMIDOR_FINAL, coberturaViaConsumidorFinal, saldosAFavor, carteraNeta, pagosRecibidos } from '../scripts/conciliacion.mjs';
@@ -1277,6 +1278,66 @@ console.log('\n-- la regla de consumidor final dice que nombres no casan --');
   const todos = coberturaViaConsumidorFinal([...empresas, { codigo: 'n1', nombre: 'NORMANDY SAS' }]);
   iguales(todos.sin_empresa, [], 'si estan todos, no sobra ninguno');
   cierto(/Todos los nombres de la regla casan/.test(todos.nota), 'y se dice asi');
+}
+
+
+/* --------------------------------------------------------------------------
+ * N08 · EL DESGLOSE TIENE QUE SUMAR EL TOTAL, Y HAY QUE COMPROBARLO.
+ *
+ * El 24 de diciembre BPM vio que la ficha publicaba «De 52 empresas
+ * comparables: 24 cuadran, 18 difieren, 8 no tienen factura» y que eso suma
+ * 50. Faltaban dos estados que SI entran en `comparables` y que la ficha no
+ * listaba: facturado_a_un_tercero y cuadra_contando_a_quien_paga.
+ *
+ * Lo peor no era el 2 de diferencia: era que la misma frase terminaba
+ * diciendo «estas partes suman el total; si te piden la cuenta, cuadra». Una
+ * promesa escrita a mano al lado de una cuenta que no se comprobaba.
+ *
+ * Esta prueba es estructural a proposito: no mira las cifras de hoy, mira que
+ * la ficha nombre TODOS los estados comparables. Asi, el dia que se anada un
+ * estado nuevo, falla aqui y no en una reunion.
+ * ------------------------------------------------------------------------ */
+console.log('\n-- la ficha lista todos los estados que entran en comparables --');
+{
+  const texto = readFileSync(new URL('../api/chat.mjs', import.meta.url), 'utf8');
+  const bloque = (texto.match(/const trozos = \[([\s\S]*?)\];/) || [])[1] || '';
+  cierto(!!bloque, 'la ficha arma el desglose del cruce en una lista llamada `trozos`');
+  const CLAVE = {
+    cuadra: 'cuadran', difiere: 'difieren',
+    no_comparable_por_paquetes: 'no_comparables',
+    certifica_sin_facturar: 'certifican_sin_facturar',
+    sin_factura_en_el_periodo: 'sin_factura_en_el_periodo',
+    facturado_a_un_tercero: 'facturado_a_un_tercero',
+    cuadra_contando_a_quien_paga: 'cuadra_contando_a_quien_paga',
+  };
+  const faltan = ESTADOS_COMPARABLES.filter((e) => !bloque.includes('r.' + CLAVE[e]));
+  cierto(faltan.length === 0,
+    faltan.length
+      ? `la ficha NO lista ${faltan.length} estado(s) comparable(s): ${faltan.join(', ')} · `
+        + 'el desglose no sumará el total'
+      : `la ficha lista los ${ESTADOS_COMPARABLES.length} estados comparables`);
+  cierto(/suma === Number\(comp\)/.test(texto),
+    'y comprueba la suma de verdad en vez de prometer que cuadra');
+  cierto(/OJO: estas partes suman/.test(texto),
+    'y si no cuadra lo dice, en vez de afirmar lo contrario');
+}
+
+/* Y la cuenta sobre el dato publicado de hoy. */
+console.log('\n-- y sobre la conciliación publicada, la cuenta cuadra --');
+{
+  let conc = null;
+  try { conc = JSON.parse(readFileSync(new URL('../data/conciliacion.json', import.meta.url), 'utf8')); }
+  catch { /* sin archivo no hay nada que comprobar */ }
+  if (conc && conc.resumen) {
+    const r = conc.resumen;
+    const suma = ['cuadran', 'difieren', 'no_comparables', 'certifican_sin_facturar',
+      'sin_factura_en_el_periodo', 'facturado_a_un_tercero', 'cuadra_contando_a_quien_paga']
+      .reduce((a, k) => a + (Number(r[k]) || 0), 0);
+    cierto(suma === Number(r.comparables),
+      `las partes suman ${suma} y comparables dice ${r.comparables}`);
+  } else {
+    console.log('  --   sin data/conciliacion.json, no se comprueba la cuenta de hoy');
+  }
 }
 
 console.log(fallos ? `\n  ${fallos} FALLO(S)\n` : '\n  todo bien\n');
