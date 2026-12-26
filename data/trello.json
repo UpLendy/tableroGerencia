@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-26T17:51:36.122Z",
+  "generado_en": "2026-12-26T19:07:18.412Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -8,10 +8,10 @@
       "id": "gvFNfzLH",
       "nombre": "Tablero oficina 2",
       "url": "https://trello.com/b/gvFNfzLH/tablero-oficina-2",
-      "vivas": 34,
+      "vivas": 33,
       "vencidas": 0,
       "por_vencer": 15,
-      "sin_fecha": 16,
+      "sin_fecha": 15,
       "columnas": [
         {
           "id": "6782af374826adc1ed4808e9",
@@ -21,7 +21,7 @@
           "por_vencer": 10,
           "sin_fecha": 6,
           "quietas": 0,
-          "dias_mas_quieta": 5
+          "dias_mas_quieta": 6
         },
         {
           "id": "6a56b478664c827ac8488359",
@@ -52,26 +52,6 @@
           "sin_fecha": 4,
           "quietas": 1,
           "dias_mas_quieta": 31
-        },
-        {
-          "id": "6abf8b8e3bb773864da9527f",
-          "nombre": "💰 Ventas (con cotización y FV)",
-          "vivas": 1,
-          "vencidas": 0,
-          "por_vencer": 0,
-          "sin_fecha": 1,
-          "quietas": 0,
-          "dias_mas_quieta": 0
-        },
-        {
-          "id": "6abf8e0bd32400cc6e1efebd",
-          "nombre": "Mónica",
-          "vivas": 0,
-          "vencidas": 0,
-          "por_vencer": 0,
-          "sin_fecha": 0,
-          "quietas": 0,
-          "dias_mas_quieta": 0
         },
         {
           "id": "6acc986059e4b5029b060c4a",
@@ -371,15 +351,15 @@
   "columnas_paradas": [],
   "resumen": {
     "tableros": 2,
-    "vivas": 46,
+    "vivas": 45,
     "vencidas": 0,
     "por_vencer": 17,
     "por_vencer_pronto": 2,
-    "sin_fecha": 24,
+    "sin_fecha": 23,
     "columnas_paradas": 0,
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 302
+    "total": 335
   }
 }
