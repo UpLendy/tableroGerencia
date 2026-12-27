@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-26T19:07:18.412Z",
+  "generado_en": "2026-12-27T00:07:16.877Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -31,7 +31,7 @@
           "por_vencer": 4,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 1
+          "dias_mas_quieta": 2
         },
         {
           "id": "6b16a59fa8aeb434a2d92283",
@@ -119,7 +119,7 @@
           "por_vencer": 0,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 3
+          "dias_mas_quieta": 4
         },
         {
           "id": "6aeb88cdb9ff899ff9e3431b",
@@ -149,7 +149,7 @@
           "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 1
+          "dias_mas_quieta": 2
         }
       ],
       "excluidas": [
@@ -168,8 +168,8 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Sábado 26 de diciembre — Cuadre 24–25 dic, barrido llamadas y cierre semanal",
-      "faltan": 1,
-      "tramo": "1 a 2 días",
+      "faltan": 0,
+      "tramo": "hoy",
       "vence": "2026-12-27",
       "url": "https://trello.com/c/nVS8dzLZ"
     },
@@ -178,8 +178,8 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "Sábado 26 de diciembre — Correo y mensajes de empresas 24–25 dic, barrido y seguimiento de cotizaciones",
-      "faltan": 1,
-      "tramo": "1 a 2 días",
+      "faltan": 0,
+      "tramo": "hoy",
       "vence": "2026-12-27",
       "url": "https://trello.com/c/OKTGhl2X"
     },
@@ -188,7 +188,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "🌐 Lead web: Quesera uno A (1 colaborador) – 24 dic",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-28",
       "url": "https://trello.com/c/Jf4ZiSMC"
@@ -198,7 +198,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "🌐 Lead web: M donal (1 colaborador) – 26 dic",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-28",
       "url": "https://trello.com/c/9ATmZZDU"
@@ -208,7 +208,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "Lunes 28 de diciembre – Bloque 3, carpetas y paquete de cierre + turno de la línea y aseo (ajuste de Mónica, 22 dic)",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-28",
       "url": "https://trello.com/c/aG3ejuiN"
@@ -218,7 +218,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📨 Correo de actas: facturar OC 16012 – Integrativa Agropecuaria (24 dic)",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-28",
       "url": "https://trello.com/c/YEEUx82Z"
@@ -228,7 +228,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📨 Correo de actas: radicar cartas firmadas EPS SURA, ARL SURA y Confa (26 dic)",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-28",
       "url": "https://trello.com/c/YuPGWaV3"
@@ -238,7 +238,7 @@
       "tablero_id": "oqP8z4jK",
       "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
       "nombre": "🗓️ Reporte diario + Excel (lunes a viernes, antes de 6:00 p.m.)",
-      "faltan": 2,
+      "faltan": 1,
       "tramo": "1 a 2 días",
       "vence": "2026-12-28",
       "url": "https://trello.com/c/NPnlrm1o"
@@ -248,8 +248,8 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Revisar y confirmar la certificación bancaria recibida – Dolphins Plus (23 dic)",
-      "faltan": 3,
-      "tramo": "3 a 7 días",
+      "faltan": 2,
+      "tramo": "1 a 2 días",
       "vence": "2026-12-29",
       "url": "https://trello.com/c/O2rhNpwK"
     },
@@ -258,7 +258,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "📧 Dejar a Johana Barrera como contacto único de BPM en directorio y plataforma – Arcos Dorados (24 dic)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-30",
       "url": "https://trello.com/c/3YTQKIoe"
@@ -268,7 +268,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Verificar el pago de EPS del periodo noviembre 2026 (aviso de título ejecutivo) – EPS SURA (24 dic)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-30",
       "url": "https://trello.com/c/ItSv1rMk"
@@ -278,7 +278,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Facturar con las OC 5900058075 y 5900058143 (con HES) – Mall Plaza (24 dic)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-30",
       "url": "https://trello.com/c/7pfkWhgb"
@@ -288,7 +288,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Facturar las 3 OC de diciembre (corte 21 dic) – Grupo Ecovida / Reciservicios (24 dic)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-30",
       "url": "https://trello.com/c/UE0sPJOU"
@@ -298,7 +298,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Entrar al portal de proveedores y aceptar el acuerdo de facturación – La Pipa Comercializadora (23 dic)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-30",
       "url": "https://trello.com/c/zYN4iZY6"
@@ -308,7 +308,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Preparar la petición en la web de Salud Total (aportes de 3 personas) – Salud Total EPS (23 dic)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-30",
       "url": "https://trello.com/c/3UWUio1y"
@@ -318,7 +318,7 @@
       "tablero_id": "oqP8z4jK",
       "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
       "nombre": "📝 Acta semanal – todos los miércoles (Yanis)",
-      "faltan": 4,
+      "faltan": 3,
       "tramo": "3 a 7 días",
       "vence": "2026-12-30",
       "url": "https://trello.com/c/pWIdfBbm"
@@ -328,7 +328,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "Jueves 31 de diciembre – Turno de la línea y aseo (ajuste de Mónica, 22 dic)",
-      "faltan": 5,
+      "faltan": 4,
       "tramo": "3 a 7 días",
       "vence": "2026-12-31",
       "url": "https://trello.com/c/mtWiHHKh"
@@ -337,15 +337,15 @@
   "tramos_por_vencer": [
     {
       "tramo": "hoy",
-      "tarjetas": 0
+      "tarjetas": 2
     },
     {
       "tramo": "1 a 2 días",
-      "tarjetas": 8
+      "tarjetas": 7
     },
     {
       "tramo": "3 a 7 días",
-      "tarjetas": 9
+      "tarjetas": 8
     }
   ],
   "columnas_paradas": [],
@@ -354,12 +354,12 @@
     "vivas": 45,
     "vencidas": 0,
     "por_vencer": 17,
-    "por_vencer_pronto": 2,
+    "por_vencer_pronto": 8,
     "sin_fecha": 23,
     "columnas_paradas": 0,
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 335
+    "total": 500
   }
 }
