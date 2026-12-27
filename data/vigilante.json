@@ -1,6 +1,6 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-26T19:30:28.691Z",
+  "revisado_en": "2026-12-27T19:54:18.404Z",
   "fuentes": [
     {
       "clave": "corte",
@@ -12,19 +12,19 @@
       "clave": "cartera",
       "nombre": "Cartera (Siigo)",
       "estado": "bien",
-      "horas": 1
+      "horas": 2
     },
     {
       "clave": "conciliacion",
       "nombre": "Cruce contra lo facturado",
       "estado": "bien",
-      "horas": 1
+      "horas": 2
     },
     {
       "clave": "trello",
       "nombre": "Lectura de Trello",
       "estado": "bien",
-      "horas": 0
+      "horas": 2
     },
     {
       "clave": "cencosud",
