@@ -1320,13 +1320,18 @@ export function fichaDelCorte(c) {
 
   if (c.procedencia) {
     const d = c.procedencia.de_donde_sale_el_dinero;
-    L.push('\n## De dónde sale cada cifra de dinero');
-    L.push('Esto se contesta tal cual cuando pregunten de dónde sale un número, '
-      + 'y sobre todo cuando pregunten por una de las que NO existen.');
-    for (const x of d.cifras) {
-      L.push(`- ${x.cifra}: ${x.donde_sale || 'NO EXISTE EN NINGUNA PLATAFORMA'}`
-        + (x.valor !== null && x.valor !== undefined ? ` · hoy ${cop(x.valor)}` : '')
-        + ` · ${x.es} · ${x.ojo}`);
+    /* A Equipo no le llega esta mitad: solo las reglas de conteo. */
+    if (d) {
+      L.push('\n## De dónde sale cada cifra de dinero');
+      L.push('Esto se contesta tal cual cuando pregunten de dónde sale un número, '
+        + 'y sobre todo cuando pregunten por una de las que NO existen.');
+      for (const x of d.cifras) {
+        L.push(`- ${x.cifra}: ${x.donde_sale || 'NO EXISTE EN NINGUNA PLATAFORMA'}`
+          + (x.valor !== null && x.valor !== undefined ? ` · hoy ${cop(x.valor)}` : '')
+          + ` · ${x.es} · ${x.ojo}`);
+      }
+    } else {
+      L.push('\n## Reglas de conteo');
     }
     const r = c.procedencia.reglas_de_conteo;
     L.push('\nLas dos reglas de conteo, que dan cifras distintas a propósito:');

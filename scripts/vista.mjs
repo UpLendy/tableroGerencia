@@ -58,6 +58,69 @@ const METAS_DE_DINERO = new Set([
   'ventas_mes', 'cartera_vencida', 'mas_90', 'concentracion_cartera',
 ]);
 
+/* ---------------------------------------------------------------------------
+ * QUÉ BLOQUES RECIBE EQUIPO: LOS DE ESTA LISTA, Y NINGUNO MÁS.
+ *
+ * Hasta el 27 de diciembre de 2026 era al revés: se mandaba todo menos lo que
+ * alguien se hubiera acordado de borrar. Se borraban cartera, cruce y Trello, y
+ * después se fueron colgando del corte la mora, los bloqueables, las ventas del
+ * día, la recompra, las tarifas... con los mismos clientes y los mismos pesos.
+ * Nadie los añadió a la lista de borrar y Equipo los recibió durante semanas.
+ *
+ * Ahora un bloque que nadie haya clasificado NO viaja, y además hace caer
+ * pruebas/vista-equipo.mjs, para que clasificarlo sea una decisión y no un
+ * olvido. Al añadir un bloque al corte, va en una de las dos listas.
+ * ------------------------------------------------------------------------- */
+export const BLOQUES_DE_EQUIPO = new Set([
+  /* el corte y sus cifras de volumen */
+  'corte', 'generado_en', 'origen', 'regla', 'fuente', 'periodo', 'sin_respuesta', 'tiempos_ms',
+  'meses', 'empresas', 'serie', 'serie_realineada', 'yoy', 'universo', 'salud', 'cursos',
+  'atribucion', 'calidad', 'calidadResumen', 'alertas',
+  /* vencimientos y renovación, en certificados y tasas */
+  'venc', 'venc60', 'mes_11', 'recompra', 'recompra_cerrada', 'cabecera', 'inactivas',
+  /* meses cerrados */
+  'meses_cerrados', 'meses_cerrados_registrados', 'cohortes_cerradas_registradas',
+  'deriva_meses_cerrados', 'meses_cerrados_que_cambiaron', 'deriva_historia',
+  /* las otras plataformas, y cómo se mide */
+  'tramites', 'alimentia', 'cencosud', 'canal_de_aviso', 'procedencia',
+  'metas', 'indicadores_39',
+  'vista', 'vista_nota',
+]);
+
+/** Los que son de Gerencia, con su motivo. */
+export const SOLO_GERENCIA = {
+  precioMedioObservado: 'precio',
+  cartera: 'lo que debe cada cliente',
+  cartera_listas: 'lo que debe cada cliente',
+  cartera_flujo: 'mora que entra y se recupera',
+  mora_45: 'lo que debe cada cliente',
+  bloqueables_60: 'lo que debe cada cliente',
+  conciliacion: 'lo facturado a cada empresa',
+  sin_facturar_desde: 'valor de la última factura',
+  espera_orden_compra: 'valor del servicio sin facturar',
+  ventas_diarias: 'ventas por cliente',
+  ventas_por_canal: 'ventas del mes',
+  participacion_por_linea: 'ventas por línea',
+  recompra_en_juego: 'tarifa pactada de cada empresa',
+  tarifas_tramites: 'tarifas del contrato de Cencosud',
+  meta_ventas: 'meta de ventas',
+  metas_por_mes: 'meta de ventas',
+  indicadores_39_detalle: 'cifras de ventas y de cartera',
+  campos_que_bpm_pide: 'cifras de cartera y de costos',
+  trello: 'carga de cada persona',
+  prioridades: 'las redacta una persona y pueden nombrar pesos',
+  narrativa: 'la redacta una persona y puede nombrar pesos',
+};
+
+/** El NIT identifica a un tercero y solo sirve para cruzar con Siigo. */
+const quitarNit = (nodo) => {
+  if (Array.isArray(nodo)) { nodo.forEach(quitarNit); return; }
+  if (!nodo || typeof nodo !== 'object') return;
+  for (const k of Object.keys(nodo)) {
+    if (/^nits?(_|$)/.test(k)) delete nodo[k]; else quitarNit(nodo[k]);
+  }
+};
+
 export function despojarParaEquipo(corte) {
   if (!corte || typeof corte !== 'object') return corte;
   const c = structuredClone(corte);
@@ -208,7 +271,7 @@ export function despojarParaEquipo(corte) {
        explican cuánto falta por repartir de la meta de ventas. */
     if (Array.isArray(c.metas.no_medibles)) {
       c.metas.no_medibles = c.metas.no_medibles
-        .filter((x) => !/margen|utilidad|rentabilidad|por l[íi]nea/i.test(x.indicador || ''));
+        .filter((x) => !/margen|utilidad|rentabilidad|valor|por l[íi]nea/i.test(x.indicador || ''));
       c.metas.resumen.no_medibles = c.metas.no_medibles.length;
     }
     /* Los medidos sin meta son, hoy, las ventas por linea: pesos de Gerencia.
@@ -229,6 +292,21 @@ export function despojarParaEquipo(corte) {
   delete c.prioridades;
   delete c.narrativa;
 
+  /* --------------------------------------------------------- procedencia
+     Las reglas de conteo son de volumen y la pantalla las explica al pie. De
+     dónde sale el dinero, con su valor de hoy, es de Gerencia. */
+  if (c.procedencia) c.procedencia = sin(c.procedencia, ['de_donde_sale_el_dinero']);
+
+  /* ----------------------------------------------------------- inactivas
+     El motivo del retiro lo escribe BPM a mano y trae NIT dentro del texto. */
+  if (c.inactivas && Array.isArray(c.inactivas.fuera_por_retiro)) {
+    c.inactivas.fuera_por_retiro = c.inactivas.fuera_por_retiro.map((x) => sin(x, ['motivo']));
+  }
+
+  /* Y al final, lo que de verdad cierra la puerta: solo pasa lo clasificado. */
+  for (const k of Object.keys(c)) if (!BLOQUES_DE_EQUIPO.has(k)) delete c[k];
+  quitarNit(c);
+
   return c;
 }
 
@@ -240,8 +318,21 @@ export function despojarParaEquipo(corte) {
  */
 export function fugasDeEquipo(corte) {
   const fugas = [];
-  const SOSPECHOSO = /(ingreso|precio|valor|recompra_potencial|facturad|pesos|cop)/i;
+  /* El 27 de diciembre de 2026 este detector no veia la mora ni las listas de
+     cartera: el dinero iba en «saldo», «vencido», «tarifa» y «cobro», y solo
+     buscaba «valor» e «ingreso». «cop» y «ventas» van como palabra suelta: por
+     trozos, «copias» y «ventana» sonarian a dinero. */
+  const TROZO = /(ingreso|precio|valor|recompra_potencial|facturad|pesos|saldo|tarifa|cobr[oa]|vencido|deuda|monto|costo|margen|a_favor|por_defecto|meta_del_mes)/i;
+  const PALABRA = /(^|_)(cop|ventas?|neta|bruta|debe)(_|$)/i;
+  const SOSPECHOSO = { test: (k) => TROZO.test(k) || PALABRA.test(k) };
   const PERMITIDO = /^(valor(es)?_(esperado|contado)|precioMedio_nota)$/;
+
+  /* La tabla de metas guarda en «valor» lo que mida cada indicador, casi nunca
+     pesos. Se perdona solo si la fila dice su unidad, no es de dinero y no es
+     una de las metas de Gerencia; sin unidad, solo si la cifra es pequena. */
+  const metaSinDinero = (o) => typeof o.clave === 'string' && typeof o.unidad === 'string'
+    && 'semaforo' in o && !METAS_DE_DINERO.has(o.clave) && !/peso|\$|cop/i.test(o.unidad)
+    && (o.unidad !== '' || Math.abs(Number(o.valor) || 0) < 1000);
 
   const mirar = (nodo, ruta) => {
     if (nodo === null || nodo === undefined) return;
@@ -250,7 +341,14 @@ export function fugasDeEquipo(corte) {
       return;
     }
     if (typeof nodo === 'object') {
-      for (const [k, v] of Object.entries(nodo)) mirar(v, ruta ? `${ruta}.${k}` : k);
+      for (const [k, v] of Object.entries(nodo)) {
+        if (k === 'valor' && metaSinDinero(nodo)) continue;
+        if (/^nits?(_|$)/.test(k) && v) {
+          fugas.push({ ruta: ruta ? `${ruta}.${k}` : k, motivo: 'documento de un tercero' });
+          continue;
+        }
+        mirar(v, ruta ? `${ruta}.${k}` : k);
+      }
       return;
     }
     const clave = ruta.split('.').pop().replace(/\[\d+\]$/, '');
@@ -259,6 +357,9 @@ export function fugasDeEquipo(corte) {
     }
     if (typeof nodo === 'string' && /\$\s?\d/.test(nodo)) {
       fugas.push({ ruta, valor: nodo.slice(0, 80), motivo: 'texto con una cifra en pesos' });
+    }
+    if (typeof nodo === 'string' && /\bNIT\s*:?\s*\d{6,}/i.test(nodo)) {
+      fugas.push({ ruta, motivo: 'texto con el NIT de un tercero' });
     }
   };
 
