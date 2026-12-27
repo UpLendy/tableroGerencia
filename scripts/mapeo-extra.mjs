@@ -80,6 +80,47 @@ export function citasDelPeriodo(carga) {
   return r;
 }
 
+/**
+ * P99 · las etapas de los últimos meses, juntas.
+ *
+ * Una mediana de varios meses no se puede sacar de las medianas de cada mes, y
+ * no se inventa: se publica la de cada mes. Lo que sí se combina bien es el
+ * promedio, ponderado por las completadas, y el máximo.
+ *
+ * Devuelve null si solo llegó el mes del corte: entonces no hay ventana.
+ */
+export function etapasDeLaVentana(m) {
+  const meses = Object.keys(m || {}).filter((k) => /^tr_tiempos(_\d+)?$/.test(k))
+    .map((k) => m[k] && m[k].datos).filter((d) => d && d.periodo)
+    .sort((a, b) => (a.periodo < b.periodo ? -1 : 1));
+  if (meses.length < 2) return null;
+
+  const porEtapa = new Map();
+  for (const d of meses) {
+    for (const e of d.detalle || []) {
+      const n = Number(e.completadas || 0);
+      if (!n) continue;
+      const x = porEtapa.get(e.etapa_id) || { etapa_id: e.etapa_id, nombre: e.nombre,
+        completadas: 0, suma_dias: 0, dias_max: 0, por_mes: [] };
+      x.nombre = e.nombre;                       // el nombre más reciente
+      x.completadas += n;
+      x.suma_dias += n * Number(e.dias_promedio || 0);
+      x.dias_max = Math.max(x.dias_max, Number(e.dias_max || 0));
+      x.por_mes.push({ periodo: d.periodo, completadas: n, dias_mediana: e.dias_mediana ?? null });
+      porEtapa.set(e.etapa_id, x);
+    }
+  }
+  const etapas = [...porEtapa.values()].map(({ suma_dias, ...x }) => ({
+    ...x, dias_promedio: Math.round((suma_dias / x.completadas) * 10) / 10,
+  })).sort((a, b) => b.dias_promedio - a.dias_promedio);
+  return {
+    desde: meses[0].periodo, hasta: meses[meses.length - 1].periodo,
+    meses_leidos: meses.length,
+    etapas,
+    sin_tiempo_transcurrido: etapas.filter((e) => e.dias_max === 0).length,
+  };
+}
+
 /** Trámites: lo que pide el bloque C sobre ingenieros. */
 export function armarTramites(m) {
   const carga = m.tr_carga && m.tr_carga.datos;
@@ -183,6 +224,8 @@ export function armarTramites(m) {
         Number(e.dias_max || 0) === 0).length,
       etapas_con_duracion_real: (tiempos.detalle || []).filter((e) =>
         Number(e.dias_mediana || 0) > 0).length,
+      /* P99 · las diez, y no solo las que se cerraron este mes. */
+      ventana: etapasDeLaVentana(m),
     } : null,
     retrabajo: retrabajo ? {
       eliminadas: retrabajo.etapas_eliminadas,

@@ -220,7 +220,10 @@ export const HERRAMIENTAS = {
       'hoy no se pueden informar, con el motivo de cada uno: la sede (existe en la base pero no ' +
       'la expone ningún endpoint, y está vacía en el 97 %) y el vendedor de la factura (sí se ' +
       'lee, y viene puesto en 9 de 4.057). Usar cuando pregunten por sede, sucursal, punto, ' +
-      'vendedor o ventas por vendedor: la respuesta NO es cero.',
+      'vendedor o ventas por vendedor: la respuesta NO es cero. Usar también cuando pregunten ' +
+      'por los tiempos de las etapas, el plazo de los trámites por grupo, los documentos por ' +
+      'corregir y su motivo, la tasa de éxito de las evaluaciones, los procesos pausados o la ' +
+      'complejidad de los trámites.',
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
       ['Plataforma de trámites', 'Alimentia', 'Calidad del dato', 'Universo',

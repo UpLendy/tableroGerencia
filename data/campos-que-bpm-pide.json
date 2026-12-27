@@ -231,7 +231,7 @@
       },
       "lo_que_si_se_puede_hacer": "Con lo que hay hoy se puede medir la recompra por COHORTE —que es lo que el tablero publica, con su ventana de gracia y su comprobacion por dos caminos— y la actividad por empresa de los ultimos tres meses. Lo que no se puede es la recompra por empresa a doce meses.",
       "lo_que_falta_confirmar": [
-        "Los cuatro cruces contables y los ocho indicadores por ingeniero no estan definidos en ningun anexo aprobado: hace falta saber cuales son los cuatro y cuales los ocho antes de construir nada."
+        "CORREGIDO el 2026-12-27: aqui decia que los indicadores por ingeniero no estaban definidos. Si lo estan, en la cotizacion COT-2026-TABLERO-01, seccion 05. Los cinco que faltan tienen cada uno su registro propio, en el punto N09. De los cuatro cruces contables, BPM remite a la seccion 03 de la misma cotizacion."
       ],
       "consultado_el": "2026-12-23",
       "fuente": "Medido contra el corte del 2026-12-23. No es una limitacion del calculo sino de la ventana que entrega la plataforma.",
@@ -352,6 +352,135 @@
       "consultado_el": "2026-12-23",
       "fuente": "Pliego del 2026-12-22 (P90) y auditoria del 2026-12-14 (7.5). Lectura de los tres archivos de empresas del repositorio.",
       "que_haria_falta": "Dos respuestas de BPM: que hace el boton, y de donde sale el contacto si la plataforma no lo da."
+    },
+    {
+      "id": "cumplimiento_del_plazo_por_grupo",
+      "punto_bpm": "N09",
+      "lo_que_pidio_bpm": "Cumplimiento del plazo por grupo (promesa 19)",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En la base de tramites, tabla solicitudes: fechaEntrada, fechaTerminacion y grupo (ALTA, MEDIO, BAJA). El PLAZO no existe en ninguna tabla.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "Son dos cosas distintas. Las fechas y el grupo existen, pero ningun endpoint los entrega: duracion-procesos da la mediana de todos los tramites juntos, sin grupo. Y para decir «cumplio» hace falta un plazo contra el que comparar, y no lo hay.",
+      "medido": {
+        "fecha": "2026-12-27",
+        "criterio": "Lectura del esquema de la base, de los servicios y del controlador de metricas de la plataforma de tramites (rama feat/metricas-tablero, 28380b1, del 8 de diciembre), y de las pantallas que llenan cada campo (rama fix/rendimiento, 9e4e723, del 23 de diciembre)",
+        "hallazgos": [
+          "fechaTerminacion es la fecha en que el tramite se cerro de verdad, no la fecha comprometida: la pone el sistema al completar la solicitud. No hay ningun campo de fecha limite.",
+          "La meta que BPM aprobo el 28 de noviembre para los tramites INVIMA dice «Sin meta en días. Solo alerta de tramites detenidos o por vencer».",
+          "El endpoint duracion-procesos ya sabe calcular el cumplimiento si se le pasa una meta en dias, pero una sola para todos, sin grupo.",
+          "El campo que la cotizacion llama «grupo» se llama «Prioridad» en la pantalla donde se crea la solicitud, y arranca en «Media»."
+        ]
+      },
+      "la_cifra_que_pidio_bpm_no_cuadra": "La cotizacion promete medir el cumplimiento de un plazo y la meta aprobada el 28 de noviembre dice que los tramites no tienen meta en dias. Sin plazo no hay cumplimiento que calcular.",
+      "lo_que_si_se_puede_hacer": "Los dias desde la entrada hasta el cierre POR GRUPO, que es lo que la cotizacion describe («entrada de la solicitud contra fecha de terminacion, por grupo»). Eso es duracion, no cumplimiento, y se publicaria con esa palabra.",
+      "lo_que_falta_confirmar": [
+        "Si BPM quiere fijar un plazo en dias por grupo. Hoy su decision aprobada es que no haya meta en dias, y las dos cosas no caben juntas."
+      ],
+      "consultado_el": "2026-12-27",
+      "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
+      "que_haria_falta": "Dos cosas. En la plataforma de tramites, que un endpoint entregue la duracion por grupo. De BPM, un plazo por grupo, o confirmar que se publica la duracion sin meta."
+    },
+    {
+      "id": "documentos_por_corregir_y_motivo",
+      "punto_bpm": "N09",
+      "lo_que_pidio_bpm": "Documentos por corregir y motivo (promesa 20)",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En la base de tramites, tabla documents: status, correctionRequired, rejectionReason y reviewNotes.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "Ningun endpoint entrega los documentos. Lo que el tablero publica como «retrabajo» son ETAPAS que se deshicieron, que es otra medida: no se renombra para que cuadre.",
+      "medido": {
+        "fecha": "2026-12-27",
+        "criterio": "Lectura del esquema de la base, de los servicios y del controlador de metricas de la plataforma de tramites (rama feat/metricas-tablero, 28380b1, del 8 de diciembre), y de las pantallas que llenan cada campo (rama fix/rendimiento, 9e4e723, del 23 de diciembre)",
+        "hallazgos": [
+          "El estado «REQUIERE_CORRECCION» existe en la base, pero ninguna de las dos pantallas de revision lo usa: solo ofrecen Aprobar y Rechazar. Contar los documentos con «correccion requerida» daria cero o casi cero aunque haya documentos devueltos. Lo que hay que contar son los RECHAZADOS.",
+          "En la revision de documentos de las VISITAS el motivo es obligatorio: sin escribirlo no deja rechazar.",
+          "En la revision de documentos de los TRAMITES INVIMA el boton Rechazar no pide motivo y no guarda ninguno.",
+          "Al reemplazar un documento rechazado, el sistema borra el motivo del rechazo. Solo se ve el de los que siguen rechazados hoy, no el historial.",
+          "El motivo es texto libre, sin lista de opciones: no se puede agrupar por causa sin leerlo uno por uno."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Con un endpoint nuevo: cuantos documentos estan rechazados hoy, de visitas y de tramites por separado, desde cuando, y cuantos llevan motivo escrito. El texto del motivo no se publicaria tal cual, porque es libre y puede nombrar personas.",
+      "lo_que_falta_confirmar": [
+        "Si BPM quiere una lista cerrada de motivos. Sin ella se sabe cuantos se devuelven, pero no por que en conjunto."
+      ],
+      "consultado_el": "2026-12-27",
+      "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
+      "que_haria_falta": "En la plataforma de tramites: un endpoint que cuente los documentos rechazados; que la pantalla de INVIMA pida el motivo al rechazar; y que el motivo no se borre al reemplazar el documento."
+    },
+    {
+      "id": "tasa_de_exito_de_evaluaciones",
+      "punto_bpm": "N09",
+      "lo_que_pidio_bpm": "Tasa de exito de evaluaciones (promesa 21)",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En la base de tramites, tabla evaluations: successRate, de 0 a 100, una por cita.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "Ningun endpoint la entrega. El dato existe y se calcula solo: es el unico de los cinco al que no le falta ninguna definicion para publicarse.",
+      "medido": {
+        "fecha": "2026-12-27",
+        "criterio": "Lectura del esquema de la base, de los servicios y del controlador de metricas de la plataforma de tramites (rama feat/metricas-tablero, 28380b1, del 8 de diciembre), y de las pantallas que llenan cada campo (rama fix/rendimiento, 9e4e723, del 23 de diciembre)",
+        "hallazgos": [
+          "La calcula la pantalla de registro de visita: puntos obtenidos sobre puntos posibles, sin contar los puntos marcados «no aplica».",
+          "Es de las VISITAS, no de los tramites INVIMA: cada evaluacion cuelga de una cita.",
+          "El sistema valida que este entre 0 y 100 y no deja crear dos evaluaciones para la misma cita."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Con un endpoint nuevo: la mediana y el numero de evaluaciones del mes, por tipo de visita y por ingeniero.",
+      "lo_que_falta_confirmar": [
+        "Si las asesorias y capacitaciones deben entrar en la tasa. El diagnostico de la plataforma de noviembre anoto que tambien exigen llenar la lista de chequeo de auditoria, que no corresponde a lo que se hizo, y eso ensuciaria el promedio. Por eso conviene publicarla separada por tipo de visita."
+      ],
+      "consultado_el": "2026-12-27",
+      "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
+      "que_haria_falta": "En la plataforma de tramites, un endpoint que entregue las evaluaciones del periodo. Nada de BPM para empezar."
+    },
+    {
+      "id": "procesos_pausados_y_antiguedad",
+      "punto_bpm": "N09",
+      "lo_que_pidio_bpm": "Procesos pausados y su antiguedad (promesa 22)",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En la base de tramites, tabla procesos: el estado PAUSADO. La fecha en que se pauso no existe en ninguna tabla.",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "El endpoint cuenta los pausados DENTRO de los abiertos y entrega un solo numero, asi que no se pueden separar. Y aunque se separaran, hoy no hay por donde pausar un tramite.",
+      "medido": {
+        "fecha": "2026-12-27",
+        "criterio": "Lectura del esquema de la base, de los servicios y del controlador de metricas de la plataforma de tramites (rama feat/metricas-tablero, 28380b1, del 8 de diciembre), y de las pantallas que llenan cada campo (rama fix/rendimiento, 9e4e723, del 23 de diciembre)",
+        "hallazgos": [
+          "Ninguna pantalla de la plataforma pausa un tramite: la palabra no aparece en el codigo de las pantallas. El estado solo se puede poner llamando al servidor directamente.",
+          "La cotizacion mide la antiguedad «desde su ultima actualizacion». Esa fecha cambia con cualquier edicion del tramite, de modo que corregir una nota pondria el contador en cero.",
+          "duracion-procesos suma los estados PROCESO y PAUSADO en «abiertos_hoy»."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Lo que hoy responde a la misma pregunta —que esta detenido y nadie esta mirando— es la lista de etapas abiertas que ya pasaron la mediana de su propia etapa, con sus dias. La plataforma entrega las 20 mas viejas.",
+      "lo_que_falta_confirmar": [
+        "Si BPM usa la pausa de verdad en su trabajo. Si no la usa, el indicador saldria siempre en cero y no diria nada."
+      ],
+      "consultado_el": "2026-12-27",
+      "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
+      "que_haria_falta": "En la plataforma de tramites: un boton para pausar y reanudar, un campo con la fecha de la pausa, y que el endpoint entregue los pausados aparte. Los tramites pausados antes de crear ese campo no tendrian fecha."
+    },
+    {
+      "id": "mezcla_de_complejidad",
+      "punto_bpm": "N09",
+      "lo_que_pidio_bpm": "Mezcla de complejidad (promesa 23)",
+      "existe_en_la_plataforma": true,
+      "donde_vive": "En la base de tramites, tabla solicitudes: asignacion (cinco secciones) y grupo (ALTA, MEDIO, BAJA).",
+      "motivo": "no_expuesto",
+      "por_que_el_tablero_no_lo_informa": "Ningun endpoint entrega ni la seccion ni el grupo: carga-ingenieros cuenta los tramites abiertos de cada uno sin decir de que tipo son.",
+      "medido": {
+        "fecha": "2026-12-27",
+        "criterio": "Lectura del esquema de la base, de los servicios y del controlador de metricas de la plataforma de tramites (rama feat/metricas-tablero, 28380b1, del 8 de diciembre), y de las pantallas que llenan cada campo (rama fix/rendimiento, 9e4e723, del 23 de diciembre)",
+        "hallazgos": [
+          "La cotizacion llama «grupo de complejidad» a un campo que en la pantalla se llama «Prioridad» (Alta, Media, Baja). Quien lo llena esta diciendo que tan urgente es, no que tan dificil es.",
+          "La pantalla arranca en «Media» y en «Importados - Alimentos». Un tramite creado sin tocar esas listas queda ahi, y no se distingue de uno clasificado a proposito.",
+          "La seccion si es una clasificacion real del tramite: importados de alimentos, importados de bebidas, importados PH, marca propia y perecederos."
+        ]
+      },
+      "lo_que_si_se_puede_hacer": "Con un endpoint nuevo: los tramites abiertos de cada ingeniero repartidos por SECCION, y al lado por prioridad, llamandola prioridad.",
+      "lo_que_falta_confirmar": [
+        "Si para BPM «Prioridad» y complejidad son lo mismo. Si no lo son, el campo de complejidad no existe y hay que crearlo."
+      ],
+      "consultado_el": "2026-12-27",
+      "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
+      "que_haria_falta": "En la plataforma de tramites, que carga-ingenieros entregue el reparto por seccion y por grupo. De BPM, decir si la prioridad sirve como complejidad."
     }
   ]
 }

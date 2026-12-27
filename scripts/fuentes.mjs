@@ -41,14 +41,26 @@ export const EMPRESAS_DEMO_ALIMENTIA = new Set([
   '87cd3b5e-0f76-4871-b561-c0e57409fbc2',
 ]);
 
+/** P99 · cuántos meses de tiempos por etapa se leen, contando el del corte.
+ *  tiempos-etapa solo devuelve las etapas que se COMPLETARON en el mes pedido.
+ *  Con un mes se veían 6 o 7 de las 10 y parecía que a las otras les faltaban
+ *  las fechas; lo que faltaba era preguntar por los meses anteriores. */
+export const MESES_DE_ETAPAS = 6;
+
 /** Llamados de trámites para un periodo. */
 export function llamadasTramites(periodo) {
   const [year, month] = periodo.split('-').map(Number);
+  const anteriores = Array.from({ length: MESES_DE_ETAPAS - 1 }, (_, i) => {
+    const d = new Date(Date.UTC(year, month - 2 - i, 1));
+    return { nombre: `tr_tiempos_${i + 1}`, ruta: 'tiempos-etapa',
+             params: { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 } };
+  });
   return [
     { nombre: 'tr_carga',     ruta: 'carga-ingenieros',  params: { year, month } },
     { nombre: 'tr_tiempos',   ruta: 'tiempos-etapa',     params: { year, month } },
     { nombre: 'tr_retrabajo', ruta: 'retrabajo',         params: { year, month } },
     { nombre: 'tr_duracion',  ruta: 'duracion-procesos', params: { year, month } },
+    ...anteriores,
   ];
 }
 

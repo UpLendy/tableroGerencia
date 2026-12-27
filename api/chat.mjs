@@ -491,31 +491,44 @@ export function fichaDelCorte(c) {
       (i.detalle || []).forEach((f) => L.push(`  · ${f.nombre}: ${nf(f.solicitudes_abiertas)} abiertas, ${nf(f.citas_periodo)} citas, avance ${nf(f.avance_promedio)}`));
     }
     if (d) L.push(`- Procesos abiertos hoy ${nf(d.abiertos)}, cerrados en el periodo ${nf(d.cerrados)}. Mediana hasta cerrar ${nf(d.dias_mediana)} días, el 10 % más lento pasa de ${nf(d.dias_p90)}.`);
-    if (rt) L.push(`- Retrabajo: ${nf(rt.eliminadas)} etapas deshechas de ${nf(rt.iniciadas)} iniciadas.`);
+    if (rt) L.push(`- Retrabajo: ${nf(rt.eliminadas)} etapas deshechas de ${nf(rt.iniciadas)} iniciadas. `
+      + 'OJO: es trabajo que se deshizo, NO documentos por corregir ni su motivo, que es otra medida y hoy no llega (N09).');
     if (e) {
-      /* Decía «5 de 10 no registran duración. Solo 0 mide tiempo real», y
-         puesto así parece que el tablero se contradice: si cinco no
-         registran, cinco deberían. Las dos cifras eran ciertas y faltaba la
-         de en medio, que es la que lo explica: hay etapas que registran a
-         veces, y una mediana de cero sobre un registro intermitente no es
-         una mediana de nada. */
-      {
-        const total = (e.detalle || []).length;
-        const nunca = Number(e.etapas_sin_registro) || 0;
-        const siempre = Number(e.etapas_con_duracion_real) || 0;
-        const aVeces = Math.max(0, total - nunca - siempre);
-        L.push(
-          `- Etapas: de ${nf(total)}, ${nf(nunca)} NUNCA registran duración —se abren y cierran en el mismo ` +
-            `instante, así que su cero no significa rapidez sino ausencia de registro—, ${nf(aVeces)} lo ` +
-            `registran A VECES y ${nf(siempre)} lo hacen SIEMPRE. ` +
-            (siempre === 0
-              ? 'Ninguna mide el tiempo de forma fiable, de modo que las medianas de esta sección no se pueden afirmar como duraciones reales.'
-              : 'Solo esas miden tiempo real.'),
-        );
-      }
+      /* P99 · esta frase leia «etapas_sin_registro» y «no_registra», que
+         dejaron de existir en diciembre, y por eso decia «0 NUNCA registran, 5
+         A VECES y 2 SIEMPRE». BPM lo cito tal cual en su pliego del 24. Ademas
+         es falso: las fechas estan; lo que vale cero es el tiempo entre ellas.
+         El motivo largo esta en armarTramites(), en mapeo-extra.mjs. */
+      const cuantas = (e.detalle || []).length;
+      L.push(`- Etapas completadas en ${t.periodo}: ${nf(cuantas)} distintas, con su fecha de inicio y de `
+        + `cierre (la plataforma solo entrega las que tienen las dos). En ${nf(e.etapas_con_duracion_cero)} entre una `
+        + 'fecha y otra no llega a pasar ni una décima de día: su cero no significa rapidez ni que falte la fecha, '
+        + 'sino que se marcaron de corrido.');
       (e.detalle || []).forEach((x) =>
-        L.push(`  · ${x.nombre}: mediana ${nf(x.dias_mediana)} d, máximo ${nf(x.dias_max)} d, ${nf(x.completadas)} completadas${x.no_registra ? ' [no registra duración]' : x.registro_mixto ? ' [registro mixto]' : ''}`),
+        L.push(`  · ${x.nombre}: mediana ${nf(x.dias_mediana)} d, máximo ${nf(x.dias_max)} d, ${nf(x.completadas)} completadas`
+          + (x.duracion_cero ? ' [inicio y cierre marcados de corrido]'
+            : x.mayoria_instantanea ? ' [la mitad o más, marcadas de corrido]' : '')),
       );
+      const v = e.ventana;
+      if (v && (v.etapas || []).length) {
+        L.push(`- LAS ETAPAS CON FECHAS, DE ${v.desde} A ${v.hasta} (P99): ${nf(v.etapas.length)} etapas distintas con `
+          + 'inicio y cierre. La lista de arriba es más corta porque la plataforma solo entrega las que se '
+          + 'completaron en ese mes; no es que a las demás les falten fechas. En '
+          + `${nf(v.sin_tiempo_transcurrido)} no pasó tiempo entre inicio y cierre en ningún caso de la ventana.`);
+        for (const x of v.etapas) {
+          L.push(`  · ${x.nombre}: ${nf(x.completadas)} completadas, promedio ${nf(x.dias_promedio)} d, máximo `
+            + `${nf(x.dias_max)} d · mediana por mes: `
+            + x.por_mes.map((p) => `${p.periodo} ${nf(p.dias_mediana)} d (${nf(p.completadas)})`).join(', '));
+        }
+        L.push('- Cuándo se marca cada etapa lo define BPM. Mientras se marquen de corrido al cerrar el trámite, '
+          + 'estos días miden cuándo se marcó la casilla y no cuánto duró el trabajo.');
+      }
+      /* N25 · el identificador que pidio BPM para corregir el nombre. */
+      const errada = [...(e.detalle || []), ...((v && v.etapas) || [])].find((x) => /INVMAGIL/.test(x.nombre || ''));
+      if (errada) {
+        L.push(`- NOMBRE MAL ESCRITO (N25): «${errada.nombre}» viene así de la plataforma de trámites. Es la fila `
+          + `con identificador ${errada.etapa_id} de la tabla de etapas, y se corrige allí.`);
+      }
       /* Esta linea se escribe SIEMPRE, tambien cuando es cero. Callar un cero
          invita a rellenarlo: preguntado por los tramites sin asignar, el chat
          contesto «9» sumando las cuentas de ingeniero sin carga, que es otra
@@ -531,6 +544,16 @@ export function fichaDelCorte(c) {
         + 'trámites sin asignar, la respuesta es la línea de arriba, nunca el número de '
         + 'cuentas sin carga.');
     }
+  }
+
+  /* N09 · los que pide la COT y no salen, dichos donde se pregunta por los
+     ingenieros. Salen del registro: si se quita uno de alli, deja de decirse. */
+  const deN09 = ((c.campos_que_bpm_pide || {}).campos || []).filter((x) => /\bN09\b/.test(x.punto_bpm || ''));
+  if (c.tramites && deN09.length) {
+    L.push(`- INDICADORES DE INGENIEROS QUE HOY NO SE PUEDEN DAR (N09): `
+      + deN09.map((x) => x.lo_que_pidio_bpm).join(' · ')
+      + '. NO son cero: la plataforma de trámites no los entrega. El motivo de cada uno está en «Campos que '
+      + 'BPM pidió y que hoy NO se pueden informar».');
   }
 
   if (c.alimentia) {
@@ -1853,7 +1876,7 @@ export function fichaDelCorte(c) {
       const md = x.medido;
       if (md) {
         L.push(`- MEDIDO FUERA DEL TABLERO el ${md.fecha}, con este criterio: ${md.criterio}.`);
-        L.push(`- Resultado: ${nf(md.total)} en total`
+        if (md.total != null) L.push(`- Resultado: ${nf(md.total)} en total`
           + (md.por_canal
             ? ` · empresa ${nf(md.por_canal.empresa)} · particular ${nf(md.por_canal.particular)}`
             : '') + '.');
