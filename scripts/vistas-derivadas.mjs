@@ -137,6 +137,31 @@ export function nombreDeTercero(empresas, nit, nombre, ocultar = false) {
   };
 }
 
+/** Vacia, «No aplica» o «n/a»: Siigo no dio un nombre que sirva. */
+const sinNombreUtil = (x) => {
+  const t = String(x || '').trim();
+  return !t || /^(no aplica|n\/?a\.?)$/i.test(t);
+};
+
+/**
+ * N08 · el cliente tal como lo nombra la CARTERA, o null.
+ *
+ * Las ventas por dia salen de las facturas, y la factura de Siigo trae el NIT
+ * del cliente pero no siempre su nombre. La cartera si lo tiene, porque lo
+ * resuelve contra el maestro de terceros. El 24 de diciembre de 2026 BPM vio a
+ * Cencosud como «Sin razon social» en el ranking del dia y con su nombre en la
+ * cartera del mismo corte: el ranking solo miraba el cruce, y Cencosud no esta
+ * en el cruce.
+ *
+ * Es un nombre de Siigo, no uno rescatado de la plataforma, asi que quien lo
+ * use NO debe decir que falta corregirlo alli. Se devuelve la fila entera
+ * porque trae `es_persona_natural`, que decide si se puede publicar (P70).
+ */
+export function terceroEnCartera(cartera, nit) {
+  const detalle = (cartera && cartera.detalle) || [];
+  return detalle.find((d) => !sinNombreUtil(d.nombre) && mismoNit(d.nit, nit)) || null;
+}
+
 export function listasDeCartera(cartera, excluir = null, empresas = null) {
   const c = cartera || {};
   const detalle = Array.isArray(c.detalle) ? c.detalle : [];
@@ -676,6 +701,29 @@ export function mismoNit(a, b) {
 }
 
 /**
+ * N08 · las empresas que la plataforma tiene registradas mas de una vez.
+ *
+ * Almacafe esta dos veces: 860010973 y 8600109734, que es el mismo NIT con su
+ * digito de verificacion pegado. Cada ficha lleva sus certificaciones, asi que
+ * una parecia parada mientras la otra seguia certificando.
+ *
+ * SE AVISA, NO SE UNEN. Sumarlas aqui taparia un dato que hay que corregir en
+ * la plataforma, y BPM trata a Almacafe por cuenta. Para juntar dos codigos a
+ * proposito esta UNIFICAR, en mapeo.mjs, que es una lista escrita a mano.
+ *
+ * @returns {Array<Array>} grupos de dos o mas empresas con el mismo NIT
+ */
+export function empresasConMismoNit(empresas) {
+  const grupos = [];
+  for (const e of (Array.isArray(empresas) ? empresas : [])) {
+    if (!e || !e.nit) continue;
+    const g = grupos.find((x) => x.some((y) => mismoNit(y.nit, e.nit)));
+    if (g) g.push(e); else grupos.push([e]);
+  }
+  return grupos.filter((g) => g.length > 1);
+}
+
+/**
  * ¿El directorio sirve para traducir?
  *
  * Existir no es lo mismo que servir: el directorio se escribio una vez VACIO,
@@ -838,10 +886,15 @@ export function recompraEnJuego(corte, anexos) {
 
   const filas = [];
   let sinTarifa = 0, personasSinTarifa = 0;
+  const listaSinTarifa = [];
   for (const e of lista) {
     const personas = n(e.vencen);
     const tarifa = anexos ? tarifaDe(anexos, e.nombre) : null;
-    if (tarifa === null) { sinTarifa++; personasSinTarifa += personas; continue; }
+    if (tarifa === null) {
+      sinTarifa++; personasSinTarifa += personas;
+      listaSinTarifa.push({ codigo: e.codigo, nombre: e.nombre, personas });
+      continue;
+    }
     filas.push({ codigo: e.codigo, nombre: e.nombre, personas, tarifa, valor: personas * tarifa });
   }
   filas.sort((a, b) => b.valor - a.valor);
@@ -862,6 +915,8 @@ export function recompraEnJuego(corte, anexos) {
     valor: valorado,
     personas_valoradas: personasValoradas,
     empresas_valoradas: filas.length,
+    vencen_en_total: n(venc.total),
+    sin_empresa: sinEmpresa,
     empresas_en_la_lista: lista.length,
     lista_completa: completa,
     es_un_piso: true,
@@ -877,6 +932,7 @@ export function recompraEnJuego(corte, anexos) {
         + 'Las demás no se valoran. Esta cifra es un piso, nunca el total.',
     sin_tarifa: sinTarifa
       ? { empresas: sinTarifa, personas: personasSinTarifa,
+          lista: listaSinTarifa.sort((a, b) => b.personas - a.personas),
           nota: (sinTarifa === 1
             ? `Una empresa tiene ${personasSinTarifa} vencimientos y no tiene tarifa pactada`
             : `${sinTarifa} empresas tienen ${personasSinTarifa} vencimientos y no tienen tarifa pactada`)
@@ -1158,8 +1214,9 @@ export function mesOnce(venc30, venc60) {
  * ------------------------------------------------------------------------- */
 
 /** @param porDia  cartera.facturado_por_dia
- *  @param empresas  la lista conciliada, para resolver nombres (nunca el corte) */
-export function ventasDiarias(porDia, { hasta = null, empresas = null, dias = 30, top = 10 } = {}) {
+ *  @param empresas  la lista conciliada, para resolver nombres (nunca el corte)
+ *  @param cartera   data/cartera.json, que nombra a quien la factura no nombra */
+export function ventasDiarias(porDia, { hasta = null, empresas = null, cartera = null, dias = 30, top = 10 } = {}) {
   const todos = Object.keys(porDia || {}).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
   if (!todos.length) {
     return { no_medible: 'La cartera todavia no trae la facturacion por dia. Aparece en el '
@@ -1185,7 +1242,13 @@ export function ventasDiarias(porDia, { hasta = null, empresas = null, dias = 30
      cobrar, asi que el nombre de una persona natural no cumple ninguna
      funcion y no se publica. Se dice cuanto compro, sin decir quien es. */
   const nombrar = (c) => {
-    const tapar = ocultarDocumento({ nit: c.nit, nombre: c.nombre });
+    /* Si la factura vino sin nombre, manda el de la cartera, y con el su marca
+       de persona natural: rescatar un nombre no puede publicar a una persona. */
+    const enCartera = sinNombreUtil(c.nombre) ? terceroEnCartera(cartera, c.nit) : null;
+    const nombre = enCartera ? enCartera.nombre : c.nombre;
+    const tapar = ocultarDocumento(enCartera
+      ? { nit: c.nit, nombre, es_persona_natural: enCartera.es_persona_natural }
+      : { nit: c.nit, nombre });
     if (tapar) {
       return {
         nit: null,
@@ -1194,7 +1257,7 @@ export function ventasDiarias(porDia, { hasta = null, empresas = null, dias = 30
         documento_oculto: true,
       };
     }
-    return { nit: c.nit, ...nombreDeTercero(empresas, c.nit, c.nombre, false) };
+    return { nit: c.nit, ...nombreDeTercero(empresas, c.nit, nombre, false) };
   };
   const ranking = (claves) => {
     const suma = new Map();

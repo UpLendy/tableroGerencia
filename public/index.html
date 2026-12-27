@@ -1095,7 +1095,7 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
       <div><b>Ticket promedio.</b> Ingreso a precio de lista dividido por personas distintas, no por certificaciones.</div>
       <div><b>Canal empresa / particular.</b> Empresa cuando el usuario tiene código de referido de una empresa; particular cuando no lo tiene o tiene el código genérico de BPM.</div>
       <div><b>Vencimiento.</b> Certificado activo cuya fecha cumple doce meses dentro de los próximos treinta días.</div>
-      <div><b>Recompra potencial.</b> Vencimientos por el precio de lista. Es un techo, no un pronóstico: supone que todos renuevan.</div>
+      <div><b>Recompra potencial.</b> Vencimientos de cada empresa por su tarifa pactada. Supone que todos renuevan, y deja sin valorar a los particulares y a las empresas sin tarifa.</div>
       <div><b>Tasa de renovación.</b> De los certificados que cumplieron un año en un periodo, qué parte se renovó dentro de la vigencia o de los días de gracia. Mira hacia adelante, desde una cohorte que vence. Solo se puede afirmar cuando la ventana de esa cohorte ya cerró.</div>
       <div><b>Recurrencia de clientes.</b> De los clientes que compraron en el periodo, qué parte ya había comprado antes. Mira hacia atrás, desde los que compran. Es la medida que usa el entorno de gestión del conocimiento y no es comparable con la anterior: responden preguntas distintas y dan números distintos sin contradecirse.</div>
       <div><b>Índice de salud.</b> Promedio simple de los cuatro componentes. Cada componente tiene su fórmula escrita en el tablero, al lado de su barra.</div>
@@ -1841,7 +1841,7 @@ function renderVenc(){
   datos.forEach((d,i)=>{
     const h=Math.max(3,d[1]/max*alto), x=x0+i*(bw+gap);
     const b=barV(g,x,base-h,bw,h,d[2]);
-    bindTip(b,`<b>${esc(d[0])}</b>${nf(d[1])} certificados · ${pc(d[1]/v.total*100)} del total<br>${cop(d[1]*CORTE.precioMedioObservado)} a la tarifa media observada`,g);
+    bindTip(b,`<b>${esc(d[0])}</b>${nf(d[1])} certificados · ${pc(d[1]/v.total*100)} del total`,g);
     mk(g,'text',{x:x+bw/2,y:base-h-9,'text-anchor':'middle',class:'vl'}).textContent=nf(d[1]);
     mk(g,'text',{x:x+bw/2,y:base+17,'text-anchor':'middle',class:'ax'}).textContent=i?'Particulares':'Con empresa';
     mk(g,'text',{x:x+bw/2,y:base+32,'text-anchor':'middle',class:'ax'}).textContent=pc(d[1]/v.total*100);
@@ -1999,7 +1999,7 @@ function renderVencSemanas(){
     const esPico = x.vencen===max;
     const b=barV(g,px,base-h,bw,h,esPico?'var(--s2)':'var(--r3)');
     bindTip(b,`<b>Semana ${esc(x.semana)}</b>${nf(x.vencen)} certificados vencen<br>`+
-      `${pc(x.vencen/CORTE.venc.total*100)} de la cola · ${cop(x.vencen*CORTE.precioMedioObservado)}`,g);
+      `${pc(x.vencen/CORTE.venc.total*100)} de la cola`,g);
     mk(g,'text',{x:px+bw/2,y:base-h-8,'text-anchor':'middle',class:'vl'}).textContent=nf(x.vencen);
     const t=mk(g,'text',{x:px+bw/2,y:base+16,'text-anchor':'middle',class:'ax'});
     t.textContent=x.semana.replace(/^\d{4}-W/,'sem ');
@@ -3099,8 +3099,11 @@ function renderRecompra(){
         `vencen en ${esc(r.periodo)} · se puede medir desde el ${esc(r.ventana_cierra)}`) +
       tarjeta('Han renovado hasta hoy', nf(renov(r)),
         `${nf(r.ventana_dias_corridos)} de ${nf(r.ventana_dias_totales)} días de ventana`) +
-      tarjeta('Recompra en juego', cop((r.elegibles||0)*CORTE.precioMedioObservado),
-        'si no renovara ninguno de los que faltan');
+      (()=>{ const j=CORTE.recompra_en_juego;
+        return j&&!j.no_medible&&j.personas_valoradas
+          ? tarjeta('Recompra en juego', cop(j.valor),
+              `${nf(j.personas_valoradas)} que vencen en ${nf(j.ventana_dias)} días, a tarifa pactada`)
+          : ''; })();
   }else{
     const t = pct(r);
     const rv = r.en_revision;
@@ -3112,7 +3115,7 @@ function renderRecompra(){
         color(t)) +
       tarjeta('No renovaron', nf(r.no_renovaron),
         hayNum(r.no_renovaron)
-          ? `${cop(r.no_renovaron*CORTE.precioMedioObservado)} que no volvieron`
+          ? 'certificaciones que no volvieron'
           : 'sin dato en este periodo') +
       tarjeta('Renovaron a tiempo', nf(r.renovaron_a_tiempo), 'antes de que venciera') +
       tarjeta('Renovaron tarde', nf(r.renovaron_tarde),
@@ -3714,16 +3717,14 @@ function pintarTextosDelCorte(){
     const lim=new Date(Date.parse(v.corte+'T00:00:00Z')+ (v.ventana_dias||30)*864e5);
     $('vencTit').innerHTML=
       `<b>${nf(v.total)}</b> certificados vencen antes del ${fechaLarga(lim.toISOString().slice(0,10))}`;
-    /* A precio observado, no a $20.000 planos: la tarifa plana fue justo la
-       corrección que pidió la Dirección el 2 de noviembre. */
-    const pm=CORTE.precioMedioObservado;
-    /* «Precio observado» no estaba definido en ninguna parte. Es el valor a
-       precio de lista del último mes dividido por sus certificaciones: el
-       promedio que de hecho se cobró, no una tarifa de lista. Se declara. */
-    $('vencSub').textContent = pm
-      ? `Recompra potencial: ${cop(v.total*pm)} · a ${cop(pm)} por certificación, `+
-        `que es el promedio observado del último mes (valor a precio de lista dividido por certificaciones)`
-      : 'Recompra potencial: pendiente del precio observado';
+    /* N08 · con la tarifa pactada de cada empresa, no con un promedio para
+       todas. La primera pintada sale del corte publicado, que no trae las
+       tarifas: ahí se calla en vez de enseñar otra cifra. */
+    const j=CORTE.recompra_en_juego;
+    $('vencSub').textContent = j&&!j.no_medible&&j.personas_valoradas
+      ? `Recompra en juego: ${cop(j.valor)} con la tarifa pactada, sobre ${nf(j.personas_valoradas)} `+
+        `de las ${nf(j.vencen_en_total)}. Es un piso: el resto no tiene tarifa pactada.`
+      : '';
   }
 
   /* Decía «42 % de los vencimientos corporativos», fijo. El dato da 37,3 %. */

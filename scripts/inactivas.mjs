@@ -17,7 +17,7 @@
  * ------------------------------------------------------------------------- */
 
 import { mesCerrado } from './mes-cerrado.mjs';
-import { estaRetirada } from './vistas-derivadas.mjs';
+import { estaRetirada, empresasConMismoNit } from './vistas-derivadas.mjs';
 
 export const REGLA = 'inactivas-v1';
 
@@ -227,6 +227,26 @@ export function clasificar(corte, { retirados = null, anexos = null, historia = 
     });
   }
 
+  /* N08 · LA MISMA EMPRESA CON DOS FICHAS.
+   *
+   * «Almacafé Armenia» salia en riesgo y la otra ficha del mismo NIT habia
+   * certificado en diciembre: mandaba a llamar por perdido a un cliente que
+   * seguia comprando. Si otra ficha del mismo NIT esta activa, esta no va a la
+   * lista de llamadas. No se borra: se nombra aparte, con las dos fichas. */
+  const cubiertas = [];
+  for (const grupo of empresasConMismoNit(c.empresas)) {
+    const suyas = filas.filter((f) => grupo.some((e) => e.codigo === f.codigo));
+    const viva = suyas.find((f) => f.tramo === 'activa');
+    if (!viva) continue;
+    for (const f of suyas) {
+      if (f.tramo === 'activa') continue;
+      cubiertas.push({ codigo: f.codigo, nombre: f.nombre, ultima_compra: f.ultima_compra,
+        otra_ficha: { codigo: viva.codigo, nombre: viva.nombre, ultima_compra: viva.ultima_compra } });
+      f.tramo = 'activa'; f.tramo_nombre = 'Activa';
+      f.activa_por_otra_ficha = viva.codigo;
+    }
+  }
+
   /* El ranking: primero las que llevan más tiempo paradas, y a igualdad de
      tiempo, las que más certificaban. Es el orden para llamar. */
   const peso = { critica: 0, inactiva: 1, en_riesgo: 2, activa: 3 };
@@ -266,6 +286,7 @@ export function clasificar(corte, { retirados = null, anexos = null, historia = 
        este vacia: una lista que solo aparece cuando hay algo no distingue
        «ninguna retirada» de «nadie aplico el filtro». */
     fuera_por_retiro: fueraPorRetiro,
+    activas_por_otra_ficha: cubiertas,
     nota_retirados: fueraPorRetiro.length
       ? `${fueraPorRetiro.length} empresa(s) no entran por estar retiradas: `
         + fueraPorRetiro.map((x) => x.nombre).join(', ') + '.'

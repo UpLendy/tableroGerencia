@@ -378,9 +378,9 @@ export const NO_MEDIBLES = [
     por_que: 'El corte publica el detalle por empresa de los últimos tres meses, no de los últimos doce. '
            + 'La serie larga por empresa existe en la plataforma: hay que publicarla en el corte, y es un cambio del tablero, no un dato que falte de BPM.' },
   { indicador: 'Valor de la recompra en juego',
-    por_que: 'Lo que está en juego ya se puede valorar con las tarifas del anexo, pero solo sobre las diez '
-           + 'empresas con más vencimientos que publica el corte, así que sería un piso y no el total. '
-           + 'Y el porcentaje recuperado no se puede medir hasta que cierre la ventana de 120 días.' },
+    por_que: 'Lo que está en juego SÍ se publica, valorado con la tarifa pactada de cada empresa: está en '
+           + 'los vencimientos. Es un piso, porque los particulares y las empresas sin tarifa no se valoran. '
+           + 'Lo que falta es lo recuperado: el porcentaje recuperado no se puede medir hasta que cierre la ventana de 120 días.' },
 ];
 
 /** El color de un valor contra su meta. */

@@ -17,7 +17,7 @@
 import { traerTodasLasFuentes } from '../scripts/llamadas.mjs';
 import { armarConCerrados } from '../scripts/construir.mjs';
 import { despojarParaEquipo } from '../scripts/vista.mjs';
-import { nombreDeTercero, ocultarDocumento } from '../scripts/vistas-derivadas.mjs';
+import { nombreDeTercero, ocultarDocumento, terceroEnCartera, empresasConMismoNit } from '../scripts/vistas-derivadas.mjs';
 import { rolDe, veTodo } from '../scripts/sesion.mjs';
 import { leerCartera, leerCarteraAyer, leerConciliacion, leerTrello, leerCencosud, leerAnexos, leerCamposQueBpmPide, leerDerivaHistoria, leerHistoriaEmpresas, leerMetas, leerNoSeBloquean, leerVigilante, leerIndicadores39, leerMesesCerrados } from '../scripts/datos.mjs';
 import { adjuntarCartera, adjuntarTrello, adjuntarCencosud, adjuntarMetas, adjuntarReferencias, adjuntarVistas } from '../scripts/alertas.mjs';
@@ -226,8 +226,20 @@ export function fichaDelCorte(c) {
   if (c.venc) {
     L.push(`\n## Vencimientos próximos ${nf(c.venc.ventana_dias)} días (medidos el ${c.venc.corte})`);
     L.push(`- Total ${nf(c.venc.total)}: ${nf(c.venc.emp)} vinculados a empresa y ${nf(c.venc.par)} particulares.`);
-    if (c.precioMedioObservado)
-      L.push(`- Precio observado por certificación: ${cop(c.precioMedioObservado)}. Recompra potencial ${cop(c.venc.total * c.precioMedioObservado)}.`);
+    /* N08 · aqui se multiplicaba el total por el precio promedio. La tarifa es
+       de cada empresa; el promedio se queda como referencia y no valora nada. */
+    if (c.precioMedioObservado) {
+      const j = c.recompra_en_juego;
+      if (j && !j.no_medible && j.personas_valoradas) {
+        L.push(`- VALOR DE LA RECOMPRA: ${cop(j.valor)}, con la TARIFA PACTADA de cada empresa, sobre `
+          + `${nf(j.personas_valoradas)} de las ${nf(j.vencen_en_total)} que vencen. Es un piso: el detalle y `
+          + 'lo que queda sin valorar están en «Lo que está en juego en renovaciones».');
+      } else {
+        L.push('- VALOR DE LA RECOMPRA: no se puede dar en este corte, porque faltan las tarifas pactadas.');
+      }
+      L.push(`- Precio promedio observado: ${cop(c.precioMedioObservado)} por certificación. Es una referencia `
+        + 'y NO se usa para valorar la recompra.');
+    }
     (c.venc.por_semana || []).forEach((s) => L.push(`- Semana ${s.semana}: ${nf(s.vencen)}`));
     (c.venc.por_empresa || []).slice(0, 10).forEach((e) => L.push(`- ${e.nombre}: ${nf(e.vencen)}`));
   }
@@ -359,8 +371,16 @@ export function fichaDelCorte(c) {
        escrito al lado de cada una. */
     const primero = (e) => ids.find((m) => cuantas(e, m) > 0) || null;
     const ultimo = (e) => [...ids].reverse().find((m) => cuantas(e, m) > 0) || null;
+    /* N08 · la misma empresa con dos fichas. Va pegado a cada renglon, porque
+       quien lee uno solo no sabe que el otro existe. */
+    const repetidas = empresasConMismoNit(emp);
+    const otraFicha = (e) => {
+      const g = repetidas.find((x) => x.includes(e));
+      return g ? g.filter((x) => x !== e).map((x) => `«${x.nombre}»`).join(' y ') : null;
+    };
     const marca = (e) => {
       const t = [];
+      if (otraFicha(e)) t.push(`REGISTRO REPETIDO: mismo NIT que ${otraFicha(e)}`);
       const pri = primero(e), ult = ultimo(e);
       /* «Cliente nuevo» seria pasarse: la ventana son tres meses, y una
          empresa que certifico en 2025 y volvio ahora apareceria como nueva
@@ -371,6 +391,14 @@ export function fichaDelCorte(c) {
       if (!pri) t.push('sin una sola certificación en toda la ventana');
       return t.length ? ` [${t.join(' · ')}]` : '';
     };
+
+    for (const g of repetidas) {
+      L.push(`- OJO, EMPRESA REGISTRADA ${nf(g.length)} VECES: `
+        + g.map((e) => `${e.nombre} (código ${e.codigo}${ocultarDocumento(e) ? '' : `, NIT ${e.nit}`})`).join(' y ')
+        + ' son la misma empresa: es el mismo NIT con y sin dígito de verificación. Cada ficha lleva sus '
+        + 'certificaciones y el tablero NO las suma. Al hablar de esa empresa hay que mirar todas sus fichas, '
+        + 'y no decir que dejó de certificar ni que es nueva por lo que diga una sola. Se corrige en la plataforma.');
+    }
 
     ordenadas.forEach((e) =>
       L.push(
@@ -400,7 +428,8 @@ export function fichaDelCorte(c) {
           `habría que mirar.`,
       );
       nuevas.forEach((e) =>
-        L.push(`- ${e.nombre}: su primer mes aquí es ${primero(e)}, con ${nf(cuantas(e, primero(e)))}`),
+        L.push(`- ${e.nombre}: su primer mes aquí es ${primero(e)}, con ${nf(cuantas(e, primero(e)))}`
+          + (otraFicha(e) ? ` · NO es nueva: es un registro repetido, mismo NIT que ${otraFicha(e)}` : '')),
       );
     }
 
@@ -421,7 +450,8 @@ export function fichaDelCorte(c) {
       quietas.forEach((e) => {
         const ult = [...ids].reverse().find((m) => cuantas(e, m) > 0) || 'ninguno';
         if (!porUltimo.has(ult)) porUltimo.set(ult, []);
-        porUltimo.get(ult).push(`${e.nombre} (${nf(cuantas(e, ult))})`);
+        porUltimo.get(ult).push(`${e.nombre} (${nf(cuantas(e, ult))}`
+          + `${otraFicha(e) ? `; registro repetido, mismo NIT que ${otraFicha(e)}` : ''})`);
       });
       [...porUltimo.keys()]
         .sort()
@@ -526,9 +556,13 @@ export function fichaDelCorte(c) {
   /* P68 y P97 · el nombre cuando Siigo no lo tiene. La regla vive en
      nombreDeTercero(), en scripts/vistas-derivadas.mjs, junto con el motivo de
      por qué solo se busca en la lista conciliada. Aquí solo se aplica. */
-  const nombreDe = (nit, nombre, t = null) =>
-    nombreDeTercero((c.conciliacion && c.conciliacion.empresas) || [], nit, nombre,
-      ocultarDocumento(t || { nit, nombre })).nombre;
+  const nombreDe = (nit, nombre, t = null) => {
+    /* N08 · primero el nombre que ya da la cartera, que es de Siigo. */
+    const vacio = /^(no aplica|n\/?a\.?)?$/i.test(String(nombre || '').trim());
+    const k = vacio ? terceroEnCartera(c.cartera, nit) : null;
+    return nombreDeTercero((c.conciliacion && c.conciliacion.empresas) || [], nit,
+      k ? k.nombre : nombre, ocultarDocumento(k || t || { nit, nombre })).nombre;
+  };
   /* El nombre rescatado ya trae el NIT pegado, porque en las listas de mora y
      de bloqueo no sale por ningún otro lado. Donde la línea YA imprime el NIT
      aparte, repetirlo queda como «... · NIT 900641156 (NIT 900641156)». */
@@ -1119,6 +1153,11 @@ export function fichaDelCorte(c) {
             + 'empresas no certificaran. Se siembran con scripts/sembrar-historia.mjs.'
           : `, que son los ${h.pedidos} que pidió BPM.`));
     }
+    for (const x of i.activas_por_otra_ficha || []) {
+      L.push(`- NO ESTÁ PARADA: ${x.nombre} no certifica desde ${x.ultima_compra || 'antes de la ventana'}, pero `
+        + `${x.otra_ficha.nombre} es la misma empresa registrada dos veces y su última certificación es de `
+        + `${x.otra_ficha.ultima_compra}. Por eso cuenta como activa y no va en la lista para llamar.`);
+    }
     for (const f of i.para_llamar.slice(0, 15)) {
       const hs = f.historia;
       L.push(`- ${f.nombre}: ${f.tramo_nombre}, última compra ${f.ultima_compra || 'sin registro en la ventana'}`
@@ -1254,6 +1293,14 @@ export function fichaDelCorte(c) {
     L.push(`${cop(j.valor)} sobre ${nf(j.personas_valoradas)} personas, valorado con la tarifa `
       + `pactada. ES UN PISO: ${j.por_que_es_un_piso}`);
     for (const e of j.empresas.slice(0, 8)) L.push(`- ${e.nombre}: ${nf(e.personas)} × ${cop(e.tarifa)} = ${cop(e.valor)}`);
+    if (j.empresas.length > 8) {
+      const resto = j.empresas.slice(8);
+      L.push(`- Y ${nf(resto.length)} empresas más: ${cop(resto.reduce((a, e) => a + e.valor, 0))}.`);
+    }
+    if (j.sin_tarifa) {
+      L.push(`- SIN VALORAR, FALTA LA TARIFA: ${j.sin_tarifa.nota} Son: `
+        + (j.sin_tarifa.lista || []).map((e) => `${e.nombre} (${nf(e.personas)})`).join(' · ') + '.');
+    }
   }
 
   if (c.mes_11 && !c.mes_11.no_medible) {

@@ -28,7 +28,8 @@ import { participacionPorLinea } from './lineas.mjs';
 /** P58 · la meta de ventas del mes que aprobó BPM el 28 de noviembre de 2026. */
 export const META_VENTAS_MES = 75000000;
 import { cabecera, listasDeCartera, flujoDeCartera, moraA45, bloqueables, recompraEnJuego,
-         ventasPorCanal, mesOnce, sinFacturarDesdeHace, ventasDiarias} from './vistas-derivadas.mjs';
+         ventasPorCanal, mesOnce, sinFacturarDesdeHace, ventasDiarias,
+         terceroEnCartera, empresasConMismoNit, ocultarDocumento } from './vistas-derivadas.mjs';
 import { procedencia } from './procedencia.mjs';
 import { tarifasDeTramites, notaDeTarifasDeTramites } from './anexos.mjs';
 /* Las tolerancias de cada fuente las fija el vigilante y se leen de ahi, no
@@ -348,19 +349,9 @@ export function generarAlertas(c, umbrales = {}) {
       accion: 'Lanzar el contacto del canal corporativo antes de que venzan.',
     });
 
-    /* El valor es de Gerencia: menciona pesos. */
-    if (c.precioMedioObservado) {
-      añadir({
-        id: `vencimientos-valor-${mes.id}`,
-        severidad: 'aviso',
-        para: 'gerencia',
-        titulo: `La recompra en juego vale ${cop(v.total * c.precioMedioObservado)}`,
-        detalle: `A precio observado de ${cop(c.precioMedioObservado)} por certificación.`,
-        cifra: Math.round(v.total * c.precioMedioObservado),
-        seccion: 'vencimientos',
-        accion: 'Decidir si se prioriza el canal corporativo o el particular.',
-      });
-    }
+    /* N08 · el VALOR de esos vencimientos ya no se avisa desde aqui. Se
+       calculaba con el precio promedio porque en este punto todavia no estan
+       las tarifas; ahora lo pone alertaDeRecompra(), en adjuntarVistas. */
 
     const pico = (v.por_semana || []).slice().sort((a, b) => b.vencen - a.vencen)[0];
     if (pico && Number(pico.vencen) >= U.vencimientosSemana) {
@@ -564,8 +555,11 @@ export function alertasDeCartera(cartera, umbrales = {}, ahora = Date.now()) {
   /* El id se renueva cada mes: si el problema sigue en diciembre es otra
      tarjeta, y si se arregla dentro del mes no se crea una cada noche. */
   const periodo = String(cartera.corte || '').slice(0, 7) || 'sin-fecha';
-  const nombreDe = (m) => (!m || !m.nombre || /^no aplica$/i.test(String(m.nombre).trim()))
-    ? 'NIT ' + (m && m.nit) : m.nombre;
+  const nombreDe = (m) => {
+    if (m && m.nombre && !/^no aplica$/i.test(String(m.nombre).trim())) return m.nombre;
+    const t = m && terceroEnCartera(cartera, m.nit);   // N08
+    return t ? t.nombre : 'NIT ' + (m && m.nit);
+  };
 
   /* ----------------------------------------------- 7.1 · pago entrante
      La unica alerta del tablero que da una buena noticia, y existe por una
@@ -1305,6 +1299,46 @@ export function alertasDeFacturacion(corte) {
   }];
 }
 
+/* N08 · el valor de la recompra, con la tarifa pactada. BPM vio $25.410.280,
+   que era el total de vencimientos por el precio promedio. Conserva el id de
+   la alerta de siempre: es el mismo aviso, con la cifra bien. */
+export function alertaDeRecompra(corte) {
+  const j = (corte || {}).recompra_en_juego;
+  if (!j || j.no_medible || !j.personas_valoradas) return [];
+  const mes = String(corte.corte || j.corte || '').slice(0, 7);
+  const st = j.sin_tarifa;
+  return [{
+    id: `vencimientos-valor-${mes}`,
+    severidad: 'aviso',
+    para: 'gerencia',
+    titulo: `La recompra en juego vale ${cop(j.valor)} con la tarifa pactada`,
+    detalle: `Son ${nf(j.personas_valoradas)} de las ${nf(j.vencen_en_total)} certificaciones que vencen, `
+      + 'cada una a la tarifa de su empresa. Es un piso: quedan sin valorar '
+      + (st ? `${nf(st.personas)} de empresas sin tarifa pactada y ` : '')
+      + `${nf(j.sin_empresa)} que no están en esa lista de empresas.`,
+    cifra: Math.round(j.valor),
+    seccion: 'vencimientos',
+    accion: 'Decidir si se prioriza el canal corporativo o el particular.',
+  }];
+}
+
+/* N08 · una alerta por empresa registrada dos veces. El arreglo es de la
+   plataforma; lo del tablero es decirlo y no contar mal mientras tanto. */
+export function alertasDeNitRepetido(corte) {
+  return empresasConMismoNit((corte || {}).empresas).map((g) => ({
+    id: `empresa-nit-repetido-${g.map((e) => e.codigo).sort().join('-')}`,
+    severidad: 'aviso',
+    para: 'gerencia',
+    titulo: `${g[0].nombre} está registrada ${nf(g.length)} veces en la plataforma`,
+    detalle: 'Es el mismo NIT con y sin dígito de verificación: '
+      + g.map((e) => `${e.nombre} (código ${e.codigo}${ocultarDocumento(e) ? '' : `, NIT ${e.nit}`})`).join(' y ')
+      + '. Cada ficha lleva sus propias certificaciones. El tablero no las suma: lo avisa.',
+    cifra: g.length,
+    seccion: 'empresas',
+    accion: 'Decidir en la plataforma cuál ficha queda y corregir el NIT de la otra.',
+  }));
+}
+
 export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBloquean = null,
                                vigilante = null, historiaEmpresas = null) {
   if (!corte) return corte;
@@ -1326,10 +1360,15 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
   corte.ventas_diarias = ventasDiarias(
     (corte.cartera && corte.cartera.facturado_por_dia) || null,
     { hasta: (corte.cartera && String(corte.cartera.generado_en || '').slice(0, 10)) || null,
-      empresas: (corte.conciliacion && corte.conciliacion.empresas) || null });
+      empresas: (corte.conciliacion && corte.conciliacion.empresas) || null,
+      cartera: corte.cartera || null });
 
   corte.cabecera = cabecera(corte);
   corte.recompra_en_juego = recompraEnJuego(corte, anexos);
+  /* Los cortes ya publicados traen DENTRO la alerta calculada con el precio
+     promedio. Se quita siempre, haya o no tarifas con que poner la buena. */
+  corte.alertas = (Array.isArray(corte.alertas) ? corte.alertas : [])
+    .filter((a) => !/^vencimientos-valor-/.test(a.id || ''));
   corte.ventas_por_canal = ventasPorCanal(corte);
   corte.procedencia = procedencia(corte);
   corte.mes_11 = mesOnce(corte.venc, corte.venc60);
@@ -1352,7 +1391,8 @@ export function adjuntarVistas(corte, carteraAyer = null, anexos = null, noSeBlo
        que es justo lo que hace pensar que algo no esta hecho. */
     corte.cartera_flujo = flujoDeCartera(corte.cartera, carteraAyer);
   }
-  const nuevas = [...alertasDeInactivas(corte.inactivas), ...alertasDeFacturacion(corte)];
+  const nuevas = [...alertasDeInactivas(corte.inactivas), ...alertasDeFacturacion(corte),
+                  ...alertaDeRecompra(corte), ...alertasDeNitRepetido(corte)];
   if (nuevas.length) {
     const orden = { critica: 0, atencion: 1, aviso: 2 };
     corte.alertas = [...(Array.isArray(corte.alertas) ? corte.alertas : []), ...nuevas]
