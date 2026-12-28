@@ -2148,8 +2148,8 @@
           "CURSOS PRESENCIALES SIERRA OC 3101581552",
           "CURSOS PRESENCIALES SIERRA OC 3101581551",
           "CURSOS",
-          "ASESORIAS",
           "TABLA NUTRICIONAL",
+          "ASESORIAS",
           "CURSOS PRESENCIALES (HORAS)"
         ]
       },
@@ -2182,7 +2182,7 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 161,
   "periodo": "2026-11",
-  "generado_en": "2026-12-28T21:33:48.859Z",
+  "generado_en": "2026-12-28T23:25:52.397Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
