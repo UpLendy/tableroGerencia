@@ -190,7 +190,7 @@
       "nombre_siigo": "INTEGRATIVA AGROPECUARIA S.A.S",
       "unidades": 47,
       "paquetes": 0,
-      "unidades_mes_siguiente": 2,
+      "unidades_mes_siguiente": 4,
       "certificado_mes_anterior": 16,
       "diferencia": 11,
       "valor_facturado": 634500,
@@ -212,7 +212,7 @@
         "2026-09": 109,
         "2026-10": 13,
         "2026-11": 47,
-        "2026-12": 2
+        "2026-12": 4
       }
     },
     {
@@ -426,7 +426,7 @@
       "nombre_siigo": "DECAMERON CINCO HERRADURAS S.A.S.",
       "unidades": 65,
       "paquetes": 0,
-      "unidades_mes_siguiente": 33,
+      "unidades_mes_siguiente": 44,
       "certificado_mes_anterior": 16,
       "diferencia": 50,
       "valor_facturado": 942500,
@@ -448,7 +448,7 @@
         "2026-09": 0,
         "2026-10": 0,
         "2026-11": 65,
-        "2026-12": 33
+        "2026-12": 44
       }
     },
     {
@@ -1577,21 +1577,6 @@
       }
     },
     {
-      "codigo": "ae06f2",
-      "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
-      "certificados": 1,
-      "nit": "900236520",
-      "nombre_siigo": "CADENA COMERCIAL OXXO COLOMBIA S A S",
-      "unidades": 0,
-      "estado": "sin_factura_en_el_periodo",
-      "sin_facturar": 0,
-      "tarifa_pactada": null,
-      "tarifa_observada": null,
-      "tarifa_usada": null,
-      "origen_tarifa": null,
-      "valor_sin_facturar": 0
-    },
-    {
       "codigo": "c4d643",
       "nombre": "AXDA COLOMBIA SAS",
       "certificados": 1,
@@ -1835,13 +1820,13 @@
     }
   ],
   "resumen": {
-    "total": 55,
-    "comparables": 52,
+    "total": 54,
+    "comparables": 51,
     "cuadran": 24,
     "difieren": 18,
     "no_comparables": 0,
     "certifican_sin_facturar": 0,
-    "sin_factura_en_el_periodo": 8,
+    "sin_factura_en_el_periodo": 7,
     "facturado_a_un_tercero": 2,
     "cuadra_contando_a_quien_paga": 0,
     "sin_nit": 0,
@@ -1859,7 +1844,7 @@
     },
     "tarifa": {
       "con_pactada": 39,
-      "sin_pactada": 16,
+      "sin_pactada": 15,
       "nota": "El valor se calcula con la tarifa pactada que entregó BPM. Donde no hay tarifa pactada se usa el precio observado en las facturas y se dice cuál se usó."
     }
   },
@@ -2148,8 +2133,8 @@
           "CURSOS PRESENCIALES SIERRA OC 3101581552",
           "CURSOS PRESENCIALES SIERRA OC 3101581551",
           "CURSOS",
-          "TABLA NUTRICIONAL",
           "ASESORIAS",
+          "TABLA NUTRICIONAL",
           "CURSOS PRESENCIALES (HORAS)"
         ]
       },
@@ -2180,9 +2165,9 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 161,
+  "facturas_del_siguiente": 171,
   "periodo": "2026-11",
-  "generado_en": "2026-12-28T23:25:52.397Z",
+  "generado_en": "2026-12-29T18:54:14.371Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
@@ -2202,42 +2187,6 @@
     "meses_sin_historia": [],
     "nota": "Certificado de cada mes contra lo facturado al mes siguiente, porque a las empresas se les factura a mes vencido. Un saldo que vuelve a cero era cadencia; uno que se queda arriba es facturacion que no se hizo.",
     "empresas": [
-      {
-        "codigo": "4a81fb",
-        "nombre": "Grupo Éxito",
-        "nit": "890900608",
-        "nit_siigo": "890900608",
-        "certificado": 48,
-        "facturado": 0,
-        "saldo": 48,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 36,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 7,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 4,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-11": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": 6
-      },
       {
         "codigo": "9fec23",
         "nombre": "SECURICOL SEGURIDAD PRIVADA LIMITADA",
@@ -2269,78 +2218,6 @@
           },
           "2026-11": {
             "certificado": 10,
-            "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": 6
-      },
-      {
-        "codigo": "ae06f2",
-        "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
-        "nit": "900236520-7",
-        "nit_siigo": "900236520",
-        "certificado": 1,
-        "facturado": 0,
-        "saldo": 1,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-11": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          }
-        },
-        "meses_sin_facturar": 6
-      },
-      {
-        "codigo": "e5a3fc",
-        "nombre": "Mallplaza cc",
-        "nit": "9011209433",
-        "nit_siigo": "901120943",
-        "certificado": 1,
-        "facturado": 0,
-        "saldo": 1,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-11": {
-            "certificado": 0,
             "facturado_al_mes_siguiente": 0
           }
         },
@@ -2998,42 +2875,6 @@
         "meses_sin_facturar": 0.3
       },
       {
-        "codigo": "cc43d6",
-        "nombre": "Integrativa Agropecuaria S.A.S.",
-        "nit": "9010711571",
-        "nit_siigo": "901071157",
-        "certificado": 222,
-        "facturado": 216,
-        "saldo": 6,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 35,
-            "facturado_al_mes_siguiente": 23
-          },
-          "2026-07": {
-            "certificado": 20,
-            "facturado_al_mes_siguiente": 22
-          },
-          "2026-08": {
-            "certificado": 21,
-            "facturado_al_mes_siguiente": 109
-          },
-          "2026-09": {
-            "certificado": 99,
-            "facturado_al_mes_siguiente": 13
-          },
-          "2026-10": {
-            "certificado": 15,
-            "facturado_al_mes_siguiente": 47
-          },
-          "2026-11": {
-            "certificado": 32,
-            "facturado_al_mes_siguiente": 2
-          }
-        },
-        "meses_sin_facturar": 0.2
-      },
-      {
         "codigo": "044787",
         "nombre": "Grupo Sanilab",
         "nit": "8320084649",
@@ -3108,6 +2949,42 @@
           }
         },
         "meses_sin_facturar": 0.2
+      },
+      {
+        "codigo": "cc43d6",
+        "nombre": "Integrativa Agropecuaria S.A.S.",
+        "nit": "9010711571",
+        "nit_siigo": "901071157",
+        "certificado": 222,
+        "facturado": 218,
+        "saldo": 4,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 35,
+            "facturado_al_mes_siguiente": 23
+          },
+          "2026-07": {
+            "certificado": 20,
+            "facturado_al_mes_siguiente": 22
+          },
+          "2026-08": {
+            "certificado": 21,
+            "facturado_al_mes_siguiente": 109
+          },
+          "2026-09": {
+            "certificado": 99,
+            "facturado_al_mes_siguiente": 13
+          },
+          "2026-10": {
+            "certificado": 15,
+            "facturado_al_mes_siguiente": 47
+          },
+          "2026-11": {
+            "certificado": 32,
+            "facturado_al_mes_siguiente": 4
+          }
+        },
+        "meses_sin_facturar": 0.1
       },
       {
         "codigo": "e76e26",
@@ -4226,42 +4103,6 @@
         "meses_sin_facturar": -3
       },
       {
-        "codigo": "d53a9f",
-        "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
-        "nit": "9001496931",
-        "nit_siigo": "900149693",
-        "certificado": 65,
-        "facturado": 98,
-        "saldo": -33,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-07": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 27,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 5,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 16,
-            "facturado_al_mes_siguiente": 65
-          },
-          "2026-11": {
-            "certificado": 15,
-            "facturado_al_mes_siguiente": 33
-          }
-        },
-        "meses_sin_facturar": -3
-      },
-      {
         "codigo": "7f6fc3",
         "nombre": "AMERICAN CHEESE CAKES",
         "nit": "860352254",
@@ -4368,6 +4209,42 @@
           }
         },
         "meses_sin_facturar": -4
+      },
+      {
+        "codigo": "d53a9f",
+        "nombre": "DECAMERON CINCO HERRADURAS S.A.S.",
+        "nit": "9001496931",
+        "nit_siigo": "900149693",
+        "certificado": 65,
+        "facturado": 109,
+        "saldo": -44,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 27,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 5,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 16,
+            "facturado_al_mes_siguiente": 65
+          },
+          "2026-11": {
+            "certificado": 15,
+            "facturado_al_mes_siguiente": 44
+          }
+        },
+        "meses_sin_facturar": -4.1
       },
       {
         "codigo": "721afa",
@@ -4722,23 +4599,153 @@
     "concentracion": {
       "umbral_menudo": 5,
       "mayores": 5,
-      "saldo_mayores": 250,
-      "pct_mayores": 67.9,
-      "menudas": 11,
-      "saldo_menudas": 18
+      "saldo_mayores": 226,
+      "pct_mayores": 71.5,
+      "menudas": 10,
+      "saldo_menudas": 20
     },
     "resumen": {
-      "empresas": 69,
-      "con_saldo": 25,
+      "empresas": 66,
+      "con_saldo": 22,
       "fuera_via_consumidor_final": 2,
       "fuera_sin_nit": 0,
       "agrupadas": 2,
-      "certificado": 5749,
-      "facturado": 6089,
-      "saldo": 368,
-      "sin_facturar": 368,
-      "facturado_de_mas": 708,
-      "neto": -340
+      "certificado": 5699,
+      "facturado": 6102,
+      "saldo": 316,
+      "sin_facturar": 316,
+      "facturado_de_mas": 719,
+      "neto": -403
     }
+  },
+  "retirados": {
+    "desde": "2026-11-28",
+    "empresas": [
+      {
+        "codigo": "4a81fb",
+        "nombre": "Grupo Éxito",
+        "nit": "890900608",
+        "certificado": 48,
+        "facturado": 0,
+        "saldo": 48,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 36,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 7,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 4,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "cruzable": true,
+        "certifico_despues_del_retiro": [],
+        "motivo": "Retirado por BPM el 28 de noviembre de 2026"
+      },
+      {
+        "codigo": "ae06f2",
+        "nombre": "CADENA COMERCIAL OXXO COLOMBIA SAS",
+        "nit": "900236520",
+        "certificado": 1,
+        "facturado": 0,
+        "saldo": 1,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "cruzable": true,
+        "certifico_despues_del_retiro": [
+          {
+            "mes": "2026-12",
+            "certificaciones": 1
+          }
+        ],
+        "motivo": "Retirado por BPM el 28 de noviembre de 2026"
+      },
+      {
+        "codigo": "e5a3fc",
+        "nombre": "Mallplaza cc",
+        "nit": "901120943",
+        "certificado": 1,
+        "facturado": 0,
+        "saldo": 1,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-07": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          }
+        },
+        "cruzable": true,
+        "certifico_despues_del_retiro": [
+          {
+            "mes": "2026-12",
+            "certificaciones": 1
+          }
+        ],
+        "motivo": "Retirado por BPM el 28 de noviembre de 2026. OJO: no confundir con MALL PLAZA SERVICIOS S A S (NIT 901120943), que SI es cliente y esta en la lista de no bloquear."
+      }
+    ],
+    "certificado": 50,
+    "facturado": 0,
+    "sin_facturar": 50,
+    "nota": "Clientes que BPM dio por retirados. No entran en el cruce del mes, ni en el saldo acumulado, ni en las alertas de facturación. La lista la edita la Gerencia en data/no-se-bloquean.json."
   }
 }
