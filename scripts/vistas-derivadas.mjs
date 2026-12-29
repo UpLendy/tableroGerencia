@@ -410,12 +410,19 @@ export function nuncaSeBloquea(lista, nombre, anexos = null) {
  * Se empareja igual que las exentas, por el lado estrecho, de modo que
  * «Mallplaza cc» no arrastre a «MALL PLAZA SERVICIOS S A S», que si es
  * cliente.
+ *
+ * P53 · Y POR NIT, cuando la lista lo trae. Por nombre solo, OXXO no casaba:
+ * en la plataforma se llama «CADENA COMERCIAL OXXO COLOMBIA SAS», que no
+ * empieza por la clave, y seguia saliendo como cliente. El NIT de Mallplaza cc
+ * NO va en la lista a proposito: es el mismo 901120943 de MALL PLAZA
+ * SERVICIOS, y ponerlo retiraria a un cliente que sigue vivo.
  */
-export function estaRetirada(lista, nombre, anexos = null) {
+export function estaRetirada(lista, nombre, anexos = null, nit = null) {
   const filas = (lista && lista.retirados && lista.retirados.empresas) || [];
-  if (!filas.length || !norm(nombre)) return null;
+  if (!filas.length || (!norm(nombre) && !nit)) return null;
   const casa = (clave) => !!clave && mismaEmpresa(clave, nombre);
   return filas.find((f) => {
+    if (f.nit && nit && mismoNit(f.nit, nit)) return true;
     if (casa(f.nombre)) return true;
     if (!anexos) return false;
     const eq = razonSocialDe(anexos, f.nombre);

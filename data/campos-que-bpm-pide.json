@@ -378,7 +378,12 @@
       ],
       "consultado_el": "2026-12-27",
       "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
-      "que_haria_falta": "Dos cosas. En la plataforma de tramites, que un endpoint entregue la duracion por grupo. De BPM, un plazo por grupo, o confirmar que se publica la duracion sin meta."
+      "que_haria_falta": "Dos cosas. En la plataforma de tramites, que un endpoint entregue la duracion por grupo. De BPM, un plazo por grupo, o confirmar que se publica la duracion sin meta.",
+      "con_indicadores": {
+        "por_que_el_tablero_no_lo_informa": "La DURACION por grupo ya se publica, en la seccion de tramites. Lo que no se publica es el CUMPLIMIENTO, porque no hay plazo contra el que comparar: la meta que BPM aprobo el 28 de noviembre dice «Sin meta en días».",
+        "lo_que_si_se_puede_hacer": "Ya esta hecho: dias desde la entrada hasta el cierre, por prioridad, del mes y de los ultimos doce.",
+        "que_haria_falta": "Una decision de BPM: fijar un plazo en dias por grupo, o confirmar que se queda la duracion sin meta."
+      }
     },
     {
       "id": "documentos_por_corregir_y_motivo",
@@ -405,7 +410,13 @@
       ],
       "consultado_el": "2026-12-27",
       "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
-      "que_haria_falta": "En la plataforma de tramites: un endpoint que cuente los documentos rechazados; que la pantalla de INVIMA pida el motivo al rechazar; y que el motivo no se borre al reemplazar el documento."
+      "que_haria_falta": "En la plataforma de tramites: un endpoint que cuente los documentos rechazados; que la pantalla de INVIMA pida el motivo al rechazar; y que el motivo no se borre al reemplazar el documento.",
+      "con_indicadores": {
+        "lo_que_pidio_bpm": "El motivo de los documentos por corregir (promesa 20)",
+        "por_que_el_tablero_no_lo_informa": "CUANTOS documentos estan rechazados ya se publica, en la seccion de tramites. Lo que no se publica es el MOTIVO, porque no queda guardado de forma que se pueda contar.",
+        "lo_que_si_se_puede_hacer": "Ya esta hecho: cuantos estan rechazados hoy, de visitas y de tramites abiertos por separado, y desde cuando.",
+        "que_haria_falta": "Que la plataforma empiece a guardar un dato que hoy no guarda: el motivo al rechazar en los tramites INVIMA, y que no se borre al reemplazar el documento. No es leer algo que ya este en la base."
+      }
     },
     {
       "id": "tasa_de_exito_de_evaluaciones",
@@ -430,7 +441,10 @@
       ],
       "consultado_el": "2026-12-27",
       "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
-      "que_haria_falta": "En la plataforma de tramites, un endpoint que entregue las evaluaciones del periodo. Nada de BPM para empezar."
+      "que_haria_falta": "En la plataforma de tramites, un endpoint que entregue las evaluaciones del periodo. Nada de BPM para empezar.",
+      "con_indicadores": {
+        "resuelto": true
+      }
     },
     {
       "id": "procesos_pausados_y_antiguedad",
@@ -455,7 +469,7 @@
       ],
       "consultado_el": "2026-12-27",
       "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
-      "que_haria_falta": "En la plataforma de tramites: un boton para pausar y reanudar, un campo con la fecha de la pausa, y que el endpoint entregue los pausados aparte. Los tramites pausados antes de crear ese campo no tendrian fecha."
+      "que_haria_falta": "Que la plataforma empiece a guardar un dato que hoy no guarda: una pantalla para pausar y reanudar, y la fecha de la pausa. No es leer algo que ya este en la base. Los tramites pausados antes de eso no tendrian fecha."
     },
     {
       "id": "mezcla_de_complejidad",
@@ -480,7 +494,12 @@
       ],
       "consultado_el": "2026-12-27",
       "fuente": "Codigo de la plataforma de tramites y respuestas de sus cuatro endpoints de metricas, leidos el 2026-12-27. NO se consulto la base: cuantos registros tienen cada campo lleno esta sin medir.",
-      "que_haria_falta": "En la plataforma de tramites, que carga-ingenieros entregue el reparto por seccion y por grupo. De BPM, decir si la prioridad sirve como complejidad."
+      "que_haria_falta": "En la plataforma de tramites, que carga-ingenieros entregue el reparto por seccion y por grupo. De BPM, decir si la prioridad sirve como complejidad.",
+      "con_indicadores": {
+        "por_que_el_tablero_no_lo_informa": "El reparto por SECCION y por PRIORIDAD ya se publica, en la seccion de tramites. Lo que no se publica es la COMPLEJIDAD, porque ningun campo la guarda con ese significado.",
+        "lo_que_si_se_puede_hacer": "Ya esta hecho: los tramites abiertos de cada ingeniero por seccion y por prioridad, llamandola prioridad.",
+        "que_haria_falta": "Que BPM diga que entiende por complejidad, y si la «Prioridad» de la pantalla le sirve para eso."
+      }
     }
   ]
 }

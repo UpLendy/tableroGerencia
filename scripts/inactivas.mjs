@@ -203,7 +203,7 @@ export function clasificar(corte, { retirados = null, anexos = null, historia = 
   /* P90 · la serie larga se calcula UNA vez, no por empresa. */
   const serie = serieDeCertificaciones(c, historia, { tope: 12 });
   for (const e of c.empresas) {
-    const ret = retirados ? estaRetirada(retirados, e.nombre, anexos) : null;
+    const ret = retirados ? estaRetirada(retirados, e.nombre, anexos, e.nit) : null;
     if (ret) {
       fueraPorRetiro.push({ codigo: e.codigo, nombre: e.nombre, motivo: ret.motivo || 'Retirada por BPM' });
       continue;

@@ -60,6 +60,8 @@ export function llamadasTramites(periodo) {
     { nombre: 'tr_tiempos',   ruta: 'tiempos-etapa',     params: { year, month } },
     { nombre: 'tr_retrabajo', ruta: 'retrabajo',         params: { year, month } },
     { nombre: 'tr_duracion',  ruta: 'duracion-procesos', params: { year, month } },
+    /* N09 · mientras no este desplegada responde 404 y el corte sale igual. */
+    { nombre: 'tr_indicadores', ruta: 'indicadores-ingenieros', params: { year, month } },
     ...anteriores,
   ];
 }

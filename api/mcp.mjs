@@ -166,10 +166,13 @@ export const HERRAMIENTAS = {
       '(empresa y particular) y de dónde sale cada cifra de dinero del tablero. Usar para ' +
       'cualquier pregunta por ingreso, margen, línea de negocio o reparto de ventas. Trae ' +
       'también el servicio ya prestado que espera la orden de compra del cliente, que NO es ' +
-      'facturación pendiente de BPM y va aparte.',
+      'facturación pendiente de BPM y va aparte. Y, en su propia lista, los clientes que BPM dio ' +
+      'por retirados, que no entran en ninguna cifra de «sin facturar».',
     inputSchema: { type: 'object', additionalProperties: false },
     correr: (corte) => tomar(secciones(fichaDelCorte(corte)),
       ['Certificado contra facturado', 'Saldo acumulado',
+       /* P53 · en su propia seccion: no son facturacion pendiente. */
+       'Clientes retirados',
        /* Las tres llegaron aquí el 2026-12-22 porque no las servía nadie. Son
           las secciones de dinero, y es donde las busca quien pregunta por
           ingreso, margen o reparto de ventas. */

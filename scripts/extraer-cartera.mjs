@@ -24,7 +24,7 @@ import { crearCliente, faltaConfiguracion } from './siigo.mjs';
 import { incoherencias } from './conciliacion.mjs';
 import { cartera, facturadoPorMes, particularPorMes, facturadoPorDia, comprasPorTercero, conciliar,
          saldosAFavor, carteraNeta, pagosRecibidos, unidadesPorTerceroYMes, saldoAcumulado,
-         digitos } from './conciliacion.mjs';
+         apartarRetirados, cruceDeRetirados, digitos } from './conciliacion.mjs';
 import { readFile } from 'node:fs/promises';
 import { ingresoPorLinea, imputarNotasCredito, loQueFalta } from './lineas.mjs';
 
@@ -395,9 +395,16 @@ try {
   try { anexos = JSON.parse(await readFile(new URL('../data/anexos-bpm.json', import.meta.url), 'utf8')); }
   catch { console.log('  (sin data/anexos-bpm.json: se usa el precio observado y no se descuentan ordenes de compra)'); }
 
-  const conc = conciliar(empresas, comprasPorTercero(delMes), terceros,
+  /* P53 · los clientes que BPM dio por retirados, fuera antes de cruzar. Sin
+     el archivo el cruce sale como antes, y se dice. */
+  let bajas = null;
+  try { bajas = JSON.parse(await readFile(new URL('../data/no-se-bloquean.json', import.meta.url), 'utf8')); }
+  catch { console.log('  (sin data/no-se-bloquean.json: los clientes retirados NO se apartan del cruce)'); }
+  const delCruce = apartarRetirados(empresas, bajas, anexos);
+
+  const conc = conciliar(delCruce.vigentes, comprasPorTercero(delMes), terceros,
                          comprasPorTercero(delSiguiente),
-                         certAnterior.size ? certAnterior : null, anexos, periodo);
+                         certAnterior.size ? certAnterior : null, anexos, periodo, delCruce.retiradas);
   conc.periodo_anterior = certAnterior.size ? anterior : null;
 
   /* La serie de unidades facturadas por mes, para las empresas del cruce. Es
@@ -489,11 +496,15 @@ try {
     const historia = JSON.parse(await readFile(
       new URL('../data/historia-empresas.json', import.meta.url), 'utf8'));
     const todasLasEmpresas = (corte.empresas || [])
-      .map((e) => ({ codigo: e.codigo, nombre: e.nombre, nit: e.nit }));
-    conc.saldo = saldoAcumulado({
-      historia, unidades: serieUnidades, empresas: todasLasEmpresas, terceros,
-      hasta: periodo, meses: 6,
-    });
+      .map((e) => ({ codigo: e.codigo, nombre: e.nombre, nit: e.nit, meses: e.meses }));
+    const { vigentes: activas, retiradas } = apartarRetirados(todasLasEmpresas, bajas, anexos);
+    const ventana = { historia, unidades: serieUnidades, terceros, hasta: periodo, meses: 6 };
+    conc.saldo = saldoAcumulado({ ...ventana, empresas: activas });
+    if (bajas && bajas.retirados) {
+      conc.retirados = cruceDeRetirados({ ...ventana, retiradas, desde: bajas.retirados.desde || null });
+      console.log('  clientes retirados, aparte: '
+        + (conc.retirados.empresas.map((x) => `${x.nombre} (${x.saldo})`).join(', ') || 'ninguno'));
+    }
     const rs = conc.saldo.resumen;
     console.log('');
     console.log('  saldo acumulado · ' + conc.saldo.meses.length + ' mes(es) de servicio' +
@@ -515,6 +526,9 @@ try {
   }
 
   await writeFile(new URL('../data/conciliacion.json', import.meta.url), JSON.stringify(conc, null, 2));
+  /* Faltaba esta linea: el cruce se publicaba bien y el log decia despues
+     «sin conciliación: r is not defined». */
+  const r = conc.resumen;
   console.log('');
   console.log('  conciliación ' + periodo + ' · ' + r.total + ' empresas');
   console.log('      cuadran                  ' + r.cuadran);

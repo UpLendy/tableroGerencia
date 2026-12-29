@@ -492,7 +492,7 @@ export function fichaDelCorte(c) {
     }
     if (d) L.push(`- Procesos abiertos hoy ${nf(d.abiertos)}, cerrados en el periodo ${nf(d.cerrados)}. Mediana hasta cerrar ${nf(d.dias_mediana)} días, el 10 % más lento pasa de ${nf(d.dias_p90)}.`);
     if (rt) L.push(`- Retrabajo: ${nf(rt.eliminadas)} etapas deshechas de ${nf(rt.iniciadas)} iniciadas. `
-      + 'OJO: es trabajo que se deshizo, NO documentos por corregir ni su motivo, que es otra medida y hoy no llega (N09).');
+      + 'OJO: es trabajo que se deshizo, NO documentos por corregir ni su motivo, que es otra medida (N09).');
     if (e) {
       /* P99 · esta frase leia «etapas_sin_registro» y «no_registra», que
          dejaron de existir en diciembre, y por eso decia «0 NUNCA registran, 5
@@ -546,14 +546,72 @@ export function fichaDelCorte(c) {
     }
   }
 
-  /* N09 · los que pide la COT y no salen, dichos donde se pregunta por los
-     ingenieros. Salen del registro: si se quita uno de alli, deja de decirse. */
-  const deN09 = ((c.campos_que_bpm_pide || {}).campos || []).filter((x) => /\bN09\b/.test(x.punto_bpm || ''));
+  /* N09 · lo que ya entrega la plataforma, cada cifra con su advertencia. */
+  const ind = c.tramites && c.tramites.ingenieros && c.tramites.ingenieros.indicadores;
+  if (ind) {
+    const te = ind.tasa_de_exito, du = ind.duracion, dr = ind.documentos_rechazados, rp = ind.reparto_de_tramites;
+    const TIPO = { ASESORIA: 'asesoría', AUDITORIA: 'auditoría', SEGUIMIENTO: 'seguimiento', CAPACITACION: 'capacitación' };
+    const PRIO = { ALTA: 'Alta', MEDIO: 'Media', BAJA: 'Baja' };
+    const SECC = { IMPORTADO_ALIMENTO: 'Importados - Alimentos', IMPORTADO_BEBIDA: 'Importados - Bebidas alcohólicas',
+      IMPORTADO_PH: 'Importados - PH', MARCA_PROPIA: 'Marca propia', PERECEDEROS: 'Perecederos' };
+    const d1 = (x) => (x === null || x === undefined ? 'sin dato' : `${nf(x)} d`);
+    const pct = (x) => (x === null || x === undefined ? 'sin dato' : `${nf(x)} %`);
+    const lista = (o, N) => Object.entries(o || {}).filter(([, n]) => n).map(([k, n]) => `${N[k] || k} ${nf(n)}`).join(', ') || 'ninguno';
+
+    if (te) {
+      L.push(`- TASA DE ÉXITO DE LAS EVALUACIONES (N09, promesa 21), visitas de ${ind.periodo}: mediana `
+        + `${pct(te.porcentaje_mediana)} en ${nf(te.evaluaciones)} evaluaciones, de ${pct(te.porcentaje_minimo)} a `
+        + `${pct(te.porcentaje_maximo)}. ${nf(te.visitas_completadas_sin_evaluacion)} visitas completadas no tienen `
+        + 'evaluación. Es de las VISITAS, no de los trámites INVIMA. OJO: las asesorías y capacitaciones también exigen '
+        + 'llenar la lista de auditoría, así que se lee por tipo de visita y no en conjunto.');
+      for (const x of te.por_tipo_de_visita) L.push(`  · ${TIPO[x.tipo] || x.tipo}: mediana ${pct(x.porcentaje_mediana)} en ${nf(x.evaluaciones)}`);
+      if (te.por_ingeniero.length) {
+        L.push('  · Por ingeniero: ' + te.por_ingeniero.map((x) =>
+          `${x.nombre} ${pct(x.porcentaje_mediana)} (${nf(x.evaluaciones)})`).join(' · ')
+          + '. El número entre paréntesis son las evaluaciones: con muy pocas, la cifra no describe a la persona.');
+      }
+    }
+    if (du) {
+      const v = du.ultimos_12_meses;
+      L.push(`- DURACIÓN DE LOS TRÁMITES POR PRIORIDAD (N09, promesa 19), cerrados de ${v.desde} a ${v.hasta}: `
+        + v.por_prioridad.map((x) => `${PRIO[x.prioridad] || x.prioridad} mediana ${d1(x.dias_mediana)}, máximo ${d1(x.dias_max)} (${nf(x.cerradas)})`).join(' · ')
+        + '. Son días desde la entrada de la solicitud hasta su cierre. NO HAY META: BPM aprobó el 28 de noviembre '
+        + '«Sin meta en días», así que esto es duración y NO cumplimiento. No digas que un trámite cumplió o incumplió.'
+        + (v.con_cierre_anterior_a_la_entrada
+          ? ` ${nf(v.con_cierre_anterior_a_la_entrada)} tienen el cierre antes que la entrada: no se midieron y hay que corregirlos en la plataforma.` : ''));
+      L.push(`  · Solo ${ind.periodo}: ` + du.del_periodo.por_prioridad.map((x) =>
+        `${PRIO[x.prioridad] || x.prioridad} ${d1(x.dias_mediana)} (${nf(x.cerradas)})`).join(' · '));
+    }
+    if (dr) {
+      const uno = (g) => `${nf(g.total)}` + (g.total ? `, mediana ${d1(g.dias_mediana_desde_la_revision)} desde la revisión, el más viejo ${d1(g.dias_del_mas_viejo)}` : '');
+      L.push(`- DOCUMENTOS RECHAZADOS HOY (N09, promesa 20): de visitas ${uno(dr.visitas)} · de trámites abiertos `
+        + `${uno(dr.tramites_abiertos)}.`
+        + (dr.tramites_ya_cerrados ? ` Aparte, ${nf(dr.tramites_ya_cerrados)} de trámites ya cerrados, que no están pendientes.` : '')
+        + (dr.sin_origen ? ` Y ${nf(dr.sin_origen)} sin visita ni trámite asociado.` : '')
+        + ' Son los que están rechazados en este momento: uno que ya se reemplazó deja de contar, así que NO es cuántas '
+        + 'veces se devolvió algo. El motivo no se informa.');
+    }
+    if (rp) {
+      L.push(`- TRÁMITES ABIERTOS POR SECCIÓN (N09, promesa 23): ${nf(rp.total)} en total · ${lista(rp.por_seccion, SECC)}.`);
+      L.push(`  · Por prioridad: ${lista(rp.por_prioridad, PRIO)}. OJO: es la «Prioridad» de la pantalla, que arranca en `
+        + '«Media». Dice qué tan urgente es, NO qué tan complejo. Qué es complejidad lo tiene que definir BPM.');
+      for (const x of rp.por_ingeniero) {
+        L.push(`  · ${x.nombre}: ${nf(x.total)} · ${lista(x.por_seccion, SECC)} · prioridad ${lista(x.por_prioridad, PRIO)}`);
+      }
+    }
+  }
+  /* El registro dice lo que falta HOY. Cuando la plataforma ya entrega los
+     indicadores, el que sale entero desaparece de la lista y los demas se
+     quedan en lo que de verdad no hay. */
+  const camposPedidos = ((c.campos_que_bpm_pide || {}).campos || [])
+    .map((x) => (ind && x.con_indicadores ? { ...x, ...x.con_indicadores } : x))
+    .filter((x) => !x.resuelto);
+  /* Dichos tambien donde se pregunta por los ingenieros. */
+  const deN09 = camposPedidos.filter((x) => /\bN09\b/.test(x.punto_bpm || ''));
   if (c.tramites && deN09.length) {
-    L.push(`- INDICADORES DE INGENIEROS QUE HOY NO SE PUEDEN DAR (N09): `
+    L.push('- INDICADORES DE INGENIEROS QUE HOY NO SE PUEDEN DAR (N09): '
       + deN09.map((x) => x.lo_que_pidio_bpm).join(' · ')
-      + '. NO son cero: la plataforma de trámites no los entrega. El motivo de cada uno está en «Campos que '
-      + 'BPM pidió y que hoy NO se pueden informar».');
+      + '. NO son cero. El motivo de cada uno está en «Campos que BPM pidió y que hoy NO se pueden informar».');
   }
 
   if (c.alimentia) {
@@ -989,6 +1047,34 @@ export function fichaDelCorte(c) {
         L.push(`- Vía consumidor final (certifican a su nombre pero la factura va al consumidor final, así que no se pueden cruzar): ${f.via_consumidor_final.map((e) => e.nombre).join(', ')}.`);
       if ((f.sin_nit || []).length)
         L.push(`- Fuera por documento que no resuelve contra Siigo: ${f.sin_nit.map((e) => `${e.nombre} (${e.nit_en_plataforma || 'sin documento'})`).join(', ')}.`);
+    }
+  }
+
+  /* P53 · los retirados, en su lista y no mezclados. Se escribe tambien vacia:
+     callarla no distingue «ninguno» de «nadie aplico el filtro». */
+  const ret = (c.conciliacion || {}).retirados;
+  if (ret) {
+    L.push('\n## Clientes retirados (P53)');
+    L.push(`- ${ret.nota}${ret.desde ? ` Retirados desde el ${ret.desde}.` : ''}`);
+    if (!ret.empresas.length) {
+      L.push('- Ninguno de los retirados tiene certificaciones en la ventana que se cruza.');
+    } else {
+      L.push(`- Son ${nf(ret.empresas.length)}: certificaron ${nf(ret.certificado)} en la misma ventana del saldo `
+        + `acumulado, se les facturaron ${nf(ret.facturado)} y quedan ${nf(ret.sin_facturar)} sin factura. ESAS `
+        + `${nf(ret.sin_facturar)} NO ESTÁN en ninguna cifra de «sin facturar» de las otras secciones. Si preguntan a `
+        + 'quién falta facturarle, no los nombres como pendientes: di que están retirados y van aparte.');
+      for (const e of ret.empresas) {
+        const d = e.certifico_despues_del_retiro || [];
+        L.push(`- ${e.nombre}${ocultarDocumento(e) ? '' : (e.nit ? ` (NIT ${e.nit})` : '')}: certificó ${nf(e.certificado)}, `
+          + (e.cruzable ? `se le facturó ${nf(e.facturado)}, saldo ${nf(e.saldo)}` : 'su NIT no aparece en Siigo, así que no se sabe si se le facturó')
+          + (d.length ? ` · OJO: SIGUIÓ CERTIFICANDO DESPUÉS DEL RETIRO, ${d.map((x) => `${nf(x.certificaciones)} en ${x.mes}`).join(' y ')}` : ''));
+      }
+      L.push('- Que estén retirados NO dice si lo que certificaron se facturó con otro NIT o con otro concepto: el tablero '
+        + 'no lo sabe, y es lo que pregunta el punto N23.');
+      if (ret.empresas.some((e) => /mall ?plaza/i.test(e.nombre))) {
+        L.push('- NO CONFUNDIR «Mallplaza cc», que está retirada, con MALL PLAZA SERVICIOS S A S, que SÍ es cliente. '
+          + 'Comparten el NIT 901120943.');
+      }
     }
   }
 
@@ -1843,12 +1929,11 @@ export function fichaDelCorte(c) {
    * Publicarlo como un cero sería mentir, y callarlo deja la impresión de
    * que no se miró. Se escribe con su medida, su fecha y de quién es la
    * decisión de arreglarlo. */
-  const cq = c.campos_que_bpm_pide;
-  if (cq && Array.isArray(cq.campos) && cq.campos.length) {
+  if (camposPedidos.length) {
     L.push(`\n## Campos que BPM pidió y que hoy NO se pueden informar`);
     L.push('Ninguno de estos se arregla desde el tablero. Si preguntan por uno, la respuesta '
       + 'NO es cero ni «no se midió»: es que el dato no está, y aquí dice por qué y qué haría falta.');
-    for (const x of cq.campos) {
+    for (const x of camposPedidos) {
       const cob = x.cobertura || {};
       const pc = cob.de ? Math.round((Number(cob.con_dato) / Number(cob.de)) * 1000) / 10 : null;
       L.push(`\n### ${x.id}${x.punto_bpm ? ` · punto ${x.punto_bpm}` : ''}`);

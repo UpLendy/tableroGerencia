@@ -702,6 +702,11 @@ footer h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:upp
           <div class="al-sev">Cómo leerlo</div>
           <div><div class="al-d" id="salNotaTxt"></div></div>
         </div>
+        <div id="salRet" hidden style="margin-top:18px">
+          <div class="ct">Clientes retirados</div>
+          <div class="cs" id="salRetCs"></div>
+          <div class="tw" id="tablaRet"></div>
+        </div>
         <button class="ghost" style="margin-top:14px" onclick="verTablaMes(this)">Ver el detalle del último mes cerrado</button>
         <div id="cajaMes" hidden style="margin-top:14px">
           <div class="cs" id="cruCs"></div>
@@ -1261,8 +1266,26 @@ function renderSalud(){
     </div>`).join('');
 }
 
+/* P53 · los retirados, en su propia tabla y fuera de la de arriba. */
+function renderRetirados(k){
+  const t = k && k.retirados;
+  $('salRet').hidden = !(t && (t.empresas||[]).length);
+  if($('salRet').hidden) return;
+  $('salRetCs').textContent = 'BPM los dio por retirados'+(t.desde?' el '+fechaLarga(t.desde):'')+
+    '. Sus '+nf(t.sin_facturar)+' certificaciones sin factura no están en ninguna cifra de arriba.';
+  $('tablaRet').innerHTML = `<table><thead><tr><th>Cliente</th><th class="n">Certificó</th>
+      <th class="n">Facturado</th><th class="n">Sin factura</th><th>Después del retiro</th></tr></thead><tbody>` +
+    t.empresas.map(e => `<tr><td title="NIT ${esc(e.nit||'—')}">${esc(cortar(e.nombre||e.codigo,34))}</td>
+        <td class="n">${nf(e.certificado)}</td>
+        <td class="n">${e.cruzable?nf(e.facturado):emdash}</td>
+        <td class="n">${e.cruzable?nf(e.saldo):emdash}</td>
+        <td>${(e.certifico_despues_del_retiro||[]).map(x=>nf(x.certificaciones)+' en '+esc(x.mes)).join(', ')||emdash}</td></tr>`).join('') +
+    '</tbody></table>';
+}
+
 /* --------------------------------------------- saldo acumulado */
 function renderSaldo(k){
+  renderRetirados(k);
   const s = k && k.saldo;
   if(!s || !s.resumen){
     $('salTotal').textContent = emdash;

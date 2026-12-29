@@ -33,6 +33,7 @@
  * ------------------------------------------------------------------------- */
 
 import { facturadoAOtro, mismaEmpresa, indexarOrdenesDeCompra, esperaOrdenDeCompra, tarifaDe as tarifaPactada } from './anexos.mjs';
+import { estaRetirada } from './vistas-derivadas.mjs';
 
 export const REGLA = 'conciliacion-v1';
 
@@ -905,7 +906,76 @@ export function saldoAcumulado({ historia, unidades, empresas, terceros, hasta, 
   };
 }
 
-export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnterior, anexos = null, periodo = null) {
+/* ---------------------------------------------------------------------------
+ * P53 · LOS CLIENTES RETIRADOS, APARTE.
+ *
+ * BPM dio por retirados a Grupo Exito, Mallplaza cc y OXXO el 28 de noviembre
+ * de 2026, y seguian encabezando la lista de «sin facturar», que es con la que
+ * alguien sale a cobrar. Se sacan ANTES de cruzar, no al pintar: asi ningun
+ * total los lleva dentro y la pantalla, el conector y las alertas dicen lo
+ * mismo.
+ *
+ * Y no desaparecen: van en su propia lista con sus cifras. Que un cliente este
+ * retirado no dice si lo que certifico se le facturo.
+ * ------------------------------------------------------------------------- */
+
+/** Parte la lista de empresas en vigentes y retiradas. Sin lista, todas vigentes. */
+export function apartarRetirados(empresas, lista, anexos = null) {
+  const vigentes = [], retiradas = [];
+  for (const e of (empresas || [])) {
+    const r = estaRetirada(lista, e.nombre, anexos, e.nit);
+    if (r) retiradas.push({ ...e, retiro: r }); else vigentes.push(e);
+  }
+  return { vigentes, retiradas };
+}
+
+/**
+ * La lista propia de retirados, con lo que certificaron y se les facturo en la
+ * misma ventana y con la misma regla que el saldo de los demas.
+ *
+ * `meses` de cada empresa es la ventana del corte: con ella se ve si el codigo
+ * se sigue usando DESPUES del retiro, que es lo que BPM pregunta en N23.
+ */
+export function cruceDeRetirados({ retiradas, desde = null, ...cruce }) {
+  const lista = retiradas || [];
+  const mesRetiro = String(desde || '').slice(0, 7);
+  const filas = lista.map((e) => {
+    /* Una por una: saldoAcumulado junta las que comparten NIT, y aqui cada
+       retirada tiene que salir con su nombre. */
+    const s = saldoAcumulado({ ...cruce, empresas: [e] });
+    const f = s.empresas[0] || null;
+    const despues = mesRetiro ? Object.entries(e.meses || {})
+      .filter(([m, v]) => m > mesRetiro && num(v) > 0)
+      .map(([mes, v]) => ({ mes, certificaciones: num(v) }))
+      .sort((a, b) => (a.mes < b.mes ? -1 : 1)) : [];
+    return {
+      codigo: String(e.codigo), nombre: e.nombre,
+      nit: (f && f.nit_siigo) || digitos(e.nit) || null,
+      certificado: f ? f.certificado : 0,
+      facturado: f ? f.facturado : 0,
+      saldo: f ? f.saldo : 0,
+      por_mes: f ? f.por_mes : {},
+      /* Sin NIT que resuelva, «facturado 0» no seria un dato. */
+      cruzable: !s.fuera.sin_nit.length,
+      certifico_despues_del_retiro: despues,
+      motivo: e.retiro.motivo || 'Retirada por BPM',
+    };
+  }).sort((a, b) => b.saldo - a.saldo || String(a.nombre).localeCompare(String(b.nombre), 'es'));
+  return {
+    desde,
+    empresas: filas,
+    certificado: filas.reduce((a, f) => a + f.certificado, 0),
+    facturado: filas.reduce((a, f) => a + f.facturado, 0),
+    sin_facturar: filas.reduce((a, f) => a + Math.max(0, f.saldo), 0),
+    nota: 'Clientes que BPM dio por retirados. No entran en el cruce del mes, ni en el saldo '
+      + 'acumulado, ni en las alertas de facturación. La lista la edita la Gerencia en '
+      + 'data/no-se-bloquean.json.',
+  };
+}
+
+/** @param retiradas  las que aparto apartarRetirados(): solo para no presentar
+ *                    sus facturas como «esta en Siigo y no en la plataforma» */
+export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnterior, anexos = null, periodo = null, retiradas = []) {
   /* Las ordenes de compra en espera, ya indexadas, y la busqueda por empresa
      y mes. Si no hay anexos o no hay periodo, no se descuenta nada: el cruce
      sale como salia antes, que es el comportamiento correcto cuando falta el
@@ -922,6 +992,12 @@ export function conciliar(empresas, compras, terceros, comprasSiguiente, certAnt
   const filas = [];
   const sinNit = [], noResuelto = [], soloEnSiigo = [];
   const usados = new Set();
+  /* Solo las que la lista identifica por NIT: el de Mallplaza cc es tambien el
+     de MALL PLAZA SERVICIOS, que es cliente y no se puede ocultar. */
+  for (const e of retiradas) {
+    const n = e.retiro && e.retiro.nit && resolverNit(e.retiro.nit, terceros);
+    if (n) usados.add(n);
+  }
 
   for (const emp of (empresas || [])) {
     const cert = num(emp.certificados ?? emp.cert);

@@ -127,6 +127,7 @@ export function armarTramites(m) {
   const tiempos = m.tr_tiempos && m.tr_tiempos.datos;
   const retrabajo = m.tr_retrabajo && m.tr_retrabajo.datos;
   const duracion = m.tr_duracion && m.tr_duracion.datos;
+  const indicadores = m.tr_indicadores && m.tr_indicadores.datos;
   if (!carga && !tiempos && !retrabajo && !duracion) return null;
 
   return {
@@ -180,6 +181,12 @@ export function armarTramites(m) {
          del reparto de carga por su nombre seria decidir por la Direccion
          quien trabaja y quien no. */
       ...resumirCuentas(carga.detalle || []),
+
+      /* N09 · tasa de exito, duracion por prioridad, documentos rechazados y
+         reparto por seccion, tal como los calcula la plataforma. Van DENTRO de
+         `ingenieros` a proposito: traen cifras por persona, y de este bloque
+         Equipo solo recibe una lista cerrada de campos. */
+      ...(indicadores ? { indicadores } : {}),
     } : null,
     etapas: tiempos ? {
       medidas: tiempos.etapas_medidas,
