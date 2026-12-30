@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-30T19:56:01.034Z",
+  "generado_en": "2026-12-30T20:54:56.042Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -489,6 +489,6 @@
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 288
+    "total": 402
   }
 }
