@@ -2165,9 +2165,9 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 171,
+  "facturas_del_siguiente": 175,
   "periodo": "2026-11",
-  "generado_en": "2026-12-29T20:51:50.267Z",
+  "generado_en": "2026-12-30T01:55:15.775Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
@@ -4031,42 +4031,6 @@
         "meses_sin_facturar": -2.8
       },
       {
-        "codigo": "bb28bf",
-        "nombre": "DISTRITIENDAS DE NARIÑO LTDA C.I.",
-        "nit": "8140028309",
-        "nit_siigo": "814002830",
-        "certificado": 2,
-        "facturado": 3,
-        "saldo": -1,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 1
-          },
-          "2026-07": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 1
-          },
-          "2026-08": {
-            "certificado": 1,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-09": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-10": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-11": {
-            "certificado": 0,
-            "facturado_al_mes_siguiente": 1
-          }
-        },
-        "meses_sin_facturar": -3
-      },
-      {
         "codigo": "e1ba56",
         "nombre": "CARIBE THIEL S.A.S",
         "nit": "9020309724",
@@ -4391,6 +4355,42 @@
         "meses_sin_facturar": -6.7
       },
       {
+        "codigo": "bb28bf",
+        "nombre": "DISTRITIENDAS DE NARIÑO LTDA C.I.",
+        "nit": "8140028309",
+        "nit_siigo": "814002830",
+        "certificado": 2,
+        "facturado": 5,
+        "saldo": -3,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-07": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 1
+          },
+          "2026-08": {
+            "certificado": 1,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-09": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-10": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 0,
+            "facturado_al_mes_siguiente": 3
+          }
+        },
+        "meses_sin_facturar": -9
+      },
+      {
         "codigo": "444ba5",
         "nombre": "PRICESMART EL POBLADO",
         "nit": "900319753",
@@ -4611,11 +4611,11 @@
       "fuera_sin_nit": 0,
       "agrupadas": 2,
       "certificado": 5699,
-      "facturado": 6102,
+      "facturado": 6104,
       "saldo": 316,
       "sin_facturar": 316,
-      "facturado_de_mas": 719,
-      "neto": -403
+      "facturado_de_mas": 721,
+      "neto": -405
     }
   },
   "retirados": {
