@@ -1,7 +1,7 @@
 {
   "regla": "conciliacion-v1",
   "corte": "2026-12-30",
-  "total": 85916737.54,
+  "total": 80718817.54,
   "terceros": 110,
   "residuos_de_redondeo": 0,
   "valor_de_los_residuos": 0,
@@ -60,10 +60,10 @@
     "claves_de_moneda_que_mando_siigo": {
       "currency": 5
     },
-    "facturas_con_saldo_revisadas": 228
+    "facturas_con_saldo_revisadas": 225
   },
   "por_antiguedad": {
-    "hasta 30": 46588817,
+    "hasta 30": 41390897,
     "31 a 60": 28734582.54,
     "61 a 90": 4387663,
     "mas de 90": 6205675,
@@ -71,10 +71,10 @@
   },
   "base_de_los_tramos": "fecha de la factura",
   "cobertura_vencimiento": {
-    "facturas": 223,
-    "con_vencimiento": 223,
+    "facturas": 220,
+    "con_vencimiento": 220,
     "sin_vencimiento": 0,
-    "saldo_con_vencimiento": 85916737.54,
+    "saldo_con_vencimiento": 80718817.54,
     "saldo_sin_vencimiento": 0,
     "cobertura": 1,
     "nota": "Siigo SI entrega la fecha de vencimiento, en payments[].due_date, pero no en todas las facturas. Donde falta, la antiguedad solo se puede contar desde la fecha de la factura, que no es lo mismo. Las dos cifras se publican por separado y no se mezclan."
@@ -113,25 +113,6 @@
       "por_antiguedad": {
         "hasta 30": 6489000,
         "31 a 60": 3454500,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
-      "nit": "901120943",
-      "nombre": "MALL PLAZA  SERVICIOS  S A S",
-      "saldo": 6930560,
-      "es_persona_natural": false,
-      "facturas": 4,
-      "mas_vieja_dias": 2,
-      "mas_vieja_vencida_dias": -13,
-      "facturas_con_vencimiento": 4,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 6930560,
-        "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -191,6 +172,25 @@
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 319000,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "901120943",
+      "nombre": "MALL PLAZA  SERVICIOS  S A S",
+      "saldo": 1732640,
+      "es_persona_natural": false,
+      "facturas": 1,
+      "mas_vieja_dias": 2,
+      "mas_vieja_vencida_dias": -13,
+      "facturas_con_vencimiento": 1,
+      "facturas_sin_vencimiento": 0,
+      "saldo_sin_vencimiento": 0,
+      "por_antiguedad": {
+        "hasta 30": 1732640,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
         "sin fecha": 0
       }
     },
@@ -2211,25 +2211,6 @@
       }
     },
     {
-      "nit": "901120943",
-      "nombre": "MALL PLAZA  SERVICIOS  S A S",
-      "saldo": 6930560,
-      "es_persona_natural": false,
-      "facturas": 4,
-      "mas_vieja_dias": 2,
-      "mas_vieja_vencida_dias": -13,
-      "facturas_con_vencimiento": 4,
-      "facturas_sin_vencimiento": 0,
-      "saldo_sin_vencimiento": 0,
-      "por_antiguedad": {
-        "hasta 30": 6930560,
-        "31 a 60": 0,
-        "61 a 90": 0,
-        "mas de 90": 0,
-        "sin fecha": 0
-      }
-    },
-    {
       "nit": "900004111",
       "nombre": "VICTORIA CENTRO COMERCIAL REGIONAL- PROPIEDAD HORIZONTAL",
       "saldo": 3898440,
@@ -2283,6 +2264,25 @@
         "31 a 60": 0,
         "61 a 90": 0,
         "mas de 90": 319000,
+        "sin fecha": 0
+      }
+    },
+    {
+      "nit": "901120943",
+      "nombre": "MALL PLAZA  SERVICIOS  S A S",
+      "saldo": 1732640,
+      "es_persona_natural": false,
+      "facturas": 1,
+      "mas_vieja_dias": 2,
+      "mas_vieja_vencida_dias": -13,
+      "facturas_con_vencimiento": 1,
+      "facturas_sin_vencimiento": 0,
+      "saldo_sin_vencimiento": 0,
+      "por_antiguedad": {
+        "hasta 30": 1732640,
+        "31 a 60": 0,
+        "61 a 90": 0,
+        "mas de 90": 0,
         "sin fecha": 0
       }
     },
@@ -2458,7 +2458,7 @@
       }
     }
   ],
-  "generado_en": "2026-12-30T01:54:55.383Z",
+  "generado_en": "2026-12-30T18:30:31.523Z",
   "ventana": {
     "desde": "2024-12-01",
     "hasta": "2026-12-30",
@@ -2481,10 +2481,10 @@
       },
       {
         "lectura": "notas de crédito",
-        "devueltos_por_la_api": 563,
+        "devueltos_por_la_api": 566,
         "fuera_de_la_ventana": 246,
         "sin_fecha": 0,
-        "se_quedaron": 317
+        "se_quedaron": 320
       },
       {
         "lectura": "recibos de caja",
@@ -2499,7 +2499,7 @@
   "facturado_por_mes": {
     "2026-12": {
       "facturado": 62254383.44,
-      "saldo": 39705931.83,
+      "saldo": 34508011.83,
       "facturas": 175,
       "por_codigo": {
         "20001": {
@@ -2560,7 +2560,7 @@
           }
         }
       },
-      "cobrado": 22548451.61
+      "cobrado": 27746371.61
     },
     "2026-11": {
       "facturado": 112911183.53999999,
@@ -3528,7 +3528,6 @@
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MES DE SEPTIEMBRE 2025": 2,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-CESAR": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-ATLANTICO": 1,
-            "APP DE MANIPULACION DE ALIMENTOS MANZANARES": 2,
             "APP DE MANIPULACION DE ALIMENTOS DORADA": 1,
             "APP DE MANIPULACION DE ALIMENTOS CHINCHINA-PALESTINA": 1,
             "APP DE MANIPULACION DE ALIMENTOS MARULANDA": 2,
@@ -3537,6 +3536,7 @@
             "APP DE MANIPULACION DE ALIMENTOS VICTORIA": 1,
             "APP DE MANIPULACION DE ALIMENTOS NORCASIA": 1,
             "APP DE MANIPULACION DE ALIMENTOS PENSILVANIA": 1,
+            "APP DE MANIPULACION DE ALIMENTOS MANZANARES": 2,
             "APP DE MANIPULACION DE ALIMENTOS MONTE BONITO": 1
           }
         },
@@ -28071,7 +28071,7 @@
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 44949
+    "total": 52355
   },
   "vendedor_en_la_factura": {
     "hay": true,
