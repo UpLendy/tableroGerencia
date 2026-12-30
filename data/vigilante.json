@@ -1,12 +1,12 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-29T21:53:00.291Z",
+  "revisado_en": "2026-12-30T21:30:12.857Z",
   "fuentes": [
     {
       "clave": "corte",
       "nombre": "Corte del tablero",
-      "estado": "viejo",
-      "horas": 53
+      "estado": "grave",
+      "horas": 77
     },
     {
       "clave": "cartera",
@@ -24,7 +24,7 @@
       "clave": "trello",
       "nombre": "Lectura de Trello",
       "estado": "bien",
-      "horas": 0
+      "horas": 1
     },
     {
       "clave": "cencosud",
