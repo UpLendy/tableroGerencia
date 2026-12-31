@@ -77,9 +77,12 @@ jobs:
           # a congelar los mismos meses con las cifras del dia y el
           # congelamiento no serviria para nada: lo que lo hace funcionar es
           # que el archivo sobreviva de una corrida a la siguiente.
-          if git diff --quiet -- data/corte.json data/meses-cerrados.json \
-             && [ -z "$(git ls-files --others --exclude-standard -- data/meses-cerrados.json)" ]; then
-            echo "Ni el corte ni los meses cerrados cambiaron. No se publica nada."
+          #
+          # Lo mismo vale para las cohortes de renovacion cerradas. Hasta el 30
+          # de diciembre de 2026 no se subian: solo lo hacia /api/publicar.
+          if git diff --quiet -- data/corte.json data/meses-cerrados.json data/cohortes-cerradas.json \
+             && [ -z "$(git ls-files --others --exclude-standard -- data/meses-cerrados.json data/cohortes-cerradas.json)" ]; then
+            echo "Ni el corte, ni los meses ni las cohortes cerradas cambiaron. No se publica nada."
             exit 0
           fi
           git config user.name  "corte-automatico"
@@ -93,17 +96,19 @@ jobs:
           # deja el reintento roto desde el primer intento.
           cp data/corte.json /tmp/corte.json
           cp data/meses-cerrados.json /tmp/meses-cerrados.json
+          cp data/cohortes-cerradas.json /tmp/cohortes-cerradas.json
 
           for i in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/corte.json data/corte.json
             cp /tmp/meses-cerrados.json data/meses-cerrados.json
-            if git diff --quiet -- data/corte.json data/meses-cerrados.json; then
+            cp /tmp/cohortes-cerradas.json data/cohortes-cerradas.json
+            if git diff --quiet -- data/corte.json data/meses-cerrados.json data/cohortes-cerradas.json; then
               echo "Nada cambió respecto a lo publicado. No se publica."
               exit 0
             fi
-            git add data/corte.json data/meses-cerrados.json
+            git add data/corte.json data/meses-cerrados.json data/cohortes-cerradas.json
             # P72 · quien publico el corte tiene que quedar escrito. Hasta hoy
             # este flujo y /api/publicar escribian el MISMO mensaje con la MISMA
             # identidad, asi que era imposible saber cual de los dos estaba

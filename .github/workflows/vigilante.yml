@@ -13,11 +13,18 @@ on:
   schedule:
     - cron: "30 15 * * *"
   workflow_dispatch:
+    inputs:
+      probar_aviso:
+        description: "Solo mandar un aviso de prueba, para saber que llega"
+        type: boolean
+        default: false
 
 permissions:
   # Pasa de read a write porque ahora publica data/vigilante.json: la
   # constancia de si pudo avisar. Sigue sin tocar nada mas.
   contents: write
+  # Para abrir, comentar y cerrar el issue con el que avisa.
+  issues: write
 
 jobs:
   vigilar:
@@ -40,7 +47,11 @@ jobs:
           TRELLO_CLAVE: ${{ secrets.TRELLO_CLAVE_LECTURA }}
           TRELLO_TOKEN_ESCRITURA: ${{ secrets.TRELLO_TOKEN_ESCRITURA }}
           TRELLO_LISTA_AVISOS: ${{ secrets.TRELLO_LISTA_AVISOS }}
-        run: node scripts/correr-vigilante.mjs
+          # El canal que avisa a quien mantiene el tablero. El token es el de la
+          # propia corrida: no hay secreto que configurar.
+          GITHUB_TOKEN: ${{ github.token }}
+          AVISAR_A: FelipeLz9
+        run: node scripts/correr-vigilante.mjs ${{ inputs.probar_aviso && '--probar-aviso' || '' }}
 
       # La constancia se publica SIEMPRE, aunque el paso anterior haya salido
       # con codigo 1 —que es lo normal cuando algo esta caido—. Sin el `if`,

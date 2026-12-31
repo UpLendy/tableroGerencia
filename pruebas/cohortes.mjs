@@ -119,10 +119,39 @@ const a = guardado.cohortes['2026-08'];
 iguales([a.elegibles, a.renovaron_a_tiempo, a.renovaron_tarde, a.no_renovaron, a.tasa_recompra],
   [1146, 1, 83, 1062, 0.0733],
   'y agosto, tal como se publicó el 2026-12-02');
-for (const [k, c] of Object.entries(guardado.cohortes)) {
-  iguales(c.elegibles, c.renovaron_a_tiempo + c.renovaron_tarde + c.no_renovaron,
-    `las partes de ${k} suman sus elegibles`);
-  cierto(!!c.origen, `y ${k} dice de dónde salió la cifra`);
+const enOrden = (cohortes) => {
+  for (const [k, c] of Object.entries(cohortes)) {
+    iguales(c.elegibles, c.renovaron_a_tiempo + c.renovaron_tarde + c.no_renovaron,
+      `las partes de ${k} suman sus elegibles`);
+    cierto(!!c.origen, `y ${k} dice de dónde salió la cifra`);
+  }
+};
+enOrden(guardado.cohortes);
+
+/* El 29 de diciembre de 2026 cerró la cohorte de septiembre. Se congeló sin
+   `origen`, la comprobación de arriba cayó y el corte estuvo parado sin que el
+   código hubiera cambiado: lo que cambió fue la fecha. Por eso la SIGUIENTE se
+   cierra aquí, y no el día que le toque. */
+console.log('\nLa próxima cohorte que cierre pasa las mismas comprobaciones');
+{
+  const ultima = Object.keys(guardado.cohortes).sort().pop();
+  const [y, m] = ultima.split('-').map(Number);
+  const sig = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7);
+  const { registro, nueva: cerrada } = congelarCohorte(guardado, { ...julio(), periodo: sig });
+  iguales(cerrada && cerrada.periodo, sig, `se cierra ${sig}`);
+  enOrden({ [sig]: registro.cohortes[sig] });
+  iguales(Object.keys(registro.cohortes).length, Object.keys(guardado.cohortes).length + 1, 'y las anteriores siguen');
+}
+
+console.log('\nY lo que se congela se sube');
+{
+  /* corte.yml no subía las cohortes y /api/publicar sí. Tienen que publicar lo
+     mismo, o el registro empieza vacío en cada corrida. */
+  const leer = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const enVercel = [...new Set(leer('api/publicar.mjs').match(/data\/[\w-]+\.json(?=': JSON)/g))].sort();
+  const linea = leer('.github/workflows/corte.yml').match(/git add (data\/.*)/)[1].trim().split(/\s+/).sort();
+  iguales(linea, enVercel, 'el Action del corte sube los mismos archivos que /api/publicar');
+  iguales(enVercel.includes('data/cohortes-cerradas.json'), true, 'cohortes-cerradas.json entre ellos');
 }
 
 iguales(CAMPOS.includes('elegibles'), true, 'los elegibles se vigilan: son el denominador');

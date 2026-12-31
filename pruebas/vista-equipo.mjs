@@ -93,7 +93,8 @@ console.log('\n-- el detector ve el dinero de lo que se quita --');
 /* Sin pesos dentro: se quitan por otra razon o no se pueden detectar solos. */
 const SIN_PESOS = new Set(['trello', 'prioridades', 'narrativa']);
 for (const k of Object.keys(SOLO_GERENCIA)) {
-  if (SIN_PESOS.has(k) || corte[k] === undefined) continue;
+  /* «no_medible» no lleva cifras: no hay nada que el detector pueda ver. */
+  if (SIN_PESOS.has(k) || corte[k] === undefined || (corte[k] && corte[k].no_medible)) continue;
   cierto(fugasDeEquipo({ [k]: corte[k] }).length > 0, `si «${k}» se colara, saltaria`);
 }
 

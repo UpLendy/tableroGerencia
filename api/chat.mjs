@@ -184,7 +184,7 @@ export function fichaDelCorte(c) {
       + `son ciertas: ${m.por_que_dos_cifras_de_activas}` : '');
 
   L.push(`# Corte del tablero gerencial de BPM Consulting`);
-  L.push(`Fecha del corte: ${c.corte}. Origen: ${c.origen === 'vivo' ? 'lectura en vivo' : 'corte publicado'}. Regla de formación: ${c.regla}.`);
+  L.push(`Fecha del corte: ${c.corte}. Origen: ${c.origen === 'vivo' ? 'lectura en vivo de las plataformas; la cartera y el cruce con Siigo son de su última corrida' : 'corte publicado'}. Regla de formación: ${c.regla}.`);
   if (c.generado_en) L.push(`Generado el ${c.generado_en}.`);
 
   L.push(`\n## Meses del corte`);
@@ -2162,6 +2162,7 @@ export default async function handler(req, res) {
        diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
        la alerta de la diferencia ni el rotulo que la explica. */
     const { corte: completo } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
+    completo.origen = 'vivo';
     /* Sin esto la ficha no lleva cartera ni cruce y el chat no puede contestar
        quien debe ni a quien falta facturarle. Se pega antes del reparto por
        rol, de modo que despojarParaEquipo siga siendo el que decide. */

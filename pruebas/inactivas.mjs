@@ -111,8 +111,11 @@ iguales(vacio.filas, [], 'un corte vacío no clasifica nada');
 iguales(vacio.resumen, null, 'y no da un resumen con ceros, que parecería un resultado');
 cierto(!!vacio.no_medible, 'dice por qué no se pudo');
 iguales(clasificar(null).filas, [], 'y null tampoco revienta');
-/* Un corte sin mes cerrado: diciembre a medias y nada más. */
-iguales(clasificar({ meses: [{ id: '2026-12', cert: 10 }], empresas: [] }).resumen, null,
+/* Un corte sin mes cerrado: el mes en curso a medias y nada más. El mes se saca
+   del reloj: con «2026-12» escrito, esta prueba caía sola el 1 de enero, y con
+   ella los cuatro procesos que la corren antes de publicar. */
+const EN_CURSO = new Date().toISOString().slice(0, 7);
+iguales(clasificar({ meses: [{ id: EN_CURSO, cert: 10 }], empresas: [] }).resumen, null,
   'sin ningún mes cerrado no hay contra qué medir');
 
 console.log('\nLa alerta solo sale cuando hay a quién llamar');

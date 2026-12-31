@@ -353,6 +353,10 @@ export default async function handler(req, res) {
        diciembre de 2026— y ademas se quedaba sin deriva, asi que no salia ni
        la alerta de la diferencia ni el rotulo que la explica. */
     const { corte } = armarConCerrados({ muestras, fallaron, registro: await leerMesesCerrados() });
+    /* Se lee en vivo y se dice. Sin esto la ficha lo rotulaba «corte publicado»,
+       y del 28 al 30 de diciembre de 2026, con el corte sin publicarse, parecia
+       que habia una segunda copia en alguna parte. */
+    corte.origen = 'vivo';
     const [cartera, carteraAyer, conciliacion, trello, cencosud, anexos, camposBpm, derivaHistoria, noSeBloquean, lista39, vigilante, historiaEmpresas, metasPorMes] = await Promise.all([
       leerCartera(), leerCarteraAyer(), leerConciliacion(), leerTrello(), leerCencosud(), leerAnexos(), leerCamposQueBpmPide(), leerDerivaHistoria(), leerNoSeBloquean(), leerIndicadores39(), leerVigilante(), leerHistoriaEmpresas(), leerMetas(),
     ]);

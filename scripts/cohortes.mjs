@@ -55,6 +55,7 @@ export function congelarCohorte(reg, recompra) {
   }
   if (base.cohortes[r.periodo]) return { registro: base, nueva: null };
 
+  const hoy = new Date().toISOString().slice(0, 10);
   const guardada = {
     periodo: r.periodo,
     elegibles: num(r.elegibles),
@@ -63,7 +64,11 @@ export function congelarCohorte(reg, recompra) {
     no_renovaron: num(r.no_renovaron),
     tasa_recompra: num(r.tasa_recompra),
     ventana_cierra: r.ventana_cierra || null,
-    cerrada_en: new Date().toISOString().slice(0, 10),
+    cerrada_en: hoy,
+    /* De donde salio la cifra. Las de julio y agosto lo llevaban escrito a
+       mano y las que se congelan solas no: el 29 de diciembre de 2026 cerro la
+       de septiembre, la prueba que lo exige cayo y el corte dejo de publicarse. */
+    origen: `Publicado en data/corte.json del ${hoy}, primer corte con la ventana de ${r.periodo} ya cerrada.`,
   };
   return {
     registro: { ...base, cohortes: { ...base.cohortes, [r.periodo]: guardada } },

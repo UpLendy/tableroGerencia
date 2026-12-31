@@ -39,6 +39,20 @@ if (!(corte.empresas || []).length) {
     meses: { '2026-10': 100 - i, '2026-11': i === 19 ? 0 : 50 - i },
   }));
 }
+/* Y dos mas, siempre: una que empieza en el mes en curso y otra que certifica
+   todos los meses. En los primeros dias de un mes es normal que los datos
+   publicados no traigan ninguna asi, y esta prueba corre dentro del Action del
+   corte: sin ellas, el 2 de enero de 2027 lo habria parado justo el dia en que
+   se cierra diciembre. */
+{
+  const ids = [...new Set(corte.empresas.flatMap((e) => Object.keys(e.meses || {})))].sort();
+  const ult = ids[ids.length - 1];
+  corte.empresas.push(
+    { codigo: 'p-nueva', nombre: 'EMPRESA QUE EMPIEZA ESTE MES', nit: '900999998',
+      meses: Object.fromEntries(ids.map((m) => [m, m === ult ? 1 : 0])) },
+    { codigo: 'p-fija', nombre: 'EMPRESA DE TODOS LOS MESES', nit: '900999997',
+      meses: Object.fromEntries(ids.map((m) => [m, 1])) });
+}
 const cartera = leer('data/cartera.json');
 const conciliacion = leer('data/conciliacion.json');
 
@@ -78,18 +92,21 @@ console.log('\n-- un cliente nuevo no es una empresa perdida --');
   const nuevas = completo.empresas.filter((e) => ids.slice(0, -1).every((m) => n(e, m) === 0) && n(e, mesUlt) > 0);
   const paradas = completo.empresas.filter((e) => n(e, mesUlt) === 0 && ids.some((m) => n(e, m) > 0));
 
+  /* Solo la lista de empresas: el mismo nombre sale antes en la de
+     vencimientos, y alli el renglon no lleva marca. */
+  const renglones = fichaGerencia.split('## Lista COMPLETA de las')[1].split('\n## ')[0].split('\n');
   cierto(nuevas.length > 0, `hay ${nuevas.length} empresas que empezaron en ${mesUlt}`);
   cierto(nuevas.every((e) => fichaGerencia.includes(`${e.nombre}`)), 'todas aparecen');
   cierto(nuevas.every((e) => {
     /* El renglon ya no siempre lleva « (NIT ...)» detras del nombre: a una
        persona natural no se le publica el documento (P70), asi que puede
        venir el nombre y de seguido los dos puntos. */
-    const l = fichaGerencia.split('\n').find((x) => x.startsWith('- ' + e.nombre + ' ')
+    const l = renglones.find((x) => x.startsWith('- ' + e.nombre + ' ')
       || x.startsWith('- ' + e.nombre + ':'));
     return l && /no aparece antes de/.test(l);
   }), 'y su renglón dice que antes no aparecían, sin llamarlas clientes nuevos');
   cierto(paradas.every((e) => {
-    const l = fichaGerencia.split('\n').find((x) => x.startsWith('- ' + e.nombre + ' ')
+    const l = renglones.find((x) => x.startsWith('- ' + e.nombre + ' ')
       || x.startsWith('- ' + e.nombre + ':'));
     return l && /sin certificar desde/.test(l);
   }), 'y el de las que sí dejaron de certificar dice desde cuándo');
@@ -104,7 +121,7 @@ console.log('\n-- un cliente nuevo no es una empresa perdida --');
      etiquetarlo todo es lo mismo que no etiquetar nada. */
   const siempre = completo.empresas.filter((e) => n(e, ids[0]) > 0 && n(e, mesUlt) > 0);
   cierto(siempre.length > 0 && siempre.every((e) => {
-    const l = fichaGerencia.split('\n').find((x) => x.startsWith('- ' + e.nombre + ' '));
+    const l = renglones.find((x) => x.startsWith('- ' + e.nombre + ' '));
     return l && !/no aparece antes de|sin certificar desde/.test(l);
   }), 'las que llevan activas toda la ventana no llevan ninguna marca');
 }

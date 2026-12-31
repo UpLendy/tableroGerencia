@@ -106,10 +106,15 @@ export function alertaDeVigilanteMudo(vig) {
     titulo: 'El vigilante detecto fuentes detenidas y el aviso FALLO',
     detalle: `Detenidas: ${caidas.join(', ')}. El canal esta configurado y aun asi el aviso no `
       + `salio: ${vig.aviso.motivo || 'sin motivo registrado'}. `
-      + 'El aviso automatico va por Trello y Trello es una de las fuentes vigiladas, asi que '
-      + 'un problema con esa credencial deja mudo al vigilante. Esta alerta es el canal de respaldo.',
-    accion: 'Revisar los secretos TRELLO_CLAVE_LECTURA, TRELLO_TOKEN_ESCRITURA y '
-      + 'TRELLO_LISTA_AVISOS en GitHub, y el ultimo flujo «vigilante» en Actions.',
+      + (vig.aviso.canal === 'github'
+        ? 'El aviso se manda por GitHub. '
+        : 'El aviso automatico va por Trello y Trello es una de las fuentes vigiladas, asi que '
+          + 'un problema con esa credencial deja mudo al vigilante. ')
+      + 'Esta alerta es el canal de respaldo.',
+    accion: vig.aviso.canal === 'github'
+      ? 'Abrir la ultima corrida del flujo «Vigilante» en Actions: ahi esta por que no salio.'
+      : 'Revisar los secretos TRELLO_CLAVE_LECTURA, TRELLO_TOKEN_ESCRITURA y '
+        + 'TRELLO_LISTA_AVISOS en GitHub, y el ultimo flujo «vigilante» en Actions.',
     seccion: 'trello',
   };
 }

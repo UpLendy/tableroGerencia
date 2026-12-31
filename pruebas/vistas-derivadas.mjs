@@ -272,7 +272,8 @@ cierto(/cambio del tablero/.test(h.recompra_de_empresas.por_que_no),
 
 console.log('\nSin mes cerrado no hay cabecera');
 
-cierto(!!cabecera({ meses: [{ id: '2026-12', cert: 10 }] }).no_medible,
+/* El mes en curso sale del reloj: escrito a mano, dejaba de serlo el 1 de enero. */
+cierto(!!cabecera({ meses: [{ id: new Date().toISOString().slice(0, 7), cert: 10 }] }).no_medible,
   'un corte sin mes cerrado lo dice');
 cierto(!!cabecera({}).no_medible, 'y uno vacío también');
 iguales(cabecera(corte).clientes_nuevos.porcentaje !== null, true, 'con datos, sí sale');

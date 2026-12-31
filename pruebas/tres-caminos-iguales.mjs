@@ -44,6 +44,12 @@ const lectoresDe = (txt) =>
 console.log('\n-- los tres caminos pegan los mismos anexos --');
 const porCamino = CAMINOS.map(([nombre, f]) => [nombre, adjuntosDe(leer(f)), lectoresDe(leer(f))]);
 
+/* Los tres leen las plataformas en cada consulta. El conector y el chat no lo
+   decian, y la ficha los rotulaba «corte publicado». */
+for (const [nombre, f] of CAMINOS) {
+  cierto(/\.origen = 'vivo'/.test(leer(f)), `${nombre} dice que es una lectura en vivo`);
+}
+
 const [, baseAdj, baseLec] = porCamino[0];
 cierto(baseAdj.length >= 5, `la pantalla pega ${baseAdj.length} anexos, suficientes para comparar`);
 
