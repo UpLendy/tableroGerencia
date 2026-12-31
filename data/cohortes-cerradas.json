@@ -23,6 +23,17 @@
       "ventana_cierra": "2026-11-29",
       "cerrada_en": "2026-12-02",
       "origen": "Publicado en data/corte.json del 2026-12-02, primer corte con la ventana de agosto ya cerrada."
+    },
+    "2026-09": {
+      "periodo": "2026-09",
+      "elegibles": 1528,
+      "renovaron_a_tiempo": 0,
+      "renovaron_tarde": 157,
+      "no_renovaron": 1371,
+      "tasa_recompra": 0.1027,
+      "ventana_cierra": "2026-12-29",
+      "cerrada_en": "2026-12-31",
+      "origen": "Publicado en data/corte.json del 2026-12-31, primer corte con la ventana de 2026-09 ya cerrada."
     }
   }
 }
