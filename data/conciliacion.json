@@ -1345,39 +1345,6 @@
       }
     },
     {
-      "codigo": "1f2ad1",
-      "nombre": "Centro Aseo",
-      "certificados": 1,
-      "nit": "900073254",
-      "nombre_siigo": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
-      "unidades": 1,
-      "paquetes": 0,
-      "unidades_mes_siguiente": 8,
-      "certificado_mes_anterior": 39,
-      "diferencia": 0,
-      "valor_facturado": 16500,
-      "tarifa": [
-        16500
-      ],
-      "saldo": 0,
-      "estado": "cuadra",
-      "sin_facturar": 0,
-      "tarifa_pactada": 16500,
-      "tarifa_observada": 16500,
-      "tarifa_usada": 16500,
-      "origen_tarifa": "pactada con BPM",
-      "valor_sin_facturar": 0,
-      "facturado_por_mes": {
-        "2026-06": 5,
-        "2026-07": 8,
-        "2026-08": 0,
-        "2026-09": 27,
-        "2026-10": 39,
-        "2026-11": 1,
-        "2026-12": 8
-      }
-    },
-    {
       "codigo": "7f6fc3",
       "nombre": "AMERICAN CHEESE CAKES",
       "certificados": 1,
@@ -1408,6 +1375,39 @@
         "2026-10": 3,
         "2026-11": 1,
         "2026-12": 7
+      }
+    },
+    {
+      "codigo": "1f2ad1",
+      "nombre": "Centro Aseo",
+      "certificados": 1,
+      "nit": "900073254",
+      "nombre_siigo": "CENTRO ASEO MANTENIMIENTO PROFESIONAL S.A.S",
+      "unidades": 1,
+      "paquetes": 0,
+      "unidades_mes_siguiente": 8,
+      "certificado_mes_anterior": 39,
+      "diferencia": 0,
+      "valor_facturado": 16500,
+      "tarifa": [
+        16500
+      ],
+      "saldo": 0,
+      "estado": "cuadra",
+      "sin_facturar": 0,
+      "tarifa_pactada": 16500,
+      "tarifa_observada": 16500,
+      "tarifa_usada": 16500,
+      "origen_tarifa": "pactada con BPM",
+      "valor_sin_facturar": 0,
+      "facturado_por_mes": {
+        "2026-06": 5,
+        "2026-07": 8,
+        "2026-08": 0,
+        "2026-09": 27,
+        "2026-10": 39,
+        "2026-11": 1,
+        "2026-12": 8
       }
     },
     {
@@ -2167,12 +2167,12 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 188,
   "periodo": "2026-11",
-  "generado_en": "2026-12-31T01:45:40.203Z",
+  "generado_en": "2026-12-31T03:48:24.374Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
-    "corte": "2026-12-27",
-    "generado_en": "2026-12-27T16:54:36.384Z"
+    "corte": "2026-12-30",
+    "generado_en": "2026-12-31T03:44:36.310Z"
   },
   "nota_periodo": "Se cruza el último mes cerrado, no el mes en curso: la facturación va detrás de la certificación y un mes a medias daría un descuadre falso.",
   "saldo": {
