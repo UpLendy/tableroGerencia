@@ -571,7 +571,7 @@
         "2026-09": 10,
         "2026-10": 25,
         "2026-11": 0,
-        "2026-12": 37
+        "2026-12": 39
       }
     },
     {
@@ -2165,9 +2165,9 @@
     "periodo": "2026-11"
   },
   "periodo_siguiente": "2026-12",
-  "facturas_del_siguiente": 175,
+  "facturas_del_siguiente": 188,
   "periodo": "2026-11",
-  "generado_en": "2026-12-30T20:19:17.263Z",
+  "generado_en": "2026-12-31T01:45:40.203Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
@@ -2764,42 +2764,6 @@
         "meses_sin_facturar": 0.5
       },
       {
-        "codigo": "1689a7",
-        "nombre": "ECO VIDA INTEGRAL",
-        "nit": "9007613749",
-        "nit_siigo": "900761374",
-        "certificado": 96,
-        "facturado": 90,
-        "saldo": 6,
-        "por_mes": {
-          "2026-06": {
-            "certificado": 19,
-            "facturado_al_mes_siguiente": 18
-          },
-          "2026-07": {
-            "certificado": 21,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-08": {
-            "certificado": 11,
-            "facturado_al_mes_siguiente": 10
-          },
-          "2026-09": {
-            "certificado": 27,
-            "facturado_al_mes_siguiente": 25
-          },
-          "2026-10": {
-            "certificado": 7,
-            "facturado_al_mes_siguiente": 0
-          },
-          "2026-11": {
-            "certificado": 11,
-            "facturado_al_mes_siguiente": 37
-          }
-        },
-        "meses_sin_facturar": 0.4
-      },
-      {
         "codigo": "f3bad2",
         "nombre": "ALMACENES GENERALES DE DEPOSITO DE CAFE S A ALMACAFE",
         "nit": "8600109734",
@@ -2837,6 +2801,42 @@
           "ALMACAFÉ ARMENIA"
         ],
         "meses_sin_facturar": 0.4
+      },
+      {
+        "codigo": "1689a7",
+        "nombre": "ECO VIDA INTEGRAL",
+        "nit": "9007613749",
+        "nit_siigo": "900761374",
+        "certificado": 96,
+        "facturado": 92,
+        "saldo": 4,
+        "por_mes": {
+          "2026-06": {
+            "certificado": 19,
+            "facturado_al_mes_siguiente": 18
+          },
+          "2026-07": {
+            "certificado": 21,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-08": {
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 10
+          },
+          "2026-09": {
+            "certificado": 27,
+            "facturado_al_mes_siguiente": 25
+          },
+          "2026-10": {
+            "certificado": 7,
+            "facturado_al_mes_siguiente": 0
+          },
+          "2026-11": {
+            "certificado": 11,
+            "facturado_al_mes_siguiente": 39
+          }
+        },
+        "meses_sin_facturar": 0.3
       },
       {
         "codigo": "eb8357",
@@ -4600,9 +4600,9 @@
       "umbral_menudo": 5,
       "mayores": 5,
       "saldo_mayores": 226,
-      "pct_mayores": 71.5,
-      "menudas": 10,
-      "saldo_menudas": 20
+      "pct_mayores": 72,
+      "menudas": 11,
+      "saldo_menudas": 24
     },
     "resumen": {
       "empresas": 66,
@@ -4611,11 +4611,11 @@
       "fuera_sin_nit": 0,
       "agrupadas": 2,
       "certificado": 5699,
-      "facturado": 6104,
-      "saldo": 316,
-      "sin_facturar": 316,
+      "facturado": 6106,
+      "saldo": 314,
+      "sin_facturar": 314,
       "facturado_de_mas": 721,
-      "neto": -405
+      "neto": -407
     }
   },
   "retirados": {
