@@ -1,24 +1,24 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-30T21:30:12.857Z",
+  "revisado_en": "2026-12-31T03:50:37.341Z",
   "fuentes": [
     {
       "clave": "corte",
       "nombre": "Corte del tablero",
-      "estado": "grave",
-      "horas": 77
+      "estado": "bien",
+      "horas": 0
     },
     {
       "clave": "cartera",
       "nombre": "Cartera (Siigo)",
       "estado": "bien",
-      "horas": 1
+      "horas": 0
     },
     {
       "clave": "conciliacion",
       "nombre": "Cruce contra lo facturado",
       "estado": "bien",
-      "horas": 1
+      "horas": 0
     },
     {
       "clave": "trello",
@@ -30,25 +30,20 @@
       "clave": "cencosud",
       "nombre": "Plataforma de Cencosud",
       "estado": "bien",
-      "horas": 1
+      "horas": 8
     }
   ],
-  "caidas": [
-    "Corte del tablero"
-  ],
+  "caidas": [],
   "aviso": {
     "enviado": false,
-    "por_que": "sin-canal",
-    "motivo": "no hay canal automatico configurado (falta TRELLO_LISTA_AVISOS)",
-    "falta": [
-      "TRELLO_LISTA_AVISOS"
-    ]
+    "por_que": "no-hacia-falta",
+    "motivo": "no hacia falta: nada caido"
   },
   "canal_de_aviso": {
     "configurado": false,
     "faltan": [
       "TRELLO_LISTA_AVISOS"
     ],
-    "motivo": "No hay canal de aviso: faltan TRELLO_LISTA_AVISOS. Si algo se cae, quedara la constancia pero NO saldra la tarjeta a Trello."
+    "motivo": "El aviso por Trello esta apagado: faltan TRELLO_LISTA_AVISOS. Quien mantiene el tablero recibe el aviso por GitHub."
   }
 }
