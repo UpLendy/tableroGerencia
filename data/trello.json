@@ -1,6 +1,6 @@
 {
   "regla": "trello-v1",
-  "generado_en": "2026-12-31T03:06:33.935Z",
+  "generado_en": "2026-12-31T20:15:59.389Z",
   "dias_quieta": 14,
   "ventana_aviso": 7,
   "tableros": [
@@ -8,40 +8,40 @@
       "id": "gvFNfzLH",
       "nombre": "Tablero oficina 2",
       "url": "https://trello.com/b/gvFNfzLH/tablero-oficina-2",
-      "vivas": 54,
-      "vencidas": 15,
-      "por_vencer": 14,
+      "vivas": 55,
+      "vencidas": 18,
+      "por_vencer": 12,
       "sin_fecha": 15,
       "columnas": [
         {
           "id": "6782af374826adc1ed4808e9",
           "nombre": "Jenny (ingenieros y contabilidad)",
-          "vivas": 24,
-          "vencidas": 11,
+          "vivas": 25,
+          "vencidas": 12,
           "por_vencer": 5,
           "sin_fecha": 6,
           "quietas": 0,
-          "dias_mas_quieta": 10
+          "dias_mas_quieta": 11
         },
         {
           "id": "6a56b478664c827ac8488359",
           "nombre": "Ana (empresas, plataforma empresas y nuevos clientes)",
           "vivas": 16,
-          "vencidas": 3,
-          "por_vencer": 5,
+          "vencidas": 4,
+          "por_vencer": 4,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 4
+          "dias_mas_quieta": 5
         },
         {
           "id": "6b16a59fa8aeb434a2d92283",
           "nombre": "Alejandra (redes, atención al cliente y nuevos clientes)",
           "vivas": 10,
-          "vencidas": 1,
-          "por_vencer": 4,
+          "vencidas": 2,
+          "por_vencer": 3,
           "sin_fecha": 3,
           "quietas": 0,
-          "dias_mas_quieta": 6
+          "dias_mas_quieta": 7
         },
         {
           "id": "64b823faf05e86384be311c6",
@@ -51,7 +51,7 @@
           "por_vencer": 0,
           "sin_fecha": 4,
           "quietas": 1,
-          "dias_mas_quieta": 35
+          "dias_mas_quieta": 36
         },
         {
           "id": "6acc986059e4b5029b060c4a",
@@ -87,19 +87,19 @@
       "nombre": "Cencosud 2026",
       "url": "https://trello.com/b/oqP8z4jK/cencosud-2026",
       "vivas": 12,
-      "vencidas": 2,
-      "por_vencer": 0,
+      "vencidas": 0,
+      "por_vencer": 2,
       "sin_fecha": 8,
       "columnas": [
         {
           "id": "6accd8e4b63fb6a3db48b8c6",
           "nombre": "📌 RUTINAS – Reporte diario y acta del miércoles",
           "vivas": 3,
-          "vencidas": 2,
-          "por_vencer": 0,
+          "vencidas": 0,
+          "por_vencer": 2,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 6
+          "dias_mas_quieta": 5
         },
         {
           "id": "6aeb88eb4eca122e9b85e5d3",
@@ -109,7 +109,7 @@
           "por_vencer": 0,
           "sin_fecha": 2,
           "quietas": 0,
-          "dias_mas_quieta": 5
+          "dias_mas_quieta": 6
         },
         {
           "id": "6aeb83e8fa3244579b33f67a",
@@ -149,7 +149,7 @@
           "por_vencer": 0,
           "sin_fecha": 1,
           "quietas": 0,
-          "dias_mas_quieta": 2
+          "dias_mas_quieta": 3
         }
       ],
       "excluidas": [
@@ -167,7 +167,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Sábado 26 de diciembre — Cuadre 24–25 dic, barrido llamadas y cierre semanal",
-      "dias": 3,
+      "dias": 4,
       "url": "https://trello.com/c/nVS8dzLZ"
     },
     {
@@ -175,7 +175,7 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
       "nombre": "Sábado 26 de diciembre — Correo y mensajes de empresas 24–25 dic, barrido y seguimiento de cotizaciones",
-      "dias": 3,
+      "dias": 4,
       "url": "https://trello.com/c/OKTGhl2X"
     },
     {
@@ -183,8 +183,32 @@
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "Lunes 28 de diciembre – Pagos, radicados, Siigo y Bloque 3 + turno de la línea y aseo",
-      "dias": 2,
+      "dias": 3,
       "url": "https://trello.com/c/d5YdOZPb"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
+      "nombre": "Lunes 28 de diciembre — Quién pagó, cotizaciones y balance, conciliación con Jenny y vencidos",
+      "dias": 2,
+      "url": "https://trello.com/c/PVpnP7FG"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "Martes 29 dic – Jenny: 8:00 SURA · 8:30 4 pagos · 9:30 Siigo del lunes · 2:00 Facturación pendiente · 4:00 35 consignaciones · 5:30 extractos y cierre",
+      "dias": 2,
+      "url": "https://trello.com/c/PiQwVptH"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "📨 Radicar cartas firmadas EPS SURA y ARL SURA – Jenny (mar 29, 8:00 a. m.) · Confa ✔ lun 28",
+      "dias": 2,
+      "url": "https://trello.com/c/YuPGWaV3"
     },
     {
       "tablero": "Tablero oficina 2",
@@ -205,30 +229,6 @@
     {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
-      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
-      "nombre": "Lunes 28 de diciembre — Quién pagó, cotizaciones y balance, conciliación con Jenny y vencidos",
-      "dias": 1,
-      "url": "https://trello.com/c/PVpnP7FG"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Jenny (ingenieros y contabilidad)",
-      "nombre": "Martes 29 dic – Jenny: 8:00 SURA · 8:30 4 pagos · 9:30 Siigo del lunes · 2:00 Facturación pendiente · 4:00 35 consignaciones · 5:30 extractos y cierre",
-      "dias": 1,
-      "url": "https://trello.com/c/PiQwVptH"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Jenny (ingenieros y contabilidad)",
-      "nombre": "📨 Radicar cartas firmadas EPS SURA y ARL SURA – Jenny (mar 29, 8:00 a. m.) · Confa ✔ lun 28",
-      "dias": 1,
-      "url": "https://trello.com/c/YuPGWaV3"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Revisar y confirmar la certificación bancaria recibida – Dolphins Plus (23 dic)",
       "dias": 1,
@@ -241,6 +241,22 @@
       "nombre": "📨 Correo de actas: Mall Plaza – cuadro de OC/HES de noviembre y aviso de que no sigue con áreas comunes (28 dic)",
       "dias": 1,
       "url": "https://trello.com/c/vfdX4i7Z"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
+      "nombre": "Miércoles 30 dic – Ana: 8:00 correo y Dislicores · 8:20 cuentas de cobro y documento soporte · 10:30 aceptar 9 facturas · 11:30 y 2:30 compras en Siigo · 2:00 comprobantes · 4:45 FORMS · 5:15 cierre",
+      "dias": 0,
+      "url": "https://trello.com/c/alKJz7VN"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "Jueves 31 dic – Jenny (medio día): 8:00 últimas facturas · 9:00 conciliar bancos · 10:00 revisar compras de Ana y gastos en Siigo · 11:00 subir documentos · 11:40 cierre",
+      "dias": 0,
+      "url": "https://trello.com/c/0HjOBM1p"
     },
     {
       "tablero": "Tablero oficina 2",
@@ -283,52 +299,24 @@
       "url": "https://trello.com/c/3UWUio1y"
     },
     {
-      "tablero": "Cencosud 2026",
-      "tablero_id": "oqP8z4jK",
-      "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
-      "nombre": "🗓️ Reporte diario + Excel (lunes a viernes, antes de 6:00 p.m.)",
-      "dias": 0,
-      "url": "https://trello.com/c/NPnlrm1o"
-    },
-    {
-      "tablero": "Cencosud 2026",
-      "tablero_id": "oqP8z4jK",
-      "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
-      "nombre": "📝 Acta semanal – todos los miércoles (Yanis)",
-      "dias": 0,
-      "url": "https://trello.com/c/pWIdfBbm"
-    }
-  ],
-  "por_vencer": [
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Ana (empresas, plataforma empresas y nuevos clientes)",
-      "nombre": "Miércoles 30 dic – Ana: 8:00 correo y Dislicores · 8:20 cuentas de cobro y documento soporte · 10:30 aceptar 9 facturas · 11:30 y 2:30 compras en Siigo · 2:00 comprobantes · 4:45 FORMS · 5:15 cierre",
-      "faltan": 0,
-      "tramo": "hoy",
-      "vence": "2026-12-31",
-      "url": "https://trello.com/c/alKJz7VN"
-    },
-    {
-      "tablero": "Tablero oficina 2",
-      "tablero_id": "gvFNfzLH",
-      "columna": "Jenny (ingenieros y contabilidad)",
-      "nombre": "Jueves 31 dic – Jenny (medio día): 8:00 últimas facturas · 9:00 conciliar bancos · 10:00 revisar compras de Ana y gastos en Siigo · 11:00 subir documentos · 11:40 cierre",
-      "faltan": 0,
-      "tramo": "hoy",
-      "vence": "2026-12-31",
-      "url": "https://trello.com/c/0HjOBM1p"
-    },
-    {
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Alejandra (redes, atención al cliente y nuevos clientes)",
       "nombre": "Miércoles 30 de diciembre — Llamadas P1, tandas pendientes y seguimientos del 23 + turno de la línea y aseo",
+      "dias": 0,
+      "url": "https://trello.com/c/gNsS6P5J"
+    }
+  ],
+  "por_vencer": [
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
+      "nombre": "🗓️ Reporte diario + Excel (lunes a viernes, antes de 6:00 p.m.)",
       "faltan": 0,
       "tramo": "hoy",
       "vence": "2026-12-31",
-      "url": "https://trello.com/c/gNsS6P5J"
+      "url": "https://trello.com/c/NPnlrm1o"
     },
     {
       "tablero": "Tablero oficina 2",
@@ -414,6 +402,16 @@
       "tablero": "Tablero oficina 2",
       "tablero_id": "gvFNfzLH",
       "columna": "Jenny (ingenieros y contabilidad)",
+      "nombre": "📧 Subir la factura de la OC 1366-12/2026 al enlace del cliente – PuraVida Senior Living (30 dic)",
+      "faltan": 5,
+      "tramo": "3 a 7 días",
+      "vence": "2027-01-05",
+      "url": "https://trello.com/c/L7eVC8zu"
+    },
+    {
+      "tablero": "Tablero oficina 2",
+      "tablero_id": "gvFNfzLH",
+      "columna": "Jenny (ingenieros y contabilidad)",
       "nombre": "📧 Enviar estado de cuenta y auxiliar de cartera – Maltaurbana (29 dic)",
       "faltan": 5,
       "tramo": "3 a 7 días",
@@ -439,12 +437,22 @@
       "tramo": "3 a 7 días",
       "vence": "2027-01-06",
       "url": "https://trello.com/c/xeZ78yi7"
+    },
+    {
+      "tablero": "Cencosud 2026",
+      "tablero_id": "oqP8z4jK",
+      "columna": "📌 RUTINAS – Reporte diario y acta del miércoles",
+      "nombre": "📝 Acta semanal – todos los miércoles (Yanis)",
+      "faltan": 6,
+      "tramo": "3 a 7 días",
+      "vence": "2027-01-06",
+      "url": "https://trello.com/c/pWIdfBbm"
     }
   ],
   "tramos_por_vencer": [
     {
       "tramo": "hoy",
-      "tarjetas": 3
+      "tarjetas": 1
     },
     {
       "tramo": "1 a 2 días",
@@ -452,21 +460,21 @@
     },
     {
       "tramo": "3 a 7 días",
-      "tarjetas": 7
+      "tarjetas": 9
     }
   ],
   "columnas_paradas": [],
   "resumen": {
     "tableros": 2,
-    "vivas": 66,
-    "vencidas": 17,
+    "vivas": 67,
+    "vencidas": 18,
     "por_vencer": 14,
-    "por_vencer_pronto": 5,
+    "por_vencer_pronto": 3,
     "sin_fecha": 23,
     "columnas_paradas": 0,
     "excluidas": 1
   },
   "tiempos_ms": {
-    "total": 351
+    "total": 428
   }
 }
