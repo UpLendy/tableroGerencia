@@ -2041,32 +2041,40 @@ export function fichaDelCorte(c) {
     + 'tarjeta en una lista y comentar en una tarjeta. No mueve, no cierra, no archiva y no borra '
     + 'nada. Es una limitación del código y no una promesa: no existe ninguna función que lo haga.');
 
-  /* P72 · POR QUE SE PARO EL CORTE, Y POR QUE YA NO.
+  /* P72 · POR QUE SE PARO EL CORTE.
    *
-   * BPM pidió la causa de las paradas del 23 al 29 de noviembre y del 4 al 7
-   * de diciembre. Está identificada desde entonces y vivía solo en un
-   * comentario del código, donde ellos no la ven nunca.
+   * CORREGIDO EL 30 DE DICIEMBRE DE 2026. Hasta ese dia esta seccion decia dos
+   * cosas falsas: que el corte se habia mudado a Vercel, cuando Vercel nunca ha
+   * publicado uno, y que la causa de todas las paradas era el escudo del
+   * hosting. Revisadas las corridas una por una, mas de la mitad fueron
+   * comprobaciones nuestras que frenaron un corte ya leido.
    *
-   * No es un fallo del tablero ni de la plataforma: es el escudo del hosting
-   * de BPM. Se escribe aquí porque es la clase de cosa que, sin explicación,
-   * se lee como que el tablero es inestable. */
+   * Lleva fecha a proposito: es lo que se comprobo ese dia. El dia que Vercel
+   * publique uno, su commit lo dira y esto se reescribe con esa prueba. */
   L.push(`\n## Por qué se paró el corte en noviembre y diciembre (P72)`);
-  L.push('- CAUSA: Imunify360, el escudo del hosting de virtual.bpmsas.co, devuelve 403 a las '
-    + 'direcciones de GitHub Actions antes de que la plataforma llegue a contestar. No es el '
-    + 'tablero ni la plataforma: es el escudo, y está del lado de BPM.');
-  L.push('- POR QUÉ NO SE ARREGLÓ CON UNA LISTA BLANCA: son más de 2.500 rangos de direcciones y '
-    + 'además rotan, así que no hay lista que los cubra. Y el bloqueo no era constante: algunas '
-    + 'corridas pasaban y otras no, según qué dirección le tocara al servidor esa noche. Por eso '
-    + 'el corte unos días salía y otros no, que es justo lo que se vio.');
-  L.push('- CÓMO SE RESOLVIÓ: el corte se mudó a Vercel, que sí alcanza la plataforma de forma '
-    + 'consistente —el tablero la consulta en vivo desde allí todos los días—. El flujo de GitHub '
-    + 'Actions sigue encendido como reserva, media hora más tarde, por si Vercel fallara.');
-  L.push('- CÓMO COMPROBARLO: desde el 2026-12-23 cada corte dice en su propio mensaje quién lo '
-    + 'publicó, «publicado desde Vercel» o «publicado desde GitHub Actions». Antes los dos '
-    + 'escribían lo mismo y no se podía saber cuál había sido.');
-  L.push('- LO QUE SIGUE PENDIENTE DE BPM: si quieren que el flujo de GitHub vuelva a ser viable, '
-    + 'hay que pedirle al proveedor del hosting que levante Imunify360 para esas direcciones. '
-    + 'Mientras no pase, la reserva solo funciona de milagro.');
+  L.push('- CORRECCIÓN DEL 2026-12-30. Hasta hoy este punto decía que el corte se había mudado a Vercel y que '
+    + 'todas las paradas eran por el escudo del hosting. NO ERA CIERTO, y lo corregimos nosotros.');
+  L.push('- QUIÉN PUBLICA: GitHub Actions. Comprobado el 2026-12-30: Vercel NO ha publicado ningún corte todavía. '
+    + 'La ruta existe y está programada, pero nunca ha dejado un corte. GitHub Actions no es la reserva: es el '
+    + 'único que publica.');
+  L.push('- DEL 28 AL 30 DE DICIEMBRE no se publicó el corte, y DOS DE ESOS TRES DÍAS FUERON FALLO NUESTRO. '
+    + 'El 28 la corrida cayó al conectar con la plataforma, igual que cuando responde el escudo. El 29 y el 30 la '
+    + 'plataforma contestó bien y lo frenó una comprobación nuestra: el 29 se cerró la cohorte de renovación de '
+    + 'septiembre, se guardó sin un dato que esa comprobación exige, y el corte no salió.');
+  L.push('- QUÉ SE VIO MIENTRAS TANTO: las certificaciones, las empresas y los vencimientos se leen en vivo y '
+    + 'siguieron al día. Lo que quedó con la lista de empresas del 27 fue el cruce contra lo facturado.');
+  L.push('- DEL 24 AL 30 DE NOVIEMBRE hubo siete corridas sin corte: tres (26, 27 y 28) cayeron al conectar, y '
+    + 'CUATRO (24, 25, 29 y 30) FUERON NUESTRAS: los datos llegaron y los frenó nuestra comprobación de '
+    + 'coherencia. Volvió a publicarse el 2 de diciembre.');
+  L.push('- DEL 4 AL 7 DE DICIEMBRE el corte sí se publicó todos los días. Lo que estuvo parado fue la lectura de '
+    + 'Trello, por una clave mal guardada de nuestro lado. El 17 de diciembre faltó un corte, al conectar.');
+  L.push('- EL ESCUDO: Imunify360, en el hosting de virtual.bpmsas.co, devuelve 403 a algunas direcciones de '
+    + 'GitHub Actions antes de que la plataforma conteste. Son más de 2.500 rangos y rotan, así que no hay lista '
+    + 'blanca que los cubra: algunas corridas pasan y otras no. Explica las caídas al conectar, NO las demás.');
+  L.push('- CÓMO COMPROBARLO: desde el 2026-12-23 el mensaje de cada corte en el repositorio dice quién lo '
+    + 'publicó. Todos dicen «publicado desde GitHub Actions».');
+  L.push('- LO QUE QUEDA DE NUESTRO LADO: que Vercel publique de verdad. DEL LADO DE BPM, si quieren que las '
+    + 'caídas al conectar se acaben: pedirle al proveedor del hosting que levante Imunify360 para esas direcciones.');
 
   if (c.universo)
     L.push(`\n## Universo: ${nf(c.universo.user_course)} inscripciones, ${nf(c.universo.users)} usuarios, ${nf(c.universo.courses)} cursos.`);

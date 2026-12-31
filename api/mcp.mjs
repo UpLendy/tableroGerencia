@@ -91,9 +91,8 @@ export const HERRAMIENTAS = {
          han hecho: «¿por qué ya no dice lo mismo?». */
       'Certificaciones que se mueven',
       /* P72 · por qué se paró el corte en noviembre y diciembre. Va aquí
-         porque la pregunta es sobre el corte, y porque sin la explicación esas
-         paradas se leen como que el tablero es inestable, cuando la causa está
-         en el escudo del hosting de BPM. */
+         porque la pregunta es sobre el corte. Unas paradas fueron del escudo
+         del hosting y otras nuestras, y la sección dice cuáles. */
       'Por qué se paró el corte',
       /* P73 y P75 · van con el corte porque las dos son sobre el corte diario:
          dónde vive y cómo avisa cuando falla. */

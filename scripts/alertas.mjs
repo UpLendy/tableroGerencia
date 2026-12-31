@@ -205,6 +205,69 @@ const pc = (n) =>
 /** Días del mes de un periodo YYYY-MM. */
 const diasDe = (id) => new Date(Date.UTC(+id.slice(0, 4), +id.slice(5, 7), 0)).getUTCDate();
 
+/**
+ * EL CONTEXTO DE LA CAIDA DE RITMO.
+ *
+ * El 30 de diciembre de 2026 la alerta decia «va 30,0 % por debajo de
+ * noviembre» y nada mas. Era cierto y asustaba solo: noviembre habia sido el mes
+ * mas alto de la serie, diciembre iba por encima del año anterior y tres
+ * empresas explicaban mas de la mitad. BPM lee la alerta suelta, por el
+ * conector, asi que el contexto tiene que ir DENTRO.
+ *
+ * Todo sale del corte. Lo que falte no se dice, y lo que sea malo tambien se
+ * dice: esto explica la caida, no la disculpa.
+ */
+export function contextoDelRitmo(c, mes, prev, dia) {
+  const dias = diasDe(mes.id), diasPrev = diasDe(prev.id);
+  const conAnio = (id, lbl) => `${lbl} de ${id.slice(0, 4)}`;
+  const salida = { anual: null, frases: [] };
+
+  /* 1 · contra el mismo mes del año pasado. Si ya paso el total de aquel mes
+     entero, se dice asi, que no necesita proyeccion ni explicacion. Si no, por
+     ritmo diario: comparar totales a mitad de mes daria una caida falsa. */
+  const antes = Number(c.yoy && c.yoy.mes && c.yoy.mes.a2025);
+  if (antes > 0) {
+    const id = `${Number(mes.id.slice(0, 4)) - 1}${mes.id.slice(4)}`;
+    const nombre = conAnio(id, mes.corto);
+    if (mes.cert > antes) {
+      salida.anual = (mes.cert / antes - 1) * 100;
+      salida.frases.push(`Ya supera en ${pc(salida.anual)} a todo ${nombre}: ${nf(mes.cert)} contra ${nf(antes)}.`);
+    } else {
+      salida.anual = ((mes.cert / dia) / (antes / diasDe(id)) - 1) * 100;
+      salida.frases.push(`Contra ${nombre}, por ritmo diario, va ${pc(Math.abs(salida.anual))} por `
+        + `${salida.anual >= 0 ? 'encima' : 'debajo'}.`);
+    }
+    salida.contra = nombre;
+  }
+
+  /* 2 · contra que mes se esta comparando. */
+  const serie = (c.serie || []).filter((x) => x.periodo < prev.id);
+  if (serie.length >= 11 && serie.every((x) => Number(x.certificados) < Number(prev.cert))) {
+    salida.frases.push(`${prev.corto[0].toUpperCase()}${prev.corto.slice(1)} fue el mes más alto `
+      + `desde ${serie.map((x) => x.periodo).sort()[0]}, que es hasta donde llega la serie.`);
+  }
+
+  /* 3 · quien explica la diferencia. Las dos cifras a la misma fecha: lo que
+     cada una llevaria hoy al ritmo del mes anterior, menos lo que lleva. */
+  const aHoy = (v) => (Number(v) || 0) * dia / diasPrev;
+  const falta = Math.round(aHoy(prev.cert) - mes.cert);
+  const tres = (c.empresas || []).map((e) => {
+    const p = Number((e.meses || {})[prev.id]) || 0, h = Number((e.meses || {})[mes.id]) || 0;
+    return { nombre: String(e.nombre || '').trim(), p, h, d: aHoy(p) - h };
+  }).filter((x) => x.d >= 1).sort((x, y) => y.d - x.d).slice(0, 3);
+  if (falta > 0 && tres.length) {
+    const suma = Math.round(tres.reduce((t, x) => t + x.d, 0));
+    const quienes = tres.map((x) => `${x.nombre} (${nf(x.p)} en ${prev.corto}, ${nf(x.h)} en ${mes.corto})`).join('; ');
+    const cuantas = tres.length === 1 ? 'Una empresa explica' : `${tres.length === 2 ? 'Dos' : 'Tres'} empresas explican`;
+    /* Si suman mas que la diferencia es que otras subieron: ahi «explican X de
+       Y» seria un disparate. */
+    salida.frases.push(suma <= falta
+      ? `${cuantas} ${nf(suma)} de las ${nf(falta)} certificaciones de diferencia a la fecha: ${quienes}.`
+      : `Las que más bajaron: ${quienes}. Otras subieron y compensan una parte.`);
+  }
+  return salida;
+}
+
 export function generarAlertas(c, umbrales = {}) {
   const U = { ...UMBRALES, ...umbrales };
   const A = [];
@@ -326,12 +389,17 @@ export function generarAlertas(c, umbrales = {}) {
     if (ritmoPrev > 0) {
       const dif = (ritmo / ritmoPrev - 1) * 100;
       if (dif < -U.ritmoCaida) {
+        const ctx = contextoDelRitmo(c, mes, prev, diaCorte);
         añadir({
           id: `ritmo-${mes.id}`,
           severidad: dif < -25 ? 'critica' : 'atencion',
-          titulo: `El ritmo de ${mes.corto} va ${pc(Math.abs(dif))} por debajo de ${prev.corto}`,
-          detalle: `${ritmo.toFixed(1)} certificaciones por día contra ${ritmoPrev.toFixed(1)}. ` +
-                   `Comparación por ritmo diario, no por total: ${mes.corto} lleva ${diaCorte} de ${diasDe(mes.id)} días.`,
+          /* El contexto va tambien en el titulo, que es lo que se copia suelto. */
+          titulo: `El ritmo de ${mes.corto} va ${pc(Math.abs(dif))} por debajo de ${prev.corto}`
+            + (ctx.anual === null ? '' : ` y ${pc(Math.abs(ctx.anual))} por ${ctx.anual >= 0 ? 'encima' : 'debajo'} de ${ctx.contra}`),
+          detalle: `${ritmo.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} certificaciones por día contra `
+                 + `${ritmoPrev.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}. ` +
+                   `Comparación por ritmo diario, no por total: ${mes.corto} lleva ${diaCorte} de ${diasDe(mes.id)} días.`
+                 + ctx.frases.map((x) => ' ' + x).join(''),
           cifra: Number(dif.toFixed(1)),
           seccion: 'volumen',
           accion: 'Mirar qué empresas dejaron de certificar en la cartera.',

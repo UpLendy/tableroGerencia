@@ -86,8 +86,14 @@ cierto(JSON.stringify(corte) === antes, 'y el corte de Gerencia queda intacto');
 const conPesos = fichaDelCorte(equipo).split('\n').filter((l) => /\$\s?\d/.test(l));
 cierto(!conPesos.length, 'la ficha del chat de Equipo no lleva ni una cifra en pesos');
 for (const l of conPesos.slice(0, 10)) console.log('         ' + l.slice(0, 120));
-cierto(['meses', 'empresas', 'venc', 'metas', 'tramites', 'alimentia', 'inactivas', 'cencosud']
-  .every((k) => equipo[k]), 'pero sigue recibiendo el volumen, los semaforos y las otras plataformas');
+/* Lo que llego, le llega. Tramites y Alimentia pueden no responder y el corte sale
+   igual, a proposito: el 30 de diciembre de 2026 Alimentia no respondio y esta
+   prueba, que las exigia siempre, paro el corte. */
+const PARA_TODOS = ['meses', 'empresas', 'venc', 'metas', 'tramites', 'alimentia', 'inactivas', 'cencosud'];
+const recibe = (c) => { const e = despojarParaEquipo(c); return PARA_TODOS.every((k) => !c[k] || e[k]); };
+cierto(['meses', 'empresas', 'venc'].every((k) => equipo[k]) && recibe(corte),
+  'pero sigue recibiendo el volumen, los semaforos y las otras plataformas');
+cierto(recibe({ ...corte, tramites: null, alimentia: null }), 'y si una plataforma no responde, el resto le llega igual');
 
 console.log('\n-- el detector ve el dinero de lo que se quita --');
 /* Sin pesos dentro: se quitan por otra razon o no se pueden detectar solos. */

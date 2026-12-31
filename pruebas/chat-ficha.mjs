@@ -890,14 +890,10 @@ console.log('\n-- el flujo del dia explica su ausencia en vez de desaparecer --'
 /* ------------------------------------------------------------------
    P72 · por que se paro el corte, dicho donde BPM lo ve
 
-   La causa estaba identificada desde noviembre y vivia en un comentario del
-   codigo, donde ellos no la ven nunca. No es un fallo del tablero ni de la
-   plataforma: es Imunify360, el escudo del hosting de BPM, que devuelve 403 a
-   las direcciones de GitHub Actions.
-
-   Sin esa explicacion, unas paradas de varios dias se leen como que el tablero
-   es inestable, que es lo contrario de lo que paso: el corte se mudo a Vercel
-   justamente para no depender de eso.
+   Hasta el 30 de diciembre de 2026 la ficha decia que el corte se habia mudado
+   a Vercel y que toda parada era del escudo. No era cierto, y esta prueba lo
+   daba por bueno porque solo miraba que el texto saliera. Ahora se exige lo que
+   se comprobo: quien publica, y que parte de las paradas fue nuestra.
    ------------------------------------------------------------------ */
 console.log('\n-- la causa de las paradas del corte se publica --');
 {
@@ -905,16 +901,14 @@ console.log('\n-- la causa de las paradas del corte se publica --');
   cierto(/## Por qué se paró el corte en noviembre y diciembre \(P72\)/.test(f),
     'la seccion sale siempre, no solo cuando algo falla');
   cierto(/Imunify360/.test(f) && /403/.test(f), 'con la causa y el codigo de error');
-  cierto(/es el escudo, y está del lado de BPM/.test(f),
-    'diciendo de que lado esta, que es lo que evita que nos lo cobren a nosotros');
-  cierto(/2\.500 rangos/.test(f),
-    'y por que una lista blanca no lo resuelve, que es la primera pregunta que sale');
-  cierto(/algunas corridas pasaban y otras no/.test(f),
-    'y por que unos dias salia y otros no, que es lo que BPM vio');
-  cierto(/publicado desde Vercel|publicado desde GitHub Actions/.test(f),
-    'con la forma de comprobar hoy cual de los dos publica');
-  cierto(/LO QUE SIGUE PENDIENTE DE BPM/.test(f),
-    'y lo que queda de su lado, que es levantar el escudo si quieren la reserva');
+  cierto(/2\.500 rangos/.test(f) && /algunas corridas pasan y otras no/.test(f),
+    'y por que una lista blanca no lo resuelve');
+  cierto(!/se mudó a Vercel, que/.test(f) && /Vercel NO ha publicado ningún corte/.test(f),
+    'no dice que el corte se mudara a Vercel: dice que Vercel no ha publicado ninguno');
+  cierto(/QUIÉN PUBLICA: GitHub Actions/.test(f), 'y quien publica de verdad');
+  cierto(/DOS DE ESOS TRES DÍAS FUERON FALLO NUESTRO/.test(f), 'del 28 al 30 de diciembre, dos dias fueron nuestros');
+  cierto(/CUATRO \(24, 25, 29 y 30\) FUERON NUESTRAS/.test(f), 'y cuatro de las siete corridas de noviembre');
+  cierto(/CORRECCIÓN DEL 2026-12-30/.test(f), 'y se dice que antes estaba mal');
 }
 
 /* ------------------------------------------------------------------
