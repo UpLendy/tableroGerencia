@@ -1943,6 +1943,28 @@
       "imputado": 9428340,
       "imputadas": [
         {
+          "nota": "NC-1-549",
+          "valor": 217500,
+          "factura": "FV-3-7045",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 217500
+            }
+          ]
+        },
+        {
+          "nota": "NC-1-548",
+          "valor": 100000,
+          "factura": "FV-3-7019",
+          "reparto": [
+            {
+              "linea": "Capacitación virtual",
+              "valor": 100000
+            }
+          ]
+        },
+        {
           "nota": "NC-1-547",
           "valor": 507500,
           "factura": "FV-3-6933",
@@ -2031,13 +2053,13 @@
           ]
         },
         {
-          "nota": "NC-1-536",
-          "valor": 175500,
-          "factura": "FV-3-6940",
+          "nota": "NC-1-539",
+          "valor": 1050000,
+          "factura": "FV-3-6770",
           "reparto": [
             {
               "linea": "Capacitación virtual",
-              "valor": 175500
+              "valor": 1050000
             }
           ]
         },
@@ -2053,35 +2075,13 @@
           ]
         },
         {
-          "nota": "NC-1-539",
-          "valor": 1050000,
-          "factura": "FV-3-6770",
+          "nota": "NC-1-536",
+          "valor": 175500,
+          "factura": "FV-3-6940",
           "reparto": [
             {
               "linea": "Capacitación virtual",
-              "valor": 1050000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-548",
-          "valor": 100000,
-          "factura": "FV-3-7019",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 100000
-            }
-          ]
-        },
-        {
-          "nota": "NC-1-549",
-          "valor": 217500,
-          "factura": "FV-3-7045",
-          "reparto": [
-            {
-              "linea": "Capacitación virtual",
-              "valor": 217500
+              "valor": 175500
             }
           ]
         }
@@ -2167,7 +2167,7 @@
   "periodo_siguiente": "2026-12",
   "facturas_del_siguiente": 191,
   "periodo": "2026-11",
-  "generado_en": "2027-01-01T01:56:54.123Z",
+  "generado_en": "2027-01-01T18:54:03.687Z",
   "facturas_del_periodo": 173,
   "fuente": "api.siigo.com · facturas de venta, cruzadas contra el corte",
   "corte_usado": {
