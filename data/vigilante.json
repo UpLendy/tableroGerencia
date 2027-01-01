@@ -1,12 +1,12 @@
 {
   "regla": "vigilante-v1",
-  "revisado_en": "2026-12-31T21:27:37.201Z",
+  "revisado_en": "2027-01-01T21:44:50.762Z",
   "fuentes": [
     {
       "clave": "corte",
       "nombre": "Corte del tablero",
-      "estado": "bien",
-      "horas": 4
+      "estado": "dia-saltado",
+      "horas": 28
     },
     {
       "clave": "cartera",
@@ -33,11 +33,14 @@
       "horas": 1
     }
   ],
-  "caidas": [],
+  "caidas": [
+    "Corte del tablero"
+  ],
   "aviso": {
-    "enviado": false,
-    "por_que": "no-hacia-falta",
-    "motivo": "no hacia falta: nada caido"
+    "enviado": true,
+    "por_que": "enviado",
+    "canal": "github",
+    "url": "https://github.com/UpLendy/tableroGerencia/issues/1"
   },
   "canal_de_aviso": {
     "configurado": false,
