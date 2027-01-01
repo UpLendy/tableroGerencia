@@ -1,35 +1,35 @@
 {
   "regla": "costos-v1",
-  "generado_en": "2026-12-31T20:36:11.362Z",
+  "generado_en": "2027-01-01T01:57:05.929Z",
   "periodo": {
-    "desde": "2026-10-01",
-    "hasta": "2026-11-30"
+    "desde": "2026-11-01",
+    "hasta": "2026-12-31"
   },
   "acotado": {
-    "devueltos_por_la_api": 869,
-    "fuera_de_la_ventana": 819,
+    "devueltos_por_la_api": 870,
+    "fuera_de_la_ventana": 842,
     "sin_fecha": 0,
     "nota": "Siigo acepta date_start y date_end en /v1/purchases y los ignora: devuelve el historico. El tablero acota por la fecha propia de cada compra."
   },
-  "compras_leidas": 50,
-  "total_comprado": 18857014.299999997,
+  "compras_leidas": 28,
+  "total_comprado": 22812740.76,
   "lineas": [],
-  "total_costo_de_ventas": 4038110,
+  "total_costo_de_ventas": 15684630,
   "repartido": 0,
   "cobertura": 0,
   "sin_clasificar": [
     {
-      "cuenta": "61559503",
-      "descripcion": "Servicios de laboratorio",
-      "valor": 3787210,
-      "propuesta": "Aptos medicos y laboratorio",
+      "cuenta": "61559508",
+      "descripcion": "Servicios Adquiridos en la nube - Costo",
+      "valor": 12800000,
+      "propuesta": "Capacitacion virtual",
       "por_que": "La Gerencia todavia no dijo a que linea va."
     },
     {
-      "cuenta": "61559508",
-      "descripcion": "Servicios Adquiridos en la nube - Costo",
-      "valor": 250900,
-      "propuesta": "Capacitacion virtual",
+      "cuenta": "61559503",
+      "descripcion": "Servicios de laboratorio",
+      "valor": 2884630,
+      "propuesta": "Aptos medicos y laboratorio",
       "por_que": "La Gerencia todavia no dijo a que linea va."
     }
   ],
@@ -37,19 +37,19 @@
   "lo_edita_la_gerencia": "El mapa de cuenta a linea esta en data/costo-por-linea.json y lo edita la Gerencia, sin tocar codigo.",
   "cuentas_de_costo": [
     {
-      "cuenta": "61559503",
-      "valor": 3787210,
-      "renglones": 2,
+      "cuenta": "61559508",
+      "valor": 12800000,
+      "renglones": 3,
       "descripciones": [
-        "Servicios de laboratorio"
+        "Servicios Adquiridos en la nube - Costo"
       ]
     },
     {
-      "cuenta": "61559508",
-      "valor": 250900,
+      "cuenta": "61559503",
+      "valor": 2884630,
       "renglones": 1,
       "descripciones": [
-        "Servicios Adquiridos en la nube - Costo"
+        "Servicios de laboratorio"
       ]
     }
   ]
