@@ -1,6 +1,6 @@
 {
   "regla": "conciliacion-v1",
-  "corte": "2026-12-31",
+  "corte": "2027-01-01",
   "total": 84236937.54,
   "terceros": 111,
   "residuos_de_redondeo": 0,
@@ -63,8 +63,8 @@
     "facturas_con_saldo_revisadas": 232
   },
   "por_antiguedad": {
-    "hasta 30": 38050157,
-    "31 a 60": 35593442.54,
+    "hasta 30": 30094600,
+    "31 a 60": 43548999.54,
     "61 a 90": 4387663,
     "mas de 90": 6205675,
     "sin fecha": 0
@@ -86,8 +86,8 @@
       "saldo": 30753170,
       "es_persona_natural": false,
       "facturas": 18,
-      "mas_vieja_dias": 44,
-      "mas_vieja_vencida_dias": 26,
+      "mas_vieja_dias": 45,
+      "mas_vieja_vencida_dias": 27,
       "facturas_con_vencimiento": 18,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -105,14 +105,14 @@
       "saldo": 9943500,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 58,
-      "mas_vieja_vencida_dias": 44,
+      "mas_vieja_dias": 59,
+      "mas_vieja_vencida_dias": 45,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
-        "hasta 30": 6489000,
-        "31 a 60": 3454500,
+        "hasta 30": 3139500,
+        "31 a 60": 6804000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -124,8 +124,8 @@
       "saldo": 4764760,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 3,
-      "mas_vieja_vencida_dias": -12,
+      "mas_vieja_dias": 4,
+      "mas_vieja_vencida_dias": -11,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -143,14 +143,14 @@
       "saldo": 3898440,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 63,
-      "mas_vieja_vencida_dias": 48,
+      "mas_vieja_dias": 64,
+      "mas_vieja_vencida_dias": 49,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
-        "hasta 30": 3606057,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 3606057,
         "61 a 90": 292383,
         "mas de 90": 0,
         "sin fecha": 0
@@ -162,8 +162,8 @@
       "saldo": 3360000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 36,
-      "mas_vieja_vencida_dias": 21,
+      "mas_vieja_dias": 37,
+      "mas_vieja_vencida_dias": 22,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -181,8 +181,8 @@
       "saldo": 2849000,
       "es_persona_natural": false,
       "facturas": 5,
-      "mas_vieja_dias": 225,
-      "mas_vieja_vencida_dias": 211,
+      "mas_vieja_dias": 226,
+      "mas_vieja_vencida_dias": 212,
       "facturas_con_vencimiento": 5,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -200,8 +200,8 @@
       "saldo": 1506000,
       "es_persona_natural": false,
       "facturas": 6,
-      "mas_vieja_dias": 455,
-      "mas_vieja_vencida_dias": 448,
+      "mas_vieja_dias": 456,
+      "mas_vieja_vencida_dias": 449,
       "facturas_con_vencimiento": 6,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -219,8 +219,8 @@
       "saldo": 1485000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 84,
-      "mas_vieja_vencida_dias": 69,
+      "mas_vieja_dias": 85,
+      "mas_vieja_vencida_dias": 70,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -238,8 +238,8 @@
       "saldo": 1471500,
       "es_persona_natural": false,
       "facturas": 11,
-      "mas_vieja_dias": 92,
-      "mas_vieja_vencida_dias": 77,
+      "mas_vieja_dias": 93,
+      "mas_vieja_vencida_dias": 78,
       "facturas_con_vencimiento": 11,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -257,8 +257,8 @@
       "saldo": 1418480,
       "es_persona_natural": false,
       "facturas": 9,
-      "mas_vieja_dias": 590,
-      "mas_vieja_vencida_dias": 576,
+      "mas_vieja_dias": 591,
+      "mas_vieja_vencida_dias": 577,
       "facturas_con_vencimiento": 9,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -276,8 +276,8 @@
       "saldo": 1260000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -295,8 +295,8 @@
       "saldo": 1188000,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 22,
-      "mas_vieja_vencida_dias": 7,
+      "mas_vieja_dias": 23,
+      "mas_vieja_vencida_dias": 8,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -314,8 +314,8 @@
       "saldo": 1065000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 22,
-      "mas_vieja_vencida_dias": 7,
+      "mas_vieja_dias": 23,
+      "mas_vieja_vencida_dias": 8,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -333,8 +333,8 @@
       "saldo": 1035000,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 365,
-      "mas_vieja_vencida_dias": 351,
+      "mas_vieja_dias": 366,
+      "mas_vieja_vencida_dias": 352,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -352,14 +352,14 @@
       "saldo": 1000000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 30,
-      "mas_vieja_vencida_dias": 15,
+      "mas_vieja_dias": 31,
+      "mas_vieja_vencida_dias": 16,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
-        "hasta 30": 1000000,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 1000000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -371,8 +371,8 @@
       "saldo": 899639,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 335,
-      "mas_vieja_vencida_dias": 321,
+      "mas_vieja_dias": 336,
+      "mas_vieja_vencida_dias": 322,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -390,8 +390,8 @@
       "saldo": 833000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 15,
-      "mas_vieja_vencida_dias": 0,
+      "mas_vieja_dias": 16,
+      "mas_vieja_vencida_dias": 1,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -409,8 +409,8 @@
       "saldo": 816500,
       "es_persona_natural": false,
       "facturas": 10,
-      "mas_vieja_dias": 24,
-      "mas_vieja_vencida_dias": 9,
+      "mas_vieja_dias": 25,
+      "mas_vieja_vencida_dias": 10,
       "facturas_con_vencimiento": 10,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -428,8 +428,8 @@
       "saldo": 770000,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 245,
-      "mas_vieja_vencida_dias": 231,
+      "mas_vieja_dias": 246,
+      "mas_vieja_vencida_dias": 232,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -447,8 +447,8 @@
       "saldo": 750000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 17,
-      "mas_vieja_vencida_dias": 2,
+      "mas_vieja_dias": 18,
+      "mas_vieja_vencida_dias": 3,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -466,8 +466,8 @@
       "saldo": 634500,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 62,
-      "mas_vieja_vencida_dias": 47,
+      "mas_vieja_dias": 63,
+      "mas_vieja_vencida_dias": 48,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -485,8 +485,8 @@
       "saldo": 542500,
       "es_persona_natural": false,
       "facturas": 5,
-      "mas_vieja_dias": 215,
-      "mas_vieja_vencida_dias": 201,
+      "mas_vieja_dias": 216,
+      "mas_vieja_vencida_dias": 202,
       "facturas_con_vencimiento": 5,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -504,8 +504,8 @@
       "saldo": 525980,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 15,
-      "mas_vieja_vencida_dias": 0,
+      "mas_vieja_dias": 16,
+      "mas_vieja_vencida_dias": 1,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -523,8 +523,8 @@
       "saldo": 499840,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 381,
-      "mas_vieja_vencida_dias": 374,
+      "mas_vieja_dias": 382,
+      "mas_vieja_vencida_dias": 375,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -542,8 +542,8 @@
       "saldo": 486000,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -561,8 +561,8 @@
       "saldo": 472500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -580,8 +580,8 @@
       "saldo": 435142.54,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 169,
-      "mas_vieja_vencida_dias": 155,
+      "mas_vieja_dias": 170,
+      "mas_vieja_vencida_dias": 156,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -599,8 +599,8 @@
       "saldo": 380800,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 2,
-      "mas_vieja_vencida_dias": -13,
+      "mas_vieja_dias": 3,
+      "mas_vieja_vencida_dias": -12,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -618,8 +618,8 @@
       "saldo": 357000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 132,
-      "mas_vieja_vencida_dias": 118,
+      "mas_vieja_dias": 133,
+      "mas_vieja_vencida_dias": 119,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -637,8 +637,8 @@
       "saldo": 348000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 21,
-      "mas_vieja_vencida_dias": 6,
+      "mas_vieja_dias": 22,
+      "mas_vieja_vencida_dias": 7,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -656,8 +656,8 @@
       "saldo": 338000,
       "es_persona_natural": true,
       "facturas": 2,
-      "mas_vieja_dias": 36,
-      "mas_vieja_vencida_dias": 21,
+      "mas_vieja_dias": 37,
+      "mas_vieja_vencida_dias": 22,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -675,8 +675,8 @@
       "saldo": 296240,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 197,
-      "mas_vieja_vencida_dias": 183,
+      "mas_vieja_dias": 198,
+      "mas_vieja_vencida_dias": 184,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -694,8 +694,8 @@
       "saldo": 267000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 24,
-      "mas_vieja_vencida_dias": 9,
+      "mas_vieja_dias": 25,
+      "mas_vieja_vencida_dias": 10,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -713,8 +713,8 @@
       "saldo": 266000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 3,
-      "mas_vieja_vencida_dias": -12,
+      "mas_vieja_dias": 4,
+      "mas_vieja_vencida_dias": -11,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -732,8 +732,8 @@
       "saldo": 238000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 12,
-      "mas_vieja_vencida_dias": -3,
+      "mas_vieja_dias": 13,
+      "mas_vieja_vencida_dias": -2,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -751,8 +751,8 @@
       "saldo": 238000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 42,
-      "mas_vieja_vencida_dias": 27,
+      "mas_vieja_dias": 43,
+      "mas_vieja_vencida_dias": 28,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -770,8 +770,8 @@
       "saldo": 231000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -789,8 +789,8 @@
       "saldo": 231000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -808,8 +808,8 @@
       "saldo": 220000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 17,
-      "mas_vieja_vencida_dias": 2,
+      "mas_vieja_dias": 18,
+      "mas_vieja_vencida_dias": 3,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -827,8 +827,8 @@
       "saldo": 214500,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -846,8 +846,8 @@
       "saldo": 200000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 197,
-      "mas_vieja_vencida_dias": 183,
+      "mas_vieja_dias": 198,
+      "mas_vieja_vencida_dias": 184,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -865,8 +865,8 @@
       "saldo": 192000,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 62,
-      "mas_vieja_vencida_dias": 47,
+      "mas_vieja_dias": 63,
+      "mas_vieja_vencida_dias": 48,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -884,8 +884,8 @@
       "saldo": 187000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 55,
-      "mas_vieja_vencida_dias": 40,
+      "mas_vieja_dias": 56,
+      "mas_vieja_vencida_dias": 41,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -903,8 +903,8 @@
       "saldo": 180000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 330,
-      "mas_vieja_vencida_dias": 316,
+      "mas_vieja_dias": 331,
+      "mas_vieja_vencida_dias": 317,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -922,8 +922,8 @@
       "saldo": 176000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 2,
-      "mas_vieja_vencida_dias": -13,
+      "mas_vieja_dias": 3,
+      "mas_vieja_vencida_dias": -12,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -941,8 +941,8 @@
       "saldo": 170500,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 62,
-      "mas_vieja_vencida_dias": 47,
+      "mas_vieja_dias": 63,
+      "mas_vieja_vencida_dias": 48,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -960,8 +960,8 @@
       "saldo": 170000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 3,
-      "mas_vieja_vencida_dias": -12,
+      "mas_vieja_dias": 4,
+      "mas_vieja_vencida_dias": -11,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -979,8 +979,8 @@
       "saldo": 168000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -998,8 +998,8 @@
       "saldo": 156000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1017,8 +1017,8 @@
       "saldo": 145000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 28,
-      "mas_vieja_vencida_dias": 13,
+      "mas_vieja_dias": 29,
+      "mas_vieja_vencida_dias": 14,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1036,8 +1036,8 @@
       "saldo": 136500,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 367,
-      "mas_vieja_vencida_dias": 353,
+      "mas_vieja_dias": 368,
+      "mas_vieja_vencida_dias": 354,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1055,8 +1055,8 @@
       "saldo": 135000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 24,
-      "mas_vieja_vencida_dias": 9,
+      "mas_vieja_dias": 25,
+      "mas_vieja_vencida_dias": 10,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1074,8 +1074,8 @@
       "saldo": 133280,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 76,
-      "mas_vieja_vencida_dias": 61,
+      "mas_vieja_dias": 77,
+      "mas_vieja_vencida_dias": 62,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1093,8 +1093,8 @@
       "saldo": 132000,
       "es_persona_natural": true,
       "facturas": 3,
-      "mas_vieja_dias": 215,
-      "mas_vieja_vencida_dias": 201,
+      "mas_vieja_dias": 216,
+      "mas_vieja_vencida_dias": 202,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1112,8 +1112,8 @@
       "saldo": 126000,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 52,
-      "mas_vieja_vencida_dias": 37,
+      "mas_vieja_dias": 53,
+      "mas_vieja_vencida_dias": 38,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1131,8 +1131,8 @@
       "saldo": 126000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 357,
-      "mas_vieja_vencida_dias": 343,
+      "mas_vieja_dias": 358,
+      "mas_vieja_vencida_dias": 344,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1150,8 +1150,8 @@
       "saldo": 120000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 1,
-      "mas_vieja_vencida_dias": -14,
+      "mas_vieja_dias": 2,
+      "mas_vieja_vencida_dias": -13,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1169,8 +1169,8 @@
       "saldo": 119000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 3,
-      "mas_vieja_vencida_dias": -12,
+      "mas_vieja_dias": 4,
+      "mas_vieja_vencida_dias": -11,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1188,8 +1188,8 @@
       "saldo": 119000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 12,
-      "mas_vieja_vencida_dias": -3,
+      "mas_vieja_dias": 13,
+      "mas_vieja_vencida_dias": -2,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1207,8 +1207,8 @@
       "saldo": 119000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 14,
-      "mas_vieja_vencida_dias": -1,
+      "mas_vieja_dias": 15,
+      "mas_vieja_vencida_dias": 0,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1226,8 +1226,8 @@
       "saldo": 119000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 15,
-      "mas_vieja_vencida_dias": 0,
+      "mas_vieja_dias": 16,
+      "mas_vieja_vencida_dias": 1,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1245,8 +1245,8 @@
       "saldo": 119000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 62,
-      "mas_vieja_vencida_dias": 47,
+      "mas_vieja_dias": 63,
+      "mas_vieja_vencida_dias": 48,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1264,8 +1264,8 @@
       "saldo": 119000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 70,
-      "mas_vieja_vencida_dias": 55,
+      "mas_vieja_dias": 71,
+      "mas_vieja_vencida_dias": 56,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1283,8 +1283,8 @@
       "saldo": 119000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 316,
-      "mas_vieja_vencida_dias": 302,
+      "mas_vieja_dias": 317,
+      "mas_vieja_vencida_dias": 303,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1302,8 +1302,8 @@
       "saldo": 112000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 17,
-      "mas_vieja_vencida_dias": 2,
+      "mas_vieja_dias": 18,
+      "mas_vieja_vencida_dias": 3,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1321,8 +1321,8 @@
       "saldo": 108000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 13,
-      "mas_vieja_vencida_dias": -2,
+      "mas_vieja_dias": 14,
+      "mas_vieja_vencida_dias": -1,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1340,8 +1340,8 @@
       "saldo": 105000,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 300,
-      "mas_vieja_vencida_dias": 286,
+      "mas_vieja_dias": 301,
+      "mas_vieja_vencida_dias": 287,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1359,8 +1359,8 @@
       "saldo": 100000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 3,
-      "mas_vieja_vencida_dias": -12,
+      "mas_vieja_dias": 4,
+      "mas_vieja_vencida_dias": -11,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1378,8 +1378,8 @@
       "saldo": 100000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 8,
-      "mas_vieja_vencida_dias": -7,
+      "mas_vieja_dias": 9,
+      "mas_vieja_vencida_dias": -6,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1397,8 +1397,8 @@
       "saldo": 100000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 174,
-      "mas_vieja_vencida_dias": 160,
+      "mas_vieja_dias": 175,
+      "mas_vieja_vencida_dias": 161,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1416,8 +1416,8 @@
       "saldo": 100000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 190,
-      "mas_vieja_vencida_dias": 176,
+      "mas_vieja_dias": 191,
+      "mas_vieja_vencida_dias": 177,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1435,8 +1435,8 @@
       "saldo": 92500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1454,8 +1454,8 @@
       "saldo": 90000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 246,
-      "mas_vieja_vencida_dias": 232,
+      "mas_vieja_dias": 247,
+      "mas_vieja_vencida_dias": 233,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1473,8 +1473,8 @@
       "saldo": 90000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 357,
-      "mas_vieja_vencida_dias": 357,
+      "mas_vieja_dias": 358,
+      "mas_vieja_vencida_dias": 358,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1492,8 +1492,8 @@
       "saldo": 87000,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 153,
-      "mas_vieja_vencida_dias": 139,
+      "mas_vieja_dias": 154,
+      "mas_vieja_vencida_dias": 140,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1511,8 +1511,8 @@
       "saldo": 84000,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 215,
-      "mas_vieja_vencida_dias": 201,
+      "mas_vieja_dias": 216,
+      "mas_vieja_vencida_dias": 202,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1530,8 +1530,8 @@
       "saldo": 80000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 69,
-      "mas_vieja_vencida_dias": 54,
+      "mas_vieja_dias": 70,
+      "mas_vieja_vencida_dias": 55,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1549,8 +1549,8 @@
       "saldo": 80000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 343,
-      "mas_vieja_vencida_dias": 329,
+      "mas_vieja_dias": 344,
+      "mas_vieja_vencida_dias": 330,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1568,8 +1568,8 @@
       "saldo": 78000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 52,
-      "mas_vieja_vencida_dias": 37,
+      "mas_vieja_dias": 53,
+      "mas_vieja_vencida_dias": 38,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1587,8 +1587,8 @@
       "saldo": 70000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1606,8 +1606,8 @@
       "saldo": 60000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 192,
-      "mas_vieja_vencida_dias": 178,
+      "mas_vieja_dias": 193,
+      "mas_vieja_vencida_dias": 179,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1625,8 +1625,8 @@
       "saldo": 58500,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 215,
-      "mas_vieja_vencida_dias": 201,
+      "mas_vieja_dias": 216,
+      "mas_vieja_vencida_dias": 202,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1644,8 +1644,8 @@
       "saldo": 54000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1663,8 +1663,8 @@
       "saldo": 52500,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 245,
-      "mas_vieja_vencida_dias": 231,
+      "mas_vieja_dias": 246,
+      "mas_vieja_vencida_dias": 232,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1682,8 +1682,8 @@
       "saldo": 49500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1701,8 +1701,8 @@
       "saldo": 49500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 62,
-      "mas_vieja_vencida_dias": 47,
+      "mas_vieja_dias": 63,
+      "mas_vieja_vencida_dias": 48,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1720,8 +1720,8 @@
       "saldo": 48000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 62,
-      "mas_vieja_vencida_dias": 32,
+      "mas_vieja_dias": 63,
+      "mas_vieja_vencida_dias": 33,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1739,8 +1739,8 @@
       "saldo": 48000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 92,
-      "mas_vieja_vencida_dias": 77,
+      "mas_vieja_dias": 93,
+      "mas_vieja_vencida_dias": 78,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1758,8 +1758,8 @@
       "saldo": 40000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 22,
-      "mas_vieja_vencida_dias": 7,
+      "mas_vieja_dias": 23,
+      "mas_vieja_vencida_dias": 8,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1777,8 +1777,8 @@
       "saldo": 40000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 62,
-      "mas_vieja_vencida_dias": 47,
+      "mas_vieja_dias": 63,
+      "mas_vieja_vencida_dias": 48,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1796,8 +1796,8 @@
       "saldo": 39666,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 138,
-      "mas_vieja_vencida_dias": 124,
+      "mas_vieja_dias": 139,
+      "mas_vieja_vencida_dias": 125,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1815,8 +1815,8 @@
       "saldo": 39000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 254,
-      "mas_vieja_vencida_dias": 240,
+      "mas_vieja_dias": 255,
+      "mas_vieja_vencida_dias": 241,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1834,8 +1834,8 @@
       "saldo": 35000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 306,
-      "mas_vieja_vencida_dias": 292,
+      "mas_vieja_dias": 307,
+      "mas_vieja_vencida_dias": 293,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1853,8 +1853,8 @@
       "saldo": 34500,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1872,8 +1872,8 @@
       "saldo": 33000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1891,8 +1891,8 @@
       "saldo": 32000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1910,8 +1910,8 @@
       "saldo": 32000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1929,8 +1929,8 @@
       "saldo": 30000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 184,
-      "mas_vieja_vencida_dias": 170,
+      "mas_vieja_dias": 185,
+      "mas_vieja_vencida_dias": 171,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1948,8 +1948,8 @@
       "saldo": 20000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 94,
-      "mas_vieja_vencida_dias": 79,
+      "mas_vieja_dias": 95,
+      "mas_vieja_vencida_dias": 80,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1967,8 +1967,8 @@
       "saldo": 20000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 177,
-      "mas_vieja_vencida_dias": 163,
+      "mas_vieja_dias": 178,
+      "mas_vieja_vencida_dias": 164,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -1986,8 +1986,8 @@
       "saldo": 16500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2005,8 +2005,8 @@
       "saldo": 16500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2024,8 +2024,8 @@
       "saldo": 16500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2043,8 +2043,8 @@
       "saldo": 16000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2062,8 +2062,8 @@
       "saldo": 15500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2081,8 +2081,8 @@
       "saldo": 15500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 335,
-      "mas_vieja_vencida_dias": 321,
+      "mas_vieja_dias": 336,
+      "mas_vieja_vencida_dias": 322,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2100,8 +2100,8 @@
       "saldo": 15000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2119,8 +2119,8 @@
       "saldo": 15000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 335,
-      "mas_vieja_vencida_dias": 321,
+      "mas_vieja_dias": 336,
+      "mas_vieja_vencida_dias": 322,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2138,8 +2138,8 @@
       "saldo": 14500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2157,8 +2157,8 @@
       "saldo": 14500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2176,8 +2176,8 @@
       "saldo": 14500,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 10,
-      "mas_vieja_vencida_dias": -5,
+      "mas_vieja_dias": 11,
+      "mas_vieja_vencida_dias": -4,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2197,8 +2197,8 @@
       "saldo": 30753170,
       "es_persona_natural": false,
       "facturas": 18,
-      "mas_vieja_dias": 44,
-      "mas_vieja_vencida_dias": 26,
+      "mas_vieja_dias": 45,
+      "mas_vieja_vencida_dias": 27,
       "facturas_con_vencimiento": 18,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2216,14 +2216,14 @@
       "saldo": 9943500,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 58,
-      "mas_vieja_vencida_dias": 44,
+      "mas_vieja_dias": 59,
+      "mas_vieja_vencida_dias": 45,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
-        "hasta 30": 6489000,
-        "31 a 60": 3454500,
+        "hasta 30": 3139500,
+        "31 a 60": 6804000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
@@ -2235,8 +2235,8 @@
       "saldo": 4764760,
       "es_persona_natural": false,
       "facturas": 3,
-      "mas_vieja_dias": 3,
-      "mas_vieja_vencida_dias": -12,
+      "mas_vieja_dias": 4,
+      "mas_vieja_vencida_dias": -11,
       "facturas_con_vencimiento": 3,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2254,14 +2254,14 @@
       "saldo": 3898440,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 63,
-      "mas_vieja_vencida_dias": 48,
+      "mas_vieja_dias": 64,
+      "mas_vieja_vencida_dias": 49,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
-        "hasta 30": 3606057,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 3606057,
         "61 a 90": 292383,
         "mas de 90": 0,
         "sin fecha": 0
@@ -2273,8 +2273,8 @@
       "saldo": 3360000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 36,
-      "mas_vieja_vencida_dias": 21,
+      "mas_vieja_dias": 37,
+      "mas_vieja_vencida_dias": 22,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2292,8 +2292,8 @@
       "saldo": 2849000,
       "es_persona_natural": false,
       "facturas": 5,
-      "mas_vieja_dias": 225,
-      "mas_vieja_vencida_dias": 211,
+      "mas_vieja_dias": 226,
+      "mas_vieja_vencida_dias": 212,
       "facturas_con_vencimiento": 5,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2311,8 +2311,8 @@
       "saldo": 1506000,
       "es_persona_natural": false,
       "facturas": 6,
-      "mas_vieja_dias": 455,
-      "mas_vieja_vencida_dias": 448,
+      "mas_vieja_dias": 456,
+      "mas_vieja_vencida_dias": 449,
       "facturas_con_vencimiento": 6,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2330,8 +2330,8 @@
       "saldo": 1485000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 84,
-      "mas_vieja_vencida_dias": 69,
+      "mas_vieja_dias": 85,
+      "mas_vieja_vencida_dias": 70,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2349,8 +2349,8 @@
       "saldo": 1471500,
       "es_persona_natural": false,
       "facturas": 11,
-      "mas_vieja_dias": 92,
-      "mas_vieja_vencida_dias": 77,
+      "mas_vieja_dias": 93,
+      "mas_vieja_vencida_dias": 78,
       "facturas_con_vencimiento": 11,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2368,8 +2368,8 @@
       "saldo": 1418480,
       "es_persona_natural": false,
       "facturas": 9,
-      "mas_vieja_dias": 590,
-      "mas_vieja_vencida_dias": 576,
+      "mas_vieja_dias": 591,
+      "mas_vieja_vencida_dias": 577,
       "facturas_con_vencimiento": 9,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2387,8 +2387,8 @@
       "saldo": 1260000,
       "es_persona_natural": false,
       "facturas": 2,
-      "mas_vieja_dias": 31,
-      "mas_vieja_vencida_dias": 16,
+      "mas_vieja_dias": 32,
+      "mas_vieja_vencida_dias": 17,
       "facturas_con_vencimiento": 2,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2406,8 +2406,8 @@
       "saldo": 1188000,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 22,
-      "mas_vieja_vencida_dias": 7,
+      "mas_vieja_dias": 23,
+      "mas_vieja_vencida_dias": 8,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2425,8 +2425,8 @@
       "saldo": 1065000,
       "es_persona_natural": false,
       "facturas": 1,
-      "mas_vieja_dias": 22,
-      "mas_vieja_vencida_dias": 7,
+      "mas_vieja_dias": 23,
+      "mas_vieja_vencida_dias": 8,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2444,8 +2444,8 @@
       "saldo": 1035000,
       "es_persona_natural": false,
       "facturas": 4,
-      "mas_vieja_dias": 365,
-      "mas_vieja_vencida_dias": 351,
+      "mas_vieja_dias": 366,
+      "mas_vieja_vencida_dias": 352,
       "facturas_con_vencimiento": 4,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
@@ -2463,69 +2463,69 @@
       "saldo": 1000000,
       "es_persona_natural": true,
       "facturas": 1,
-      "mas_vieja_dias": 30,
-      "mas_vieja_vencida_dias": 15,
+      "mas_vieja_dias": 31,
+      "mas_vieja_vencida_dias": 16,
       "facturas_con_vencimiento": 1,
       "facturas_sin_vencimiento": 0,
       "saldo_sin_vencimiento": 0,
       "por_antiguedad": {
-        "hasta 30": 1000000,
-        "31 a 60": 0,
+        "hasta 30": 0,
+        "31 a 60": 1000000,
         "61 a 90": 0,
         "mas de 90": 0,
         "sin fecha": 0
       }
     }
   ],
-  "generado_en": "2026-12-31T20:35:49.613Z",
+  "generado_en": "2027-01-01T20:54:28.329Z",
   "ventana": {
-    "desde": "2024-12-01",
-    "hasta": "2026-12-31",
+    "desde": "2025-01-01",
+    "hasta": "2027-01-01",
     "meses": 24
   },
-  "facturas_revisadas": 4091,
+  "facturas_revisadas": 3959,
   "acotado_por_fecha": {
     "nota": "Siigo acepta date_start y date_end y NO los aplica: devuelve documentos fuera de la ventana pedida. No es un fallo de un endpoint, es la API entera, así que alcanza por igual a facturas, compras, notas crédito y recibos de caja. El tablero acota en cliente las cuatro. Estas son las cifras de esta corrida.",
     "ventana": {
-      "desde": "2024-12-01",
-      "hasta": "2026-12-31"
+      "desde": "2025-01-01",
+      "hasta": "2027-01-01"
     },
     "lecturas": [
       {
         "lectura": "facturas",
-        "devueltos_por_la_api": 4091,
+        "devueltos_por_la_api": 3959,
         "fuera_de_la_ventana": 0,
         "sin_fecha": 0,
-        "se_quedaron": 4091
+        "se_quedaron": 3959
       },
       {
         "lectura": "notas de crédito",
         "devueltos_por_la_api": 566,
-        "fuera_de_la_ventana": 246,
+        "fuera_de_la_ventana": 249,
         "sin_fecha": 0,
-        "se_quedaron": 320
+        "se_quedaron": 317
       },
       {
         "lectura": "recibos de caja",
         "devueltos_por_la_api": 3152,
-        "fuera_de_la_ventana": 1307,
+        "fuera_de_la_ventana": 1375,
         "sin_fecha": 0,
-        "se_quedaron": 1845
+        "se_quedaron": 1777
       }
     ]
   },
   "fuente": "api.siigo.com · facturas de venta",
   "facturado_por_mes": {
     "2026-12": {
-      "facturado": 67646303.44,
+      "facturado": 70691853.44,
       "saldo": 38026131.83,
-      "facturas": 188,
+      "facturas": 191,
       "por_codigo": {
         "20001": {
-          "cantidad": 205,
-          "valor": 22157737,
+          "cantidad": 206,
+          "valor": 22343737,
           "nombres": {
-            "ASESORIAS Y/O CURSOS PRESENCIALES": 32,
+            "ASESORIAS Y/O CURSOS PRESENCIALES": 33,
             "ASESORIAS Y/O CURSOS PRESENCIALES \nOC  P84898": 1,
             "ASESORIAS Y/O CURSOS PRESENCIALES\nMANIZALES OC 5900058143\nHES 1000863907": 1,
             "ASESORIAS Y/O CURSOS PRESENCIALES  BARRANQUILLA OC5900058075    HES1000863908": 1,
@@ -2535,15 +2535,15 @@
             "ASESORIAS Manizales:\n HES 50063857\nOC 5900057770": 1,
             "ASESORIAS Barranquilla: 50063856 OC 5900057770": 1,
             "ASESORIAS Cartagena: 50063854 OC 5900057770": 1,
-            "ASESORIAS DICIEMBRE": 1,
-            "ASESORIAS NOVIEMBRE": 1
+            "ASESORIAS NOVIEMBRE": 1,
+            "ASESORIAS DICIEMBRE": 1
           }
         },
         "21002": {
-          "cantidad": 1710,
-          "valor": 33991501,
+          "cantidad": 1712,
+          "valor": 36851051,
           "nombres": {
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 135,
+            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 137,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nLOGISTICA CIRCULAR \nOC P84500": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL\nECOVIDA OCP84499": 1,
             "APP DE MANIPULACION DE ALIMENTOS": 1
@@ -2584,7 +2584,7 @@
           }
         }
       },
-      "cobrado": 29620171.61
+      "cobrado": 32665721.61
     },
     "2026-11": {
       "facturado": 112911183.53999999,
@@ -2610,8 +2610,8 @@
             "CURSOS PRESENCIALES SIERRA OC 3101581552": 1,
             "CURSOS PRESENCIALES SIERRA OC 3101581551": 1,
             "CURSOS": 1,
-            "ASESORIAS": 1,
             "TABLA NUTRICIONAL": 1,
+            "ASESORIAS": 1,
             "CURSOS PRESENCIALES (HORAS)": 1
           }
         },
@@ -3552,6 +3552,7 @@
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL MES DE SEPTIEMBRE 2025": 2,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-CESAR": 1,
             "APP DE MANIPULACION DE ALIMENTOS VIRTUAL-ATLANTICO": 1,
+            "APP DE MANIPULACION DE ALIMENTOS MANZANARES": 2,
             "APP DE MANIPULACION DE ALIMENTOS DORADA": 1,
             "APP DE MANIPULACION DE ALIMENTOS CHINCHINA-PALESTINA": 1,
             "APP DE MANIPULACION DE ALIMENTOS MARULANDA": 2,
@@ -3560,7 +3561,6 @@
             "APP DE MANIPULACION DE ALIMENTOS VICTORIA": 1,
             "APP DE MANIPULACION DE ALIMENTOS NORCASIA": 1,
             "APP DE MANIPULACION DE ALIMENTOS PENSILVANIA": 1,
-            "APP DE MANIPULACION DE ALIMENTOS MANZANARES": 2,
             "APP DE MANIPULACION DE ALIMENTOS MONTE BONITO": 1
           }
         },
@@ -4323,96 +4323,6 @@
         }
       },
       "cobrado": 58473903.199999996
-    },
-    "2024-12": {
-      "facturado": 96952197.00999999,
-      "saldo": 0,
-      "facturas": 135,
-      "por_codigo": {
-        "20001": {
-          "cantidad": 45,
-          "valor": 7138215,
-          "nombres": {
-            "ASESORIAS Y/O CURSOS PRESENCIALES": 24,
-            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias octubre NQS\nOC 5900021562\nHES 1000726506": 1,
-            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias octubre Manizales\nOC 5900021561\nHES 1000726508": 1,
-            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias octubre Barranquilla\nOC 5900021560\nHES 1000726510": 1,
-            "ASESORIAS Y/O CURSOS PRESENCIALES Auditorias sanitaras octubre Cartagena\nOC 5900021559\nHES 1000726509": 1,
-            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias agosto y septiembre NQS\nOC 5900020869\nHES 1000723459": 1,
-            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias agosto y septiembre Manizales\nOC 5900020740\nHES 1000722762": 1,
-            "ASESORIAS Y/O CURSOS PRESENCIALES \nAuditorias sanitarias agosto y septiembre Barranquilla\nOC 5900020739\nHES 1000722763": 1,
-            "ASESORIAS Y/O CURSOS PRESENCIALES\nAuditorias sanitarias agosto y septiembre\nOC 5900020738\nHES 1000722764": 1
-          }
-        },
-        "20004": {
-          "cantidad": 1,
-          "valor": 535500,
-          "nombres": {
-            "COMISIONES": 1
-          }
-        },
-        "20010": {
-          "cantidad": 2,
-          "valor": 190000,
-          "nombres": {
-            "CAPACITACION ON LINE": 2
-          }
-        },
-        "20011": {
-          "cantidad": 2,
-          "valor": 19050000,
-          "nombres": {
-            "PRODUCTOS DE ASEO": 2
-          }
-        },
-        "21002": {
-          "cantidad": 2047,
-          "valor": 29029982,
-          "nombres": {
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL": 113,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - NOVIEMBRE": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - JULIO-AGOSTO-SEPTIEMBRE": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - JUNIO": 1,
-            "APP DE MANIPULACION DE ALIMENTOS VIRTUAL - MAYO": 1
-          }
-        },
-        "21004": {
-          "cantidad": 2,
-          "valor": 40000,
-          "nombres": {
-            "APTO MÉDICO": 1
-          }
-        },
-        "21007": {
-          "cantidad": 63,
-          "valor": 1920000,
-          "nombres": {
-            "APP  PAQUETE MANIPULADOR": 5
-          }
-        },
-        "22001": {
-          "cantidad": 5,
-          "valor": 34378500,
-          "nombres": {
-            "Diagnostico": 5
-          }
-        },
-        "210101": {
-          "cantidad": 1,
-          "valor": 4500000.01,
-          "nombres": {
-            "INVIMA": 1
-          }
-        },
-        "VIA01": {
-          "cantidad": 2,
-          "valor": 170000,
-          "nombres": {
-            "VIATICOS": 2
-          }
-        }
-      },
-      "cobrado": 96952197.00999999
     }
   },
   "particular_por_mes": {
@@ -4511,13 +4421,27 @@
     "2025-01": {
       "valor": 9715478,
       "facturas": 18
-    },
-    "2024-12": {
-      "valor": 7098482,
-      "facturas": 21
     }
   },
   "facturado_por_dia": {
+    "2026-12-31": {
+      "facturado": 3045550,
+      "facturas": 3,
+      "por_cliente": {
+        "900529422": {
+          "nit": "900529422",
+          "nombre": "",
+          "valor": 186000,
+          "facturas": 1
+        },
+        "222222222222": {
+          "nit": "222222222222",
+          "nombre": "",
+          "valor": 2859550,
+          "facturas": 2
+        }
+      }
+    },
     "2026-12-30": {
       "facturado": 5391920,
       "facturas": 13,
@@ -27407,766 +27331,16 @@
           "facturas": 1
         }
       }
-    },
-    "2024-12-30": {
-      "facturado": 616600,
-      "facturas": 6,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 299000,
-          "facturas": 2
-        },
-        "890801094": {
-          "nit": "890801094",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "900249629": {
-          "nit": "900249629",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "900533674": {
-          "nit": "900533674",
-          "nombre": "",
-          "valor": 32000,
-          "facturas": 1
-        },
-        "900883071": {
-          "nit": "900883071",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-28": {
-      "facturado": 1152000,
-      "facturas": 1,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 1152000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-27": {
-      "facturado": 661000,
-      "facturas": 3,
-      "por_cliente": {
-        "901776348": {
-          "nit": "901776348",
-          "nombre": "",
-          "valor": 253000,
-          "facturas": 1
-        },
-        "901815235": {
-          "nit": "901815235",
-          "nombre": "",
-          "valor": 320000,
-          "facturas": 1
-        },
-        "1053866572": {
-          "nit": "1053866572",
-          "nombre": "",
-          "valor": 88000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-26": {
-      "facturado": 4199831,
-      "facturas": 11,
-      "por_cliente": {
-        "75072811": {
-          "nit": "75072811",
-          "nombre": "",
-          "valor": 190400,
-          "facturas": 1
-        },
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 198016,
-          "facturas": 1
-        },
-        "700124606": {
-          "nit": "700124606",
-          "nombre": "",
-          "valor": 240000,
-          "facturas": 1
-        },
-        "890800947": {
-          "nit": "890800947",
-          "nombre": "",
-          "valor": 80000,
-          "facturas": 1
-        },
-        "900381458": {
-          "nit": "900381458",
-          "nombre": "",
-          "valor": 569415,
-          "facturas": 1
-        },
-        "900996091": {
-          "nit": "900996091",
-          "nombre": "",
-          "valor": 833000,
-          "facturas": 1
-        },
-        "901191158": {
-          "nit": "901191158",
-          "nombre": "",
-          "valor": 363000,
-          "facturas": 1
-        },
-        "901339846": {
-          "nit": "901339846",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "901658764": {
-          "nit": "901658764",
-          "nombre": "",
-          "valor": 150000,
-          "facturas": 1
-        },
-        "901776348": {
-          "nit": "901776348",
-          "nombre": "",
-          "valor": 1100000,
-          "facturas": 1
-        },
-        "1053798991": {
-          "nit": "1053798991",
-          "nombre": "",
-          "valor": 380800,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-24": {
-      "facturado": 3239000,
-      "facturas": 2,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 139000,
-          "facturas": 1
-        },
-        "800244387": {
-          "nit": "800244387",
-          "nombre": "",
-          "valor": 3100000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-23": {
-      "facturado": 352000,
-      "facturas": 2,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 352000,
-          "facturas": 2
-        }
-      }
-    },
-    "2024-12-21": {
-      "facturado": 199450,
-      "facturas": 1,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 199450,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-20": {
-      "facturado": 176000,
-      "facturas": 1,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 176000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-19": {
-      "facturado": 1479000,
-      "facturas": 14,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 288000,
-          "facturas": 1
-        },
-        "800200304": {
-          "nit": "800200304",
-          "nombre": "",
-          "valor": 48000,
-          "facturas": 1
-        },
-        "830088499": {
-          "nit": "830088499",
-          "nombre": "",
-          "valor": 32000,
-          "facturas": 1
-        },
-        "900185315": {
-          "nit": "900185315",
-          "nombre": "",
-          "valor": 325500,
-          "facturas": 9
-        },
-        "900467677": {
-          "nit": "900467677",
-          "nombre": "",
-          "valor": 250000,
-          "facturas": 1
-        },
-        "901443085": {
-          "nit": "901443085",
-          "nombre": "",
-          "valor": 535500,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-18": {
-      "facturado": 1011000,
-      "facturas": 2,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 411000,
-          "facturas": 1
-        },
-        "9004581672": {
-          "nit": "9004581672",
-          "nombre": "",
-          "valor": 600000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-17": {
-      "facturado": 5814200,
-      "facturas": 39,
-      "por_cliente": {
-        "19420116": {
-          "nit": "19420116",
-          "nombre": "",
-          "valor": 154700,
-          "facturas": 1
-        },
-        "75062708": {
-          "nit": "75062708",
-          "nombre": "",
-          "valor": 571200,
-          "facturas": 1
-        },
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 1544000,
-          "facturas": 1
-        },
-        "800032071": {
-          "nit": "800032071",
-          "nombre": "",
-          "valor": 14000,
-          "facturas": 1
-        },
-        "800035120": {
-          "nit": "800035120",
-          "nombre": "",
-          "valor": 500000,
-          "facturas": 1
-        },
-        "800042175": {
-          "nit": "800042175",
-          "nombre": "",
-          "valor": 204000,
-          "facturas": 1
-        },
-        "810006204": {
-          "nit": "810006204",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "810006450": {
-          "nit": "810006450",
-          "nombre": "",
-          "valor": 12000,
-          "facturas": 1
-        },
-        "811039091": {
-          "nit": "811039091",
-          "nombre": "",
-          "valor": 28000,
-          "facturas": 2
-        },
-        "821003454": {
-          "nit": "821003454",
-          "nombre": "",
-          "valor": 154700,
-          "facturas": 1
-        },
-        "860352254": {
-          "nit": "860352254",
-          "nombre": "",
-          "valor": 13000,
-          "facturas": 1
-        },
-        "890800060": {
-          "nit": "890800060",
-          "nombre": "",
-          "valor": 96000,
-          "facturas": 1
-        },
-        "890801094": {
-          "nit": "890801094",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "891300959": {
-          "nit": "891300959",
-          "nombre": "",
-          "valor": 168000,
-          "facturas": 1
-        },
-        "900008662": {
-          "nit": "900008662",
-          "nombre": "",
-          "valor": 15000,
-          "facturas": 1
-        },
-        "900073254": {
-          "nit": "900073254",
-          "nombre": "",
-          "valor": 28000,
-          "facturas": 1
-        },
-        "900166491": {
-          "nit": "900166491",
-          "nombre": "",
-          "valor": 192000,
-          "facturas": 1
-        },
-        "900359696": {
-          "nit": "900359696",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "900442201": {
-          "nit": "900442201",
-          "nombre": "",
-          "valor": 14000,
-          "facturas": 1
-        },
-        "900443873": {
-          "nit": "900443873",
-          "nombre": "",
-          "valor": 16000,
-          "facturas": 1
-        },
-        "900445797": {
-          "nit": "900445797",
-          "nombre": "",
-          "valor": 156000,
-          "facturas": 1
-        },
-        "900533674": {
-          "nit": "900533674",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "900589003": {
-          "nit": "900589003",
-          "nombre": "",
-          "valor": 28000,
-          "facturas": 1
-        },
-        "900670625": {
-          "nit": "900670625",
-          "nombre": "",
-          "valor": 16000,
-          "facturas": 1
-        },
-        "900687096": {
-          "nit": "900687096",
-          "nombre": "",
-          "valor": 110000,
-          "facturas": 1
-        },
-        "900732693": {
-          "nit": "900732693",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "900900883": {
-          "nit": "900900883",
-          "nombre": "",
-          "valor": 59500,
-          "facturas": 1
-        },
-        "900936468": {
-          "nit": "900936468",
-          "nombre": "",
-          "valor": 190400,
-          "facturas": 1
-        },
-        "900996091": {
-          "nit": "900996091",
-          "nombre": "",
-          "valor": 566500,
-          "facturas": 1
-        },
-        "901071157": {
-          "nit": "901071157",
-          "nombre": "",
-          "valor": 55000,
-          "facturas": 1
-        },
-        "901076335": {
-          "nit": "901076335",
-          "nombre": "",
-          "valor": 15000,
-          "facturas": 1
-        },
-        "901154756": {
-          "nit": "901154756",
-          "nombre": "",
-          "valor": 12000,
-          "facturas": 1
-        },
-        "901225185": {
-          "nit": "901225185",
-          "nombre": "",
-          "valor": 84000,
-          "facturas": 1
-        },
-        "901286481": {
-          "nit": "901286481",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "901437119": {
-          "nit": "901437119",
-          "nombre": "",
-          "valor": 30000,
-          "facturas": 1
-        },
-        "901776348": {
-          "nit": "901776348",
-          "nombre": "",
-          "valor": 154000,
-          "facturas": 1
-        },
-        "901806035": {
-          "nit": "901806035",
-          "nombre": "",
-          "valor": 12000,
-          "facturas": 1
-        },
-        "901817612": {
-          "nit": "901817612",
-          "nombre": "",
-          "valor": 30000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-16": {
-      "facturado": 1291000,
-      "facturas": 5,
-      "por_cliente": {
-        "890800060": {
-          "nit": "890800060",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "901103672": {
-          "nit": "901103672",
-          "nombre": "",
-          "valor": 390000,
-          "facturas": 1
-        },
-        "901331542": {
-          "nit": "901331542",
-          "nombre": "",
-          "valor": 215000,
-          "facturas": 1
-        },
-        "1053817691": {
-          "nit": "1053817691",
-          "nombre": "",
-          "valor": 210000,
-          "facturas": 1
-        },
-        "9004581672": {
-          "nit": "9004581672",
-          "nombre": "",
-          "valor": 380800,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-12": {
-      "facturado": 566000,
-      "facturas": 3,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 228000,
-          "facturas": 1
-        },
-        "900166491": {
-          "nit": "900166491",
-          "nombre": "",
-          "valor": 169000,
-          "facturas": 1
-        },
-        "901866359": {
-          "nit": "901866359",
-          "nombre": "",
-          "valor": 169000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-11": {
-      "facturado": 360000,
-      "facturas": 1,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 360000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-10": {
-      "facturado": 1175400,
-      "facturas": 4,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 112000,
-          "facturas": 1
-        },
-        "800035120": {
-          "nit": "800035120",
-          "nombre": "",
-          "valor": 796000,
-          "facturas": 1
-        },
-        "900217784": {
-          "nit": "900217784",
-          "nombre": "",
-          "valor": 77000,
-          "facturas": 1
-        },
-        "901679899": {
-          "nit": "901679899",
-          "nombre": "",
-          "valor": 190400,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-09": {
-      "facturado": 172000,
-      "facturas": 1,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 172000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-07": {
-      "facturado": 1963500,
-      "facturas": 8,
-      "por_cliente": {
-        "901120943": {
-          "nit": "901120943",
-          "nombre": "",
-          "valor": 1963500,
-          "facturas": 8
-        }
-      }
-    },
-    "2024-12-06": {
-      "facturado": 4978000.01,
-      "facturas": 4,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 128000,
-          "facturas": 1
-        },
-        "830054539": {
-          "nit": "830054539",
-          "nombre": "",
-          "valor": 4500000.01,
-          "facturas": 1
-        },
-        "890806646": {
-          "nit": "890806646",
-          "nombre": "",
-          "valor": 286000,
-          "facturas": 1
-        },
-        "900407343": {
-          "nit": "900407343",
-          "nombre": "",
-          "valor": 64000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-05": {
-      "facturado": 12010000,
-      "facturas": 19,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 219000,
-          "facturas": 1
-        },
-        "800042175": {
-          "nit": "800042175",
-          "nombre": "",
-          "valor": 480000,
-          "facturas": 1
-        },
-        "800244387": {
-          "nit": "800244387",
-          "nombre": "",
-          "valor": 10890000,
-          "facturas": 3
-        },
-        "811039091": {
-          "nit": "811039091",
-          "nombre": "",
-          "valor": 84000,
-          "facturas": 3
-        },
-        "890806646": {
-          "nit": "890806646",
-          "nombre": "",
-          "valor": 16000,
-          "facturas": 1
-        },
-        "900185315": {
-          "nit": "900185315",
-          "nombre": "",
-          "valor": 273000,
-          "facturas": 9
-        },
-        "901213418": {
-          "nit": "901213418",
-          "nombre": "",
-          "valor": 48000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-04": {
-      "facturado": 304016,
-      "facturas": 1,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 304016,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-03": {
-      "facturado": 1142200,
-      "facturas": 5,
-      "por_cliente": {
-        "222222222": {
-          "nit": "222222222",
-          "nombre": "",
-          "valor": 817000,
-          "facturas": 2
-        },
-        "810005675": {
-          "nit": "810005675",
-          "nombre": "",
-          "valor": 48000,
-          "facturas": 1
-        },
-        "900883071": {
-          "nit": "900883071",
-          "nombre": "",
-          "valor": 95200,
-          "facturas": 1
-        },
-        "900973932": {
-          "nit": "900973932",
-          "nombre": "",
-          "valor": 182000,
-          "facturas": 1
-        }
-      }
-    },
-    "2024-12-02": {
-      "facturado": 54090000,
-      "facturas": 2,
-      "por_cliente": {
-        "890801042": {
-          "nit": "890801042",
-          "nombre": "",
-          "valor": 54090000,
-          "facturas": 2
-        }
-      }
     }
   },
   "nota_facturado": "Incluye todo lo que BPM factura: certificaciones, tramites INVIMA, asesorias presenciales y apto medico. No es comparable con el valor a precio de lista del tablero, que solo cuenta certificaciones.",
   "tiempos_ms": {
-    "total": 49749
+    "total": 38925
   },
   "vendedor_en_la_factura": {
     "hay": true,
     "campo": "seller",
-    "facturas_miradas": 4091,
+    "facturas_miradas": 3959,
     "facturas_con_vendedor": 9,
     "vendedores": [
       {
@@ -28183,38 +27357,38 @@
     "nota": "Siigo entrega un identificador de usuario, no un nombre. Para que el reparto se lea hace falta que BPM diga que persona es cada identificador."
   },
   "ultima_factura": {
-    "fecha": "2026-12-30",
-    "facturas_ese_dia": 13,
-    "valor_ese_dia": 5391920
+    "fecha": "2026-12-31",
+    "facturas_ese_dia": 3,
+    "valor_ese_dia": 3045550
   },
   "saldos_a_favor": {
-    "no_medible": "Por los recibos de caja no se puede medir: los 1313 renglones de la cuenta 1305 estan todos aplicados a una factura, asi que no queda ninguno suelto que sea un saldo a favor. Eso NO significa que no haya saldos a favor: un saldo anterior a la ventana, o que no venga de un recibo, no se ve por esta via. La cifra firme esta en el balance por tercero de Siigo, que el tablero todavia no lee. Mientras tanto la cartera que se publica es BRUTA.",
+    "no_medible": "Por los recibos de caja no se puede medir: los 1240 renglones de la cuenta 1305 estan todos aplicados a una factura, asi que no queda ninguno suelto que sea un saldo a favor. Eso NO significa que no haya saldos a favor: un saldo anterior a la ventana, o que no venga de un recibo, no se ve por esta via. La cifra firme esta en el balance por tercero de Siigo, que el tablero todavia no lee. Mientras tanto la cartera que se publica es BRUTA.",
     "cuenta": "1305",
     "ventana": {
-      "desde": "2024-12-01",
-      "hasta": "2026-12-31"
+      "desde": "2025-01-01",
+      "hasta": "2027-01-01"
     },
-    "recibos": 1845,
-    "renglones": 3447,
+    "recibos": 1777,
+    "renglones": 3305,
     "renglones_en_cero": 0,
-    "renglones_de_otras_cuentas": 2134,
-    "renglones_aplicados_a_factura": 1313,
+    "renglones_de_otras_cuentas": 2065,
+    "renglones_aplicados_a_factura": 1240,
     "renglones_sin_aplicar": 0,
     "donde_esta_la_cifra": "Balance por tercero de Siigo, cuenta 1305."
   },
   "cartera_neta": {
-    "no_medible": "Sin los saldos a favor no se puede calcular la neta. Por los recibos de caja no se puede medir: los 1313 renglones de la cuenta 1305 estan todos aplicados a una factura, asi que no queda ninguno suelto que sea un saldo a favor. Eso NO significa que no haya saldos a favor: un saldo anterior a la ventana, o que no venga de un recibo, no se ve por esta via. La cifra firme esta en el balance por tercero de Siigo, que el tablero todavia no lee. Mientras tanto la cartera que se publica es BRUTA."
+    "no_medible": "Sin los saldos a favor no se puede calcular la neta. Por los recibos de caja no se puede medir: los 1240 renglones de la cuenta 1305 estan todos aplicados a una factura, asi que no queda ninguno suelto que sea un saldo a favor. Eso NO significa que no haya saldos a favor: un saldo anterior a la ventana, o que no venga de un recibo, no se ve por esta via. La cifra firme esta en el balance por tercero de Siigo, que el tablero todavia no lee. Mientras tanto la cartera que se publica es BRUTA."
   },
   "pagos_recibidos": {
     "cuenta": "1305",
     "ventana": {
       "dias": 7,
-      "hasta": "2026-12-31"
+      "hasta": "2027-01-01"
     },
     "terceros": [],
     "total": 0,
     "recibos": 0,
-    "fuera_de_la_ventana": 1845,
+    "fuera_de_la_ventana": 1777,
     "recibos_en_la_ventana": 0,
     "sin_renglon_de_clientes": 0,
     "sin_nit": 0,
